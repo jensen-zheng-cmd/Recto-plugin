@@ -986,7 +986,6 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"compare.switchedDual": "已切换到双栏对照，PDF 对照已关闭。",
 		"compare.dualBindFailed": "对照未能打开，请重试",
 		"compare.unmapped": "部分段落无法同步定位",
-		"compare.sourceEdited": "原文已编辑，当前译文仍对应编辑前的版本。",
 		"compare.independentReading": "没有可用的共同锚点，两栏可独立阅读。",
 		"compare.dualClosed": "对照阅读已退出：有一栏被关闭或切换到了别的文件",
 		"compare.alignmentLost": "对照暂不可用，请重新打开",
@@ -2338,7 +2337,6 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"compare.switchedDual": "Switched to side by side reading; PDF comparison was closed.",
 		"compare.dualBindFailed": "Could not open comparison. Try again.",
 		"compare.unmapped": "Some passages cannot be located in sync.",
-		"compare.sourceEdited": "The source has been edited. The translation still reflects the earlier version.",
 		"compare.independentReading": "No matching anchors are available. You can read each pane independently.",
 		"compare.dualClosed": "Side by side reading ended because a pane closed or opened another file",
 		"compare.alignmentLost": "Comparison is unavailable. Reopen it to try again.",
@@ -18337,7 +18335,6 @@ class RectoPlugin extends obsidian.Plugin {
 	updateRectoDualPaneFeedback(session) {
 		const { map } = session;
 		const messages = [];
-		if (map.sourceEdited) messages.push(rectoUiText("compare.sourceEdited"));
 		if (!map.stats.pairs && map.sourceEdited) messages.push(rectoUiText("compare.independentReading"));
 		else if (describeRectoAlignmentDegradation(map)) messages.push(rectoUiText("compare.unmapped"));
 		if (messages.length && !this.compareFeedbackEl) {
@@ -30102,9 +30099,9 @@ function createRectoHubViewClass(api) {
 			if (entry.titleTranslated) {
 				this.detailEl.createDiv({ cls: "recto-hub-detail-sub", text: entry.titleTranslated });
 			}
-			// T175：作者、来源这块信息自成一节，标题与下方「速记」同一样式，详情栏读作「信息 / 速记 / 操作」三块。
-			this.detailEl.createDiv({ cls: "recto-hub-detail-heading" }).createSpan({ text: rectoUiText("hub.paperInfo") });
-			const kv = this.detailEl.createDiv({ cls: "recto-hub-detail-kv" });
+			// T178：标题与信息区之间只留一条细分隔线（去掉 T175 的「论文信息」小节标题，键名已说明这一块是什么）；名称留给读屏。
+			this.detailEl.createDiv({ cls: "recto-hub-detail-divider", attr: { "aria-hidden": "true" } });
+			const kv = this.detailEl.createDiv({ cls: "recto-hub-detail-kv", attr: { role: "group", "aria-label": rectoUiText("hub.paperInfo") } });
 			const addRow = (key, value) => {
 				if (!value) return;
 				kv.createSpan({ cls: "recto-hub-detail-key", text: key });

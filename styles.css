@@ -3821,9 +3821,11 @@ label.recto-sync-preview-row {
 	white-space: normal;
 }
 
-/* T175：「论文信息」小节标题，与「速记」同一样式；与上方标题 / 译名的外边距折叠后统一留 16px，读作新的一块 */
-.recto-hub-detail-heading {
-	margin-top: var(--rc-gap-4);
+/* T178：标题 / 译名与信息区之间一条细分隔线（取代 T175 的「论文信息」小节标题），上下各留 16px，与「速记」标题线同色 */
+.recto-hub-detail-divider {
+	height: 1px;
+	margin: var(--rc-gap-4) 0;
+	background: var(--background-modifier-border);
 }
 
 /* T176：信息区与列表、左栏同一档字号（原 smaller 小一号）；行间仍 4px，靠 1.45 行高透气，不把下面的按钮推出屏 */
@@ -3886,7 +3888,6 @@ label.recto-sync-preview-row {
 	font-size: var(--font-ui-smaller);
 }
 .recto-hub-note-heading,
-.recto-hub-detail-heading,
 .recto-hub-extension-title {
 	display: flex;
 	align-items: center;
@@ -3897,7 +3898,6 @@ label.recto-sync-preview-row {
 	color: var(--text-muted);
 }
 .recto-hub-note-heading::after,
-.recto-hub-detail-heading::after,
 .recto-hub-extension-title::after {
 	content: "";
 	flex: 1;
@@ -6766,7 +6766,6 @@ label.recto-sync-preview-row {
 }
 
 .recto-ui.recto-hub .recto-hub-note-heading,
-.recto-ui.recto-hub .recto-hub-detail-heading,
 .recto-ui.recto-hub .recto-hub-extension-title {
 	font-weight: 500;
 	color: var(--rc-ui-fg);
