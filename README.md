@@ -8,6 +8,8 @@
 
 Screenshots show an earlier Chinese interface. Recto supports English and Simplified Chinese.
 
+📺 **Video walkthrough (Bilibili, ~5 min, Chinese narration)**: [import, conversion and translation, side-by-side reading, notes, AI-assisted paper intake, and Canvas](https://www.bilibili.com/video/BV17m1UzeEpf/).
+
 ## Background
 
 Many researchers have hundreds of papers in Zotero but have read only a fraction closely. Reading often means switching between a PDF reader and a translation tool. Copied equations and tables lose their formatting, while useful passages remain scattered across browser tabs instead of becoming part of a searchable note collection.
