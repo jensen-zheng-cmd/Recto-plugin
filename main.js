@@ -1061,7 +1061,6 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"import.copiedCount": "本地 PDF 新复制 {count}",
 		"import.repairedCount": "修复不完整 {count}",
 		"import.copyFailedCount": "复制失败 {count}",
-		"import.mismatchCount": "与源大小不一致未覆盖 {count}",
 		"import.interruptedSummary": "导入未完成，已保留 {count} 篇",
 		"import.incompleteSummary": "已保存论文记录，{count} 项仍需处理",
 		"import.completedSummary": "已导入 {imported} 篇论文",
@@ -2419,7 +2418,6 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"import.copiedCount": "New local PDFs copied: {count}",
 		"import.repairedCount": "Incomplete PDFs repaired: {count}",
 		"import.copyFailedCount": "Copies failed: {count}",
-		"import.mismatchCount": "Not overwritten because source size differed: {count}",
 		"import.interruptedSummary": "Import incomplete. {count} paper records were preserved.",
 		"import.incompleteSummary": "Paper records saved; {count} items need attention.",
 		"import.completedSummary": "Imported {imported} papers",
@@ -21569,7 +21567,7 @@ class RectoPlugin extends obsidian.Plugin {
 				// 失败）与 `cancelled` 都不该点亮「已同步」。
 				// **开通判定不跟着收紧**：它决定静默自动同步开不开（不变量 17），原来只要 result 非空
 				// 就开通，这里一个字不动。
-				const completed = result.status === "completed" && !result.mismatchedPdfs;
+				const completed = result.status === "completed";
 				this.persistZoteroAutoCheckState({ status: completed ? "ok" : "degraded", mtimeMs: null, lastCheckAt: Date.now() });
 				// 首次开通那一次 markZoteroLibraryImportOptedIn 自己会落盘，顺带把上面这行状态带走；
 				// 已开通时它直接返回，才轮到这里写——别为同一批状态连写两次 data.json。
@@ -21712,7 +21710,6 @@ class RectoPlugin extends obsidian.Plugin {
 			const copyFailures = [];
 			let copiedPdfs = 0;
 			let repairedPdfs = 0;
-			let mismatchedPdfs = 0;
 			let cancelled = false;
 			const signal = operation && operation.controller ? operation.controller.signal : null;
 			for (let index = 0; index < plannedTasks.length; index++) {
@@ -21724,17 +21721,19 @@ class RectoPlugin extends obsidian.Plugin {
 				try {
 					this.throwIfUnloaded(operation);
 					if (index > 0 && index % 20 === 0) await sleep(0, signal);
+					// 已转换论文的 PDF 与 Zotero 大小不同，多半是用户/其他插件改过本地副本：译文按它对齐，保留它且不算待修复。
+					// 否则这篇会永远停在「PDF 待导入」，自动同步每次都降级、反复提示。
 					const asset = await this.prepareImportedPdfAsset(task, task.stem, { repairIncomplete: !task.converted, operation });
+					const pending = !!asset.incomplete && !task.converted;
 					this.throwIfUnloaded(operation);
 					if (asset.createdFile) copiedPdfs++;
 					if (asset.repaired) repairedPdfs++;
-					if (asset.incomplete) mismatchedPdfs++;
 					const current = this.folderMap[task.recordId];
 					this.folderMap[task.recordId] = {
 						...current,
 						localPdfPath: asset.localPdfPath,
 						localPdfImportedAt: current.localPdfImportedAt || importedAt,
-						zoteroPdfImportPending: !!asset.incomplete,
+						zoteroPdfImportPending: pending,
 					};
 					this.initializeZoteroQuickNotes({ quickNotesByAttachment: options.quickNotesByAttachment }, [task.recordId]);
 				} catch (error) {
@@ -21774,20 +21773,17 @@ class RectoPlugin extends obsidian.Plugin {
 				total: tasks.length,
 				copiedPdfs,
 				repairedPdfs,
-				mismatchedPdfs,
 				copyFailures,
 				projectionFailures,
 			};
 			setRectoInlineFeedback(this, "results", [
 				...copyFailures.map(item => item.split(":")[0] + ": " + documentLanguageText("PDF 未能复制，请重试", "PDF could not be copied. Try again.")),
 				projectionFailures.length ? documentLanguageText("论文列表暂未更新，请再次导入", "The paper list was not updated. Import again.") : "",
-				mismatchedPdfs ? documentLanguageText(`${mismatchedPdfs} 个 PDF 与原文件不一致，已有文件已保留`, `${mismatchedPdfs} PDFs differ from their sources. Existing files were preserved.`) : "",
 			].filter(Boolean).join("\n"));
 			const copyNote = [
 				rectoUiText("import.copiedCount", { count: copiedPdfs }),
 				repairedPdfs ? rectoUiText("import.repairedCount", { count: repairedPdfs }) : "",
 				copyFailures.length ? rectoUiText("import.copyFailedCount", { count: copyFailures.length }) : "",
-				mismatchedPdfs ? rectoUiText("import.mismatchCount", { count: mismatchedPdfs }) : "",
 			].filter(Boolean).join(activeRectoUiLocale === "en" ? ", " : "，");
 			if (cancelled) {
 				finalStatus = "cancelled";
@@ -21795,10 +21791,10 @@ class RectoPlugin extends obsidian.Plugin {
 				if (!quiet) showRectoNotice(rectoUiText("import.interruptedSummary", { count: imported + existing, copyNote }), { tone: "attention" });
 				return result;
 			}
-			if (projectionFailures.length || copyFailures.length || mismatchedPdfs) {
+			if (projectionFailures.length || copyFailures.length) {
 				finalStatus = "incomplete";
 				result.status = "incomplete";
-				if (!quiet) showRectoNotice(rectoUiText("import.incompleteSummary", { count: projectionFailures.length + copyFailures.length + mismatchedPdfs, copyNote }), { tone: "attention" });
+				if (!quiet) showRectoNotice(rectoUiText("import.incompleteSummary", { count: projectionFailures.length + copyFailures.length, copyNote }), { tone: "attention" });
 				return result;
 			}
 			finalStatus = "completed";
@@ -23667,7 +23663,7 @@ class RectoPlugin extends obsidian.Plugin {
 			}
 
 			this.throwIfUnloaded(operation);
-			const incomplete = importTasks.length > 0 && (!importResult || importResult.status !== "completed" || importResult.mismatchedPdfs > 0);
+			const incomplete = importTasks.length > 0 && (!importResult || importResult.status !== "completed");
 			await this.save(); // 先持久化论文对象，再生成可重建的索引投影。
 			let projectionFailed = false;
 			try { await this.writePaperJsonlIndex({ operation }); this.zoteroImportProjectionPending = false; }
@@ -23762,7 +23758,7 @@ class RectoPlugin extends obsidian.Plugin {
 						manageOperation: false,
 					});
 					imported = result && result.imported ? result.imported : 0;
-					importIncomplete = !result || result.status !== "completed" || result.mismatchedPdfs > 0;
+					importIncomplete = !result || result.status !== "completed";
 				}
 			}
 			// 用户选择和复制可能已更新记录；同步计划必须基于导入后的对象与当前元数据。
@@ -25048,7 +25044,6 @@ class RectoPlugin extends obsidian.Plugin {
 			setRectoInlineFeedback(this, "results", [
 				...plan.missingPdfs.map(item => (item.stem || item.recordId) + ": " + rectoUiText("hub.noConvertible")),
 				...removeFailures.map(name => name + ": " + rectoUiText("import.trashFailed")),
-				removed ? rectoUiText("import.trashDone", { count: removed }) : "",
 			].filter(Boolean).join("\n"));
 			showRectoNotice(attention ? rectoUiText("notice.syncAttention", { count: attention }) : removed ? rectoUiText("import.trashDone", { count: removed }) : rectoUiText("import.noChanges"), { tone: attention ? "attention" : "success" });
 			this.safeRefreshHubViews();
@@ -33582,14 +33577,15 @@ class RectoTourOpening {
 		this.renderFolder();
 		const foot = card.createDiv({ cls: "recto-tour-foot" });
 		tour.renderDots(foot);
+		// 不想现在放论文：永久结束引导（同原弹窗的「跳过引导」）。回放时只是关掉。
+		// 放左边做成弱文字链接：右下角是顺手点「下一步」的位置，别让人误点就永久结束（用户 2026-12-03）。
+		const skip = foot.createEl("button", { cls: "recto-tour-quiet", text: rectoUiText("onboarding.skipAll"), attr: { type: "button" } });
+		skip.addEventListener("click", () => void this.skipAll());
 		const before = tour.steps[tour.index - 1];
 		if (before && before.chapter === "start") {
 			const back = foot.createEl("button", { text: rectoUiText("tour.prev"), attr: { type: "button" } });
 			back.addEventListener("click", () => tour.prev());
 		}
-		// 不想现在放论文：永久结束引导（同原弹窗的「跳过引导」）。回放时只是关掉。
-		const skip = foot.createEl("button", { text: rectoUiText("onboarding.skipAll"), attr: { type: "button" } });
-		skip.addEventListener("click", () => void this.skipAll());
 	}
 
 	renderSourceTile(row, kind) {

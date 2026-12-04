@@ -5969,6 +5969,28 @@ label.recto-sync-preview-row {
 	padding-inline: var(--rc-gap-3);
 }
 
+/* 永久结束类的退路（「跳过引导」）：紧跟进度点靠左的弱文字链接，右侧只留往前走的按钮，免得顺手误点 */
+.recto-tour-foot:has(.recto-tour-quiet) .recto-tour-dots {
+	margin-right: var(--rc-gap-2);
+}
+
+.recto-ui.recto-tour .recto-tour-foot .recto-tour-quiet {
+	margin-right: auto;
+	height: auto;
+	padding: 0;
+	border: none;
+	background: none;
+	box-shadow: none;
+	color: var(--rc-ui-muted);
+	font-size: var(--font-ui-small);
+	font-weight: 400;
+}
+
+.recto-ui.recto-tour .recto-tour-foot .recto-tour-quiet:hover {
+	color: var(--rc-accent);
+	background: none;
+}
+
 /* T150「换个摆法」：两张示意图并排，当前所在那张选中（选中淡底 + 强调色描边，同分段控件） */
 .recto-tour-choices {
 	display: grid;
