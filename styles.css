@@ -7421,3 +7421,6 @@ label.recto-sync-preview-row {
 .recto-settings .setting-item[hidden] {
 	display: none;
 }
+
+/* T190：完整标记，必须留在文件最后一行（启动时据此判断 styles.css 是否齐全，见 isCompleteRectoStylesheet） */
+/* recto:styles-complete */

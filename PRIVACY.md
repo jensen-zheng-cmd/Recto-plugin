@@ -2,7 +2,7 @@
 
 Honest disclosure for Obsidian Community review and for users. 与真实行为一致，不美化。
 
-最后更新 / Last updated: 2026-11-26
+最后更新 / Last updated: 2026-12-05
 
 ## 什么会离开本机 / What leaves your computer
 
@@ -80,7 +80,7 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   **Zotero**：Recto 可能读取 vault **之外**的本地 Zotero 数据库与 **storage**（只读导入）。不会整库
   上传；只有你明确加入云端处理队列的 PDF（或 Sidecar）才会上传。
 - Recto does **not** collect in-app behavior analytics (what you open, read, click or write in your
-  vault) or ship ads or a self-update channel separate from Obsidian's normal Community Plugin updates.
+  vault) or ship ads.
   Apart from the operation diagnostics above, the only usage signal is the server-side daily activity
   record described below.
   插件不采集应用内行为统计（你在库里打开、阅读、点击或写了什么），不展示动态广告；除上面的操作诊断外，
@@ -93,6 +93,11 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   and error codes. This is **server-side service data**, not client-side behavioral telemetry.
   后端会保留计费、交付、可靠性与支持所需的服务元数据，例如任务来源/类型、状态、页数或字符量、
   额度用量、处理时间与错误码。这是**服务端服务数据**，不是客户端行为遥测。
+- **Update check.** About 20 seconds after startup, and when you click "Check for updates", the plugin asks
+  Recto which plugin version is the latest. Signed out, it asks an endpoint that needs no account and the
+  request carries no account and does not count as daily activity.
+  **检查更新**：启动约 20 秒后、以及点击「检查更新」时，插件会向 Recto 查询最新插件版本。未登录时走无需账号的接口，
+  请求不带账号，也不计入每日活跃。
 - **Daily activity (signed-in only).** Every request the plugin sends to Recto carries the plugin
   version and the plugin's interface language. When a signed-in request reaches the backend, it keeps
   one row per account per day (China Standard Time): the date, plugin version and interface language.

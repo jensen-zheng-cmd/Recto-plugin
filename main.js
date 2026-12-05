@@ -960,6 +960,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"update.installing": "Recto 正在更新，请稍后再试",
 		"update.restartNeeded": "更新已安装，重启 Obsidian 后生效",
 		"update.installFailed": "更新未完成，请稍后重试",
+		"update.stylesMissing": "{brand} 的界面样式文件缺失，自动补装未成功。请联网后重启 Obsidian；仍不行请从 GitHub Releases 下载 styles.css，放进 .obsidian/plugins/recto/ 文件夹。",
 		"batch.noActiveTask": "当前没有可取消的等待任务",
 		"batch.cancelAlreadyRequested": "已经请求过取消，正在跑的这一篇会跑完。",
 		"batch.onlyCurrent": "仅剩正在处理的任务",
@@ -2317,6 +2318,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"update.installing": "Recto is updating. Try again shortly.",
 		"update.restartNeeded": "Update installed. Restart Obsidian to apply it.",
 		"update.installFailed": "Update incomplete. Try again later.",
+		"update.stylesMissing": "{brand}'s style file is missing and could not be restored automatically. Connect to the internet and restart Obsidian, or download styles.css from GitHub Releases into .obsidian/plugins/recto/.",
 		"batch.noActiveTask": "There are no waiting tasks to cancel.",
 		"batch.cancelAlreadyRequested": "Cancellation was already requested. The current paper will finish.",
 		"batch.onlyCurrent": "Only the current task remains.",
@@ -7324,6 +7326,16 @@ function decideRectoPluginUpdate(input) {
 	decision.action = "notify";
 	decision.reason = "notify";
 	return decision;
+}
+
+// T190：styles.css 的完整标记，必须是文件最后一行。Obsidian 自己装 / 更新插件时，styles.css 那一下
+// 只要拿到 HTTP 错误（国内直连 GitHub 失败、转 releases.obsidian.md 代理又失败），就当成「本插件没有
+// 样式」：照样提示安装成功，还会删掉已有的 styles.css（obsidian 1.15.1 `writePluginFiles`）。
+// 整个 Hub 于是没有样式、工具栏与翻译入口被挤出屏幕。启动时据此标记核对文件是否齐全、有没有被截断。
+const RECTO_STYLES_COMPLETE_MARKER = "/* recto:styles-complete */";
+
+function isCompleteRectoStylesheet(text) {
+	return typeof text === "string" && text.trimEnd().endsWith(RECTO_STYLES_COMPLETE_MARKER);
 }
 
 // tag 与 `manifest.version` 严格同名、无 `v` 前缀（AGENT_WORKFLOW 的 Plugin release gate
@@ -15807,6 +15819,10 @@ class RectoPlugin extends obsidian.Plugin {
 		await this.loadPluginData();
 		this.initializeOperationDiagnostics();
 		this.refreshUiLanguage({ initial: true });
+		// T190：styles.css 被 Obsidian 安装时静默丢掉的话，在这里补回来（不挡启动）。
+		void this.ensureRectoStylesheet().catch(error => {
+			console.warn("Recto: stylesheet check failed", getSanitizedErrorMessage(error));
+		});
 		this.applyInterfaceAccent();
 		this.registerEvent(this.app.workspace.on("layout-change", () => this.applyInterfaceAccent()));
 		this.registerEvent(this.app.workspace.on("window-open", (...windows) => {
@@ -17778,18 +17794,45 @@ class RectoPlugin extends obsidian.Plugin {
 		showRectoNotice(rectoUiText("update.installedNotice", { brand: RECTO_BRAND_NAME, version }), { tone: "success" });
 	}
 
-	// 启动后查一次，不轮询。凭据在就顺手刷一次 /api/v1/me（同时把额度与档位也刷新了）。
-	// 刷不到就用上次读到的值往下走：没登录、未同意云端处理、网络不通都不该让更新提醒消失，
-	// 而「一次都没读到过」本来就是空值 → 什么都不做，不会凭空提示。
-	async checkRectoPluginUpdateOnStartup() {
-		if (this.isUnloading) return;
+	/**
+	 * T188：刷新「插件最新版本是哪一版」。登录了先走 /api/v1/me（顺手把额度与档位也刷新了）；
+	 * 没登录、或 /me 这一次失败，改问不需要登录的 /api/v1/client-release（只回版本号，
+	 * 不带凭据，后端不记活跃）。
+	 *
+	 * 返回这次**有没有真的读到后端的答复**。读不到时设置里的值是上一次存的，可能早已过时
+	 * ——1.1.5 时代没登录的用户点「检查更新」被告知「已是最新」就是这么来的——所以手动检查
+	 * 只在读到答复后才敢说「已是最新」。
+	 */
+	async refreshRectoPluginLatestVersion() {
 		if (this.hasBackendAccountSession()) {
 			try {
 				await this.ensureBackendAccountSession({ timeout: 30000 });
+				return true;
 			} catch (error) {
 				console.warn("Recto: account refresh before update check failed", getSanitizedErrorMessage(error));
 			}
 		}
+		if (this.isUnloading) return false;
+		try {
+			const payload = await this.backendRequest("/api/v1/client-release", { timeout: 15000, noAuth: true });
+			// 与 /me 同一个「键在不在」判据：没有 client 键说明后端还没部署这个端点，当作没读到。
+			if (!payload || typeof payload !== "object" || !("client" in payload)) return false;
+			const release = normalizeRectoClientRelease(payload.client);
+			this.settings.backendClientLatestVersion = release.latest;
+			this.settings.backendClientMinSupportedVersion = release.minSupported;
+			await this.save();
+			return true;
+		} catch (error) {
+			console.warn("Recto: anonymous update check failed", getSanitizedErrorMessage(error));
+			return false;
+		}
+	}
+
+	// 启动后查一次，不轮询。刷不到就用上次读到的值往下走：网络不通不该让更新提醒消失，
+	// 而「一次都没读到过」本来就是空值 → 什么都不做，不会凭空提示。
+	async checkRectoPluginUpdateOnStartup() {
+		if (this.isUnloading) return;
+		await this.refreshRectoPluginLatestVersion();
 		if (this.isUnloading) return;
 		const decision = this.describeRectoPluginUpdate();
 		if (decision.action === "auto") {
@@ -17842,13 +17885,7 @@ class RectoPlugin extends obsidian.Plugin {
 	async checkRectoPluginUpdateFromSettings() {
 		// 这里同时是**被拉黑版本的人工重试入口**：先解封再查。
 		await this.saveRectoPluginUpdateState({ ignoredVersion: "", blockedVersion: "", blockedAppVersion: "" });
-		if (this.hasBackendAccountSession()) {
-			try {
-				await this.ensureBackendAccountSession({ timeout: 30000 });
-			} catch (error) {
-				console.warn("Recto: account refresh before update check failed", getSanitizedErrorMessage(error));
-			}
-		}
+		const refreshed = await this.refreshRectoPluginLatestVersion();
 		const decision = this.describeRectoPluginUpdate();
 		if (decision.action === "notify") {
 			await this.promptRectoPluginUpdate(decision.target);
@@ -17862,7 +17899,8 @@ class RectoPlugin extends obsidian.Plugin {
 			showRectoNotice(rectoUiText("update.waitForBatch"), { tone: "attention" });
 			return;
 		}
-		if (decision.reason === "up-to-date") {
+		// 没读到后端答复时，「不比本机新」只说明存着的旧值不新，不说明真没有新版（T188）。
+		if (decision.reason === "up-to-date" && refreshed) {
 			showRectoNotice(rectoUiText("update.latest", { brand: RECTO_BRAND_NAME }), { tone: "neutral" });
 			return;
 		}
@@ -17950,6 +17988,53 @@ class RectoPlugin extends obsidian.Plugin {
 			this.rectoPluginUpdateInstalling = false;
 			this.rectoPluginUpdateRunning = false;
 		}
+	}
+
+	/**
+	 * T190：styles.css 缺失或不完整时自愈。起因见 `RECTO_STYLES_COMPLETE_MARKER`：Obsidian 装插件时
+	 * styles.css 下载失败会被静默吞掉，用户看到的是满屏无样式的 Hub 和一只巨大的文件夹图标。
+	 * 只补**当前版本**的 styles.css（与 main.js 配套）；不动 manifest.json，所以不计下载量。
+	 * Obsidian 在 onload 之后才读 styles.css，补下来的文件由这里当场插进页面，下次启动它自己会读。
+	 */
+	async ensureRectoStylesheet() {
+		const adapter = this.app && this.app.vault && this.app.vault.adapter;
+		const version = String((this.manifest && this.manifest.version) || "").trim();
+		if (!adapter || typeof adapter.write !== "function" || !isRectoPluginVersion(version)) return "skipped";
+		const dir = String((this.manifest && this.manifest.dir) || "").trim()
+			|| `${this.app.vault.configDir}/plugins/${this.manifest.id}`;
+		const filePath = obsidian.normalizePath(`${dir}/styles.css`);
+		let current = null;
+		try {
+			if (await adapter.exists(filePath)) current = await adapter.read(filePath);
+		} catch {
+			current = null;
+		}
+		if (isCompleteRectoStylesheet(current)) return "ok";
+		let text = "";
+		try {
+			text = (await requestRectoReleaseAsset(buildRectoReleaseAssetUrl(version, "styles.css"))).toString("utf-8");
+			if (!isCompleteRectoStylesheet(text)) throw new Error("styles-incomplete");
+			if (this.isUnloading) return "skipped";
+			await adapter.write(filePath, text);
+		} catch (error) {
+			console.warn("Recto: stylesheet repair failed", sanitizeLogText(String((error && error.message) || error || "unknown")));
+			if (!this.isUnloading) showRectoNotice(rectoUiText("update.stylesMissing", { brand: RECTO_BRAND_NAME }), { tone: "error" });
+			return "failed";
+		}
+		this.mountRectoStylesheet(text);
+		return "repaired";
+	}
+
+	// 与 Obsidian 自己的 Plugin.loadCSS 同一个位置：插在用户 CSS 片段之前，片段照样能覆盖插件样式。
+	mountRectoStylesheet(text) {
+		const doc = typeof document === "undefined" ? null : document;
+		if (!doc || !doc.head) return;
+		const style = doc.createElement("style");
+		style.setAttribute("type", "text/css");
+		style.textContent = text;
+		const anchor = this.app && this.app.customCss && this.app.customCss.styleEl;
+		doc.head.insertBefore(style, anchor && anchor.parentNode === doc.head ? anchor : null);
+		this.register(() => style.remove());
 	}
 
 	async downloadRectoPluginRelease(version) {
@@ -38400,6 +38485,8 @@ if (process.env.NODE_ENV === "test") {
 		validateRectoUpdateManifest,
 		isRectoPluginUpdateTerminalFailure,
 		looksLikeCompleteRectoPluginBundle,
+		isCompleteRectoStylesheet,
+		RECTO_STYLES_COMPLETE_MARKER,
 		isBackendSessionExpired,
 		describeBackendAccountView,
 		describeHubCreditsBadge,
