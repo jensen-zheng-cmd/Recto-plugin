@@ -1363,6 +1363,9 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"paperIntake.attach": "选择已下载的 PDF",
 		"paperIntake.incomplete": "部分数据源查询失败，结论可能不完整，可稍后重试",
 		"paperIntake.inboxAdded": "已从中转文件夹加入 {count} 篇论文",
+		"paperIntake.browserSavedAdded": "已从浏览器加入 {count} 篇论文",
+		"paperIntake.browserSavedPending": "已从浏览器加入待补队列：{count} 篇",
+		"paperIntake.browserSavedDuplicate": "浏览器保存的论文已在论文库中",
 		"paperIntake.inboxNone": "中转文件夹中暂无可配对的 PDF",
 		"paperIntake.notPdf": "选中的文件不是有效的 PDF",
 		"paperIntake.mismatchTitle": "这份 PDF 可能不是这篇论文",
@@ -1403,6 +1406,11 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"paperIntake.action.bot_check": "在浏览器打开下载",
 		"paperIntake.action.access_required": "连校园网或 VPN 后在浏览器下载",
 		"paperIntake.action.title_unresolved": "核对题名，或改用 DOI",
+		"paperIntake.nearMatchBefore": "是不是《",
+		"paperIntake.nearMatchAfter": "》？",
+		"paperIntake.nearMatchAfterDetail": "》（{detail}）？",
+		"paperIntake.nearMatchYes": "是这篇",
+		"paperIntake.nearMatchNo": "不是",
 		"paperIntake.action.link_unresolved": "点「在浏览器中取件」由扩展从页面读出是哪篇并下载；读不出时点右侧编辑按钮填写 DOI 或题名",
 		"paperIntake.action.no_oa_version": "用机构权限在浏览器下载",
 		"paperIntake.action.not_pdf": "在浏览器打开页面找 PDF",
@@ -2721,6 +2729,9 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"paperIntake.attach": "Choose a downloaded PDF",
 		"paperIntake.incomplete": "Some sources could not be reached, so this may be incomplete. Try again later.",
 		"paperIntake.inboxAdded": "Added {count} papers from the transfer folder",
+		"paperIntake.browserSavedAdded": "Added {count} papers from your browser",
+		"paperIntake.browserSavedPending": "Added {count} papers from your browser to pending PDF",
+		"paperIntake.browserSavedDuplicate": "The paper saved from your browser is already in your library",
 		"paperIntake.inboxNone": "No matching PDFs in the transfer folder yet",
 		"paperIntake.notPdf": "The selected file is not a valid PDF.",
 		"paperIntake.mismatchTitle": "This PDF may not be this paper",
@@ -2761,6 +2772,11 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"paperIntake.action.bot_check": "Open and download in your browser",
 		"paperIntake.action.access_required": "Connect to campus network or VPN, then download",
 		"paperIntake.action.title_unresolved": "Check the title or use the DOI",
+		"paperIntake.nearMatchBefore": "Did you mean “",
+		"paperIntake.nearMatchAfter": "”?",
+		"paperIntake.nearMatchAfterDetail": "” ({detail})?",
+		"paperIntake.nearMatchYes": "Yes, add it",
+		"paperIntake.nearMatchNo": "No",
 		"paperIntake.action.link_unresolved": "Click \"Fetch in browser\": the extension reads which paper it is from the page and downloads it. If it cannot, click the pencil to enter a DOI or title",
 		"paperIntake.action.no_oa_version": "Download with institutional access",
 		"paperIntake.action.not_pdf": "Open the page and find the PDF",
@@ -11800,7 +11816,7 @@ function requestZoteroLocalApi(endpoint, options = {}) {
 			response.on("end", () => finish(null, { status: response.statusCode, headers: response.headers, text: Buffer.concat(chunks).toString("utf8") }));
 		});
 		const abort = () => request.destroy(Object.assign(new Error("Cancelled"), { name: "AbortError" }));
-		const timer = setTimeout(() => request.destroy(zoteroLocalError("ZOTERO_API_TIMEOUT")), 8000);
+		const timer = setTimeout(() => request.destroy(zoteroLocalError("ZOTERO_API_TIMEOUT")), options.timeoutMs > 0 ? options.timeoutMs : 8000);
 		signal?.addEventListener("abort", abort, { once: true });
 		request.on("error", error => finish(error));
 	});
@@ -11949,6 +11965,56 @@ async function readZoteroLocalApiMetadata(storage, options = {}) {
 	const finalGroups = await readList("/users/0/groups");
 	if (JSON.stringify(finalGroups.map(g => g.id).sort()) !== JSON.stringify(groups.map(g => g.id).sort())) throw zoteroLocalError("ZOTERO_API_CHANGED");
 	return buildZoteroLocalApiMetadata(libraries);
+}
+
+// T196：自动同步的轻量探针。只读各库的 Last-Modified-Version（个人库一次、群组列表一次、每个群组一次），
+// 拼成可比较的版本指纹；不读条目内容。ECONNREFUSED = Zotero 没开（closed），403 = 本地 API 没开权限
+// （forbidden），其余异常一律 unavailable，由调用方退回看 zotero.sqlite / -wal 的修改时间。
+async function probeZoteroLocalLibraryVersion(options = {}) {
+	const request = options.request || requestZoteroLocalApi;
+	const base = { signal: options.signal, timeoutMs: options.timeoutMs > 0 ? options.timeoutMs : 3000 };
+	let serverId = "";
+	const get = async endpoint => {
+		const response = await request(endpoint, { ...base, ...(serverId ? { serverId } : {}) });
+		const headers = (response && response.headers) || {};
+		if (response.status === 403) throw zoteroLocalError("ZOTERO_API_FORBIDDEN");
+		const id = String(headers["zotero-server-id"] || "");
+		if (response.status === 412 || (serverId && id !== serverId)) throw zoteroLocalError("ZOTERO_API_CHANGED");
+		if (response.status !== 200) throw zoteroLocalError("ZOTERO_API_UNAVAILABLE");
+		if (!serverId) serverId = id;
+		return { ...response, headers };
+	};
+	const versionOf = response => {
+		const version = String(response.headers["last-modified-version"] ?? "").trim();
+		if (!/^\d+$/.test(version)) throw zoteroLocalError("ZOTERO_API_INVALID");
+		return version;
+	};
+	try {
+		const parts = [`u${versionOf(await get("/users/0/items?format=versions&limit=1"))}`];
+		const groupIds = [];
+		for (let start = 0; start < 10000; start += 100) {
+			let data;
+			try { data = JSON.parse((await get(`/users/0/groups?format=json&limit=100&start=${start}`)).text); }
+			catch (error) { if (error && error.code) throw error; throw zoteroLocalError("ZOTERO_API_INVALID"); }
+			if (!Array.isArray(data)) throw zoteroLocalError("ZOTERO_API_INVALID");
+			for (const group of data) {
+				const id = String(group && group.id);
+				if (!/^\d+$/.test(id)) throw zoteroLocalError("ZOTERO_API_INVALID");
+				groupIds.push(id);
+			}
+			if (data.length < 100) break;
+		}
+		// 群组按 id 排序后逐个取版本；加入/退出群组会改变 id 列表，因此同样算「变了」。
+		for (const id of [...new Set(groupIds)].sort((a, b) => Number(a) - Number(b))) {
+			parts.push(`g${id}:${versionOf(await get(`/groups/${id}/items?format=versions&limit=1`))}`);
+		}
+		return { state: "ok", fingerprint: `api:${parts.join(";")}` };
+	} catch (error) {
+		if (isCancellationError(error, options.signal)) throw error;
+		if (error && error.code === "ECONNREFUSED") return { state: "closed" };
+		if (error && error.code === "ZOTERO_API_FORBIDDEN") return { state: "forbidden" };
+		return { state: "unavailable", code: String((error && error.code) || "") };
+	}
 }
 
 function readZoteroMetadataFromDatabase(db) {
@@ -12253,6 +12319,123 @@ function shouldRunZoteroAutoCheck(input = {}) {
 	return { run: true, reason: "due" };
 }
 
+// ── T196 版本号探针：触发与判定核 ─────────────────────────────────
+// 触发：启动那次照旧；另加「切回 Obsidian」（30 秒节流）、打开/切到 Hub、Hub 开着时每 3 分钟。
+// 探针版本与「上次成功同步时」不同才跑完整检查（绕过六小时冷却）；六小时冷却留作兜底。
+// 本地 API 没权限/异常时退回看 zotero.sqlite 与 -wal 的修改时间，且距上次检查 ≥ 10 分钟才跑。
+const ZOTERO_AUTO_PROBE_FOCUS_THROTTLE_MS = 30 * 1000;
+const ZOTERO_AUTO_PROBE_HUB_INTERVAL_MS = 3 * 60 * 1000;
+const ZOTERO_AUTO_CHECK_DB_MTIME_MIN_INTERVAL_MS = 10 * 60 * 1000;
+// 变化触发的检查之后再查两次：30 秒后一次，再过 90 秒（约第 2 分钟）一次；到此为止，不无限重试。
+const ZOTERO_AUTO_CHECK_FOLLOW_UP_DELAYS_MS = [30 * 1000, 90 * 1000];
+
+function shouldTriggerZoteroAutoProbe(input = {}) {
+	if (input.unloading) return { trigger: false, reason: "unloading" };
+	// 启动那次（约 10 秒后）还没跑之前不抢跑：切回窗口的 focus 往往就在启动时触发。
+	if (input.startupPending) return { trigger: false, reason: "startup-pending" };
+	const now = Number(input.now) || Date.now();
+	if (input.kind === "focus") {
+		const last = Number(input.lastFocusProbeAt) || 0;
+		if (last > 0 && now - last < ZOTERO_AUTO_PROBE_FOCUS_THROTTLE_MS) return { trigger: false, reason: "throttled" };
+		return { trigger: true, reason: "focus" };
+	}
+	if (input.kind === "hub-timer") {
+		return input.hubOpen ? { trigger: true, reason: "hub-timer" } : { trigger: false, reason: "hub-closed" };
+	}
+	return { trigger: false, reason: "unknown" };
+}
+
+// 数据库退路的指纹：主库与 -wal 两个文件的修改时间（Zotero 用 WAL 模式，写入先落 -wal）。
+// 主库读不到返回空串（交给调用方当作「不可判断」）；-wal 不存在记 0。
+function readZoteroDatabaseFingerprint(databasePath, stat = fs.statSync) {
+	const mtimeOf = filePath => {
+		try { return Math.round(Number(stat(filePath).mtimeMs) || 0); }
+		catch { return null; }
+	};
+	const main = mtimeOf(databasePath);
+	if (main == null) return "";
+	return `db:${main}:${mtimeOf(`${databasePath}-wal`) || 0}`;
+}
+
+function decideZoteroAutoCheckRun(input = {}) {
+	const probe = input.probe && typeof input.probe === "object" ? input.probe : { state: "closed" };
+	const state = String(probe.state || "closed");
+	const synced = String(input.syncedFingerprint || "");
+	const dbMode = state === "forbidden" || state === "unavailable";
+	const fingerprint = state === "ok" ? String(probe.fingerprint || "")
+		: (dbMode ? String(probe.dbFingerprint || "") : "");
+	const now = Number(input.now) || Date.now();
+	const lastCheckAt = Number(input.lastCheckAt) || 0;
+	const base = { probeState: state, fingerprint };
+	const cooldown = shouldRunZoteroAutoCheck({ lastCheckAt, now, cooldownMs: input.cooldownMs, force: input.force });
+	let wanted = null;
+	if (cooldown.run) wanted = cooldown.reason;
+	else if (state === "ok") {
+		if (!fingerprint || fingerprint === synced) return { ...base, run: false, reason: "unchanged" };
+		wanted = "changed";
+	} else if (dbMode) {
+		if (!fingerprint) return { ...base, run: false, reason: "cooldown" };
+		if (fingerprint === synced) return { ...base, run: false, reason: "unchanged" };
+		const lastAttempt = Math.max(lastCheckAt, Number(input.lastAttemptAt) || 0);
+		if (lastAttempt > 0 && now - lastAttempt < ZOTERO_AUTO_CHECK_DB_MTIME_MIN_INTERVAL_MS) {
+			return { ...base, run: false, reason: "db-throttled" };
+		}
+		wanted = "db-changed";
+	} else {
+		// Zotero 没开：本地不会冒出新条目，等它下次打开、版本号自然会变。
+		return { ...base, run: false, reason: "cooldown" };
+	}
+	// 忙碌时跳过但不记指纹——变化不会被吞掉，下一次触发仍会看到「变了」。
+	if (input.busy) return { ...base, run: false, reason: "busy" };
+	return { ...base, run: true, reason: wanted };
+}
+
+// 完整检查之后的收尾：要不要把这次的指纹记为「已同步」、要不要稍后再查。
+// 附件文件还没落盘（newPendingCount > 0）或本地 API 正常时检查却降级 → 先不记，按
+// ZOTERO_AUTO_CHECK_FOLLOW_UP_DELAYS_MS 再查；次数用完就记下（有界），剩下的交给六小时兜底。
+// 只因版本变化而跑的检查即使干净，也再探两次：Connector 先建父条目、几秒后才建 PDF 附件。
+function settleZoteroAutoCheckRun(input = {}) {
+	const delays = ZOTERO_AUTO_CHECK_FOLLOW_UP_DELAYS_MS;
+	const fingerprint = String(input.fingerprint || "");
+	const previous = input.followUp && typeof input.followUp === "object" ? input.followUp : null;
+	if (!input.ran) {
+		// 跳过的那次只有在它本身就是「稍后再查」时才把链条接下去。
+		if (input.isFollowUp && previous && previous.sent < delays.length) {
+			return { recordFingerprint: false, waitingRetry: false, followUpAfterMs: delays[previous.sent], followUp: { ...previous, sent: previous.sent + 1 } };
+		}
+		return { recordFingerprint: false, waitingRetry: false, followUpAfterMs: 0, followUp: previous };
+	}
+	const sent = previous && previous.fingerprint === fingerprint ? Math.max(0, Number(previous.sent) || 0) : 0;
+	const degraded = !!input.degraded;
+	const apiMode = input.probeState === "ok";
+	const retryable = Number(input.newPendingCount) > 0 || (degraded && apiMode);
+	const changeTriggered = (input.reason === "changed" || input.reason === "db-changed") && !degraded;
+	const canFollowUp = !!fingerprint && (retryable || changeTriggered) && sent < delays.length;
+	const waitingRetry = retryable && canFollowUp;
+	let recordFingerprint = false;
+	if (fingerprint && !waitingRetry) recordFingerprint = retryable ? (apiMode || !degraded) : !degraded;
+	return {
+		recordFingerprint,
+		waitingRetry,
+		exhausted: retryable && !canFollowUp,
+		followUpAfterMs: canFollowUp ? delays[sent] : 0,
+		followUp: fingerprint ? { fingerprint, sent: canFollowUp ? sent + 1 : sent } : previous,
+	};
+}
+
+// 「附件条目已在 Zotero 里、storage 里还没有 PDF」的附件 key：getPdfScanPlan 按 storage 子目录
+// 找 PDF，没有文件的目录直接跳过，所以这类附件不会出现在任何分类里（既非新建也非刷新）。
+// baseline 是上次记下指纹时已知缺文件的 key（会话内，null = 全算新的），避免按需下载的老附件反复触发重查。
+function collectZoteroPendingAttachmentKeys(input = {}) {
+	const byAttachment = (input.metadata && input.metadata.byAttachment) || {};
+	const known = new Set(Object.entries(input.folderMap || {})
+		.map(([recordId, info]) => String((info && info.zoteroAttachmentKey) || String(recordId).split("::")[0])));
+	const hasStoragePdf = typeof input.hasStoragePdf === "function" ? input.hasStoragePdf : () => true;
+	const pendingKeys = Object.keys(byAttachment).filter(key => !known.has(key) && !hasStoragePdf(key)).sort();
+	const baseline = input.baseline instanceof Set ? input.baseline : null;
+	return { pendingKeys, newPendingKeys: baseline ? pendingKeys.filter(key => !baseline.has(key)) : pendingKeys };
+}
+
 function isZoteroAutoCheckTransientError(error) {
 	if (!error) return false;
 	if (error.cause && error.cause !== error && isZoteroAutoCheckTransientError(error.cause)) return true;
@@ -12387,29 +12570,321 @@ function paperIntakeRowKey(row) {
 		: row && row.url ? `url:${String(row.url).trim()}` : paperIntakeTitleKey(row && row.title));
 }
 
-// 一行一篇：DOI（含 doi.org 链接）、arXiv（ID 或链接）、论文页链接（T105）或题名。同一篇重复粘贴只留一条。
+// 一行一篇：DOI（含 doi.org 链接）、arXiv（ID 或链接）、论文页链接（T105）、整条参考文献（T194）或题名；
+// 也认整段 BibTeX / RIS（T194：以前会被拆成一行行垃圾题名塞进待补）。同一篇重复粘贴只留一条。
 function parsePaperIntakeInput(text) {
 	const rows = [];
 	const seen = new Set();
-	for (const rawLine of String(text || "").split(/\r?\n/)) {
-		const line = rawLine.trim();
-		if (!line || line.startsWith("#")) continue;
-		const doiMatch = line.match(/10\.\d{4,9}\/[^\s"<>]+/);
-		const doi = normalizePaperIntakeDoi(doiMatch ? doiMatch[0] : "");
-		const arxivFromDoi = doi.startsWith("10.48550/arxiv.") ? doi.slice("10.48550/arxiv.".length) : "";
-		const arxivId = arxivFromDoi || (doi ? "" : normalizePaperIntakeArxivId(line));
-		const url = !doi && !arxivId && /^https?:\/\/\S+$/i.test(line) ? line : "";
-		const row = doi && !arxivFromDoi ? { kind: "doi", doi, arxivId: "", title: "", raw: line }
-			: arxivId ? { kind: "arxiv", doi: "", arxivId, title: "", raw: line }
-				: url ? { kind: "url", doi: "", arxivId: "", title: "", url, raw: line }
-					: { kind: "title", doi: "", arxivId: "", title: line, raw: line };
-		if (row.kind === "title" && paperIntakeWords(line).size < 2) continue;
+	const push = row => {
+		if (!row) return;
 		const key = paperIntakeRowKey(row);
-		if (!key || seen.has(key)) continue;
+		if (!key || seen.has(key)) return;
 		seen.add(key);
 		rows.push(row);
+	};
+	for (const block of splitPaperIntakeInputBlocks(text)) {
+		if (block.kind === "bibtex") for (const record of parsePaperIntakeBibtex(block.text)) push(paperIntakeRowFromRecord(record, block.text));
+		else if (block.kind === "ris") push(paperIntakeRowFromRecord(parsePaperIntakeRis(block.text), block.text));
+		else push(parsePaperIntakeLine(block.text));
 	}
 	return rows;
+}
+
+function parsePaperIntakeLine(rawLine) {
+	const line = String(rawLine || "").trim();
+	if (!line || line.startsWith("#")) return null;
+	const doiMatch = line.match(/10\.\d{4,9}\/[^\s"<>]+/);
+	const doi = normalizePaperIntakeDoi(doiMatch ? doiMatch[0] : "");
+	const arxivFromDoi = doi.startsWith("10.48550/arxiv.") ? doi.slice("10.48550/arxiv.".length) : "";
+	// T194：引用里写明的 arXiv 号（「arXiv preprint arXiv:1707.06347」）也直接认。
+	const arxivId = arxivFromDoi || (doi ? "" : normalizePaperIntakeArxivId(line) || findPaperIntakeArxivInText(line));
+	const url = !doi && !arxivId && /^https?:\/\/\S+$/i.test(line) ? line : "";
+	if (doi && !arxivFromDoi) return { kind: "doi", doi, arxivId: "", title: "", raw: line };
+	if (arxivId) return { kind: "arxiv", doi: "", arxivId, title: "", raw: line };
+	if (url) return { kind: "url", doi: "", arxivId: "", title: "", url, raw: line };
+	const citation = parsePaperIntakeCitation(line);
+	if (citation) return { kind: "citation", doi: "", arxivId: "", title: citation.title || citation.text, citationTitle: citation.title,
+		citation: citation.text, year: citation.year, raw: line };
+	if (paperIntakeWords(line).size < 2) return null;
+	return { kind: "title", doi: "", arxivId: "", title: line, raw: line };
+}
+
+function findPaperIntakeArxivInText(text) {
+	const match = String(text || "").match(new RegExp(`\\barxiv\\s*[:：]?\\s*(?:abs/)?${PAPER_INTAKE_ARXIV_ID}(?:v\\d+)?(?![\\w.])`, "i"));
+	return match ? match[1].toLowerCase() : "";
+}
+
+// 把粘贴内容切成块：BibTeX 条目（@type{…} 括号配平为止）、RIS 记录（到 ER 行为止）、其余逐行。
+const PAPER_INTAKE_RIS_LINE = /^([A-Z][A-Z0-9])  ?-(?: (.*))?$/;
+
+function splitPaperIntakeInputBlocks(text) {
+	const lines = String(text || "").split(/\r?\n/);
+	const blocks = [];
+	for (let index = 0; index < lines.length; index++) {
+		const line = lines[index];
+		if (/^\s*@[A-Za-z]+\s*[{(]/.test(line)) {
+			const open = line.match(/^\s*@[A-Za-z]+\s*([{(])/)[1];
+			let depth = 0;
+			let braceDepth = 0;
+			const taken = [];
+			for (; index < lines.length; index++) {
+				taken.push(lines[index]);
+				for (const char of lines[index]) {
+					if (open === "{") {
+						if (char === "{") depth++;
+						else if (char === "}") depth--;
+					} else {
+						if (char === "{") braceDepth++;
+						else if (char === "}") braceDepth = Math.max(0, braceDepth - 1);
+						else if (braceDepth === 0) {
+							if (char === "(") depth++;
+							else if (char === ")") depth--;
+						}
+					}
+				}
+				if (depth <= 0) break;
+			}
+			blocks.push({ kind: "bibtex", text: taken.join("\n") });
+			continue;
+		}
+		if (/^TY  ?-/.test(line.trim())) {
+			const taken = [];
+			for (; index < lines.length; index++) {
+				const current = lines[index].trim();
+				if (taken.length && current && !PAPER_INTAKE_RIS_LINE.test(current)) { taken[taken.length - 1] += ` ${current}`; continue; }
+				taken.push(current);
+				if (/^ER  ?-/.test(current)) break;
+			}
+			blocks.push({ kind: "ris", text: taken.join("\n") });
+			continue;
+		}
+		blocks.push({ kind: "line", text: line });
+	}
+	return blocks;
+}
+
+function cleanPaperIntakeLatex(value) {
+	return String(value || "")
+		.replace(/\\[`'^"~=.uvHtcdbkr]\s*\{?([A-Za-z])\}?/g, "$1")
+		.replace(/\\(?:textit|textbf|emph|mathrm|textsc|text)\s*\{/g, "{")
+		.replace(/\\([&%$#_])/g, "$1")
+		.replace(/--/g, "-")
+		.replace(/[{}]/g, "")
+		.replace(/\s+/g, " ")
+		.trim();
+}
+
+function parsePaperIntakeBibtex(text) {
+	const source = String(text || "");
+	const records = [];
+	const entry = /@([A-Za-z]+)\s*[{(]/g;
+	let match;
+	while ((match = entry.exec(source))) {
+		if (/^(?:comment|preamble|string)$/i.test(match[1])) continue;
+		let position = entry.lastIndex;
+		const comma = source.indexOf(",", position);
+		if (comma < 0) break;
+		position = comma + 1;
+		const fields = {};
+		const field = /\s*([A-Za-z][\w-]*)\s*=\s*/y;
+		while (position < source.length) {
+			field.lastIndex = position;
+			const name = field.exec(source);
+			if (!name) break;
+			position = field.lastIndex;
+			let value = "";
+			if (source[position] === "{") {
+				let depth = 0;
+				let end = position;
+				for (; end < source.length; end++) {
+					if (source[end] === "{") depth++;
+					else if (source[end] === "}" && --depth === 0) break;
+				}
+				value = source.slice(position + 1, end);
+				position = end + 1;
+			} else if (source[position] === "\"") {
+				// 引号值里花括号内的引号（{\"O}）不算结束。
+				let depth = 0;
+				let end = position + 1;
+				for (; end < source.length; end++) {
+					if (source[end] === "{") depth++;
+					else if (source[end] === "}") depth--;
+					else if (source[end] === "\"" && depth <= 0) break;
+				}
+				value = source.slice(position + 1, end);
+				position = Math.min(source.length, end + 1);
+			} else {
+				const end = source.slice(position).search(/[,})\n]/);
+				value = source.slice(position, end < 0 ? source.length : position + end);
+				position = end < 0 ? source.length : position + end;
+			}
+			fields[name[1].toLowerCase()] = cleanPaperIntakeLatex(value);
+			const next = source.slice(position).match(/^\s*,/);
+			if (!next) break;
+			position += next[0].length;
+		}
+		entry.lastIndex = position;
+		const archive = String(fields.archiveprefix || fields.eprinttype || "").toLowerCase();
+		const arxivFromEprint = archive === "arxiv" || /^\d{4}\.\d{4,5}/.test(fields.eprint || "")
+			? normalizePaperIntakeArxivId(fields.eprint || "") : "";
+		// Google Scholar 导出的 arXiv BibTeX 常把编号写在 journal / note 里而无 eprint。
+		const arxivFromText = !arxivFromEprint
+			? findPaperIntakeArxivInText([fields.journal, fields.booktitle, fields.note, fields.howpublished].filter(Boolean).join(" "))
+			: "";
+		records.push({
+			title: fields.title || "",
+			doi: fields.doi || "",
+			arxivId: arxivFromEprint || arxivFromText,
+			url: fields.url || "",
+			year: Number((String(fields.year || fields.date || "").match(/(?:19|20)\d{2}/) || [""])[0]) || 0,
+			authors: String(fields.author || "").split(/\s+and\s+/i).map(name => name.trim()).filter(Boolean),
+		});
+	}
+	return records;
+}
+
+function parsePaperIntakeRis(text) {
+	const record = { title: "", doi: "", arxivId: "", url: "", year: 0, authors: [] };
+	for (const line of String(text || "").split("\n")) {
+		const match = line.trim().match(PAPER_INTAKE_RIS_LINE);
+		if (!match) continue;
+		const value = String(match[2] || "").trim();
+		if (!value) continue;
+		const tag = match[1];
+		if (["TI", "T1"].includes(tag) && !record.title) record.title = value;
+		else if (tag === "DO" && !record.doi) record.doi = value;
+		else if (["UR", "L1", "L2"].includes(tag) && !record.url) record.url = value;
+		else if (["PY", "Y1", "DA"].includes(tag) && !record.year) record.year = Number((value.match(/(?:19|20)\d{2}/) || [""])[0]) || 0;
+		else if (["AU", "A1"].includes(tag)) record.authors.push(value);
+	}
+	return record;
+}
+
+// BibTeX / RIS 的一条记录 → 与逐行输入同形的一行：DOI 优先，其次 arXiv、题名，最后才是链接。
+function paperIntakeRowFromRecord(record, raw = "") {
+	if (!record) return null;
+	const rawText = String(raw || "").slice(0, 2000);
+	const doi = normalizePaperIntakeDoi(record.doi) || normalizePaperIntakeDoi((String(record.url || "").match(/doi\.org\/(10\.\S+)/i) || [])[1] || "");
+	const arxivId = record.arxivId || normalizePaperIntakeArxivId(record.url || "");
+	if (doi && !doi.startsWith("10.48550/arxiv.")) return { kind: "doi", doi, arxivId: "", title: "", raw: rawText };
+	if (arxivId || doi) return { kind: "arxiv", doi: "", arxivId: arxivId || doi.slice("10.48550/arxiv.".length), title: "", raw: rawText };
+	const title = String(record.title || "").replace(/\s+/g, " ").trim();
+	if (paperIntakeWords(title).size >= 2) return { kind: "title", doi: "", arxivId: "", title, ...(record.year ? { year: record.year } : {}), raw: rawText };
+	const url = /^https?:\/\/\S+$/i.test(String(record.url || "").trim()) ? String(record.url).trim() : "";
+	return url ? { kind: "url", doi: "", arxivId: "", title: "", url, raw: rawText } : null;
+}
+
+// T194：一行看起来像整条参考文献（有年份，且有作者 / 期刊 / 卷页等引用格式的记号）时，认作引用并尽量切出题名。
+// 实测（2026-12-06，36 条 APA / IEEE / GB/T）：整条拿去 OpenAlex 搜一条都对不上；切出的干净题名则 12/12 排第一。
+const PAPER_INTAKE_CITATION_MARKERS = [
+	/\[(?:J|C|M|D|R|S|P|A|N|Z|EB\/OL|J\/OL|C\/OL)\]/i,
+	/\bet al\b|\s等[.\uFF0E,，]/i,
+	/\((?:19|20)\d{2}[a-z]?(?:,[^)]*)?\)\s*[.,]/,
+	/\b(?:pp?\.|vol\.|no\.|in proc\b|proceedings\b|journal\b|trans\.|conference\b)/i,
+	/[“"][^”"]{8,}[”"]/,
+	/^\s*(?:\[\d{1,4}\]|\d{1,4}\.\s)/,
+	/(?:^|[\s,])[A-Z][a-z'-]+,\s(?:[A-Z]\.\s?){1,3}(?:,|&|and\b)/,
+];
+
+function parsePaperIntakeCitation(line) {
+	const text = String(line || "").replace(/\s+/g, " ").trim();
+	if (text.length < 30) return null;
+	const years = [...text.matchAll(/(?:^|[^\d])((?:19|20)\d{2})[a-z]?(?=[^\d]|$)/g)].map(match => Number(match[1]))
+		.filter(year => year <= new Date().getFullYear() + 1);
+	if (!years.length) return null;
+	if (!PAPER_INTAKE_CITATION_MARKERS.some(marker => marker.test(text))) return null;
+	const title = extractPaperIntakeCitationTitle(text);
+	return { text, title, year: years[0], arxivId: findPaperIntakeArxivInText(text) };
+}
+
+function extractPaperIntakeCitationTitle(text) {
+	const body = String(text || "").replace(/^\s*(?:\[\d{1,4}\]|\(\d{1,4}\)|\d{1,4}\.)\s*/, "");
+	const clean = value => String(value || "").replace(/\s+/g, " ").replace(/^[\s,.;:"“”]+|[\s,.;:"“”]+$/g, "").trim();
+	const accept = value => {
+		const title = clean(value);
+		return paperIntakeWords(title).size >= 2 && title.length <= 400 ? title : "";
+	};
+	// IEEE / 带引号：“Title,”
+	const quoted = body.match(/[“"]([^”"]{8,})[”"]/);
+	if (quoted && accept(quoted[1])) return accept(quoted[1]);
+	// GB/T 7714：作者. 题名[J]. ……
+	const marker = body.match(/\[(?:J|C|M|D|R|S|P|A|N|Z|EB\/OL|J\/OL|C\/OL)\]/i);
+	if (marker) {
+		const before = body.slice(0, marker.index);
+		const pieces = before.split(/[.\uFF0E。]\s*/).map(clean).filter(Boolean);
+		if (pieces.length && accept(pieces[pieces.length - 1])) return accept(pieces[pieces.length - 1]);
+	}
+	// APA：作者 (2017). Title. In …；Harvard：作者 2017. Title. Journal
+	const afterYear = body.match(/(?:\((?:19|20)\d{2}[a-z]?(?:,[^)]*)?\)|(?:^|\s)(?:19|20)\d{2}[a-z]?)\s*[.,]\s+(.+?)(?:[.?!](?:\s|$))/);
+	if (afterYear && accept(afterYear[1])) return accept(afterYear[1]);
+	return "";
+}
+
+// 候选题名的词有多少出现在整条引用里（整条引用比题名长得多，Jaccard 不合适）。
+function paperIntakeTitleContainment(title, text) {
+	const words = paperIntakeWords(title);
+	if (!words.size) return 0;
+	const haystack = paperIntakeWords(text);
+	let both = 0;
+	for (const word of words) if (haystack.has(word)) both++;
+	return both / words.size;
+}
+
+function paperIntakeCrossrefYear(item) {
+	for (const key of ["issued", "published", "published-print", "published-online"]) {
+		const year = Number((((item && item[key] || {})["date-parts"] || [])[0] || [])[0]);
+		if (Number.isInteger(year) && year > 1000) return year;
+	}
+	return 0;
+}
+
+// Crossref 引用解析结果里挑出确实是这条引用的那篇：题名词全在引用里、年份差不超过 1 年、第一作者姓氏出现在引用里；
+// 能切出题名时还要与切出的题名相近，防止短题名（「Deep learning」）被同作者同年的别的引用吞掉。
+// 实测 36 条：按此规则认对 22 条、零误认，其余 14 条不在 Crossref（arXiv、NeurIPS、JMLR）或没查到，交给题名查找。
+function pickPaperIntakeCitationMatch(items, citation = {}) {
+	const text = String(citation.citation || "");
+	const year = Number(citation.year) || 0;
+	const cited = String(citation.citationTitle || "");
+	const haystack = text.normalize("NFKD").toLowerCase();
+	for (const item of Array.isArray(items) ? items : []) {
+		const title = decodePaperIntakeXmlText(((item && item.title) || [])[0] || "");
+		const doi = normalizePaperIntakeDoi(item && item.DOI);
+		if (!doi || paperIntakeWords(title).size < 2) continue;
+		if (paperIntakeTitleContainment(title, text) < 0.95) continue;
+		if (cited ? paperIntakeSimilarity(title, cited) < 0.8 : paperIntakeWords(title).size < 4) continue;
+		const itemYear = paperIntakeCrossrefYear(item);
+		if (!year || !itemYear || Math.abs(itemYear - year) > 1) continue;
+		const author = ((item && item.author) || [])[0];
+		const family = String(author && (author.family || author.name) || "").normalize("NFKD").toLowerCase().trim();
+		if (family && !/[一-鿿]/.test(text) && !(haystack.match(/[a-z]+/g) || []).includes((family.match(/[a-z]+/g) || [""]).pop())) continue;
+		if (family && /[一-鿿]/.test(family) && !haystack.includes(family)) continue;
+		return { doi, title, year: itemYear };
+	}
+	return null;
+}
+
+// T194：题名只找到相近的（相似度 0.5–0.9）时问用户「是不是这篇」。实测 12 个不完整题名：
+// ≥0.9 全对（照旧自动）；0.5–0.9 排第一的都对，但同名近亲（StarCraft 版 PPO、综述 I / II）分数相同，不能自动；<0.5 都错，不提示。
+function buildPaperIntakeNearMatch(work) {
+	if (!work) return null;
+	const title = String(work.title || work.display_name || "").replace(/\s+/g, " ").trim();
+	if (!title) return null;
+	const author = ((work.authorships || [])[0] || {}).author;
+	return {
+		title: title.slice(0, 500),
+		doi: normalizePaperIntakeDoi(work.doi),
+		year: Number(work.publication_year) || 0,
+		author: String(author && author.display_name || "").slice(0, 120),
+	};
+}
+
+function normalizePaperIntakeNearMatch(value) {
+	if (!value || typeof value !== "object") return null;
+	const title = typeof value.title === "string" ? value.title.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+	if (!title) return null;
+	const year = Number(value.year);
+	return { title, doi: normalizePaperIntakeDoi(value.doi), year: Number.isInteger(year) && year > 1000 ? year : 0,
+		author: typeof value.author === "string" ? value.author.trim().slice(0, 120) : "" };
 }
 
 function addPaperIntakeCandidate(list, url, source, version, note = "") {
@@ -12917,6 +13392,8 @@ const PAPER_INTAKE_BROWSER_BATCH = 10;
 const PAPER_INTAKE_BROWSER_GAP_MS = 6000;
 // 浏览器自动去重会写成「recto-xxx (1).pdf」，同样认；.json 是扩展从出版商页面读到的摘要与关键词。
 const PAPER_INTAKE_BROWSER_FILE = /^recto-([a-f0-9]{12})(?: \(\d+\))?\.(pdf|json)$/i;
+// T197：浏览器扩展工具栏「存当前页」写出的文件；.json 总在最后写，看到 .json 才收件。
+const PAPER_INTAKE_BROWSER_SAVE_FILE = /^recto-save-([a-f0-9]{12})(?: \(\d+\))?\.(pdf|json)$/i;
 const PAPER_INTAKE_NO_FILE_HINT_MS = 5 * 60 * 1000;
 // T125：已配置的中转文件夹取件 15 秒仍没收到本批文件，就顺带去候选位置找（用户可能换了浏览器或改了下载位置）。
 // 只有别处真出现本批任务号文件才改，提早找不会认错，只多读两三个目录。
@@ -12948,6 +13425,11 @@ function describePaperIntakeBrowserProgram(program, platform = process.platform)
 function parsePaperIntakeBrowserFile(name) {
 	const match = String(name || "").match(PAPER_INTAKE_BROWSER_FILE);
 	return match ? { token: match[1].toLowerCase(), ext: match[2].toLowerCase() } : null;
+}
+
+function parsePaperIntakeSaveFile(name) {
+	const match = String(name || "").match(PAPER_INTAKE_BROWSER_SAVE_FILE);
+	return match ? { token: match[1].toLowerCase(), ext: match[2].toLowerCase(), kind: "save" } : null;
 }
 
 function decodePaperIntakeEntities(value) {
@@ -13040,6 +13522,38 @@ function parsePaperIntakePageMetadata(text) {
 	const authors = Array.isArray(data.authors) ? data.authors.filter(item => typeof item === "string" && item.trim()).map(item => item.trim().slice(0, 120)).slice(0, 50) : [];
 	if (!abstract && !keywords.length && !title && !doi) return null;
 	return { abstract, keywords, title, doi, authors };
+}
+
+// T197：扩展「存当前页」写出的 recto-save-<token>.json。只当数据读，限定字段与长度。
+function mapPaperIntakeSaveReason(reason, hasIdentity = false) {
+	const value = String(reason || "").trim().toLowerCase();
+	if (value === "challenge") return "bot_check";
+	if (value === "access") return "access_required";
+	if (value === "not-pdf") return "not_pdf";
+	if (value === "timeout") return "network";
+	return hasIdentity ? "no_oa_version" : "link_unresolved";
+}
+
+function parsePaperIntakeSaveRecord(text) {
+	let data;
+	try { data = JSON.parse(String(text || "")); } catch { return null; }
+	if (!data || typeof data !== "object" || Array.isArray(data) || data.version !== 1 || data.kind !== "save") return null;
+	const pdf = data.pdf === "saved" ? "saved" : data.pdf === "none" ? "none" : "";
+	if (!pdf) return null;
+	const pageUrl = typeof data.page_url === "string" && /^https?:\/\//i.test(data.page_url.trim()) ? data.page_url.trim().slice(0, 2000) : "";
+	const savedAt = typeof data.saved_at === "string" ? data.saved_at.trim().slice(0, 64) : "";
+	const reason = pdf === "saved" ? "" : String(data.reason || "").trim().slice(0, 40);
+	const title = typeof data.title === "string" ? data.title.replace(/\s+/g, " ").trim().slice(0, 500) : "";
+	const rawDoi = typeof data.doi === "string" ? normalizePaperIntakeDoi(data.doi) : "";
+	const urlDoi = !rawDoi && pageUrl ? normalizePaperIntakeDoi((pageUrl.match(/doi\.org\/(10\.\d{4,9}\/[^\s"<>#?]+)/i) || [])[1] || "") : "";
+	const doi = rawDoi || urlDoi;
+	const arxivFromDoi = doi.startsWith("10.48550/arxiv.") ? doi.slice("10.48550/arxiv.".length) : "";
+	const arxivId = arxivFromDoi || (pageUrl ? normalizePaperIntakeArxivId(pageUrl) : "");
+	const authors = Array.isArray(data.authors) ? data.authors.filter(item => typeof item === "string" && item.trim()).map(item => item.trim().slice(0, 120)).slice(0, 50) : [];
+	const abstract = typeof data.abstract === "string" ? data.abstract.slice(0, 20000) : "";
+	const keywords = Array.isArray(data.keywords) ? data.keywords.filter(item => typeof item === "string").slice(0, 40) : [];
+	if (!pageUrl && !title && !doi && !arxivId) return null;
+	return { pageUrl, savedAt, pdf, reason, title, doi: arxivFromDoi ? "" : doi, arxivId, authors, abstract, keywords };
 }
 
 // T128 起「只有论文页链接」的待补也交给扩展：它从页面读题名、DOI、作者，收件时据此认出是哪篇再核对 PDF。
@@ -13154,25 +13668,25 @@ const RECTO_COMPANIONS = {
 		"SKILL.md": "---\nname: recto-paper-intake\ndescription: Add papers to the user's Recto paper library in Obsidian (optionally also Zotero) by DOI, arXiv ID or title, filed into new or existing collections (categories), with reading-order quick notes. Use when the user asks to add/import papers into Recto or Obsidian, \"\u6dfb\u52a0\u8bba\u6587\", \"\u8bba\u6587\u5165\u5e93\", \"\u52a0\u5230\u8bba\u6587\u5e93\", \"\u6574\u7406\u901f\u8bb0\", \"\u6309\u5206\u7c7b\u52a0\u8fdb\u53bb\", \"\u5efa\u4e2a\u5206\u7c7b\u653e\u8fdb\u53bb\", or wants found papers saved with their PDFs. Works through Recto's file hand-off folder; no plugin internals, no network ports.\n---\n\n# Recto paper intake\n\nSkill version: 4\n\nRecto (an Obsidian plugin) does the mechanical work \u2014 finding legal open-access PDFs, verifying them, filing them, queueing the rest for the user's browser. Your job is the judgment: choosing papers, checking metadata, writing quick notes, and reporting honestly.\n\nProtocol details and JSON schemas: [references/protocol.md](references/protocol.md).\n\n## Before you start\n\n1. Find the hand-off folder: `<vault>/<paper library>/_recto-intake/` containing `context.json`. Ask the user for the vault path if you don't know it, then search for `_recto-intake/context.json`.\n   - Missing folder \u2192 the user must turn on **Recto settings \u2192 \u6dfb\u52a0\u8bba\u6587 \u2192 AI \u52a9\u624b\u5165\u5e93**. Tell them; don't create the folder yourself.\n2. Read `context.json`: protocol version (must be `1`), existing papers (`papers[].doi` / `title`), collections, pending papers, whether Zotero is available.\n   - If `context.skill_version` is higher than this file's `Skill version`, Recto has a newer copy of this skill at `context.skill_path`. Replace your installed copy with it (tell the user), then re-read it.\n3. **Never read** `.obsidian/plugins/recto/data.json` or anything else in the plugin folder. It holds account data. `context.json` and `papers.jsonl` in the library are all you need.\n\n## Workflow\n\n1. **Select papers.** Search with your own tools (OpenAlex, Crossref, arXiv, Semantic Scholar\u2026). Mark which ones are already in `context.json \u2192 papers` (match DOI, else exact title). Present candidates to the user when they asked for a search rather than specific papers. Papers already in the library still belong in the request when the user wants them filed into a collection (see \"Collections\"); otherwise skip them.\n2. **Verify identity and metadata.** DOI and title must belong to the same work; prefer the DOI. Give `title` and `creators` when you know them \u2014 Recto uses them to check that a downloaded PDF really is this paper. Give a full `metadata` object only if it is verified (itemType, title, creators); otherwise leave it out and Recto fills metadata from Crossref/OpenAlex.\n3. **Write quick notes** (optional, `quick_note`): three short lines \u2014 `<topic>-<NN>` reading number, what problem and method the paper is about (from the abstract or text you actually read, not guessed), `\u8bfb\u6cd5\uff1a` how to read it. Separate the paper's claims from your reading advice. If you only read the abstract, say so. Never include `[Recto Quick Note v1]` markers.\n4. **Write request files** of about 20 items each (hard limit 50) into `_recto-intake/`. Recto handles one request at a time (about 3 papers in parallel, roughly 10 s per paper on average), so smaller requests return results sooner and keep Recto free between them for the user's own work. Write all of them up front; Recto processes them in name order. For each file: write `<id>.request.json.tmp` first, then rename to `<id>.request.json` so Recto never reads a half-written file. `<id>`: letters, digits, `.`, `_`, `-`.\n5. **Optionally wake Recto** by opening `obsidian://recto-intake` (Recto also notices new files by itself within a few seconds while Obsidian is open).\n6. **Wait for `<id>.result.json`**, polling every 5\u201310 s. While Recto works on a request it keeps `<id>.progress.json` next to it (`done` / `total`, `counts`, `updated_at`, refreshed at least every few seconds while papers finish). Keep waiting as long as `updated_at` keeps moving; tell the user the count when they ask. No progress file and no result means Recto has not started it yet: Obsidian is closed, or Recto is busy with another task (it retries every few seconds) \u2014 wait, and after ~5 minutes with nothing, ask the user to check Obsidian. A progress file whose `updated_at` has not moved for ~5 minutes means Recto stopped (e.g. Obsidian was closed); tell the user, don't resubmit under a new id. If `context.skill_version` is below 4 there is no progress file: allow about 20 s per paper.\n7. **Report** to the user per item: `added`, `duplicate`, `waiting` (with the reason text and `browser_url`), `rejected` / `failed` (with reason). Say how many were added versus waiting; never call a waiting paper done.\n\n## Collections (\u5206\u7c7b)\n\nRecto creates collections on its own: a collection path that does not exist yet appears as soon as a paper is filed into it. You never create folders or edit settings for this.\n\n1. **Plan the tree first.** Read `context.json \u2192 collections` (existing paths, levels separated by ` / `). When the user wants found papers grouped, propose a tree under one parent they name, e.g. `LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b`, `LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316`. Show it with the paper count per collection and how many papers are already in the library, and get the user's go-ahead before writing any request. Point out an existing collection with a similar name (reuse it or not is the user's call).\n2. **Names**: no ` / ` inside a single level name (it is the level separator), not `\u672a\u5206\u7c7b\u6761\u76ee`, keep them short.\n3. **In the request**: give each item its own `collections` array (one paper may sit in several collections, up to 10); `collection` (one string) still works, and request-level `collection` is the default for items that give none. List each paper once per request with all its collections, not once per collection.\n4. **Papers already in the library** come back as `duplicate`; Recto adds them to the requested collections (it never removes them from collections they are already in) and reports the paths in `filed_into`. `filing_failed: true` means that paper could not be filed \u2014 tell the user.\n5. **Many papers**: split into requests of about 20 (new `<id>` each, e.g. `topic-01`, `topic-02`); collections work across requests.\n6. If `context.skill_version` is below 3, Recto is older: it ignores `collections` and does not file duplicates. Use the single `collection` string and tell the user that papers already in the library stay where they are.\n\nReport each request as its result arrives, and at the end give per collection: added, already in the library and filed, waiting, failed.\n\n## Papers that end up waiting\n\n`waiting` means no legal open copy could be fetched automatically (paywall, bot check, no OA version). Options, in order:\n\n- Set `\"fetch_in_browser\": true` in the request (or ask the user to click \u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d in Recto). Recto opens each paper in the user's own browser; with the Recto browser extension installed, the PDF is saved using the user's existing sign-in (institution, employer or personal subscription) and added automatically. If the extension is not installed yet, `context.extension_path` holds its files and README; walk the user through it.\n- Give the user the `browser_url` list to open themselves.\n- If **you** downloaded a PDF legitimately (e.g. from the author's page), pass it as `pdf_path` with verified `title` + `creators`; Recto still checks the first two pages and rejects a mismatch.\n\nNever solve CAPTCHAs, bypass paywalls, use shadow libraries, or substitute a different paper.\n\n## Boundaries\n\n- One request = one batch the user authorized. Searching or discussing is not authorization to add.\n- `destination: \"zotero\"` writes into the user's Zotero too (Zotero must be running; first time the user clicks Allow in Zotero). Use it only when the user asked for Zotero.\n- Do not edit Recto's notes, papers or settings directly; everything goes through request files.\n",
 	},
 	"recto-browser-extension": {
-		"background.js": "// Recto Paper Fetcher \u2014 background service worker (T100-R).\n// Only tabs that Recto opened with \"#recto-intake=<task>\" become jobs; every other tab is ignored.\n// A job follows its tab through redirects, finds the PDF, saves it as Downloads/Recto/recto-<task>.pdf\n// and closes the tab. Logins, CAPTCHAs and blocks are never handled here: the tab stays open for\n// the user, marked with \"!\" on the toolbar icon; reloading the page after fixing it resumes the job.\nimportScripts(\"resolver.js\");\nconst R = self.RectoResolver;\n\nconst MAX_STEPS = 6;\nconst MAX_WAITS = 8;\nconst WAIT_MS = 4000;\nconst SETTLE_MS = 1500;\nconst JOB_TTL_MS = 45 * 60 * 1000;\nconst OPEN_WAIT_MS = 25000;\n\nconst sleep = ms => new Promise(resolve => setTimeout(resolve, ms));\n\n// T182: once this extension listens to onDeterminingFilename (T144), the browser takes the name from that listener\n// even for the extension's own downloads, and the `filename` given to downloads.download is dropped (2026-11-29: the\n// PDF and metadata landed as \"<site name>.pdf\" and \"\u4e0b\u8f7d.json\", so Recto never found them). Remember the name per URL\n// and hand it back in the listener.\nconst ownNames = new Map();\n\nfunction downloadAs(url, filename) {\n\townNames.set(url, filename);\n\treturn chrome.downloads.download({ url, filename, conflictAction: \"overwrite\", saveAs: false });\n}\n\nasync function readJobs() {\n\treturn (await chrome.storage.session.get(\"jobs\")).jobs || {};\n}\n\nasync function writeJob(tabId, job) {\n\tconst jobs = await readJobs();\n\tif (job) jobs[tabId] = job;\n\telse delete jobs[tabId];\n\tawait chrome.storage.session.set({ jobs });\n}\n\nasync function badge(tabId, text, title) {\n\ttry {\n\t\tawait chrome.action.setBadgeText({ tabId, text });\n\t\tawait chrome.action.setBadgeBackgroundColor({ tabId, color: text === \"!\" ? \"#b3261e\" : \"#5f6368\" });\n\t\tif (title) await chrome.action.setTitle({ tabId, title });\n\t} catch { /* tab already closed */ }\n}\n\nconst USER_TITLES = {\n\tchallenge: \"Recto: this page needs you (sign-in, verification or a block). Fix it here, then reload the page.\",\n\taccess: \"Recto: no access to the PDF with the current sign-in. Sign in through your institution, then reload.\",\n\t\"no-pdf\": \"Recto: could not find the PDF on this page. Download it yourself into Downloads/Recto, or close the tab.\",\n\t\"not-pdf\": \"Recto: the site returned a web page instead of a PDF. Check the page, then reload.\",\n\t\"page-blocked\": \"Recto: this site is outside the extension's permissions. Download the PDF yourself.\",\n\ttimeout: \"Recto: gave up waiting. Reload the page to try again.\",\n};\n\nasync function handToUser(tabId, job, reason) {\n\tawait writeJob(tabId, { ...job, state: \"user\", reason });\n\tawait badge(tabId, \"!\", USER_TITLES[reason] || USER_TITLES.challenge);\n}\n\nasync function evaluate(tabId) {\n\tlet job = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tif (Date.now() - job.startedAt > JOB_TTL_MS) return handToUser(tabId, job, \"timeout\");\n\tawait sleep(SETTLE_MS);\n\tjob = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tlet info;\n\ttry {\n\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId }, func: R.collectPageInfo });\n\t\tinfo = result && result.result;\n\t} catch {\n\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t}\n\t// Keep the best page metadata seen along the way (IEEE: the article page has it, the stamp page does not).\n\tconst merged = R.mergePageMetadata(job.meta, R.buildPageMetadata(info || {}));\n\tif (merged && JSON.stringify(merged) !== JSON.stringify(job.meta)) {\n\t\tjob = { ...job, meta: merged };\n\t\tawait writeJob(tabId, job);\n\t}\n\tconst decision = R.resolvePdfAction(info || {});\n\tif (decision.action === \"wait\") {\n\t\tif (job.waits >= MAX_WAITS) return handToUser(tabId, job, \"challenge\");\n\t\tawait writeJob(tabId, { ...job, waits: job.waits + 1 });\n\t\tawait sleep(WAIT_MS);\n\t\treturn evaluate(tabId);\n\t}\n\tif (decision.action === \"navigate\") {\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tawait writeJob(tabId, plan.job);\n\t\tawait chrome.tabs.update(tabId, { url: decision.url });\n\t\treturn;\n\t}\n\tif (decision.action === \"open\") {\n\t\t// T144 (CNKI): the page itself follows the PDF link, so the site sees its own page as the referrer. The file\n\t\t// the browser then starts is claimed in onDeterminingFilename below; a sign-in page loads in this tab instead.\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tconst claimSince = Date.now();\n\t\tawait writeJob(tabId, { ...plan.job, claimUrl: decision.url, claimSince });\n\t\ttry {\n\t\t\tawait chrome.scripting.executeScript({ target: { tabId }, func: R.followLink, args: [decision.url] });\n\t\t} catch {\n\t\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t\t}\n\t\t// Nothing happened (no file, no new page): leave the tab to the user. A file that starts later is still claimed.\n\t\tawait sleep(OPEN_WAIT_MS);\n\t\tconst later = (await readJobs())[tabId];\n\t\tif (later && later.state === \"working\" && !later.downloadId && later.claimSince === claimSince) await handToUser(tabId, later, \"no-pdf\");\n\t\treturn;\n\t}\n\tif (decision.action === \"download\") {\n\t\t// Remember whether the page offered institutional access, so a failed download is explained as an access problem.\n\t\tjob = { ...job, accessHint: R.noAccess(info || {}) };\n\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\tif (job.meta && !job.metaSaved) {\n\t\t\t// Abstract + keywords go next to the PDF as recto-<task>.json (a data: URL, no network request).\n\t\t\ttry {\n\t\t\t\tconst metaDownloadId = await downloadAs(\n\t\t\t\t\t`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(job.meta))}`, R.metadataName(job.token));\n\t\t\t\tjob = { ...job, metaSaved: true, metaDownloadId };\n\t\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t\t} catch { /* metadata is optional */ }\n\t\t}\n\t\ttry {\n\t\t\tconst downloadId = await downloadAs(decision.url, R.downloadName(job.token));\n\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\", downloadId });\n\t\t} catch {\n\t\t\tawait handToUser(tabId, job, \"not-pdf\");\n\t\t}\n\t\treturn;\n\t}\n\treturn handToUser(tabId, job, decision.reason || \"challenge\");\n}\n\n// T144: an unpacked extension keeps running the code it was loaded with until someone presses Reload, so after\n// Recto writes a newer copy (a plugin update) fetches would still follow the old rules (2026-11-23: CNKI support\n// was on disk, the browser still ran 0.1.4). Before a Recto tab is handled, compare the version on disk with the\n// running one; when it changed, reload, and the new code restarts the Recto tabs (their address keeps the\n// #recto-intake mark). Reads only this extension's own manifest.json.\nasync function reloadIfUpdated() {\n\tlet onDisk = \"\";\n\ttry {\n\t\tonDisk = (await (await fetch(chrome.runtime.getURL(\"manifest.json\"), { cache: \"no-store\" })).json()).version || \"\";\n\t} catch { return false; }\n\tif (!R.diskCopyChanged(chrome.runtime.getManifest().version, onDisk)) return false;\n\t// T182: session storage is cleared by the reload, and some sites drop the #recto-intake mark while redirecting\n\t// (ScienceDirect: \"\u2026?via=ihub\"). Put the mark back on every job tab first (a fragment change, the page stays), so\n\t// onInstalled below finds and restarts them.\n\tfor (const [tabId, job] of Object.entries(await readJobs().catch(() => ({})))) {\n\t\tconst tab = job && job.token ? await chrome.tabs.get(Number(tabId)).catch(() => null) : null;\n\t\tif (tab && tab.url && !R.tokenFromUrl(tab.url)) await chrome.tabs.update(tab.id, { url: R.withIntakeMark(tab.url, job.token) }).catch(() => {});\n\t}\n\tchrome.runtime.reload();\n\treturn true;\n}\n\nchrome.runtime.onInstalled.addListener(async details => {\n\tif (details.reason !== \"update\") return;\n\t// Only tabs on the sites listed in the manifest expose their address here; only marked ones are reloaded.\n\tfor (const tab of await chrome.tabs.query({}).catch(() => [])) {\n\t\tif (R.tokenFromUrl(tab.url)) await chrome.tabs.reload(tab.id).catch(() => {});\n\t}\n});\n\nchrome.webNavigation.onBeforeNavigate.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst token = R.tokenFromUrl(details.url);\n\tif (!token) return;\n\tif (await reloadIfUpdated()) return;\n\tif (!R.shouldStartJob((await readJobs())[details.tabId], token)) return;\n\tawait writeJob(details.tabId, { token, state: \"working\", steps: 0, waits: 0, tried: [], startedAt: Date.now() });\n\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n});\n\nchrome.webNavigation.onCompleted.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst job = (await readJobs())[details.tabId];\n\tif (!job) return;\n\t// T182: a job tab reloaded after the site dropped the mark never passes onBeforeNavigate's check; check here too.\n\tif (await reloadIfUpdated()) return;\n\tif (job.state === \"user\") {\n\t\t// The user fixed something (signed in, passed a check) and reloaded: resume, and allow the same jumps again.\n\t\tawait writeJob(details.tabId, { ...job, state: \"working\", waits: 0, steps: 0, tried: [] });\n\t\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n\t} else if (job.state !== \"working\") {\n\t\treturn;\n\t}\n\tawait evaluate(details.tabId);\n});\n\n// T144: name the file a job's page started (see \"open\") Recto/recto-<task>.pdf. Downloads made by this extension\n// and any download while no job waits for one are passed through untouched, without being looked at further.\nchrome.downloads.onDeterminingFilename.addListener((item, suggest) => {\n\tif (item.byExtensionId) {\n\t\t// Our own downloads get back the name they were started with (T182); other extensions' pass untouched.\n\t\tconst filename = item.byExtensionId === chrome.runtime.id ? ownNames.get(item.url) : \"\";\n\t\townNames.delete(item.url);\n\t\tif (filename) suggest({ filename, conflictAction: \"overwrite\" });\n\t\telse suggest();\n\t\treturn;\n\t}\n\treadJobs().then(async jobs => {\n\t\tconst tabId = R.claimDownload(jobs, item);\n\t\tif (!tabId) return suggest();\n\t\tconst job = jobs[tabId];\n\t\tawait writeJob(Number(tabId), { ...job, state: \"downloading\", downloadId: item.id, pdfByName: /\\.pdf$/i.test(item.filename || \"\") });\n\t\tsuggest({ filename: R.downloadName(job.token), conflictAction: \"overwrite\" });\n\t\tawait badge(Number(tabId), \"\u2026\", \"Recto: saving the PDF\");\n\t}).catch(() => suggest());\n\treturn true;\n});\n\nchrome.downloads.onChanged.addListener(async delta => {\n\tif (!delta.state || ![\"complete\", \"interrupted\"].includes(delta.state.current)) return;\n\tconst jobs = await readJobs();\n\t// The metadata file is an internal hand-off: once written, drop it from the browser's download list\n\t// (erase removes the list entry only; Recto moves the file to the Recycle Bin after importing).\n\tif (Object.values(jobs).some(job => job.metaDownloadId === delta.id)) {\n\t\tif (delta.state.current === \"complete\") await chrome.downloads.erase({ id: delta.id }).catch(() => {});\n\t\treturn;\n\t}\n\tconst entry = Object.entries(jobs).find(([, job]) => job.downloadId === delta.id);\n\tif (!entry) return;\n\tconst tabId = Number(entry[0]);\n\tconst job = entry[1];\n\tconst [item] = await chrome.downloads.search({ id: delta.id });\n\t// A file the site itself named *.pdf counts even when served as application/octet-stream (T144).\n\tconst isPdf = delta.state.current === \"complete\" && item && (/pdf/i.test(item.mime || \"\") || !!job.pdfByName);\n\tif (isPdf) {\n\t\tawait writeJob(tabId, null);\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tawait handToUser(tabId, { ...job, state: \"working\" }, job.accessHint ? \"access\" : \"not-pdf\");\n});\n\nchrome.tabs.onRemoved.addListener(tabId => { void writeJob(tabId, null); });\n\n// T125: Recto looks for the PDFs in the usual Downloads/Desktop places. When this browser saves somewhere else\n// (D:\\Downloads, OneDrive\u2026), Recto never sees them. A minute after a PDF is saved, check whether Recto has taken\n// it (it removes the file once it is in the library). If it is still there, open inbox.html once, which asks the\n// browser to pass the folder to Obsidian (obsidian://recto-intake?inbox=\u2026). Recto only accepts the folder after\n// finding this fetch's own task file in it. Session storage only: forgotten when the browser closes.\nconst INBOX_CHECK_ALARM = \"recto-inbox-check\";\nconst INBOX_CHECK_DELAY_MIN = 1;\n\nasync function scheduleInboxCheck(downloadId, folder) {\n\tif (!folder) return;\n\tconst { inboxKnown, inboxChecks = [] } = await chrome.storage.session.get([\"inboxKnown\", \"inboxChecks\"]);\n\tif (R.sameFolder(inboxKnown, folder)) return;\n\tawait chrome.storage.session.set({ inboxChecks: [...inboxChecks, { id: downloadId, folder }].slice(-10) });\n\tawait chrome.alarms.create(INBOX_CHECK_ALARM, { delayInMinutes: INBOX_CHECK_DELAY_MIN });\n}\n\nchrome.alarms.onAlarm.addListener(async alarm => {\n\tif (alarm.name !== INBOX_CHECK_ALARM) return;\n\tconst { inboxChecks = [] } = await chrome.storage.session.get(\"inboxChecks\");\n\tawait chrome.storage.session.set({ inboxChecks: [] });\n\tif (!inboxChecks.length) return;\n\t// search() starts the browser's file-existence check; the second search reads its result.\n\tconst ids = inboxChecks.map(check => check.id);\n\tfor (const id of ids) await chrome.downloads.search({ id }).catch(() => []);\n\tawait sleep(2000);\n\tlet taken = \"\";\n\tlet left = \"\";\n\tfor (const check of inboxChecks) {\n\t\tconst [item] = await chrome.downloads.search({ id: check.id }).catch(() => []);\n\t\tif (!item) continue;\n\t\tif (item.exists === false) taken = check.folder;\n\t\telse left = check.folder;\n\t}\n\tif (taken && !left) {\n\t\t// Recto already watches this folder: nothing to report.\n\t\tawait chrome.storage.session.set({ inboxKnown: taken });\n\t\treturn;\n\t}\n\tif (!left) return;\n\tawait chrome.storage.session.set({ inboxKnown: left });\n\tawait chrome.tabs.create({ url: chrome.runtime.getURL(`inbox.html#${encodeURIComponent(left)}`), active: true });\n});\n",
+		"background.js": "// Recto Paper Fetcher \u2014 background service worker (T100-R).\n// Only tabs that Recto opened with \"#recto-intake=<task>\" become jobs; every other tab is ignored.\n// A job follows its tab through redirects, finds the PDF, saves it as Downloads/Recto/recto-<task>.pdf\n// and closes the tab. Logins, CAPTCHAs and blocks are never handled here: the tab stays open for\n// the user, marked with \"!\" on the toolbar icon; reloading the page after fixing it resumes the job.\nimportScripts(\"resolver.js\");\nconst R = self.RectoResolver;\n\nconst MAX_STEPS = 6;\nconst MAX_WAITS = 8;\nconst WAIT_MS = 4000;\nconst SETTLE_MS = 1500;\nconst JOB_TTL_MS = 45 * 60 * 1000;\nconst OPEN_WAIT_MS = 25000;\n\nconst sleep = ms => new Promise(resolve => setTimeout(resolve, ms));\n\n// T182: once this extension listens to onDeterminingFilename (T144), the browser takes the name from that listener\n// even for the extension's own downloads, and the `filename` given to downloads.download is dropped (2026-11-29: the\n// PDF and metadata landed as \"<site name>.pdf\" and \"\u4e0b\u8f7d.json\", so Recto never found them). Remember the name per URL\n// and hand it back in the listener.\nconst ownNames = new Map();\n\nfunction downloadAs(url, filename) {\n\townNames.set(url, filename);\n\treturn chrome.downloads.download({ url, filename, conflictAction: \"overwrite\", saveAs: false });\n}\n\nasync function readJobs() {\n\treturn (await chrome.storage.session.get(\"jobs\")).jobs || {};\n}\n\nasync function writeJob(tabId, job) {\n\tconst jobs = await readJobs();\n\tif (job) jobs[tabId] = job;\n\telse delete jobs[tabId];\n\tawait chrome.storage.session.set({ jobs });\n}\n\nasync function badge(tabId, text, title) {\n\ttry {\n\t\tawait chrome.action.setBadgeText({ tabId, text });\n\t\tawait chrome.action.setBadgeBackgroundColor({ tabId, color: text === \"!\" ? \"#b3261e\" : text === \"\u2713\" ? \"#1e8e3e\" : \"#5f6368\" });\n\t\tif (title) await chrome.action.setTitle({ tabId, title });\n\t} catch { /* tab already closed */ }\n}\n\nconst USER_TITLES = {\n\tchallenge: \"Recto: this page needs you (sign-in, verification or a block). Fix it here, then reload the page.\",\n\taccess: \"Recto: no access to the PDF with the current sign-in. Sign in through your institution, then reload.\",\n\t\"no-pdf\": \"Recto: could not find the PDF on this page. Download it yourself into Downloads/Recto, or close the tab.\",\n\t\"not-pdf\": \"Recto: the site returned a web page instead of a PDF. Check the page, then reload.\",\n\t\"page-blocked\": \"Recto: this site is outside the extension's permissions. Download the PDF yourself.\",\n\ttimeout: \"Recto: gave up waiting. Reload the page to try again.\",\n};\n\nasync function handToUser(tabId, job, reason) {\n\tif (job && job.kind === \"save\") return saveNeedsUser(tabId, job, reason);\n\tawait writeJob(tabId, { ...job, state: \"user\", reason });\n\tawait badge(tabId, \"!\", USER_TITLES[reason] || USER_TITLES.challenge);\n}\n\nasync function evaluate(tabId) {\n\tlet job = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tif (Date.now() - job.startedAt > JOB_TTL_MS) return handToUser(tabId, job, \"timeout\");\n\tawait sleep(SETTLE_MS);\n\tjob = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tlet info;\n\ttry {\n\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId }, func: R.collectPageInfo });\n\t\tinfo = result && result.result;\n\t} catch {\n\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t}\n\t// Keep the best page metadata seen along the way (IEEE: the article page has it, the stamp page does not).\n\tconst merged = R.mergePageMetadata(job.meta, R.buildPageMetadata(info || {}));\n\tif (merged && JSON.stringify(merged) !== JSON.stringify(job.meta)) {\n\t\tjob = { ...job, meta: merged };\n\t\tawait writeJob(tabId, job);\n\t}\n\tconst decision = R.resolvePdfAction(info || {});\n\tif (decision.action === \"wait\") {\n\t\tif (job.waits >= MAX_WAITS) return handToUser(tabId, job, \"challenge\");\n\t\tawait writeJob(tabId, { ...job, waits: job.waits + 1 });\n\t\tawait sleep(WAIT_MS);\n\t\treturn evaluate(tabId);\n\t}\n\tif (decision.action === \"navigate\") {\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tawait writeJob(tabId, plan.job);\n\t\tawait chrome.tabs.update(tabId, { url: decision.url });\n\t\treturn;\n\t}\n\tif (decision.action === \"open\") {\n\t\t// T144 (CNKI): the page itself follows the PDF link, so the site sees its own page as the referrer. The file\n\t\t// the browser then starts is claimed in onDeterminingFilename below; a sign-in page loads in this tab instead.\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tconst claimSince = Date.now();\n\t\tawait writeJob(tabId, { ...plan.job, claimUrl: decision.url, claimSince });\n\t\ttry {\n\t\t\tawait chrome.scripting.executeScript({ target: { tabId }, func: R.followLink, args: [decision.url] });\n\t\t} catch {\n\t\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t\t}\n\t\t// Nothing happened (no file, no new page): leave the tab to the user. A file that starts later is still claimed.\n\t\tawait sleep(OPEN_WAIT_MS);\n\t\tconst later = (await readJobs())[tabId];\n\t\tif (later && later.state === \"working\" && !later.downloadId && later.claimSince === claimSince) await handToUser(tabId, later, \"no-pdf\");\n\t\treturn;\n\t}\n\tif (decision.action === \"download\") {\n\t\t// Remember whether the page offered institutional access, so a failed download is explained as an access problem.\n\t\tjob = { ...job, accessHint: R.noAccess(info || {}) };\n\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t// A save task (T197) writes its record last, after the PDF (finishSave); Recto's own fetches write it first.\n\t\tif (job.kind !== \"save\" && job.meta && !job.metaSaved) {\n\t\t\t// Abstract + keywords go next to the PDF as recto-<task>.json (a data: URL, no network request).\n\t\t\ttry {\n\t\t\t\tconst metaDownloadId = await downloadAs(\n\t\t\t\t\t`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(job.meta))}`, R.metadataName(job.token));\n\t\t\t\tjob = { ...job, metaSaved: true, metaDownloadId };\n\t\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t\t} catch { /* metadata is optional */ }\n\t\t}\n\t\ttry {\n\t\t\tconst downloadId = await downloadAs(decision.url, R.pdfNameFor(job));\n\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\", downloadId });\n\t\t} catch {\n\t\t\tawait handToUser(tabId, job, \"not-pdf\");\n\t\t}\n\t\treturn;\n\t}\n\treturn handToUser(tabId, job, decision.reason || \"challenge\");\n}\n\n// T144: an unpacked extension keeps running the code it was loaded with until someone presses Reload, so after\n// Recto writes a newer copy (a plugin update) fetches would still follow the old rules (2026-11-23: CNKI support\n// was on disk, the browser still ran 0.1.4). Before a Recto tab is handled, compare the version on disk with the\n// running one; when it changed, reload, and the new code restarts the Recto tabs (their address keeps the\n// #recto-intake mark). Reads only this extension's own manifest.json.\nasync function reloadIfUpdated() {\n\tlet onDisk = \"\";\n\ttry {\n\t\tonDisk = (await (await fetch(chrome.runtime.getURL(\"manifest.json\"), { cache: \"no-store\" })).json()).version || \"\";\n\t} catch { return false; }\n\tif (!R.diskCopyChanged(chrome.runtime.getManifest().version, onDisk)) return false;\n\t// T182: session storage is cleared by the reload, and some sites drop the #recto-intake mark while redirecting\n\t// (ScienceDirect: \"\u2026?via=ihub\"). Put the mark back on every job tab first (a fragment change, the page stays), so\n\t// onInstalled below finds and restarts them.\n\tfor (const [tabId, job] of Object.entries(await readJobs().catch(() => ({})))) {\n\t\t// Save tasks (T197) are not restarted: their tabs never carried a mark.\n\t\tconst tab = job && job.token && job.kind !== \"save\" ? await chrome.tabs.get(Number(tabId)).catch(() => null) : null;\n\t\tif (tab && tab.url && !R.tokenFromUrl(tab.url)) await chrome.tabs.update(tab.id, { url: R.withIntakeMark(tab.url, job.token) }).catch(() => {});\n\t}\n\tchrome.runtime.reload();\n\treturn true;\n}\n\nchrome.runtime.onInstalled.addListener(async details => {\n\tif (details.reason !== \"update\") return;\n\t// Only tabs on the sites listed in the manifest expose their address here; only marked ones are reloaded.\n\tfor (const tab of await chrome.tabs.query({}).catch(() => [])) {\n\t\tif (R.tokenFromUrl(tab.url)) await chrome.tabs.reload(tab.id).catch(() => {});\n\t}\n});\n\nchrome.webNavigation.onBeforeNavigate.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst token = R.tokenFromUrl(details.url);\n\tif (!token) return;\n\tif (await reloadIfUpdated()) return;\n\tif (!R.shouldStartJob((await readJobs())[details.tabId], token)) return;\n\tawait writeJob(details.tabId, { token, state: \"working\", steps: 0, waits: 0, tried: [], startedAt: Date.now() });\n\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n});\n\nchrome.webNavigation.onCompleted.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst job = (await readJobs())[details.tabId];\n\tif (!job) return;\n\t// T197: a save task's background tab starts on about:blank before it is sent to the paper page.\n\tif (job.kind === \"save\" && !/^https?:/i.test(details.url || \"\")) return;\n\t// T182: a job tab reloaded after the site dropped the mark never passes onBeforeNavigate's check; check here too.\n\t// T197: not in the middle of a save task \u2014 a reload would drop it (session storage) before its record is written.\n\tif (job.kind !== \"save\") {\n\t\tif (await reloadIfUpdated()) return;\n\t}\n\tif (job.state === \"user\") {\n\t\t// The user fixed something (signed in, passed a check) and reloaded: resume, and allow the same jumps again.\n\t\tawait writeJob(details.tabId, { ...job, state: \"working\", waits: 0, steps: 0, tried: [] });\n\t\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n\t} else if (job.state !== \"working\") {\n\t\treturn;\n\t}\n\tawait evaluate(details.tabId);\n});\n\n// T144: name the file a job's page started (see \"open\") Recto/recto-<task>.pdf. Downloads made by this extension\n// and any download while no job waits for one are passed through untouched, without being looked at further.\nchrome.downloads.onDeterminingFilename.addListener((item, suggest) => {\n\tif (item.byExtensionId) {\n\t\t// Our own downloads get back the name they were started with (T182); other extensions' pass untouched.\n\t\tconst filename = item.byExtensionId === chrome.runtime.id ? ownNames.get(item.url) : \"\";\n\t\townNames.delete(item.url);\n\t\tif (filename) suggest({ filename, conflictAction: \"overwrite\" });\n\t\telse suggest();\n\t\treturn;\n\t}\n\treadJobs().then(async jobs => {\n\t\tconst tabId = R.claimDownload(jobs, item);\n\t\tif (!tabId) return suggest();\n\t\tconst job = jobs[tabId];\n\t\tawait writeJob(Number(tabId), { ...job, state: \"downloading\", downloadId: item.id, pdfByName: /\\.pdf$/i.test(item.filename || \"\") });\n\t\tsuggest({ filename: R.pdfNameFor(job), conflictAction: \"overwrite\" });\n\t\tawait badge(Number(tabId), \"\u2026\", \"Recto: saving the PDF\");\n\t}).catch(() => suggest());\n\treturn true;\n});\n\nchrome.downloads.onChanged.addListener(async delta => {\n\tif (!delta.state || ![\"complete\", \"interrupted\"].includes(delta.state.current)) return;\n\tconst jobs = await readJobs();\n\t// The metadata file is an internal hand-off: once written, drop it from the browser's download list\n\t// (erase removes the list entry only; Recto moves the file to the Recycle Bin after importing).\n\tconst metaEntry = Object.entries(jobs).find(([, job]) => job.metaDownloadId === delta.id);\n\tif (metaEntry) {\n\t\tif (delta.state.current === \"complete\") await chrome.downloads.erase({ id: delta.id }).catch(() => {});\n\t\t// A save task (T197) is over once its record is written.\n\t\tif (metaEntry[1].kind === \"save\" && metaEntry[1].state === \"recorded\") await writeJob(metaEntry[0], null);\n\t\treturn;\n\t}\n\tconst entry = Object.entries(jobs).find(([, job]) => job.downloadId === delta.id);\n\tif (!entry) return;\n\tconst tabId = Number(entry[0]);\n\tconst job = entry[1];\n\tconst [item] = await chrome.downloads.search({ id: delta.id });\n\t// A file the site itself named *.pdf counts even when served as application/octet-stream (T144).\n\tconst isPdf = delta.state.current === \"complete\" && item && (/pdf/i.test(item.mime || \"\") || !!job.pdfByName);\n\tif (job.kind === \"save\") return settleSaveDownload(entry[0], job, item, isPdf, delta);\n\tif (isPdf) {\n\t\tawait writeJob(tabId, null);\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tawait handToUser(tabId, { ...job, state: \"working\" }, job.accessHint ? \"access\" : \"not-pdf\");\n});\n\nchrome.tabs.onRemoved.addListener(tabId => { void tabClosed(tabId); });\n\nasync function tabClosed(tabId) {\n\tconst job = (await readJobs())[tabId];\n\tawait writeJob(tabId, null);\n\tif (!job || job.kind !== \"save\") return;\n\t// T197: a save task's background tab was closed. A PDF already on its way keeps going (the download does\n\t// not need the tab); otherwise the task ends here and its record still goes to Recto.\n\tif (job.state === \"downloading\" && job.downloadId != null) await writeJob(R.saveJobKey(job.token), { ...job, background: false });\n\telse await finishSave(null, job, \"none\", job.reason || \"timeout\");\n}\n\n// ===== T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab =====\n// Clicking the icon grants activeTab for that one tab only: its page is read once, here, and never navigated or\n// closed. When the PDF needs a jump, a wait or the page's own click, that happens in a new background tab (only on\n// the sites in host_permissions, since activeTab does not reach other tabs), closed once the PDF is saved. The\n// PDF lands as Downloads/Recto/recto-save-<token>.pdf; the record recto-save-<token>.json is written last, also\n// when no PDF could be had (pdf \"none\"), and Recto takes its appearance as \"this save is done\".\nconst SAVE_BUSY_MS = 5 * 60 * 1000;\nconst savingTabs = new Set();\n\nconst SAVE_TITLES = {\n\tworking: \"Recto: saving this paper\u2026\",\n\tsaved: \"Recto: saved. Switch back to Obsidian to see it.\",\n\trefuse: \"Recto: open a paper page or its PDF, then click this button again.\",\n\tfailed: \"Recto: could not write the hand-off file. Click this button again to retry.\",\n\tbackground: \"Recto: this page needs you (sign-in, verification or a block). After fixing it, go back to the paper page and click the Recto button again.\",\n};\n\nconst SAVE_NONE_HINTS = {\n\tchallenge: \"The site asks for a sign-in or a check: finish it (a tab was left open for it), then click the Recto button again on the paper page.\",\n\taccess: \"No access to the PDF with the current sign-in: sign in through your institution, then click the Recto button again.\",\n\t\"no-pdf\": \"No PDF link found on this page: open the PDF itself and click the Recto button again, or save it into Downloads/Recto.\",\n\t\"not-pdf\": \"The site returned a web page instead of a PDF: open the PDF itself and click the Recto button again.\",\n\t\"page-blocked\": \"This site is outside the extension's permissions: open the PDF itself and click the Recto button again.\",\n\ttimeout: \"Gave up waiting: click the Recto button again to retry.\",\n};\n\nfunction saveNoneTitle(reason) {\n\treturn `Recto: saved the paper's details without the PDF; it waits in Recto's list. ${SAVE_NONE_HINTS[reason] || SAVE_NONE_HINTS[\"no-pdf\"]}`;\n}\n\nchrome.action.onClicked.addListener(tab => { void saveCurrentPage(tab); });\n\nasync function saveCurrentPage(tab) {\n\tif (!tab || typeof tab.id !== \"number\" || savingTabs.has(tab.id)) return;\n\tsavingTabs.add(tab.id);\n\ttry {\n\t\tconst jobs = await readJobs();\n\t\t// A tab Recto itself opened, or a save's background tab still at work, is already being fetched.\n\t\tif (jobs[tab.id]) return;\n\t\tif (R.saveInProgress(jobs, tab.id, Date.now(), SAVE_BUSY_MS)) return badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tconst pageUrl = String(tab.url || \"\");\n\t\tif (!/^https?:\\/\\//i.test(pageUrl)) return badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\tconst token = R.saveToken(crypto.getRandomValues(new Uint8Array(6)));\n\t\tconst key = R.saveJobKey(token);\n\t\tlet job = { kind: \"save\", token, pageUrl, userTabId: tab.id, state: \"starting\", startedAt: Date.now() };\n\t\tawait writeJob(key, job);\n\t\tawait badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tlet info = null;\n\t\ttry {\n\t\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: R.collectPageInfo });\n\t\t\tinfo = (result && result.result) || null;\n\t\t} catch { info = null; }\n\t\tconst plan = R.planSave(pageUrl, info, chrome.runtime.getManifest().host_permissions || []);\n\t\tjob = { ...job, meta: info ? R.buildPageMetadata(info) : null, accessHint: info ? R.noAccess(info) : false, failReason: plan.failReason || \"\" };\n\t\tif (plan.mode === \"refuse\") {\n\t\t\tawait writeJob(key, null);\n\t\t\treturn badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\t}\n\t\tif (plan.mode === \"none\") return finishSave(key, job, \"none\", plan.reason);\n\t\tif (plan.mode === \"download\") {\n\t\t\t// The PDF address is known: download it straight away, no new tab.\n\t\t\tawait writeJob(key, { ...job, state: \"downloading\" });\n\t\t\ttry {\n\t\t\t\tconst downloadId = await downloadAs(plan.url, R.saveDownloadName(token));\n\t\t\t\tawait writeJob(key, { ...job, state: \"downloading\", downloadId });\n\t\t\t} catch {\n\t\t\t\tawait finishSave(key, job, \"none\", job.failReason || \"not-pdf\");\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\t\t// plan.mode === \"background\": the existing job machinery runs in a tab of its own, behind the user's tab.\n\t\t// It starts on about:blank so the task is stored under its tab id before the paper page begins loading.\n\t\tconst background = await chrome.tabs.create({ url: \"about:blank\", active: false, windowId: tab.windowId, index: tab.index + 1 });\n\t\tawait writeJob(key, null);\n\t\tawait writeJob(background.id, { ...job, state: \"working\", background: true, waits: 0,\n\t\t\tsteps: plan.navigated ? 1 : 0, tried: plan.navigated ? [plan.url] : [] });\n\t\tawait chrome.tabs.update(background.id, { url: plan.url });\n\t} finally {\n\t\tsavingTabs.delete(tab.id);\n\t}\n}\n\n// The PDF of a save task finished downloading (or failed).\nasync function settleSaveDownload(key, job, item, isPdf, delta) {\n\tif (isPdf) {\n\t\tawait finishSave(key, job, \"saved\", \"\");\n\t\tif (job.background) await chrome.tabs.remove(Number(key)).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tconst reason = job.failReason || (job.accessHint ? \"access\" : \"not-pdf\");\n\tif (job.background) return handToUser(Number(key), { ...job, state: \"working\" }, reason);\n\treturn finishSave(key, job, \"none\", reason);\n}\n\n// A save task's background tab stopped on something only the user can handle: the record is written now\n// (pdf \"none\"), the tab stays open for the user marked \"!\" and is not resumed later (README: click again).\nasync function saveNeedsUser(tabId, job, reason) {\n\tawait finishSave(tabId, job, \"none\", reason);\n\tif (reason === \"page-blocked\") {\n\t\t// Nothing to do in that tab: the site is outside the extension's permissions.\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\treturn;\n\t}\n\tawait badge(tabId, \"!\", SAVE_TITLES.background);\n}\n\n// Write recto-save-<token>.json \u2014 always the last file of a save task \u2014 and show the result on the user's tab.\nasync function finishSave(key, job, pdf, reason) {\n\tconst recordKey = R.saveJobKey(job.token);\n\tif (key !== null && key !== undefined && String(key) !== recordKey) await writeJob(key, null);\n\tconst record = R.buildSaveRecord({ pageUrl: job.pageUrl, savedAt: new Date().toISOString(), pdf, reason, meta: job.meta });\n\tconst done = { kind: \"save\", token: job.token, userTabId: job.userTabId, pageUrl: job.pageUrl, state: \"recorded\", startedAt: job.startedAt };\n\tawait writeJob(recordKey, done);\n\ttry {\n\t\tconst metaDownloadId = await downloadAs(`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(record))}`, R.saveMetadataName(job.token));\n\t\tawait writeJob(recordKey, { ...done, metaDownloadId });\n\t} catch {\n\t\tawait writeJob(recordKey, null);\n\t\tawait badge(job.userTabId, \"!\", SAVE_TITLES.failed);\n\t\treturn;\n\t}\n\tif (record.pdf === \"saved\") await badge(job.userTabId, \"\u2713\", SAVE_TITLES.saved);\n\telse await badge(job.userTabId, \"!\", saveNoneTitle(record.reason));\n}\n\n// T125: Recto looks for the PDFs in the usual Downloads/Desktop places. When this browser saves somewhere else\n// (D:\\Downloads, OneDrive\u2026), Recto never sees them. A minute after a PDF is saved, check whether Recto has taken\n// it (it removes the file once it is in the library). If it is still there, open inbox.html once, which asks the\n// browser to pass the folder to Obsidian (obsidian://recto-intake?inbox=\u2026). Recto only accepts the folder after\n// finding this fetch's own task file in it. Session storage only: forgotten when the browser closes.\nconst INBOX_CHECK_ALARM = \"recto-inbox-check\";\nconst INBOX_CHECK_DELAY_MIN = 1;\n\nasync function scheduleInboxCheck(downloadId, folder) {\n\tif (!folder) return;\n\tconst { inboxKnown, inboxChecks = [] } = await chrome.storage.session.get([\"inboxKnown\", \"inboxChecks\"]);\n\tif (R.sameFolder(inboxKnown, folder)) return;\n\tawait chrome.storage.session.set({ inboxChecks: [...inboxChecks, { id: downloadId, folder }].slice(-10) });\n\tawait chrome.alarms.create(INBOX_CHECK_ALARM, { delayInMinutes: INBOX_CHECK_DELAY_MIN });\n}\n\nchrome.alarms.onAlarm.addListener(async alarm => {\n\tif (alarm.name !== INBOX_CHECK_ALARM) return;\n\tconst { inboxChecks = [] } = await chrome.storage.session.get(\"inboxChecks\");\n\tawait chrome.storage.session.set({ inboxChecks: [] });\n\tif (!inboxChecks.length) return;\n\t// search() starts the browser's file-existence check; the second search reads its result.\n\tconst ids = inboxChecks.map(check => check.id);\n\tfor (const id of ids) await chrome.downloads.search({ id }).catch(() => []);\n\tawait sleep(2000);\n\tlet taken = \"\";\n\tlet left = \"\";\n\tfor (const check of inboxChecks) {\n\t\tconst [item] = await chrome.downloads.search({ id: check.id }).catch(() => []);\n\t\tif (!item) continue;\n\t\tif (item.exists === false) taken = check.folder;\n\t\telse left = check.folder;\n\t}\n\tif (taken && !left) {\n\t\t// Recto already watches this folder: nothing to report.\n\t\tawait chrome.storage.session.set({ inboxKnown: taken });\n\t\treturn;\n\t}\n\tif (!left) return;\n\tawait chrome.storage.session.set({ inboxKnown: left });\n\tawait chrome.tabs.create({ url: chrome.runtime.getURL(`inbox.html#${encodeURIComponent(left)}`), active: true });\n});\n",
 		"icons/icon-128.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAC2ElEQVR42u3YIXLyQBiAYVxdHSeorKtjZkVPwKzB1dXhcJW4HqQOh6tjVW/QE9Th6nD8MBNmEP9AKJDshke8mux+D8kmvRRDT7ebTQDAJgAgAASAABAAAkAACAABIAAEgAAQALfZXYrhJcXwkWL4TjGsM2iZYlhsru09xfAIwPUapxh+Mhn6oWYboA8AXK5+9Q9bF9SqulMBcIHhfxc2/P3GbQMYbDZw1HLDapB/uf5FwcPfNWwawPag9FYdTnLaiM8Uw9MJ65h0YPjr6txy3xSA7Q99Zf5sHNVcx29HAGybNgVgXsgBaXBkHa8dGv7uVfHqAJ4L2pDFkbV8dgzAugb6swHMCtuQQ+/Ky5p3kmnLB9yXEx65k2sDKO116dBZ4GIb2tDXyeWlzgHnXMjqxgCMMvpeMc8BwBqA1poBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBCAFQCtNc8BwPeNAZhkMvy7FMMyBwCzwgA8HFhLnQ1dVZs6arGXFMPXJcGeA+C5oOEvjqzls8AzzbEG1wZQ91nUdqsam/HaseEv687wXAD3J9yS2hr+qOY6fjsEYNoUgN2h5K3mc7TJtrf1pxPWMenI8H8q0I0B2G/Q8iFp2zDF0P/j9S86AGB4ypp7Gb3b5lC/wNfb/canrtnQ/4+gtDvBqnpF7AFwucbV8zT34c+OfOMA4MwD7vaf9ZHRo2FZ3aHeUwyP567RkG88mwCATQBAAAgAASAABIAAEAACQAAIAAGgrvYPwRFdAEWAxmAAAAAASUVORK5CYII=" },
 		"icons/icon-16.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUklEQVR42mM4EGDDQATWxoKVQXLICkLRsCVUbseBAJv/OHAfzIAfOBS4Q+nHBwJsVqHhjyA5mAG4bAiF0quweOvqqAGjBlDdAIqTMsWZiezsDACYVNtUgkhhxwAAAABJRU5ErkJggg==" },
 		"icons/icon-32.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAkklEQVR42mM4EGDDMJCYYTg5QOZAgI02EZiP2g5gPxBgs/FAgM1/IvGPAwE2hbgcEHMgwGYVEbgPajFIz2ISLEfGfugOkCHRgGSovh9IYlcJ4MdIahejO0CbRAc0QPUhixGKrlAktatGHTDqgFEHjDpg1AGjDhh1wKgDRh0w6Bww4I3SAW+WD4qOyZDsmg3t3jEASKUGxMzM2JMAAAAASUVORK5CYII=" },
 		"icons/icon-48.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAyUlEQVR42u3ZIQ4CMRCF4TpOwClwuE1G4HBkDJfgBEgOgltXh0POBZA4TsAlICS7yZglLYXdlPzimYqZ+ZqqTjCVUHMCAAAARm3YmMr2gyymBrwGuJjKoyAnU5nnAFamcjSVmJG2uzFfZ2Yqt8Lh+5xTAZvCRntXa/el4fs0KYBY2OTqarXu/G4qy+5JpWb95nJGAcSB85z42gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqAAwyedu9d/r1S84/mLFxJKPPTEAAL/PExMHGKxqQpPCAAAAAElFTkSuQmCC" },
 		"inbox.html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Recto</title>\n<link rel=\"icon\" type=\"image/png\" href=\"icons/icon-32.png\">\n<style>\n\t/* Same tokens as the Recto panel (styles.css .recto-ui): brand red, 4/8/12/16 gaps, 6/10/14 radii, Lucide icons. */\n\t:root {\n\t\t--rc-brand: #c0503c;\n\t\t--rc-brand-contrast: #ffffff;\n\t\t--rc-bg: #f6f5f2;\n\t\t--rc-surface: #ffffff;\n\t\t--rc-surface-2: #f1f0ec;\n\t\t--rc-border: #e3e1db;\n\t\t--rc-text: #1f1e1c;\n\t\t--rc-muted: #6b6860;\n\t\t--rc-success: #2f7d4f;\n\t\t--rc-gap-1: 4px;\n\t\t--rc-gap-2: 8px;\n\t\t--rc-gap-3: 12px;\n\t\t--rc-gap-4: 16px;\n\t\t--rc-radius-s: 6px;\n\t\t--rc-radius-m: 10px;\n\t\t--rc-radius-l: 14px;\n\t\t--rc-font-ui: \"Inter\", \"Segoe UI\", system-ui, -apple-system, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n\t\t--rc-font-mono: ui-monospace, \"Cascadia Mono\", Consolas, monospace;\n\t\tcolor-scheme: light dark;\n\t}\n\t@media (prefers-color-scheme: dark) {\n\t\t:root {\n\t\t\t--rc-brand: #e08a77;\n\t\t\t--rc-brand-contrast: #202020;\n\t\t\t--rc-bg: #1c1c1c;\n\t\t\t--rc-surface: #262626;\n\t\t\t--rc-surface-2: #2f2f2f;\n\t\t\t--rc-border: #3a3a3a;\n\t\t\t--rc-text: #e6e4df;\n\t\t\t--rc-muted: #a19d94;\n\t\t\t--rc-success: #6cc18e;\n\t\t}\n\t}\n\t* { box-sizing: border-box; }\n\tbody { margin: 0; min-height: 100vh; background: var(--rc-bg); color: var(--rc-text); font: 14px/1.6 var(--rc-font-ui); -webkit-font-smoothing: antialiased; }\n\tmain { max-width: 520px; margin: 0 auto; padding: 12vh var(--rc-gap-4) var(--rc-gap-4); }\n\t.card { background: var(--rc-surface); border: 1px solid var(--rc-border); border-radius: var(--rc-radius-l); padding: 28px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05); }\n\t.brand { display: inline-flex; align-items: center; gap: var(--rc-gap-2); font-weight: 650; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 20px; }\n\t.brand svg { width: 18px; height: 18px; color: var(--rc-brand); }\n\th1 { font-size: 18px; font-weight: 650; line-height: 1.4; margin: 0 0 var(--rc-gap-2); }\n\tp { margin: 0; }\n\t.lead { color: var(--rc-muted); margin-bottom: var(--rc-gap-3); }\n\t.path { display: flex; align-items: center; gap: var(--rc-gap-2); padding: 10px var(--rc-gap-3); margin-bottom: 20px; background: var(--rc-surface-2); border-radius: var(--rc-radius-m); font: 13px/1.5 var(--rc-font-mono); word-break: break-all; }\n\t.icon { flex: 0 0 auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n\t.path .icon { color: var(--rc-muted); }\n\tol { list-style: none; counter-reset: step; margin: 0 0 20px; padding: 0; display: grid; gap: var(--rc-gap-3); }\n\tli { counter-increment: step; display: grid; grid-template-columns: 22px 1fr; gap: var(--rc-gap-3); align-items: start; }\n\tli::before { content: counter(step); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--rc-brand); background: color-mix(in srgb, var(--rc-brand) 12%, transparent); }\n\tli b { font-weight: 600; }\n\t.actions { display: flex; flex-wrap: wrap; gap: var(--rc-gap-2); }\n\tbutton { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 500; padding: 7px 14px; border-radius: var(--rc-radius-s); border: 1px solid var(--rc-border); background: var(--rc-surface); color: var(--rc-text); cursor: pointer; transition: background-color 0.15s, border-color 0.15s, filter 0.15s; }\n\tbutton:hover { background: var(--rc-surface-2); }\n\tbutton:focus-visible { outline: 2px solid var(--rc-brand); outline-offset: 2px; }\n\tbutton:disabled { opacity: 0.5; cursor: default; filter: none; }\n\tbutton.primary { background: var(--rc-brand); border-color: var(--rc-brand); color: var(--rc-brand-contrast); }\n\tbutton.primary:hover { background: var(--rc-brand); filter: brightness(1.06); }\n\tbutton.is-done .icon { color: var(--rc-success); }\n\t.status { min-height: 1.6em; margin-top: var(--rc-gap-3); font-size: 13px; color: var(--rc-muted); }\n\t.manual { margin-top: 20px; padding-top: var(--rc-gap-4); border-top: 1px solid var(--rc-border); font-size: 13px; color: var(--rc-muted); }\n\t@media (prefers-reduced-motion: reduce) { button { transition: none; } }\n</style>\n</head>\n<body>\n<main>\n\t<div class=\"card\">\n\t\t<div class=\"brand\">\n\t\t\t<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"12.5\" y=\"16.7\" width=\"33.3\" height=\"66.6\" rx=\"5\" fill=\"currentColor\"/><rect x=\"54.2\" y=\"16.7\" width=\"33.3\" height=\"66.6\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/></svg>\n\t\t\t<span>Recto</span>\n\t\t</div>\n\t\t<h1 id=\"title\"></h1>\n\t\t<p class=\"lead\" id=\"lead\"></p>\n\t\t<div class=\"path\">\n\t\t\t<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg>\n\t\t\t<span id=\"folder\"></span>\n\t\t</div>\n\t\t<ol>\n\t\t\t<li><span id=\"step1\"></span></li>\n\t\t\t<li><span id=\"step2\"></span></li>\n\t\t\t<li><span id=\"step3\"></span></li>\n\t\t</ol>\n\t\t<div class=\"actions\">\n\t\t\t<button id=\"open\" class=\"primary\" type=\"button\">\n\t\t\t\t<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg>\n\t\t\t\t<span id=\"openLabel\"></span>\n\t\t\t</button>\n\t\t\t<button id=\"copy\" type=\"button\">\n\t\t\t\t<svg class=\"icon\" id=\"copyIcon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>\n\t\t\t\t<span id=\"copyLabel\"></span>\n\t\t\t</button>\n\t\t</div>\n\t\t<p class=\"status\" id=\"status\" role=\"status\"></p>\n\t\t<p class=\"manual\" id=\"manual\"></p>\n\t</div>\n</main>\n<script src=\"resolver.js\"></script>\n<script src=\"inbox.js\"></script>\n</body>\n</html>\n",
 		"inbox.js": "// T125: shown when Recto has not picked up a saved PDF within a minute, which usually means this browser saves\n// downloads outside the Downloads/Desktop folders Recto looks in. Passes the folder to Obsidian through\n// obsidian://recto-intake?inbox=\u2026; Recto accepts it only after finding a file of the current fetch there.\n// Nothing happens until the user clicks: the browser's own \"Open Obsidian?\" prompt should follow a click they made.\n(function () {\n\t\"use strict\";\n\tconst folder = decodeURIComponent(location.hash.slice(1));\n\tconst zh = /^zh\\b/i.test(navigator.language || \"\");\n\tconst text = zh ? {\n\t\ttitle: \"\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\",\n\t\tlead: \"\u8fd9\u4e2a\u6d4f\u89c8\u5668\u628a\u8bba\u6587 PDF \u5b58\u5728\u4e86\u4e0b\u9762\u7684\u6587\u4ef6\u5939\uff0cRecto \u8fd8\u6ca1\u5728\u8fd9\u91cc\u6536\u5230\u6587\u4ef6\uff1a\",\n\t\tstep1: \"\u70b9\u4e0b\u65b9\u7684 <b>\u4ea4\u7ed9 Obsidian</b>\u3002\",\n\t\tstep2: \"\u6d4f\u89c8\u5668\u4f1a\u8be2\u95ee\u662f\u5426\u6253\u5f00 Obsidian\uff1a\u52fe\u9009 <b>\u59cb\u7ec8\u5141\u8bb8</b>\uff0c\u518d\u70b9 <b>\u6253\u5f00</b>\u3002\",\n\t\tstep3: \"Recto \u6838\u5bf9\u8fd9\u91cc\u786e\u5b9e\u6709\u672c\u6b21\u53d6\u4ef6\u7684\u6587\u4ef6\u540e\uff0c\u4f1a\u8bb0\u4f4f\u8fd9\u4e2a\u4f4d\u7f6e\u5e76\u81ea\u52a8\u6536\u4ef6\u3002\u4e4b\u540e\u4e0d\u4f1a\u518d\u51fa\u73b0\u672c\u9875\u3002\",\n\t\topen: \"\u4ea4\u7ed9 Obsidian\",\n\t\tcopy: \"\u590d\u5236\u8def\u5f84\",\n\t\tcopied: \"\u5df2\u590d\u5236\",\n\t\tsent: \"\u5df2\u4ea4\u7ed9 Obsidian\uff0c\u8bf7\u56de\u5230 Obsidian \u67e5\u770b\u63d0\u793a\u3002\u6ca1\u6709\u5f39\u51fa\u786e\u8ba4\u65f6\uff0c\u53ef\u4ee5\u518d\u70b9\u4e00\u6b21\u3002\",\n\t\tmanual: \"\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1aRecto \u8bbe\u7f6e \u2192 \u6dfb\u52a0\u8bba\u6587 \u2192 PDF \u4e2d\u8f6c\u6587\u4ef6\u5939\uff0c\u9009\u62e9\u4e0a\u9762\u8fd9\u4e2a\u6587\u4ef6\u5939\u3002\",\n\t} : {\n\t\ttitle: \"Help Recto find your downloads\",\n\t\tlead: \"This browser saved the paper PDF in the folder below, and Recto has not picked it up there yet:\",\n\t\tstep1: \"Click <b>Send to Obsidian</b> below.\",\n\t\tstep2: \"Your browser asks whether to open Obsidian: tick <b>Always allow</b>, then click <b>Open</b>.\",\n\t\tstep3: \"Once Recto finds a file from this fetch there, it remembers the folder and picks up PDFs automatically. You will not see this page again.\",\n\t\topen: \"Send to Obsidian\",\n\t\tcopy: \"Copy path\",\n\t\tcopied: \"Copied\",\n\t\tsent: \"Sent to Obsidian. Check Obsidian for a confirmation. If no prompt appeared, click again.\",\n\t\tmanual: \"Or set it yourself: Recto settings \u2192 Add papers \u2192 PDF transfer folder, and choose the folder above.\",\n\t};\n\tconst $ = id => document.getElementById(id);\n\tdocument.documentElement.lang = zh ? \"zh-CN\" : \"en\";\n\tdocument.title = `Recto \u00b7 ${text.title}`;\n\t$(\"title\").textContent = text.title;\n\t$(\"lead\").textContent = text.lead;\n\t$(\"folder\").textContent = folder;\n\t// Step texts are fixed strings from this file (only <b> markup), never page or URL input.\n\tfor (const key of [\"step1\", \"step2\", \"step3\"]) $(key).innerHTML = text[key];\n\t$(\"openLabel\").textContent = text.open;\n\t$(\"copyLabel\").textContent = text.copy;\n\t$(\"manual\").textContent = text.manual;\n\tconst url = self.RectoResolver.inboxReportUrl(folder);\n\t$(\"open\").addEventListener(\"click\", () => {\n\t\tlocation.href = url;\n\t\t$(\"status\").textContent = text.sent;\n\t});\n\t$(\"copy\").addEventListener(\"click\", async () => {\n\t\ttry {\n\t\t\tawait navigator.clipboard.writeText(folder);\n\t\t\t$(\"copyLabel\").textContent = text.copied;\n\t\t\t$(\"copy\").classList.add(\"is-done\");\n\t\t\t$(\"copyIcon\").innerHTML = '<path d=\"M20 6 9 17l-5-5\"/>';\n\t\t} catch { /* clipboard unavailable: the path stays visible on the page */ }\n\t});\n\tif (!folder) $(\"open\").disabled = true;\n})();\n",
-		"manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Recto Paper Fetcher\",\n  \"version\": \"0.1.10\",\n  \"description\": \"Saves the PDF of papers that Recto opens in your browser (links marked #recto-intake only), using your own sign-in. Ignores all other tabs.\",\n  \"minimum_chrome_version\": \"116\",\n  \"permissions\": [\"downloads\", \"webNavigation\", \"scripting\", \"storage\", \"alarms\"],\n  \"host_permissions\": [\n    \"https://doi.org/*\",\n    \"https://dx.doi.org/*\",\n    \"https://ieeexplore.ieee.org/*\",\n    \"https://www.sciencedirect.com/*\",\n    \"https://linkinghub.elsevier.com/*\",\n    \"https://pdf.sciencedirectassets.com/*\",\n    \"https://www.cell.com/*\",\n    \"https://cell.com/*\",\n    \"https://www.science.org/*\",\n    \"https://www.pnas.org/*\",\n    \"https://pubs.acs.org/*\",\n    \"https://pubs.rsc.org/*\",\n    \"https://academic.oup.com/*\",\n    \"https://journals.sagepub.com/*\",\n    \"https://www.cambridge.org/*\",\n    \"https://journals.aps.org/*\",\n    \"https://*.onlinelibrary.wiley.com/*\",\n    \"https://onlinelibrary.wiley.com/*\",\n    \"https://link.springer.com/*\",\n    \"https://www.tandfonline.com/*\",\n    \"https://www.mdpi.com/*\",\n    \"https://iopscience.iop.org/*\",\n    \"https://www.frontiersin.org/*\",\n    \"https://www.nature.com/*\",\n    \"https://dl.acm.org/*\",\n    \"https://pubs.aip.org/*\",\n    \"https://arxiv.org/*\",\n    \"https://www.chndoi.org/*\",\n    \"https://chndoi.org/*\",\n    \"https://*.cnki.net/*\"\n  ],\n  \"background\": { \"service_worker\": \"background.js\" },\n  \"icons\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\", \"48\": \"icons/icon-48.png\", \"128\": \"icons/icon-128.png\" },\n  \"action\": { \"default_title\": \"Recto Paper Fetcher\", \"default_icon\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\" } }\n}\n",
-		"README.md": "# Recto \u8bba\u6587\u53d6\u4ef6\uff08\u6d4f\u89c8\u5668\u6269\u5c55\uff09\n\n\u914d\u5408 Recto\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u7684\u5f85\u8865\u961f\u5217\u4f7f\u7528\uff1a\u5728 Recto \u91cc\u70b9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d\uff0c\u8fd9\u4e2a\u6269\u5c55\u4f1a\u5728\u4f60\u81ea\u5df1\u7684\u6d4f\u89c8\u5668\u91cc\uff0c\u7528\u4f60\u5df2\u6709\u7684\u767b\u5f55\uff08\u5b66\u6821\u3001\u5355\u4f4d\u6216\u4e2a\u4eba\u8ba2\u9605\uff09\uff0c\u628a\u8bba\u6587 PDF \u5b58\u5230 `\u4e0b\u8f7d\u76ee\u5f55/Recto/`\uff0cRecto \u968f\u540e\u4ece\u8fd9\u4e2a\u4e2d\u8f6c\u6587\u4ef6\u5939\u628a\u5b83\u52a0\u5165\u8bba\u6587\u5e93\u3002\n\n## \u5b89\u88c5\uff08Edge / Chrome\uff09\n\n1. \u6253\u5f00 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\uff0c\u6253\u5f00\u300c\u5f00\u53d1\u4eba\u5458\u6a21\u5f0f\u300d\u3002\n2. \u70b9\u300c\u52a0\u8f7d\u89e3\u538b\u7f29\u7684\u6269\u5c55\u300d\uff0c\u9009\u4e2d\u8fd9\u4e2a\u6587\u4ef6\u5939 `recto-browser-extension`\u3002\n3. \u5728 Recto \u8bbe\u7f6e \u2192\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u2192\u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d\u91cc\u9009\u8fd9\u4e2a\u6d4f\u89c8\u5668\uff08\u9ed8\u8ba4\u662f\u7cfb\u7edf\u9ed8\u8ba4\u6d4f\u89c8\u5668\uff09\u3002\n4. \u901a\u5e38\u4e0d\u7528\u518d\u8bbe\u7f6e\uff1a\u53d6\u4ef6\u65f6 Recto \u4f1a\u5728\u300c\u4e0b\u8f7d\u300d\u6216\u300c\u684c\u9762\u300d\u6587\u4ef6\u5939\u91cc\u81ea\u52a8\u8bc6\u522b `Recto` \u4e2d\u8f6c\u6587\u4ef6\u5939\u3002\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u5728\u522b\u5904\uff08\u5982 `D:Downloads`\u3001OneDrive\uff09\u65f6\uff0c\u6269\u5c55\u4f1a\u5728 PDF \u5b58\u597d\u7ea6\u4e00\u5206\u949f\u3001Recto \u4ecd\u672a\u6536\u8d70\u65f6\u6253\u5f00\u4e00\u9875\u300c\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u300d\uff0c\u70b9\u300c\u4ea4\u7ed9 Obsidian\u300d\u5e76\u5728\u6d4f\u89c8\u5668\u7684\u786e\u8ba4\u91cc\u5141\u8bb8\u6253\u5f00 Obsidian \u5373\u53ef\uff0c\u6bcf\u6b21\u6253\u5f00\u6d4f\u89c8\u5668\u6700\u591a\u51fa\u73b0\u4e00\u6b21\u3002\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1a\u5728\u6d4f\u89c8\u5668\u6253\u5f00 `edge://settings/downloads`\uff08Chrome \u4e3a `chrome://settings/downloads`\uff09\u67e5\u770b\u4e0b\u8f7d\u4f4d\u7f6e\uff0c\u518d\u5230 Recto \u8bbe\u7f6e \u2192\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u2192\u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d\u91cc\u9009\u62e9\u8fd9\u4e2a\u4e0b\u8f7d\u4f4d\u7f6e\uff08\u4e0d\u7528\u81ea\u5df1\u5efa `Recto` \u6587\u4ef6\u5939\uff09\u3002\n\n## \u5b83\u505a\u4ec0\u4e48\uff0c\u4e0d\u505a\u4ec0\u4e48\n\n- **\u53ea\u5904\u7406 Recto \u6253\u5f00\u7684\u6807\u7b7e\u9875**\uff1a\u7f51\u5740\u672b\u5c3e\u5e26 `#recto-intake=<\u4efb\u52a1\u53f7>` \u7684\u6807\u7b7e\u9875\u624d\u4f1a\u88ab\u5904\u7406\uff0c\u5176\u4ed6\u6d4f\u89c8\u4e00\u6982\u4e0d\u8bfb\u53d6\u3001\u4e0d\u8bb0\u5f55\u3002\n- \u5728\u51fa\u7248\u5546\u9875\u9762\u4e0a\u627e\u5230 PDF \u94fe\u63a5\uff08citation_pdf_url\uff0c\u6216 IEEE\u3001ScienceDirect\u3001Wiley\u3001Taylor & Francis \u7684\u56fa\u5b9a\u89c4\u5219\uff09\uff0c\u4e0b\u8f7d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u4e0b\u8f7d\u5b8c\u5173\u95ed\u6807\u7b7e\u9875\u3002\n- \u4e2d\u6587 DOI\uff08\u77e5\u7f51\u3001\u4e07\u65b9\u7b49\uff09\u5148\u843d\u5230 chndoi.org \u7684\u300c\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\u300d\uff0c\u6269\u5c55\u81ea\u52a8\u9009\u5883\u5185\u94fe\u63a5\u63a5\u7740\u8d70\u3002\u77e5\u7f51\u53ea\u7ed9\u4ece\u5b83\u81ea\u5df1\u9875\u9762\u70b9\u51fa\u7684\u4e0b\u8f7d\uff0c\u6240\u4ee5\u5728\u77e5\u7f51\u8be6\u60c5\u9875\u4e0a\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cPDF\u4e0b\u8f7d\u300d\uff08\u4e0d\u9009 CAJ\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684\u8fd9\u4e2a PDF \u4e0b\u8f7d\u6539\u540d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\u3002\u6ca1\u767b\u5f55\u65f6\u77e5\u7f51\u4f1a\u8f6c\u5230\u767b\u5f55\u9875\uff0c\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff1b\u767b\u5f55\u540e\u77e5\u7f51\u901a\u5e38\u4f1a\u81ea\u52a8\u63a5\u7740\u4e0b\u8f7d\uff0c\u6ca1\u6709\u7684\u8bdd\u56de\u5230\u8be6\u60c5\u9875\u5237\u65b0\u5373\u53ef\u3002\u53ea\u6709\u5728\u67d0\u4e2a\u53d6\u4ef6\u4efb\u52a1\u6b63\u7b49\u7740\u5b83\u7684\u6587\u4ef6\u65f6\uff0c\u6269\u5c55\u624d\u4f1a\u770b\u6d4f\u89c8\u5668\u65b0\u5f00\u59cb\u7684\u4e0b\u8f7d\uff0c\u800c\u4e14\u53ea\u8ba4\u540c\u4e00\u7f51\u7ad9\u7684 PDF\uff0c\u5176\u4f59\u4e0b\u8f7d\u539f\u6837\u653e\u8fc7\u3002\n- \u9047\u5230\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u7801\u3001\u300cUnusual Traffic\u300d\u6216\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u65f6\uff0c**\u4ec0\u4e48\u90fd\u4e0d\u505a**\uff1a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff0c\u5de5\u5177\u680f\u56fe\u6807\u663e\u793a\u300c!\u300d\u3002\u5904\u7406\u597d\u540e\u5237\u65b0\u9875\u9762\uff0c\u6269\u5c55\u4f1a\u63a5\u7740\u4e0b\u8f7d\u3002\n- \u9875\u9762\u4e0a\u6709\u6807\u51c6\u7684\u6458\u8981\u3001\u5173\u952e\u8bcd\u3001\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u6807\u7b7e\uff08`citation_abstract`\u3001`citation_keywords`\u3001`citation_title`\u3001`citation_doi`\u3001`citation_author`\u3001Dublin Core\uff1bIEEE \u4ece\u9875\u9762\u5185\u5d4c\u6570\u636e\u8bfb DOI\uff09\u65f6\uff0c\u53e6\u5b58\u4e00\u4efd `recto-<\u4efb\u52a1\u53f7>.json`\u3002\u53ea\u6709\u8bba\u6587\u9875\u94fe\u63a5\u3001Recto \u8bfb\u4e0d\u5230 DOI \u7684\u5f85\u8865\u8bba\u6587\uff0c\u9760\u8fd9\u4efd\u6587\u4ef6\u8ba4\u51fa\u662f\u54ea\u7bc7\u3002\u8fd9\u4efd\u6587\u4ef6\u7528 data: URL \u5199\u51fa\uff08\u4e0d\u53d1\u7f51\u7edc\u8bf7\u6c42\uff09\uff0c\u5199\u5b8c\u4f1a\u4ece\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- Recto \u786e\u8ba4 PDF \u5df2\u9010\u5b57\u8282\u5b8c\u6574\u590d\u5236\u8fdb\u8bba\u6587\u5e93\u540e\uff0c\u4f1a\u76f4\u63a5\u5220\u9664\u8fd9\u4e24\u4e2a\u6587\u4ef6\uff08\u8bba\u6587\u5e93\u91cc\u6709\u540c\u6837\u7684\u4e00\u4efd\uff09\uff0c\u7a7a\u7684 `Recto` \u6587\u4ef6\u5939\u968f\u4e4b\u5220\u9664\u3002\u6838\u9a8c\u6ca1\u901a\u8fc7\u3001\u6216\u5bf9\u4e0d\u4e0a\u4efb\u4f55\u4efb\u52a1\u7684\u6587\u4ef6\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\uff0c\u7531\u4f60\u5728 Recto \u91cc\u9009\u62e9\u300c\u4e22\u5f03\u300d\uff0c\u53ea\u79fb\u5230\u56de\u6536\u7ad9\u3002\n- **\u5347\u7ea7\u540e\u8981\u624b\u52a8\u91cd\u65b0\u52a0\u8f7d\u4e00\u6b21**\uff1aEdge \u4f1a\u7f13\u5b58\u6269\u5c55\u7684\u540e\u53f0\u811a\u672c\uff0c\u6269\u5c55\u81ea\u5df1\u8c03\u7528\u91cd\u65b0\u52a0\u8f7d\u65f6\u53ea\u6362\u6389 `manifest.json`\uff0c\u4ee3\u7801\u4ecd\u662f\u65e7\u7684\uff082026-11-29 \u5b9e\u6d4b\uff1a\u6743\u9650\u5df2\u66f4\u65b0\uff0c`Service Worker/ScriptCache` \u91cc\u4ecd\u662f 0.1.7 \u7684\u811a\u672c\uff09\u3002\u6240\u4ee5 Recto \u66f4\u65b0\u6269\u5c55\u540e\uff0c\u8bf7\u5230 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\u5bf9 Recto Paper Fetcher \u70b9\u4e00\u6b21\u300c\u91cd\u65b0\u52a0\u8f7d\u300d\u3002\u6269\u5c55\u63a5\u5230\u53d6\u4ef6\u6807\u7b7e\u9875\u65f6\u4ecd\u4f1a\u6bd4\u5bf9\u78c1\u76d8\u7248\u672c\u5e76\u5c1d\u8bd5\u81ea\u91cd\u8f7d\uff0c\u4f46\u4e0d\u80fd\u4ee3\u66ff\u8fd9\u4e00\u6b65\u3002\n- macOS\uff1a\u652f\u6301 Chrome \u4e0e Edge\uff1bSafari \u7684\u6269\u5c55\u683c\u5f0f\u4e0d\u540c\uff0c\u6682\u4e0d\u652f\u6301\u3002\n- \u4e0d\u5bfc\u51fa cookie \u6216\u5bc6\u7801\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u6216\u4efb\u4f55\u5176\u4ed6\u670d\u52a1\u5668\uff0c\u4e0d\u4f2a\u88c5\u6d4f\u89c8\u5668\u8eab\u4efd\uff0c\u4e0d\u7834\u89e3\u9a8c\u8bc1\u7801\u3002\n- \u4e0b\u8f7d\u56de\u6765\u7684\u4e0d\u662f PDF\uff08\u6bd4\u5982\u767b\u5f55\u9875\uff09\u65f6\uff0c\u4f1a\u5220\u9664\u8fd9\u4e2a\u6587\u4ef6\uff0c\u5e76\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3002\n- \u53ea\u628a\u4e00\u6837\u4e1c\u897f\u4ea4\u7ed9 Recto\uff1aPDF \u5b9e\u9645\u5b58\u653e\u7684\u6587\u4ef6\u5939\u8def\u5f84\uff0c\u7ecf `obsidian://recto-intake?inbox=\u2026` \u94fe\u63a5\u4f20\u7ed9 Obsidian\uff0c\u5e76\u4e14\u53ea\u5728 Recto \u4e00\u5206\u949f\u5185\u6ca1\u6536\u8d70\u6587\u4ef6\u65f6\u624d\u4f20\u3002Recto \u8981\u5728\u8fd9\u4e2a\u6587\u4ef6\u5939\u91cc\u770b\u5230\u672c\u6b21\u53d6\u4ef6\u7684\u4efb\u52a1\u53f7\u6587\u4ef6\u624d\u4f1a\u91c7\u7528\u5b83\u3002\n\n## \u6743\u9650\n\n- `downloads`\uff1a\u4fdd\u5b58 PDF\uff1b\u7ed9\u53d6\u4ef6\u9875\u9762\u81ea\u5df1\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\uff08\u77e5\u7f51\uff09\u6539\u540d\u3002\n- `webNavigation`\uff1a\u8bc6\u522b\u54ea\u4e9b\u6807\u7b7e\u9875\u662f Recto \u6253\u5f00\u7684\uff08\u5e26 `#recto-intake` \u6807\u8bb0\uff09\u3002\n- `scripting` \u4e0e\u4e0b\u5217\u7f51\u7ad9\u7684\u8bbf\u95ee\u6743\u9650\uff1a\u5728\u8fd9\u4e9b\u9875\u9762\u4e0a\u67e5\u627e PDF \u94fe\u63a5\u3002doi.org\u3001IEEE Xplore\u3001ScienceDirect\uff08\u542b\u5b83\u7684 PDF \u6587\u4ef6\u7ad9 pdf.sciencedirectassets.com\uff09\u3001Wiley\u3001Springer\u3001Taylor & Francis\u3001MDPI\u3001IOP\u3001Frontiers\u3001Nature\u3001ACM\u3001AIP\u3001arXiv\u3001chndoi.org\uff08\u4e2d\u6587 DOI \u89e3\u6790\uff09\u3001\u77e5\u7f51\uff08cnki.net\uff09\u3002\n- `storage`\uff1a\u5728\u6d4f\u89c8\u5668\u4f1a\u8bdd\u5185\u8bb0\u4f4f\u8fdb\u884c\u4e2d\u7684\u4efb\u52a1\u548c\u5df2\u786e\u8ba4\u7684\u4e0b\u8f7d\u6587\u4ef6\u5939\uff0c\u6d4f\u89c8\u5668\u5173\u95ed\u5373\u6e05\u7a7a\u3002\n- `alarms`\uff1aPDF \u5b58\u597d\u4e00\u5206\u949f\u540e\u68c0\u67e5 Recto \u662f\u5426\u5df2\u6536\u8d70\uff08\u6269\u5c55\u540e\u53f0\u4e0d\u80fd\u957f\u65f6\u95f4\u7b49\u5f85\uff09\u3002\n\n\u901a\u8fc7 WebVPN \u4e00\u7c7b\u6539\u5199\u57df\u540d\u7684\u65b9\u5f0f\u8bbf\u95ee\u51fa\u7248\u5546\u65f6\uff0c\u9875\u9762\u4e0d\u5728\u4e0a\u8ff0\u7f51\u7ad9\u4e4b\u5185\uff0c\u6269\u5c55\u4e0d\u4f1a\u5904\u7406\uff1b\u8fd9\u65f6\u8bf7\u5728\u9875\u9762\u4e0a\u624b\u52a8\u4e0b\u8f7d PDF\uff0c\u5b58\u8fdb `\u4e0b\u8f7d\u76ee\u5f55/Recto`\u3002\n",
-		"resolver.js": "// Recto Paper Fetcher \u2014 pure decision core (T100-R). No chrome.* calls here, so Node tests can load it.\n// Given a snapshot of the current page, decide the next step: download a PDF, navigate to the PDF\n// page, wait for an automatic check to finish, or hand the tab to the user. Never solves CAPTCHAs,\n// never fakes the browser identity: anything interactive is left to the person using the browser.\n(function (root, factory) {\n\tconst api = factory();\n\tif (typeof module === \"object\" && module.exports) module.exports = api;\n\telse root.RectoResolver = api;\n})(typeof self !== \"undefined\" ? self : this, function () {\n\t\"use strict\";\n\n\tconst TOKEN_PATTERN = /#(?:.*&)?recto-intake=([a-f0-9]{8,32})(?:&|$)/i;\n\t// Interstitials that clear by themselves in a real browser (seen in T100-R spike: Wiley ~7 s).\n\tconst AUTO_CHECK = [/^just a moment/i, /^\u8bf7\u7a0d\u5019/, /checking your browser/i, /^attention required/i, /\u6b63\u5728\u8fdb\u884c\u5b89\u5168\u9a8c\u8bc1/];\n\t// Anything that needs a human, or a hard block. The tab is left to the user.\n\tconst USER_CHECK = [/are you a robot/i, /verify you are (a )?human/i, /complete the captcha/i, /captcha challenge/i,\n\t\t/unusual traffic detected/i, /error 418/i, /request unsuccessful/i, /access denied/i, /\u4eba\u673a\u9a8c\u8bc1/];\n\tconst NO_ACCESS = [/purchase (this )?(article|pdf)/i, /get access/i, /institutional (sign in|login|access)/i,\n\t\t/sign in to (view|access|download)/i, /buy (this )?article/i, /subscribe to/i];\n\n\tfunction tokenFromUrl(url) {\n\t\tconst match = String(url || \"\").match(TOKEN_PATTERN);\n\t\treturn match ? match[1].toLowerCase() : \"\";\n\t}\n\n\t// T182: the same address with the task mark put back (the site's own fragment, if any, is replaced).\n\tfunction withIntakeMark(url, token) {\n\t\treturn `${String(url || \"\").split(\"#\")[0]}#recto-intake=${String(token).toLowerCase()}`;\n\t}\n\n\tfunction downloadName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction metadataName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// T125: the folder a finished download really landed in (DownloadItem.filename is an absolute path).\n\tfunction folderOf(filename) {\n\t\tconst value = String(filename || \"\");\n\t\tconst cut = Math.max(value.lastIndexOf(\"/\"), value.lastIndexOf(\"\\\\\"));\n\t\treturn cut > 0 ? value.slice(0, cut) : \"\";\n\t}\n\n\tfunction sameFolder(a, b) {\n\t\tconst key = value => String(value || \"\").replace(/\\\\/g, \"/\").replace(/\\/+$/, \"\").toLowerCase();\n\t\treturn !!a && !!b && key(a) === key(b);\n\t}\n\n\t// The page that asks the browser to hand the folder to Obsidian (obsidian://recto-intake?inbox=\u2026).\n\tfunction inboxReportUrl(folder) {\n\t\treturn `obsidian://recto-intake?inbox=${encodeURIComponent(String(folder || \"\"))}`;\n\t}\n\n\t// Abstract and author keywords from standard meta tags only (citation_* / Dublin Core). og:description and\n\t// generic \"description\"/\"keywords\" tags are skipped: they are often truncated or site-wide. Recto cleans\n\t// and validates again on its side; this is a best-effort hint, never required.\n\tfunction buildPageMetadata(info) {\n\t\tconst abstract = String(info && info.metaAbstract || \"\").replace(/\\s+/g, \" \").trim().slice(0, 20000);\n\t\tconst seen = new Set();\n\t\tconst keywords = [];\n\t\tfor (const raw of Array.isArray(info && info.metaKeywords) ? info.metaKeywords : []) {\n\t\t\tfor (const part of String(raw || \"\").split(/[;,]/)) {\n\t\t\t\tconst name = part.replace(/\\s+/g, \" \").trim();\n\t\t\t\tif (name.length < 2 || name.length > 120 || seen.has(name.toLowerCase())) continue;\n\t\t\t\tseen.add(name.toLowerCase());\n\t\t\t\tkeywords.push(name);\n\t\t\t\tif (keywords.length >= 40) break;\n\t\t\t}\n\t\t}\n\t\t// T128: the paper's identity from the same standard tags (plus IEEE's embedded \"doi\" field), so Recto can\n\t\t// take papers it only had a page link for. Recto looks the DOI up itself and still checks the PDF text.\n\t\tconst title = String(info && info.metaTitle || \"\").replace(/\\s+/g, \" \").trim().slice(0, 500);\n\t\tconst doi = (String(info && info.metaDoi || \"\").match(/10\\.\\d{4,9}\\/[^\\s\"<>]+/) || [\"\"])[0].replace(/[.,;]+$/, \"\").slice(0, 200);\n\t\tconst authors = [];\n\t\tfor (const raw of Array.isArray(info && info.metaAuthors) ? info.metaAuthors : []) {\n\t\t\tconst name = String(raw || \"\").replace(/\\s+/g, \" \").trim();\n\t\t\tif (name.length >= 2 && name.length <= 120 && !authors.includes(name)) authors.push(name);\n\t\t\tif (authors.length >= 50) break;\n\t\t}\n\t\tif (abstract.length < 80 && !keywords.length && !title && !doi) return null;\n\t\treturn { version: 1, abstract: abstract.length >= 80 ? abstract : \"\", keywords, title, doi, authors };\n\t}\n\n\t// Pages along one job (IEEE: article page, then the stamp page) each add what they have; the first value wins,\n\t// except that a longer keyword list replaces a shorter one.\n\tfunction mergePageMetadata(previous, next) {\n\t\tif (!next) return previous || null;\n\t\tif (!previous) return next;\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tabstract: previous.abstract || next.abstract || \"\",\n\t\t\tkeywords: (next.keywords || []).length > (previous.keywords || []).length ? next.keywords : previous.keywords || [],\n\t\t\ttitle: previous.title || next.title || \"\",\n\t\t\tdoi: previous.doi || next.doi || \"\",\n\t\t\tauthors: (previous.authors || []).length ? previous.authors : next.authors || [],\n\t\t};\n\t}\n\n\tfunction absolute(href, base) {\n\t\tconst value = String(href || \"\").trim();\n\t\t// new URL(\"\", base) returns the page itself \u2014 an empty link must stay empty.\n\t\tif (!value) return \"\";\n\t\ttry { return new URL(value.replace(/&amp;/g, \"&\"), base).href; } catch { return \"\"; }\n\t}\n\n\tfunction hostOf(url) {\n\t\ttry { return new URL(url).hostname.toLowerCase(); } catch { return \"\"; }\n\t}\n\n\tfunction pathOf(url) {\n\t\ttry { return new URL(url).pathname; } catch { return \"\"; }\n\t}\n\n\tfunction detectChallenge(info) {\n\t\tconst title = String(info && info.title || \"\").trim();\n\t\tconst text = String(info && info.text || \"\").slice(0, 3000);\n\t\tif (USER_CHECK.some(pattern => pattern.test(title) || pattern.test(text))) return \"user\";\n\t\tif (AUTO_CHECK.some(pattern => pattern.test(title) || pattern.test(text.trim()))) return \"auto\";\n\t\treturn \"\";\n\t}\n\n\tfunction looksLikePdfUrl(url) {\n\t\tconst path = pathOf(url).toLowerCase();\n\t\treturn path.endsWith(\".pdf\") || /\\/stamppdf\\/getpdf\\.jsp/i.test(path) || /\\/pdfdirect\\//.test(path);\n\t}\n\n\tfunction doiFromPath(path) {\n\t\tconst match = String(path || \"\").match(/\\/doi\\/(?:abs\\/|full\\/|epdf\\/|pdf\\/|pdfdirect\\/|reader\\/)?(10\\.\\d{4,9}\\/[^?#]+)/i);\n\t\treturn match ? decodeURIComponent(match[1]) : \"\";\n\t}\n\n\tfunction noAccess(info) {\n\t\tconst text = String(info && info.text || \"\").slice(0, 4000);\n\t\treturn NO_ACCESS.some(pattern => pattern.test(text));\n\t}\n\n\tfunction pdfLinkFrom(info) {\n\t\tconst links = Array.isArray(info && info.links) ? info.links : [];\n\t\tconst scored = links.map(link => {\n\t\t\tconst href = absolute(link && link.href, info.url);\n\t\t\tconst text = String(link && link.text || \"\");\n\t\t\tlet score = 0;\n\t\t\tif (!href || /^javascript:/i.test(href)) return null;\n\t\t\tif (/\\.pdf(\\?|$)/i.test(href)) score += 2;\n\t\t\tif (/\\/(pdf|pdfft|pdfdirect)\\b/i.test(href)) score += 2;\n\t\t\tif (/\\b(download )?pdf\\b/i.test(text)) score += 2;\n\t\t\tif (/supplement|appendix|esm|figure|slides/i.test(href + \" \" + text)) score -= 4;\n\t\t\treturn score >= 3 ? { href, score } : null;\n\t\t}).filter(Boolean).sort((a, b) => b.score - a.score);\n\t\treturn scored.length ? scored[0].href : \"\";\n\t}\n\n\t// T144: Chinese DOIs (CNKI, Wanfang\u2026) resolve through chndoi.org's \"\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\", which only lists\n\t// links (\u5883\u5916 / \u5883\u5185) without choosing. Take the domestic one: the overseas CNKI mirror answered 404 for a\n\t// paper the domestic link served (checked 2026-11-23).\n\tfunction chinaDoiTarget(info) {\n\t\tconst base = String(info && info.url || \"\");\n\t\tconst links = (Array.isArray(info && info.links) ? info.links : [])\n\t\t\t.map(link => absolute(link && link.href, base))\n\t\t\t.filter(href => /^https?:\\/\\//i.test(href) && !/(^|\\.)chndoi\\.org$/.test(hostOf(href)));\n\t\treturn links.find(href => !/oversea/i.test(hostOf(href))) || links[0] || \"\";\n\t}\n\n\t// T144: CNKI. bar.cnki.net only serves the file to a request coming from a CNKI page (without the page as\n\t// Referer it answers \"\u6765\u6e90\u5e94\u7528\u4e0d\u6b63\u786e\"), so the extension cannot download the link itself: the page follows it,\n\t// as a click would (\"open\"), and the file it starts is claimed by claimDownload. Signing in stays with the user.\n\tfunction resolveCnki(info, host, path, url) {\n\t\tif (host === \"login.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tif (/^\\/verify\\//i.test(path)) return { action: \"user\", reason: \"challenge\" };\n\t\tif (host === \"bar.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tconst link = (Array.isArray(info.links) ? info.links : []).find(item => {\n\t\t\tconst href = absolute(item && item.href, url);\n\t\t\treturn /(^|\\.)cnki\\.net$/.test(hostOf(href)) && /\\/download\\//i.test(pathOf(href))\n\t\t\t\t&& /PDF\\s*\u4e0b\u8f7d|download\\s*pdf/i.test(String(item && item.text || \"\")) && !/caj/i.test(String(item && item.text || \"\"));\n\t\t});\n\t\tif (link) return { action: \"open\", url: absolute(link.href, url) };\n\t\tif (/\\/(kcms2?|KCMS)\\b/i.test(path)) return { action: \"user\", reason: \"no-pdf\" };\n\t\treturn null;\n\t}\n\n\t// T144: a download the browser started by itself (a page following a link, see \"open\") belongs to the job that\n\t// opened that link. Only PDFs, only jobs waiting for one; when the URL is not an exact match, only a single\n\t// waiting job on the same site may claim it. Returns the job's tab id, or \"\".\n\tfunction claimDownload(jobs, item) {\n\t\tif (!item || !(/pdf/i.test(item.mime || \"\") || /\\.pdf$/i.test(item.filename || \"\"))) return \"\";\n\t\tconst waiting = Object.entries(jobs || {}).filter(([, job]) => job && job.claimUrl && !job.downloadId && (job.state === \"working\" || job.state === \"user\"));\n\t\tconst exact = waiting.find(([, job]) => job.claimUrl === item.url || job.claimUrl === item.finalUrl);\n\t\tif (exact) return exact[0];\n\t\tconst site = value => hostOf(value).split(\".\").slice(-2).join(\".\");\n\t\tconst same = waiting.filter(([, job]) => site(job.claimUrl) && [item.url, item.finalUrl, item.referrer].some(value => site(value) === site(job.claimUrl)));\n\t\treturn same.length === 1 ? same[0][0] : \"\";\n\t}\n\n\t// T144: the extension folder on disk holds another version than the running code (Recto wrote a newer copy).\n\tfunction diskCopyChanged(running, onDisk) {\n\t\treturn !!onDisk && String(onDisk) !== String(running || \"\");\n\t}\n\n\t// Injected into the page: follow the link in this tab, as clicking it would (the page stays the referrer).\n\tfunction followLink(url) {\n\t\tlocation.assign(url);\n\t}\n\n\t// info: { url, title, text, metaPdf, links: [{ href, text }], frames: [src] }\n\tfunction resolvePdfAction(info) {\n\t\tconst url = String(info && info.url || \"\");\n\t\tconst host = hostOf(url);\n\t\tconst path = pathOf(url);\n\t\tconst challenge = detectChallenge(info);\n\t\tif (challenge === \"user\") return { action: \"user\", reason: \"challenge\" };\n\t\tif (challenge === \"auto\") return { action: \"wait\", reason: \"challenge\" };\n\t\t// T182-R: ScienceDirect's file host first runs a browser check (\"main.pdf?ref=craft_challenge\" \u2192 /craft/\u2026) that\n\t\t// forwards to the plain main.pdf by itself; downloading the check address only saves its web page (2026-11-29).\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(url))) return { action: \"wait\", reason: \"challenge\" };\n\t\tif (looksLikePdfUrl(url) && !(info && info.text)) return { action: \"download\", url };\n\n\t\tif (host === \"ieeexplore.ieee.org\") {\n\t\t\tconst doc = path.match(/^\\/document\\/(\\d+)/);\n\t\t\tif (doc) return { action: \"navigate\", url: `https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=${doc[1]}` };\n\t\t\tif (/^\\/stamp\\/stamp\\.jsp/.test(path)) {\n\t\t\t\tconst frame = (info.frames || []).map(src => absolute(src, url)).find(src => /getpdf\\.jsp|\\.pdf(\\?|$)/i.test(src));\n\t\t\t\tif (frame) return { action: \"download\", url: frame };\n\t\t\t\treturn { action: \"user\", reason: \"access\" };\n\t\t\t}\n\t\t}\n\n\t\tif (/(^|\\.)sciencedirect\\.com$/.test(host) && /\\/science\\/article\\//.test(path)) {\n\t\t\t// T182: \u2026/pdfft answers with a web page that sends the browser on to the signed file on\n\t\t\t// pdf.sciencedirectassets.com (downloading it directly saved \"pdfft.htm\", 2026-11-29). Open it in the tab,\n\t\t\t// wait while it forwards, then the .pdf address is downloaded by the generic rule above.\n\t\t\tif (/\\/pdfft\\b/.test(path)) return { action: \"wait\", reason: \"challenge\" };\n\t\t\tconst meta = absolute(info.metaPdf, url);\n\t\t\tconst link = meta || (info.links || []).map(item => absolute(item && item.href, url)).find(href => /\\/pdfft\\b/.test(href));\n\t\t\tif (link) return /\\/pdfft\\b/.test(pathOf(link)) ? { action: \"navigate\", url: link } : { action: \"download\", url: link };\n\t\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)onlinelibrary\\.wiley\\.com$/.test(host)) {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/pdfdirect\\//.test(path)) return { action: \"download\", url: `https://${host}/doi/pdfdirect/${doi}?download=true` };\n\t\t}\n\n\t\tif (host === \"www.tandfonline.com\") {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/doi\\/pdf\\//.test(path)) return { action: \"download\", url: `https://www.tandfonline.com/doi/pdf/${doi}?download=true` };\n\t\t}\n\n\t\tif (/(^|\\.)chndoi\\.org$/.test(host)) {\n\t\t\tconst target = chinaDoiTarget(info);\n\t\t\treturn target ? { action: \"navigate\", url: target } : { action: \"user\", reason: \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)cnki\\.net$/.test(host)) {\n\t\t\tconst cnki = resolveCnki(info, host, path, url);\n\t\t\tif (cnki) return cnki;\n\t\t}\n\n\t\tconst meta = absolute(info && info.metaPdf, url);\n\t\tif (meta) return { action: \"download\", url: meta };\n\t\tconst link = pdfLinkFrom(info || {});\n\t\tif (link) return { action: \"download\", url: link };\n\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t}\n\n\t// A tagged navigation in a tab already working on the same task is the site re-navigating by itself\n\t// (IEEE adds or drops a trailing slash and keeps the fragment). Keep the counters, or the job restarts\n\t// forever; only a different task starts fresh.\n\tfunction shouldStartJob(existing, token) {\n\t\treturn !existing || existing.token !== token;\n\t}\n\n\t// Being sent back from the PDF page twice means no access (IEEE: stamp.jsp returns to the article page).\n\t// One bounce is tolerated: IEEE sometimes bounces once just to start a session (;jsessionid=\u2026) and the\n\t// second try works. Then hand the tab to the user instead of bouncing until the step limit.\n\t// Signing in and reloading starts over.\n\tfunction planNavigate(job, url, info, maxSteps) {\n\t\tconst tried = Array.isArray(job && job.tried) ? job.tried : [];\n\t\tif (tried.filter(item => item === url).length >= 2) return { handTo: \"access\" };\n\t\tconst steps = Number(job && job.steps) || 0;\n\t\tif (steps >= maxSteps) return { handTo: \"no-pdf\" };\n\t\treturn { job: { ...job, steps: steps + 1, tried: [...tried, url] } };\n\t}\n\n\t// Injected into the page with chrome.scripting.executeScript; must stay self-contained.\n\tfunction collectPageInfo() {\n\t\tconst pick = selector => Array.prototype.slice.call(document.querySelectorAll(selector));\n\t\tconst meta = document.querySelector('meta[name=\"citation_pdf_url\"]');\n\t\tconst content = selector => { const el = document.querySelector(selector); return el ? el.getAttribute(\"content\") || \"\" : \"\"; };\n\t\treturn {\n\t\t\tmetaAbstract: content('meta[name=\"citation_abstract\"]') || content('meta[name=\"dc.description\"]') || content('meta[name=\"DC.Description\"]') || content('meta[name=\"DC.description\"]'),\n\t\t\tmetaKeywords: pick('meta[name=\"citation_keywords\"], meta[name=\"dc.subject\"], meta[name=\"DC.Subject\"], meta[name=\"DC.subject\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\tmetaTitle: content('meta[name=\"citation_title\"]') || content('meta[name=\"dc.title\"]') || content('meta[name=\"DC.title\"]') || content('meta[name=\"DC.Title\"]'),\n\t\t\t// IEEE Xplore has no citation_doi tag; its page data carries \"doi\":\"10.\u2026\" in an inline script.\n\t\t\tmetaDoi: content('meta[name=\"citation_doi\"]') || content('meta[name=\"prism.doi\"]') || content('meta[name=\"dc.identifier\"]') || content('meta[name=\"DC.identifier\"]')\n\t\t\t\t|| ((pick(\"script:not([src])\").map(el => el.textContent || \"\").join(\"\\n\").slice(0, 600000).match(/\"doi\"\\s*:\\s*\"(10\\.\\d{4,9}\\/[^\"\\s]+)\"/i) || [])[1] || \"\"),\n\t\t\tmetaAuthors: pick('meta[name=\"citation_author\"], meta[name=\"dc.creator\"], meta[name=\"DC.creator\"], meta[name=\"DC.Creator\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\turl: location.href,\n\t\t\ttitle: document.title || \"\",\n\t\t\ttext: document.body ? document.body.innerText.slice(0, 4000) : \"\",\n\t\t\tmetaPdf: meta ? meta.getAttribute(\"content\") || \"\" : \"\",\n\t\t\tlinks: pick(\"a[href]\").slice(0, 600).map(a => ({ href: a.href, text: (a.innerText || a.title || a.getAttribute(\"aria-label\") || \"\").trim().slice(0, 80) })),\n\t\t\tframes: pick(\"iframe[src], embed[src], object[data]\").map(el => el.src || el.data || \"\").filter(Boolean),\n\t\t};\n\t}\n\n\treturn { tokenFromUrl, withIntakeMark, downloadName, metadataName, folderOf, sameFolder, inboxReportUrl, buildPageMetadata, mergePageMetadata, detectChallenge, resolvePdfAction, collectPageInfo, looksLikePdfUrl,\n\t\tshouldStartJob, planNavigate, noAccess, claimDownload, followLink, diskCopyChanged };\n});\n",
+		"manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Recto Paper Fetcher\",\n  \"version\": \"0.1.11\",\n  \"description\": \"Saves the PDF of papers that Recto opens in your browser (links marked #recto-intake only), or of the page you click its button on, using your own sign-in. Ignores all other tabs.\",\n  \"minimum_chrome_version\": \"116\",\n  \"permissions\": [\"activeTab\", \"downloads\", \"webNavigation\", \"scripting\", \"storage\", \"alarms\"],\n  \"host_permissions\": [\n    \"https://doi.org/*\",\n    \"https://dx.doi.org/*\",\n    \"https://ieeexplore.ieee.org/*\",\n    \"https://www.sciencedirect.com/*\",\n    \"https://linkinghub.elsevier.com/*\",\n    \"https://pdf.sciencedirectassets.com/*\",\n    \"https://www.cell.com/*\",\n    \"https://cell.com/*\",\n    \"https://www.science.org/*\",\n    \"https://www.pnas.org/*\",\n    \"https://pubs.acs.org/*\",\n    \"https://pubs.rsc.org/*\",\n    \"https://academic.oup.com/*\",\n    \"https://journals.sagepub.com/*\",\n    \"https://www.cambridge.org/*\",\n    \"https://journals.aps.org/*\",\n    \"https://*.onlinelibrary.wiley.com/*\",\n    \"https://onlinelibrary.wiley.com/*\",\n    \"https://link.springer.com/*\",\n    \"https://www.tandfonline.com/*\",\n    \"https://www.mdpi.com/*\",\n    \"https://iopscience.iop.org/*\",\n    \"https://www.frontiersin.org/*\",\n    \"https://www.nature.com/*\",\n    \"https://dl.acm.org/*\",\n    \"https://pubs.aip.org/*\",\n    \"https://arxiv.org/*\",\n    \"https://www.chndoi.org/*\",\n    \"https://chndoi.org/*\",\n    \"https://*.cnki.net/*\"\n  ],\n  \"background\": { \"service_worker\": \"background.js\" },\n  \"icons\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\", \"48\": \"icons/icon-48.png\", \"128\": \"icons/icon-128.png\" },\n  \"action\": { \"default_title\": \"Save to Recto\", \"default_icon\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\" } }\n}\n",
+		"README.md": "# Recto \u8bba\u6587\u53d6\u4ef6\uff08\u6d4f\u89c8\u5668\u6269\u5c55\uff09\n\n\u914d\u5408 Recto\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u7684\u5f85\u8865\u961f\u5217\u4f7f\u7528\uff1a\u5728 Recto \u91cc\u70b9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d\uff0c\u8fd9\u4e2a\u6269\u5c55\u4f1a\u5728\u4f60\u81ea\u5df1\u7684\u6d4f\u89c8\u5668\u91cc\uff0c\u7528\u4f60\u5df2\u6709\u7684\u767b\u5f55\uff08\u5b66\u6821\u3001\u5355\u4f4d\u6216\u4e2a\u4eba\u8ba2\u9605\uff09\uff0c\u628a\u8bba\u6587 PDF \u5b58\u5230 `\u4e0b\u8f7d\u76ee\u5f55/Recto/`\uff0cRecto \u968f\u540e\u4ece\u8fd9\u4e2a\u4e2d\u8f6c\u6587\u4ef6\u5939\u628a\u5b83\u52a0\u5165\u8bba\u6587\u5e93\u3002\n\n## \u5b89\u88c5\uff08Edge / Chrome\uff09\n\n1. \u6253\u5f00 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\uff0c\u6253\u5f00\u300c\u5f00\u53d1\u4eba\u5458\u6a21\u5f0f\u300d\u3002\n2. \u70b9\u300c\u52a0\u8f7d\u89e3\u538b\u7f29\u7684\u6269\u5c55\u300d\uff0c\u9009\u4e2d\u8fd9\u4e2a\u6587\u4ef6\u5939 `recto-browser-extension`\u3002\n3. \u5728 Recto \u8bbe\u7f6e \u2192\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u2192\u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d\u91cc\u9009\u8fd9\u4e2a\u6d4f\u89c8\u5668\uff08\u9ed8\u8ba4\u662f\u7cfb\u7edf\u9ed8\u8ba4\u6d4f\u89c8\u5668\uff09\u3002\n4. \u901a\u5e38\u4e0d\u7528\u518d\u8bbe\u7f6e\uff1a\u53d6\u4ef6\u65f6 Recto \u4f1a\u5728\u300c\u4e0b\u8f7d\u300d\u6216\u300c\u684c\u9762\u300d\u6587\u4ef6\u5939\u91cc\u81ea\u52a8\u8bc6\u522b `Recto` \u4e2d\u8f6c\u6587\u4ef6\u5939\u3002\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u5728\u522b\u5904\uff08\u5982 `D:Downloads`\u3001OneDrive\uff09\u65f6\uff0c\u6269\u5c55\u4f1a\u5728 PDF \u5b58\u597d\u7ea6\u4e00\u5206\u949f\u3001Recto \u4ecd\u672a\u6536\u8d70\u65f6\u6253\u5f00\u4e00\u9875\u300c\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u300d\uff0c\u70b9\u300c\u4ea4\u7ed9 Obsidian\u300d\u5e76\u5728\u6d4f\u89c8\u5668\u7684\u786e\u8ba4\u91cc\u5141\u8bb8\u6253\u5f00 Obsidian \u5373\u53ef\uff0c\u6bcf\u6b21\u6253\u5f00\u6d4f\u89c8\u5668\u6700\u591a\u51fa\u73b0\u4e00\u6b21\u3002\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1a\u5728\u6d4f\u89c8\u5668\u6253\u5f00 `edge://settings/downloads`\uff08Chrome \u4e3a `chrome://settings/downloads`\uff09\u67e5\u770b\u4e0b\u8f7d\u4f4d\u7f6e\uff0c\u518d\u5230 Recto \u8bbe\u7f6e \u2192\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u2192\u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d\u91cc\u9009\u62e9\u8fd9\u4e2a\u4e0b\u8f7d\u4f4d\u7f6e\uff08\u4e0d\u7528\u81ea\u5df1\u5efa `Recto` \u6587\u4ef6\u5939\uff09\u3002\n\n## \u5b58\u5f53\u524d\u9875\uff08\u5de5\u5177\u680f\u6309\u94ae\u300cSave to Recto\u300d\uff09\n\n\u5728\u4efb\u610f\u8bba\u6587\u9875\uff08\u51fa\u7248\u793e\u6587\u7ae0\u9875\u3001arXiv\u3001\u6216\u6d4f\u89c8\u5668\u76f4\u63a5\u6253\u5f00\u7684 PDF\uff09\u70b9\u6269\u5c55\u7684\u5de5\u5177\u680f\u56fe\u6807\uff0c\u5c31\u628a\u8fd9\u4e00\u7bc7\u5b58\u7ed9 Recto\uff0c\u4e0d\u7528\u5148\u5728 Recto \u91cc\u6dfb\u52a0\u3002\n\n- \u70b9\u51fb\u65f6\u56fe\u6807\u663e\u793a\u300c\u2026\u300d\uff1b\u5b58\u597d\u663e\u793a\u7eff\u8272\u300c\u2713\u300d\uff0c\u9f20\u6807\u60ac\u505c\u63d0\u793a\u300c\u5df2\u5b58\uff0c\u5207\u56de Obsidian \u5373\u53ef\u770b\u5230\u300d\u3002\u540c\u4e00\u6807\u7b7e\u9875\u6b63\u5728\u5b58\u65f6\u518d\u70b9\u4e0d\u4f1a\u91cd\u590d\u5f00\u4efb\u52a1\u3002\n- \u5f53\u524d\u9875\u672c\u8eab\u662f PDF\uff08\u5730\u5740\u50cf PDF\uff0c\u6216\u9875\u9762\u662f\u6d4f\u89c8\u5668\u7684 PDF \u67e5\u770b\u5668\uff09\u5c31\u76f4\u63a5\u4e0b\u8f7d\u8fd9\u4e2a\u5730\u5740\uff1b\u6587\u7ae0\u9875\u4e0a\u80fd\u76f4\u63a5\u627e\u5230 PDF \u94fe\u63a5\uff08`citation_pdf_url` \u6216\u51fa\u7248\u5546\u89c4\u5219\uff09\u4e5f\u76f4\u63a5\u4e0b\u8f7d\uff0c\u4e0d\u5f00\u65b0\u9875\u3002\n- \u9700\u8981\u8df3\u8f6c\u3001\u7b49\u5f85\u81ea\u52a8\u68c0\u67e5\u6216\u7531\u9875\u9762\u81ea\u5df1\u70b9\u300cPDF\u4e0b\u8f7d\u300d\u65f6\uff08IEEE\u3001ScienceDirect\u3001\u77e5\u7f51\u7b49\uff09\uff0c\u6269\u5c55\u5728**\u65b0\u5f00\u7684\u540e\u53f0\u6807\u7b7e\u9875**\u91cc\u505a\uff0c\u4e0d\u62a2\u7126\u70b9\uff0c\u5b58\u597d\u540e\u5173\u6389\u8fd9\u4e2a\u540e\u53f0\u9875\u3002\u4f60\u81ea\u5df1\u7684\u6807\u7b7e\u9875\u53ea\u88ab\u8bfb\u4e00\u6b21\uff0c**\u4e0d\u4f1a\u88ab\u8df3\u8d70\u3001\u5237\u65b0\u6216\u5173\u95ed**\u3002\u540e\u53f0\u9875\u53ea\u80fd\u5f00\u5728\u4e0b\u9762\u300c\u6743\u9650\u300d\u5217\u51fa\u7684\u7f51\u7ad9\u4e0a\uff1b\u5176\u4ed6\u7f51\u7ad9\u4e0a\u9700\u8981\u8df3\u8f6c\u65f6\u6309\u300c\u62ff\u4e0d\u5230 PDF\u300d\u5904\u7406\u3002\n- \u6587\u4ef6\uff1aPDF \u5b58\u4e3a `\u4e0b\u8f7d\u76ee\u5f55/Recto/recto-save-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u968f\u540e\uff08\u603b\u662f\u6700\u540e\u4e00\u4e2a\uff09\u5199 `recto-save-<\u4efb\u52a1\u53f7>.json`\uff0cRecto \u770b\u5230\u8fd9\u4efd json \u5c31\u5f53\u8fd9\u4e00\u7bc7\u5df2\u5b58\u5b8c\u3002\u4efb\u52a1\u53f7\u6bcf\u6b21\u70b9\u51fb\u968f\u673a\u751f\u6210\uff0812 \u4f4d\u5341\u516d\u8fdb\u5236\uff09\u3002json \u5185\u5bb9\uff1a\u9875\u9762\u5730\u5740\u3001\u5b58\u7684\u65f6\u95f4\u3001\u662f\u5426\u62ff\u5230 PDF\uff08`pdf`: `saved` / `none`\uff09\u53ca\u539f\u56e0\uff0c\u4ee5\u53ca\u9875\u9762\u4e0a\u6807\u51c6\u6807\u7b7e\u91cc\u7684\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u3001\u6458\u8981\u3001\u5173\u952e\u8bcd\uff08\u6ca1\u6709\u5c31\u7559\u7a7a\uff09\u3002json \u7528 data: URL \u5199\u51fa\uff0c\u5199\u5b8c\u4ece\u6d4f\u89c8\u5668\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- **\u8bfb\u4ec0\u4e48**\uff1a\u53ea\u5728\u4f60\u70b9\u6309\u94ae\u7684\u90a3\u4e00\u523b\u8bfb\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\u7684\u5730\u5740\u3001\u6807\u9898\u3001\u6b63\u6587\u5f00\u5934\u3001\u94fe\u63a5\u548c `citation_*` / Dublin Core \u6807\u7b7e\uff08`activeTab` \u6388\u6743\uff0c\u4ec5\u9650\u8fd9\u4e00\u9875\uff09\u3002\u5176\u4ed6\u6807\u7b7e\u9875\u4ecd\u4e00\u6982\u4e0d\u8bfb\uff1b\u4e0d\u8bfb cookie\uff0c\u4e0d\u8054\u7f51\u4e0a\u62a5\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u3002\n- **\u62ff\u4e0d\u5230 PDF \u65f6**\uff08\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u3001\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u3001\u9875\u9762\u4e0a\u627e\u4e0d\u5230 PDF\u3001\u4e0b\u56de\u6765\u7684\u4e0d\u662f PDF\uff09\uff1a\u6269\u5c55\u4e0d\u5904\u7406\u9a8c\u8bc1\u7801\u3001\u4e0d\u66ff\u4f60\u767b\u5f55\uff0c\u7167\u6837\u5199\u4e00\u4efd `pdf` \u4e3a `none` \u7684 json\uff0cRecto \u4f1a\u628a\u8fd9\u4e00\u7bc7\u653e\u8fdb\u5f85\u8865\uff1b\u56fe\u6807\u663e\u793a\u300c!\u300d\uff0c\u60ac\u505c\u53ef\u770b\u539f\u56e0\u3002\u5982\u679c\u540e\u53f0\u6807\u7b7e\u9875\u505c\u5728\u8981\u4f60\u5904\u7406\u7684\u9875\u9762\uff08\u767b\u5f55\u3001\u9a8c\u8bc1\uff09\uff0c\u8fd9\u4e2a\u6807\u7b7e\u9875\u4f1a\u7559\u7740\u3001\u6807\u300c!\u300d\u3002\u5904\u7406\u597d\u4e4b\u540e\uff0c\u56de\u5230\u8bba\u6587\u9875\uff08\u6216\u5c31\u5728\u90a3\u4e2a\u6807\u7b7e\u9875\u7684\u8bba\u6587\u9875\u4e0a\uff09**\u518d\u70b9\u4e00\u6b21\u6309\u94ae**\u5373\u53ef\u5b58 PDF\uff1b\u6269\u5c55\u4e0d\u4f1a\u5728\u90a3\u4e2a\u540e\u53f0\u9875\u91cc\u81ea\u52a8\u7eed\u5b58\uff08json \u5df2\u7ecf\u5199\u8fc7\uff0c\u4fdd\u6301\u7b80\u5355\uff09\u3002\n- Recto \u6253\u5f00\u7684\u53d6\u4ef6\u6807\u7b7e\u9875\u4e0a\u70b9\u6309\u94ae\u4e0d\u4f1a\u91cd\u590d\u5b58\uff0c\u5b83\u672c\u6765\u5c31\u5728\u53d6\u4ef6\u3002\n\n## \u5b83\u505a\u4ec0\u4e48\uff0c\u4e0d\u505a\u4ec0\u4e48\n\n- **\u53ea\u5904\u7406 Recto \u6253\u5f00\u7684\u6807\u7b7e\u9875**\uff08\u5de5\u5177\u680f\u6309\u94ae\u300c\u5b58\u5f53\u524d\u9875\u300d\u9664\u5916\uff0c\u89c1\u4e0a\uff09\uff1a\u7f51\u5740\u672b\u5c3e\u5e26 `#recto-intake=<\u4efb\u52a1\u53f7>` \u7684\u6807\u7b7e\u9875\u624d\u4f1a\u88ab\u5904\u7406\uff0c\u5176\u4ed6\u6d4f\u89c8\u4e00\u6982\u4e0d\u8bfb\u53d6\u3001\u4e0d\u8bb0\u5f55\u3002\n- \u5728\u51fa\u7248\u5546\u9875\u9762\u4e0a\u627e\u5230 PDF \u94fe\u63a5\uff08citation_pdf_url\uff0c\u6216 IEEE\u3001ScienceDirect\u3001Wiley\u3001Taylor & Francis \u7684\u56fa\u5b9a\u89c4\u5219\uff09\uff0c\u4e0b\u8f7d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u4e0b\u8f7d\u5b8c\u5173\u95ed\u6807\u7b7e\u9875\u3002\n- \u4e2d\u6587 DOI\uff08\u77e5\u7f51\u3001\u4e07\u65b9\u7b49\uff09\u5148\u843d\u5230 chndoi.org \u7684\u300c\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\u300d\uff0c\u6269\u5c55\u81ea\u52a8\u9009\u5883\u5185\u94fe\u63a5\u63a5\u7740\u8d70\u3002\u77e5\u7f51\u53ea\u7ed9\u4ece\u5b83\u81ea\u5df1\u9875\u9762\u70b9\u51fa\u7684\u4e0b\u8f7d\uff0c\u6240\u4ee5\u5728\u77e5\u7f51\u8be6\u60c5\u9875\u4e0a\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cPDF\u4e0b\u8f7d\u300d\uff08\u4e0d\u9009 CAJ\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684\u8fd9\u4e2a PDF \u4e0b\u8f7d\u6539\u540d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\u3002\u6ca1\u767b\u5f55\u65f6\u77e5\u7f51\u4f1a\u8f6c\u5230\u767b\u5f55\u9875\uff0c\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff1b\u767b\u5f55\u540e\u77e5\u7f51\u901a\u5e38\u4f1a\u81ea\u52a8\u63a5\u7740\u4e0b\u8f7d\uff0c\u6ca1\u6709\u7684\u8bdd\u56de\u5230\u8be6\u60c5\u9875\u5237\u65b0\u5373\u53ef\u3002\u53ea\u6709\u5728\u67d0\u4e2a\u53d6\u4ef6\u4efb\u52a1\u6b63\u7b49\u7740\u5b83\u7684\u6587\u4ef6\u65f6\uff0c\u6269\u5c55\u624d\u4f1a\u770b\u6d4f\u89c8\u5668\u65b0\u5f00\u59cb\u7684\u4e0b\u8f7d\uff0c\u800c\u4e14\u53ea\u8ba4\u540c\u4e00\u7f51\u7ad9\u7684 PDF\uff0c\u5176\u4f59\u4e0b\u8f7d\u539f\u6837\u653e\u8fc7\u3002\n- \u9047\u5230\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u7801\u3001\u300cUnusual Traffic\u300d\u6216\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u65f6\uff0c**\u4ec0\u4e48\u90fd\u4e0d\u505a**\uff1a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff0c\u5de5\u5177\u680f\u56fe\u6807\u663e\u793a\u300c!\u300d\u3002\u5904\u7406\u597d\u540e\u5237\u65b0\u9875\u9762\uff0c\u6269\u5c55\u4f1a\u63a5\u7740\u4e0b\u8f7d\u3002\n- \u9875\u9762\u4e0a\u6709\u6807\u51c6\u7684\u6458\u8981\u3001\u5173\u952e\u8bcd\u3001\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u6807\u7b7e\uff08`citation_abstract`\u3001`citation_keywords`\u3001`citation_title`\u3001`citation_doi`\u3001`citation_author`\u3001Dublin Core\uff1bIEEE \u4ece\u9875\u9762\u5185\u5d4c\u6570\u636e\u8bfb DOI\uff09\u65f6\uff0c\u53e6\u5b58\u4e00\u4efd `recto-<\u4efb\u52a1\u53f7>.json`\u3002\u53ea\u6709\u8bba\u6587\u9875\u94fe\u63a5\u3001Recto \u8bfb\u4e0d\u5230 DOI \u7684\u5f85\u8865\u8bba\u6587\uff0c\u9760\u8fd9\u4efd\u6587\u4ef6\u8ba4\u51fa\u662f\u54ea\u7bc7\u3002\u8fd9\u4efd\u6587\u4ef6\u7528 data: URL \u5199\u51fa\uff08\u4e0d\u53d1\u7f51\u7edc\u8bf7\u6c42\uff09\uff0c\u5199\u5b8c\u4f1a\u4ece\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- Recto \u786e\u8ba4 PDF \u5df2\u9010\u5b57\u8282\u5b8c\u6574\u590d\u5236\u8fdb\u8bba\u6587\u5e93\u540e\uff0c\u4f1a\u76f4\u63a5\u5220\u9664\u8fd9\u4e24\u4e2a\u6587\u4ef6\uff08\u8bba\u6587\u5e93\u91cc\u6709\u540c\u6837\u7684\u4e00\u4efd\uff09\uff0c\u7a7a\u7684 `Recto` \u6587\u4ef6\u5939\u968f\u4e4b\u5220\u9664\u3002\u6838\u9a8c\u6ca1\u901a\u8fc7\u3001\u6216\u5bf9\u4e0d\u4e0a\u4efb\u4f55\u4efb\u52a1\u7684\u6587\u4ef6\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\uff0c\u7531\u4f60\u5728 Recto \u91cc\u9009\u62e9\u300c\u4e22\u5f03\u300d\uff0c\u53ea\u79fb\u5230\u56de\u6536\u7ad9\u3002\n- **\u5347\u7ea7\u540e\u8981\u624b\u52a8\u91cd\u65b0\u52a0\u8f7d\u4e00\u6b21**\uff1aEdge \u4f1a\u7f13\u5b58\u6269\u5c55\u7684\u540e\u53f0\u811a\u672c\uff0c\u6269\u5c55\u81ea\u5df1\u8c03\u7528\u91cd\u65b0\u52a0\u8f7d\u65f6\u53ea\u6362\u6389 `manifest.json`\uff0c\u4ee3\u7801\u4ecd\u662f\u65e7\u7684\uff082026-11-29 \u5b9e\u6d4b\uff1a\u6743\u9650\u5df2\u66f4\u65b0\uff0c`Service Worker/ScriptCache` \u91cc\u4ecd\u662f 0.1.7 \u7684\u811a\u672c\uff09\u3002\u6240\u4ee5 Recto \u66f4\u65b0\u6269\u5c55\u540e\uff0c\u8bf7\u5230 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\u5bf9 Recto Paper Fetcher \u70b9\u4e00\u6b21\u300c\u91cd\u65b0\u52a0\u8f7d\u300d\u3002\u6269\u5c55\u63a5\u5230\u53d6\u4ef6\u6807\u7b7e\u9875\u65f6\u4ecd\u4f1a\u6bd4\u5bf9\u78c1\u76d8\u7248\u672c\u5e76\u5c1d\u8bd5\u81ea\u91cd\u8f7d\uff0c\u4f46\u4e0d\u80fd\u4ee3\u66ff\u8fd9\u4e00\u6b65\u3002\n- macOS\uff1a\u652f\u6301 Chrome \u4e0e Edge\uff1bSafari \u7684\u6269\u5c55\u683c\u5f0f\u4e0d\u540c\uff0c\u6682\u4e0d\u652f\u6301\u3002\n- \u4e0d\u5bfc\u51fa cookie \u6216\u5bc6\u7801\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u6216\u4efb\u4f55\u5176\u4ed6\u670d\u52a1\u5668\uff0c\u4e0d\u4f2a\u88c5\u6d4f\u89c8\u5668\u8eab\u4efd\uff0c\u4e0d\u7834\u89e3\u9a8c\u8bc1\u7801\u3002\n- \u4e0b\u8f7d\u56de\u6765\u7684\u4e0d\u662f PDF\uff08\u6bd4\u5982\u767b\u5f55\u9875\uff09\u65f6\uff0c\u4f1a\u5220\u9664\u8fd9\u4e2a\u6587\u4ef6\uff0c\u5e76\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3002\n- \u53ea\u628a\u4e00\u6837\u4e1c\u897f\u4ea4\u7ed9 Recto\uff1aPDF \u5b9e\u9645\u5b58\u653e\u7684\u6587\u4ef6\u5939\u8def\u5f84\uff0c\u7ecf `obsidian://recto-intake?inbox=\u2026` \u94fe\u63a5\u4f20\u7ed9 Obsidian\uff0c\u5e76\u4e14\u53ea\u5728 Recto \u4e00\u5206\u949f\u5185\u6ca1\u6536\u8d70\u6587\u4ef6\u65f6\u624d\u4f20\u3002Recto \u8981\u5728\u8fd9\u4e2a\u6587\u4ef6\u5939\u91cc\u770b\u5230\u672c\u6b21\u53d6\u4ef6\u7684\u4efb\u52a1\u53f7\u6587\u4ef6\u624d\u4f1a\u91c7\u7528\u5b83\u3002\n\n## \u6743\u9650\n\n- `activeTab`\uff1a\u53ea\u5728\u4f60\u70b9\u5de5\u5177\u680f\u6309\u94ae\u65f6\uff0c\u4e34\u65f6\u8bfb\u53d6\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\uff09\u3002\u8fd9\u9879\u6388\u6743\u4e0d\u4f1a\u5ef6\u4f38\u5230\u5176\u4ed6\u6807\u7b7e\u9875\uff0c\u4e5f\u4e0d\u4f1a\u4ea7\u751f\u5b89\u88c5\u63d0\u793a\u3002\n- `downloads`\uff1a\u4fdd\u5b58 PDF\uff1b\u7ed9\u53d6\u4ef6\u9875\u9762\u81ea\u5df1\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\uff08\u77e5\u7f51\uff09\u6539\u540d\u3002\n- `webNavigation`\uff1a\u8bc6\u522b\u54ea\u4e9b\u6807\u7b7e\u9875\u662f Recto \u6253\u5f00\u7684\uff08\u5e26 `#recto-intake` \u6807\u8bb0\uff09\u3002\n- `scripting` \u4e0e\u4e0b\u5217\u7f51\u7ad9\u7684\u8bbf\u95ee\u6743\u9650\uff1a\u5728\u8fd9\u4e9b\u9875\u9762\u4e0a\u67e5\u627e PDF \u94fe\u63a5\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\u7684\u540e\u53f0\u6807\u7b7e\u9875\u4e5f\u53ea\u80fd\u5f00\u5728\u8fd9\u4e9b\u7f51\u7ad9\u4e0a\uff09\u3002doi.org\u3001IEEE Xplore\u3001ScienceDirect\uff08\u542b\u5b83\u7684 PDF \u6587\u4ef6\u7ad9 pdf.sciencedirectassets.com\uff09\u3001Wiley\u3001Springer\u3001Taylor & Francis\u3001MDPI\u3001IOP\u3001Frontiers\u3001Nature\u3001ACM\u3001AIP\u3001arXiv\u3001chndoi.org\uff08\u4e2d\u6587 DOI \u89e3\u6790\uff09\u3001\u77e5\u7f51\uff08cnki.net\uff09\u3002\n- `storage`\uff1a\u5728\u6d4f\u89c8\u5668\u4f1a\u8bdd\u5185\u8bb0\u4f4f\u8fdb\u884c\u4e2d\u7684\u4efb\u52a1\u548c\u5df2\u786e\u8ba4\u7684\u4e0b\u8f7d\u6587\u4ef6\u5939\uff0c\u6d4f\u89c8\u5668\u5173\u95ed\u5373\u6e05\u7a7a\u3002\n- `alarms`\uff1aPDF \u5b58\u597d\u4e00\u5206\u949f\u540e\u68c0\u67e5 Recto \u662f\u5426\u5df2\u6536\u8d70\uff08\u6269\u5c55\u540e\u53f0\u4e0d\u80fd\u957f\u65f6\u95f4\u7b49\u5f85\uff09\u3002\n\n\u901a\u8fc7 WebVPN \u4e00\u7c7b\u6539\u5199\u57df\u540d\u7684\u65b9\u5f0f\u8bbf\u95ee\u51fa\u7248\u5546\u65f6\uff0c\u9875\u9762\u4e0d\u5728\u4e0a\u8ff0\u7f51\u7ad9\u4e4b\u5185\uff0c\u6269\u5c55\u4e0d\u4f1a\u5904\u7406\uff1b\u8fd9\u65f6\u8bf7\u5728\u9875\u9762\u4e0a\u624b\u52a8\u4e0b\u8f7d PDF\uff0c\u5b58\u8fdb `\u4e0b\u8f7d\u76ee\u5f55/Recto`\u3002\n",
+		"resolver.js": "// Recto Paper Fetcher \u2014 pure decision core (T100-R). No chrome.* calls here, so Node tests can load it.\n// Given a snapshot of the current page, decide the next step: download a PDF, navigate to the PDF\n// page, wait for an automatic check to finish, or hand the tab to the user. Never solves CAPTCHAs,\n// never fakes the browser identity: anything interactive is left to the person using the browser.\n(function (root, factory) {\n\tconst api = factory();\n\tif (typeof module === \"object\" && module.exports) module.exports = api;\n\telse root.RectoResolver = api;\n})(typeof self !== \"undefined\" ? self : this, function () {\n\t\"use strict\";\n\n\tconst TOKEN_PATTERN = /#(?:.*&)?recto-intake=([a-f0-9]{8,32})(?:&|$)/i;\n\t// Interstitials that clear by themselves in a real browser (seen in T100-R spike: Wiley ~7 s).\n\tconst AUTO_CHECK = [/^just a moment/i, /^\u8bf7\u7a0d\u5019/, /checking your browser/i, /^attention required/i, /\u6b63\u5728\u8fdb\u884c\u5b89\u5168\u9a8c\u8bc1/];\n\t// Anything that needs a human, or a hard block. The tab is left to the user.\n\tconst USER_CHECK = [/are you a robot/i, /verify you are (a )?human/i, /complete the captcha/i, /captcha challenge/i,\n\t\t/unusual traffic detected/i, /error 418/i, /request unsuccessful/i, /access denied/i, /\u4eba\u673a\u9a8c\u8bc1/];\n\tconst NO_ACCESS = [/purchase (this )?(article|pdf)/i, /get access/i, /institutional (sign in|login|access)/i,\n\t\t/sign in to (view|access|download)/i, /buy (this )?article/i, /subscribe to/i];\n\n\tfunction tokenFromUrl(url) {\n\t\tconst match = String(url || \"\").match(TOKEN_PATTERN);\n\t\treturn match ? match[1].toLowerCase() : \"\";\n\t}\n\n\t// T182: the same address with the task mark put back (the site's own fragment, if any, is replaced).\n\tfunction withIntakeMark(url, token) {\n\t\treturn `${String(url || \"\").split(\"#\")[0]}#recto-intake=${String(token).toLowerCase()}`;\n\t}\n\n\tfunction downloadName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction metadataName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// T125: the folder a finished download really landed in (DownloadItem.filename is an absolute path).\n\tfunction folderOf(filename) {\n\t\tconst value = String(filename || \"\");\n\t\tconst cut = Math.max(value.lastIndexOf(\"/\"), value.lastIndexOf(\"\\\\\"));\n\t\treturn cut > 0 ? value.slice(0, cut) : \"\";\n\t}\n\n\tfunction sameFolder(a, b) {\n\t\tconst key = value => String(value || \"\").replace(/\\\\/g, \"/\").replace(/\\/+$/, \"\").toLowerCase();\n\t\treturn !!a && !!b && key(a) === key(b);\n\t}\n\n\t// The page that asks the browser to hand the folder to Obsidian (obsidian://recto-intake?inbox=\u2026).\n\tfunction inboxReportUrl(folder) {\n\t\treturn `obsidian://recto-intake?inbox=${encodeURIComponent(String(folder || \"\"))}`;\n\t}\n\n\t// Abstract and author keywords from standard meta tags only (citation_* / Dublin Core). og:description and\n\t// generic \"description\"/\"keywords\" tags are skipped: they are often truncated or site-wide. Recto cleans\n\t// and validates again on its side; this is a best-effort hint, never required.\n\tfunction buildPageMetadata(info) {\n\t\tconst abstract = String(info && info.metaAbstract || \"\").replace(/\\s+/g, \" \").trim().slice(0, 20000);\n\t\tconst seen = new Set();\n\t\tconst keywords = [];\n\t\tfor (const raw of Array.isArray(info && info.metaKeywords) ? info.metaKeywords : []) {\n\t\t\tfor (const part of String(raw || \"\").split(/[;,]/)) {\n\t\t\t\tconst name = part.replace(/\\s+/g, \" \").trim();\n\t\t\t\tif (name.length < 2 || name.length > 120 || seen.has(name.toLowerCase())) continue;\n\t\t\t\tseen.add(name.toLowerCase());\n\t\t\t\tkeywords.push(name);\n\t\t\t\tif (keywords.length >= 40) break;\n\t\t\t}\n\t\t}\n\t\t// T128: the paper's identity from the same standard tags (plus IEEE's embedded \"doi\" field), so Recto can\n\t\t// take papers it only had a page link for. Recto looks the DOI up itself and still checks the PDF text.\n\t\tconst title = String(info && info.metaTitle || \"\").replace(/\\s+/g, \" \").trim().slice(0, 500);\n\t\tconst doi = (String(info && info.metaDoi || \"\").match(/10\\.\\d{4,9}\\/[^\\s\"<>]+/) || [\"\"])[0].replace(/[.,;]+$/, \"\").slice(0, 200);\n\t\tconst authors = [];\n\t\tfor (const raw of Array.isArray(info && info.metaAuthors) ? info.metaAuthors : []) {\n\t\t\tconst name = String(raw || \"\").replace(/\\s+/g, \" \").trim();\n\t\t\tif (name.length >= 2 && name.length <= 120 && !authors.includes(name)) authors.push(name);\n\t\t\tif (authors.length >= 50) break;\n\t\t}\n\t\tif (abstract.length < 80 && !keywords.length && !title && !doi) return null;\n\t\treturn { version: 1, abstract: abstract.length >= 80 ? abstract : \"\", keywords, title, doi, authors };\n\t}\n\n\t// Pages along one job (IEEE: article page, then the stamp page) each add what they have; the first value wins,\n\t// except that a longer keyword list replaces a shorter one.\n\tfunction mergePageMetadata(previous, next) {\n\t\tif (!next) return previous || null;\n\t\tif (!previous) return next;\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tabstract: previous.abstract || next.abstract || \"\",\n\t\t\tkeywords: (next.keywords || []).length > (previous.keywords || []).length ? next.keywords : previous.keywords || [],\n\t\t\ttitle: previous.title || next.title || \"\",\n\t\t\tdoi: previous.doi || next.doi || \"\",\n\t\t\tauthors: (previous.authors || []).length ? previous.authors : next.authors || [],\n\t\t};\n\t}\n\n\tfunction absolute(href, base) {\n\t\tconst value = String(href || \"\").trim();\n\t\t// new URL(\"\", base) returns the page itself \u2014 an empty link must stay empty.\n\t\tif (!value) return \"\";\n\t\ttry { return new URL(value.replace(/&amp;/g, \"&\"), base).href; } catch { return \"\"; }\n\t}\n\n\tfunction hostOf(url) {\n\t\ttry { return new URL(url).hostname.toLowerCase(); } catch { return \"\"; }\n\t}\n\n\tfunction pathOf(url) {\n\t\ttry { return new URL(url).pathname; } catch { return \"\"; }\n\t}\n\n\tfunction detectChallenge(info) {\n\t\tconst title = String(info && info.title || \"\").trim();\n\t\tconst text = String(info && info.text || \"\").slice(0, 3000);\n\t\tif (USER_CHECK.some(pattern => pattern.test(title) || pattern.test(text))) return \"user\";\n\t\tif (AUTO_CHECK.some(pattern => pattern.test(title) || pattern.test(text.trim()))) return \"auto\";\n\t\treturn \"\";\n\t}\n\n\tfunction looksLikePdfUrl(url) {\n\t\tconst path = pathOf(url).toLowerCase();\n\t\treturn path.endsWith(\".pdf\") || /\\/stamppdf\\/getpdf\\.jsp/i.test(path) || /\\/pdfdirect\\//.test(path);\n\t}\n\n\tfunction doiFromPath(path) {\n\t\tconst match = String(path || \"\").match(/\\/doi\\/(?:abs\\/|full\\/|epdf\\/|pdf\\/|pdfdirect\\/|reader\\/)?(10\\.\\d{4,9}\\/[^?#]+)/i);\n\t\treturn match ? decodeURIComponent(match[1]) : \"\";\n\t}\n\n\tfunction noAccess(info) {\n\t\tconst text = String(info && info.text || \"\").slice(0, 4000);\n\t\treturn NO_ACCESS.some(pattern => pattern.test(text));\n\t}\n\n\tfunction pdfLinkFrom(info) {\n\t\tconst links = Array.isArray(info && info.links) ? info.links : [];\n\t\tconst scored = links.map(link => {\n\t\t\tconst href = absolute(link && link.href, info.url);\n\t\t\tconst text = String(link && link.text || \"\");\n\t\t\tlet score = 0;\n\t\t\tif (!href || /^javascript:/i.test(href)) return null;\n\t\t\tif (/\\.pdf(\\?|$)/i.test(href)) score += 2;\n\t\t\tif (/\\/(pdf|pdfft|pdfdirect)\\b/i.test(href)) score += 2;\n\t\t\tif (/\\b(download )?pdf\\b/i.test(text)) score += 2;\n\t\t\tif (/supplement|appendix|esm|figure|slides/i.test(href + \" \" + text)) score -= 4;\n\t\t\treturn score >= 3 ? { href, score } : null;\n\t\t}).filter(Boolean).sort((a, b) => b.score - a.score);\n\t\treturn scored.length ? scored[0].href : \"\";\n\t}\n\n\t// T144: Chinese DOIs (CNKI, Wanfang\u2026) resolve through chndoi.org's \"\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\", which only lists\n\t// links (\u5883\u5916 / \u5883\u5185) without choosing. Take the domestic one: the overseas CNKI mirror answered 404 for a\n\t// paper the domestic link served (checked 2026-11-23).\n\tfunction chinaDoiTarget(info) {\n\t\tconst base = String(info && info.url || \"\");\n\t\tconst links = (Array.isArray(info && info.links) ? info.links : [])\n\t\t\t.map(link => absolute(link && link.href, base))\n\t\t\t.filter(href => /^https?:\\/\\//i.test(href) && !/(^|\\.)chndoi\\.org$/.test(hostOf(href)));\n\t\treturn links.find(href => !/oversea/i.test(hostOf(href))) || links[0] || \"\";\n\t}\n\n\t// T144: CNKI. bar.cnki.net only serves the file to a request coming from a CNKI page (without the page as\n\t// Referer it answers \"\u6765\u6e90\u5e94\u7528\u4e0d\u6b63\u786e\"), so the extension cannot download the link itself: the page follows it,\n\t// as a click would (\"open\"), and the file it starts is claimed by claimDownload. Signing in stays with the user.\n\tfunction resolveCnki(info, host, path, url) {\n\t\tif (host === \"login.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tif (/^\\/verify\\//i.test(path)) return { action: \"user\", reason: \"challenge\" };\n\t\tif (host === \"bar.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tconst link = (Array.isArray(info.links) ? info.links : []).find(item => {\n\t\t\tconst href = absolute(item && item.href, url);\n\t\t\treturn /(^|\\.)cnki\\.net$/.test(hostOf(href)) && /\\/download\\//i.test(pathOf(href))\n\t\t\t\t&& /PDF\\s*\u4e0b\u8f7d|download\\s*pdf/i.test(String(item && item.text || \"\")) && !/caj/i.test(String(item && item.text || \"\"));\n\t\t});\n\t\tif (link) return { action: \"open\", url: absolute(link.href, url) };\n\t\tif (/\\/(kcms2?|KCMS)\\b/i.test(path)) return { action: \"user\", reason: \"no-pdf\" };\n\t\treturn null;\n\t}\n\n\t// T144: a download the browser started by itself (a page following a link, see \"open\") belongs to the job that\n\t// opened that link. Only PDFs, only jobs waiting for one; when the URL is not an exact match, only a single\n\t// waiting job on the same site may claim it. Returns the job's tab id, or \"\".\n\tfunction claimDownload(jobs, item) {\n\t\tif (!item || !(/pdf/i.test(item.mime || \"\") || /\\.pdf$/i.test(item.filename || \"\"))) return \"\";\n\t\tconst waiting = Object.entries(jobs || {}).filter(([, job]) => job && job.claimUrl && !job.downloadId && (job.state === \"working\" || job.state === \"user\"));\n\t\tconst exact = waiting.find(([, job]) => job.claimUrl === item.url || job.claimUrl === item.finalUrl);\n\t\tif (exact) return exact[0];\n\t\tconst site = value => hostOf(value).split(\".\").slice(-2).join(\".\");\n\t\tconst same = waiting.filter(([, job]) => site(job.claimUrl) && [item.url, item.finalUrl, item.referrer].some(value => site(value) === site(job.claimUrl)));\n\t\treturn same.length === 1 ? same[0][0] : \"\";\n\t}\n\n\t// T144: the extension folder on disk holds another version than the running code (Recto wrote a newer copy).\n\tfunction diskCopyChanged(running, onDisk) {\n\t\treturn !!onDisk && String(onDisk) !== String(running || \"\");\n\t}\n\n\t// Injected into the page: follow the link in this tab, as clicking it would (the page stays the referrer).\n\tfunction followLink(url) {\n\t\tlocation.assign(url);\n\t}\n\n\t// info: { url, title, text, metaPdf, links: [{ href, text }], frames: [src] }\n\tfunction resolvePdfAction(info) {\n\t\tconst url = String(info && info.url || \"\");\n\t\tconst host = hostOf(url);\n\t\tconst path = pathOf(url);\n\t\tconst challenge = detectChallenge(info);\n\t\tif (challenge === \"user\") return { action: \"user\", reason: \"challenge\" };\n\t\tif (challenge === \"auto\") return { action: \"wait\", reason: \"challenge\" };\n\t\t// T182-R: ScienceDirect's file host first runs a browser check (\"main.pdf?ref=craft_challenge\" \u2192 /craft/\u2026) that\n\t\t// forwards to the plain main.pdf by itself; downloading the check address only saves its web page (2026-11-29).\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(url))) return { action: \"wait\", reason: \"challenge\" };\n\t\tif (looksLikePdfUrl(url) && !(info && info.text)) return { action: \"download\", url };\n\n\t\tif (host === \"ieeexplore.ieee.org\") {\n\t\t\tconst doc = path.match(/^\\/document\\/(\\d+)/);\n\t\t\tif (doc) return { action: \"navigate\", url: `https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=${doc[1]}` };\n\t\t\tif (/^\\/stamp\\/stamp\\.jsp/.test(path)) {\n\t\t\t\tconst frame = (info.frames || []).map(src => absolute(src, url)).find(src => /getpdf\\.jsp|\\.pdf(\\?|$)/i.test(src));\n\t\t\t\tif (frame) return { action: \"download\", url: frame };\n\t\t\t\treturn { action: \"user\", reason: \"access\" };\n\t\t\t}\n\t\t}\n\n\t\tif (/(^|\\.)sciencedirect\\.com$/.test(host) && /\\/science\\/article\\//.test(path)) {\n\t\t\t// T182: \u2026/pdfft answers with a web page that sends the browser on to the signed file on\n\t\t\t// pdf.sciencedirectassets.com (downloading it directly saved \"pdfft.htm\", 2026-11-29). Open it in the tab,\n\t\t\t// wait while it forwards, then the .pdf address is downloaded by the generic rule above.\n\t\t\tif (/\\/pdfft\\b/.test(path)) return { action: \"wait\", reason: \"challenge\" };\n\t\t\tconst meta = absolute(info.metaPdf, url);\n\t\t\tconst link = meta || (info.links || []).map(item => absolute(item && item.href, url)).find(href => /\\/pdfft\\b/.test(href));\n\t\t\tif (link) return /\\/pdfft\\b/.test(pathOf(link)) ? { action: \"navigate\", url: link } : { action: \"download\", url: link };\n\t\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)onlinelibrary\\.wiley\\.com$/.test(host)) {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/pdfdirect\\//.test(path)) return { action: \"download\", url: `https://${host}/doi/pdfdirect/${doi}?download=true` };\n\t\t}\n\n\t\tif (host === \"www.tandfonline.com\") {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/doi\\/pdf\\//.test(path)) return { action: \"download\", url: `https://www.tandfonline.com/doi/pdf/${doi}?download=true` };\n\t\t}\n\n\t\tif (/(^|\\.)chndoi\\.org$/.test(host)) {\n\t\t\tconst target = chinaDoiTarget(info);\n\t\t\treturn target ? { action: \"navigate\", url: target } : { action: \"user\", reason: \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)cnki\\.net$/.test(host)) {\n\t\t\tconst cnki = resolveCnki(info, host, path, url);\n\t\t\tif (cnki) return cnki;\n\t\t}\n\n\t\tconst meta = absolute(info && info.metaPdf, url);\n\t\tif (meta) return { action: \"download\", url: meta };\n\t\tconst link = pdfLinkFrom(info || {});\n\t\tif (link) return { action: \"download\", url: link };\n\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t}\n\n\t// A tagged navigation in a tab already working on the same task is the site re-navigating by itself\n\t// (IEEE adds or drops a trailing slash and keeps the fragment). Keep the counters, or the job restarts\n\t// forever; only a different task starts fresh.\n\tfunction shouldStartJob(existing, token) {\n\t\treturn !existing || existing.token !== token;\n\t}\n\n\t// Being sent back from the PDF page twice means no access (IEEE: stamp.jsp returns to the article page).\n\t// One bounce is tolerated: IEEE sometimes bounces once just to start a session (;jsessionid=\u2026) and the\n\t// second try works. Then hand the tab to the user instead of bouncing until the step limit.\n\t// Signing in and reloading starts over.\n\tfunction planNavigate(job, url, info, maxSteps) {\n\t\tconst tried = Array.isArray(job && job.tried) ? job.tried : [];\n\t\tif (tried.filter(item => item === url).length >= 2) return { handTo: \"access\" };\n\t\tconst steps = Number(job && job.steps) || 0;\n\t\tif (steps >= maxSteps) return { handTo: \"no-pdf\" };\n\t\treturn { job: { ...job, steps: steps + 1, tried: [...tried, url] } };\n\t}\n\n\t// T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab. Each click is its own task with a\n\t// 12-hex-digit token; the PDF and the record use their own names, so Recto tells them apart from its own fetches.\n\tconst SAVE_REASONS = [\"challenge\", \"access\", \"no-pdf\", \"not-pdf\", \"page-blocked\", \"timeout\"];\n\tconst SAVE_PREFIX = \"save:\";\n\n\t// bytes: 6 random bytes (crypto.getRandomValues in the extension).\n\tfunction saveToken(bytes) {\n\t\treturn Array.prototype.slice.call(bytes || [], 0, 6).map(byte => (Number(byte) & 255).toString(16).padStart(2, \"0\")).join(\"\").padEnd(12, \"0\");\n\t}\n\n\tfunction saveDownloadName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction saveMetadataName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// Session-storage key of a save task that has no background tab (direct download, or record being written).\n\tfunction saveJobKey(token) {\n\t\treturn `${SAVE_PREFIX}${String(token).toLowerCase()}`;\n\t}\n\n\tfunction pdfNameFor(job) {\n\t\treturn job && job.kind === \"save\" ? saveDownloadName(job.token) : downloadName(job && job.token);\n\t}\n\n\t// The tab shows a PDF itself: the browser's PDF viewer (document.contentType), or a PDF address with no page text.\n\t// info is null when the page could not be read (some PDF viewers refuse scripts): then the address decides.\n\tfunction isPdfPage(url, info) {\n\t\tif (!/^https?:\\/\\//i.test(String(url || \"\"))) return false;\n\t\tif (info && /pdf/i.test(String(info.contentType || \"\"))) return true;\n\t\tconst pdfAddress = looksLikePdfUrl(url) || (hostOf(url) === \"arxiv.org\" && /^\\/pdf\\//i.test(pathOf(url)));\n\t\treturn pdfAddress && !(info && info.text);\n\t}\n\n\t// Whether the manifest's host permissions cover this address. A tab the extension opens itself gets no activeTab\n\t// grant (that covers only the tab the user clicked), so only these sites can be worked on in a background tab.\n\tfunction hostAllowed(url, patterns) {\n\t\tlet parsed;\n\t\ttry { parsed = new URL(String(url || \"\")); } catch { return false; }\n\t\tif (parsed.protocol !== \"https:\") return false;\n\t\tconst host = parsed.hostname.toLowerCase();\n\t\treturn (Array.isArray(patterns) ? patterns : []).some(pattern => {\n\t\t\tconst match = String(pattern || \"\").match(/^https:\\/\\/([^/]+)\\/\\*$/i);\n\t\t\tif (!match) return false;\n\t\t\tconst want = match[1].toLowerCase();\n\t\t\tif (want.startsWith(\"*.\")) return host === want.slice(2) || host.endsWith(want.slice(1));\n\t\t\treturn host === want;\n\t\t});\n\t}\n\n\t// What one click does with the page it was made on (never navigates the user's own tab):\n\t//   download   \u2014 the page is a PDF, or links one directly: download that address\n\t//   background \u2014 the PDF needs a jump, a wait or the page's own click: do it in a new background tab\n\t//   none       \u2014 no PDF to be had from here: write the record with pdf \"none\" and this reason\n\t//   refuse     \u2014 not a web page (new tab, settings, file://): nothing is saved\n\tfunction planSave(pageUrl, info, patterns) {\n\t\tconst url = String(pageUrl || \"\");\n\t\tif (!/^https?:\\/\\//i.test(url)) return { mode: \"refuse\" };\n\t\tif (isPdfPage(url, info)) return { mode: \"download\", url };\n\t\t// Unreadable page that does not look like a PDF (a viewer that refuses scripts): try the address itself;\n\t\t// the download is checked and thrown away when it is not a PDF.\n\t\tif (!info) return { mode: \"download\", url, failReason: \"page-blocked\" };\n\t\tconst decision = resolvePdfAction(info);\n\t\tif (decision.action === \"download\") return { mode: \"download\", url: decision.url };\n\t\tif (decision.action === \"user\") return { mode: \"none\", reason: SAVE_REASONS.includes(decision.reason) ? decision.reason : \"no-pdf\" };\n\t\tconst target = decision.action === \"navigate\" ? decision.url : url;\n\t\tif (!hostAllowed(target, patterns)) return { mode: \"none\", reason: decision.action === \"wait\" ? \"challenge\" : \"page-blocked\" };\n\t\treturn { mode: \"background\", url: target, navigated: decision.action === \"navigate\" };\n\t}\n\n\t// The record Recto reads as \"this save is finished\". Flat; identity fields as in buildPageMetadata.\n\tfunction buildSaveRecord(input) {\n\t\tconst value = input || {};\n\t\tconst meta = value.meta || {};\n\t\tconst saved = value.pdf === \"saved\";\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tkind: \"save\",\n\t\t\tpage_url: String(value.pageUrl || \"\"),\n\t\t\tsaved_at: String(value.savedAt || \"\"),\n\t\t\tpdf: saved ? \"saved\" : \"none\",\n\t\t\treason: saved ? \"\" : SAVE_REASONS.includes(value.reason) ? value.reason : \"no-pdf\",\n\t\t\ttitle: String(meta.title || \"\"),\n\t\t\tdoi: String(meta.doi || \"\"),\n\t\t\tauthors: Array.isArray(meta.authors) ? meta.authors.slice() : [],\n\t\t\tabstract: String(meta.abstract || \"\"),\n\t\t\tkeywords: Array.isArray(meta.keywords) ? meta.keywords.slice() : [],\n\t\t};\n\t}\n\n\t// A save started from this tab is still running (a second click must not start another one).\n\tfunction saveInProgress(jobs, tabId, now, maxAgeMs) {\n\t\treturn Object.values(jobs || {}).some(job => job && job.kind === \"save\" && job.userTabId === tabId\n\t\t\t&& [\"starting\", \"working\", \"downloading\"].includes(job.state) && Number(now) - Number(job.startedAt || 0) < Number(maxAgeMs));\n\t}\n\n\t// Injected into the page with chrome.scripting.executeScript; must stay self-contained.\n\tfunction collectPageInfo() {\n\t\tconst pick = selector => Array.prototype.slice.call(document.querySelectorAll(selector));\n\t\tconst meta = document.querySelector('meta[name=\"citation_pdf_url\"]');\n\t\tconst content = selector => { const el = document.querySelector(selector); return el ? el.getAttribute(\"content\") || \"\" : \"\"; };\n\t\treturn {\n\t\t\tmetaAbstract: content('meta[name=\"citation_abstract\"]') || content('meta[name=\"dc.description\"]') || content('meta[name=\"DC.Description\"]') || content('meta[name=\"DC.description\"]'),\n\t\t\tmetaKeywords: pick('meta[name=\"citation_keywords\"], meta[name=\"dc.subject\"], meta[name=\"DC.Subject\"], meta[name=\"DC.subject\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\tmetaTitle: content('meta[name=\"citation_title\"]') || content('meta[name=\"dc.title\"]') || content('meta[name=\"DC.title\"]') || content('meta[name=\"DC.Title\"]'),\n\t\t\t// IEEE Xplore has no citation_doi tag; its page data carries \"doi\":\"10.\u2026\" in an inline script.\n\t\t\tmetaDoi: content('meta[name=\"citation_doi\"]') || content('meta[name=\"prism.doi\"]') || content('meta[name=\"dc.identifier\"]') || content('meta[name=\"DC.identifier\"]')\n\t\t\t\t|| ((pick(\"script:not([src])\").map(el => el.textContent || \"\").join(\"\\n\").slice(0, 600000).match(/\"doi\"\\s*:\\s*\"(10\\.\\d{4,9}\\/[^\"\\s]+)\"/i) || [])[1] || \"\"),\n\t\t\tmetaAuthors: pick('meta[name=\"citation_author\"], meta[name=\"dc.creator\"], meta[name=\"DC.creator\"], meta[name=\"DC.Creator\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\turl: location.href,\n\t\t\t// T197: \"application/pdf\" when the tab shows the browser's PDF viewer.\n\t\t\tcontentType: document.contentType || \"\",\n\t\t\ttitle: document.title || \"\",\n\t\t\ttext: document.body ? document.body.innerText.slice(0, 4000) : \"\",\n\t\t\tmetaPdf: meta ? meta.getAttribute(\"content\") || \"\" : \"\",\n\t\t\tlinks: pick(\"a[href]\").slice(0, 600).map(a => ({ href: a.href, text: (a.innerText || a.title || a.getAttribute(\"aria-label\") || \"\").trim().slice(0, 80) })),\n\t\t\tframes: pick(\"iframe[src], embed[src], object[data]\").map(el => el.src || el.data || \"\").filter(Boolean),\n\t\t};\n\t}\n\n\treturn { tokenFromUrl, withIntakeMark, downloadName, metadataName, folderOf, sameFolder, inboxReportUrl, buildPageMetadata, mergePageMetadata, detectChallenge, resolvePdfAction, collectPageInfo, looksLikePdfUrl,\n\t\tshouldStartJob, planNavigate, noAccess, claimDownload, followLink, diskCopyChanged,\n\t\tSAVE_REASONS, saveToken, saveDownloadName, saveMetadataName, saveJobKey, pdfNameFor, isPdfPage, hostAllowed, planSave, buildSaveRecord, saveInProgress };\n});\n",
 	},
 };
 const RECTO_INTAKE_SKILL_VERSION = 4;
 // ===== END RECTO COMPANIONS =====
 
 const PAPER_INTAKE_AGENT_FOLDER = "_recto-intake";
-// T104：Unpaywall 要求查询附带一个能联系到人的邮箱（只作标识，不会收到邮件）。固定用 Recto 的联系邮箱，
-// 不给用户改：用户的邮箱不必发给第三方，也没有收件的意义。
-const PAPER_INTAKE_UNPAYWALL_EMAIL = "j4756237@gmail.com";
+// T104：Unpaywall 要求查询附带一个联系邮箱（只作标识）。固定用项目域名下的地址，不给用户改：用户的邮箱不必发给第三方。
+// T194（2026-12-06 用户拍板）：不再用个人邮箱；这个地址没有真实信箱，Unpaywall 接受（实测 200；example.com 这类会被拒）。
+const PAPER_INTAKE_UNPAYWALL_EMAIL = "unpaywall@rectoai.uk";
 const PAPER_INTAKE_REQUEST_SCHEMA = "recto-intake-request";
 const PAPER_INTAKE_RESULT_SCHEMA = "recto-intake-result";
 const PAPER_INTAKE_CONTEXT_SCHEMA = "recto-intake-context";
@@ -13344,6 +13858,10 @@ function normalizePaperIntakePending(value) {
 			...(typeof item.localFile === "string" && /\.pdf$/i.test(item.localFile) ? { localFile: item.localFile } : {}),
 			...(item.fieldSources && typeof item.fieldSources === "object" && !Array.isArray(item.fieldSources)
 				? { fieldSources: Object.fromEntries(Object.entries(item.fieldSources).filter(([k, v]) => typeof k === "string" && typeof v === "string").slice(0, 8)) } : {}),
+			// T194：整条参考文献原文（重试时按引用重新解析）、年份与「是不是这篇」的候选。
+			...(typeof item.citation === "string" && item.citation.trim() ? { citation: item.citation.trim().slice(0, 2000) } : {}),
+			...(Number.isInteger(item.year) && item.year > 1000 && item.year < 3000 ? { year: item.year } : {}),
+			...(normalizePaperIntakeNearMatch(item.nearMatch) ? { nearMatch: normalizePaperIntakeNearMatch(item.nearMatch) } : {}),
 		};
 	}).filter(Boolean).slice(0, 500);
 }
@@ -15763,6 +16281,7 @@ class RectoPlugin extends obsidian.Plugin {
 	async onload() {
 		this.isUnloading = false;
 		this.activeOperation = null;
+		this.paperIntakeOperation = null; // T195：正在跑的添加论文（不独占，见 beginOperation）
 		setRectoClientPluginVersion(this.manifest?.version);
 		this.initializeOperationCoordination();
 		this.asyncContextWindows = new Set();
@@ -15787,6 +16306,14 @@ class RectoPlugin extends obsidian.Plugin {
 		this.zoteroPendingAmbiguous = 0;
 		this.zoteroPendingOrphaned = 0;
 		this.zoteroAutoCheckTimer = null;
+		// T196：版本号探针。指纹持久化（上次成功同步时的库版本）；其余只在本次会话内。
+		this.zoteroAutoCheckFingerprint = "";
+		this.zoteroAutoCheckAttemptAt = 0;
+		this.zoteroAutoProbeFocusAt = 0;
+		this.zoteroAutoCheckFollowUp = null;
+		this.zoteroAutoCheckFollowUpTimer = null;
+		this.zoteroPendingAttachmentBaseline = null;
+		this.zoteroAutoCheckInFlight = null;
 		this.pendingBackendTasks = [];
 		this.localTaskIntents = [];
 		// T84：库外转换的去重记录。不是论文对象，不参与任何投影层——只为了在花钱之前
@@ -15960,6 +16487,8 @@ class RectoPlugin extends obsidian.Plugin {
 					console.warn("Recto: zotero auto-check failed", getSanitizedErrorMessage(error));
 				});
 			}, ZOTERO_AUTO_CHECK_STARTUP_DELAY_MS);
+			// T196：切回 Obsidian（focus）与 Hub 开着时每 3 分钟各探一次版本号，变了才全量同步。
+			this.registerZoteroAutoCheckTriggers();
 			// T84-E-A：先揭掉自重载时盖上的过渡幕布（无条件，没盖过就是一次空查询），
 			// 再说那句「已更新到 x.y.z」；最后等一会儿查一次有没有新版本，查完就完，不轮询。
 			this.clearRectoUpdateVeil();
@@ -16090,6 +16619,8 @@ class RectoPlugin extends obsidian.Plugin {
 		if (this.localTaskQueueTimer) clearTimeout(this.localTaskQueueTimer);
 		if (this.zoteroAutoCheckTimer) clearTimeout(this.zoteroAutoCheckTimer);
 		this.zoteroAutoCheckTimer = null;
+		if (this.zoteroAutoCheckFollowUpTimer) clearTimeout(this.zoteroAutoCheckFollowUpTimer);
+		this.zoteroAutoCheckFollowUpTimer = null;
 		if (this.rectoUpdateCheckTimer) clearTimeout(this.rectoUpdateCheckTimer);
 		this.rectoUpdateCheckTimer = null;
 		if (this.pendingBackendRecoveryController) this.pendingBackendRecoveryController.abort();
@@ -16170,6 +16701,7 @@ class RectoPlugin extends obsidian.Plugin {
 			// 老用户已有论文对象但尚无显式标记：迁移为已开通，避免丢自动同步。
 			if (resolvedOptIn && d.zoteroLibraryImportOptedIn !== true) migrated = true;
 			this.zoteroLastAutoCheckAt = Number(d.zoteroLastAutoCheckAt) || 0;
+			this.zoteroAutoCheckFingerprint = typeof d.zoteroAutoCheckFingerprint === "string" ? d.zoteroAutoCheckFingerprint : "";
 			const savedMtime = d.zoteroLastSqliteMtimeMs;
 			this.zoteroLastSqliteMtimeMs = savedMtime === null || savedMtime === undefined || savedMtime === ""
 				? null
@@ -16239,6 +16771,7 @@ class RectoPlugin extends obsidian.Plugin {
 			zoteroImportProjectionPending: this.zoteroImportProjectionPending === true,
 			zoteroLibraryImportOptedIn: this.zoteroLibraryImportOptedIn === true,
 			zoteroLastAutoCheckAt: Number(this.zoteroLastAutoCheckAt) || 0,
+			zoteroAutoCheckFingerprint: String(this.zoteroAutoCheckFingerprint || ""),
 			zoteroLastSqliteMtimeMs: this.zoteroLastSqliteMtimeMs == null
 				? null
 				: (Number.isFinite(Number(this.zoteroLastSqliteMtimeMs)) ? Number(this.zoteroLastSqliteMtimeMs) : null),
@@ -16569,7 +17102,7 @@ class RectoPlugin extends obsidian.Plugin {
 			this.throwIfUnloaded(operation);
 			const accountId = task.ownerAccountId || task.diagnosticUserId;
 			if (accountId && accountId !== operation.account.backendUserId) return;
-			if (!this.beginOperation(rectoUiText(task.translateOnly || entry.status === "translation_handoff" ? "progress.translate" : "progress.convert"), { silent: true, operation })) return;
+			if (!this.beginOperation(rectoUiText(task.translateOnly || entry.status === "translation_handoff" ? "progress.translate" : "progress.convert"), { silent: true, operation, kind: "cloud" })) return;
 			this.claimTaskResources(task, operation);
 			return this.withDiagnosticItem(task, async () => {
 				let failureTaskId = entry.taskId;
@@ -18273,12 +18806,43 @@ class RectoPlugin extends obsidian.Plugin {
 			if (!options.silent) showRectoNotice(rectoUiText("recovery.active", { label: localizeBatchDisplayText(this.activeOperation.label, "progress.defaultLabel") }), { tone: "attention" });
 			return null;
 		}
+		// T195：添加论文不独占。它与转换 / 翻译（kind: "cloud"）并行；与其他会建档、删档、改名、同步的独占操作互斥，
+		// 两批添加论文之间也互斥。
+		const blocker = options.intake ? this.getPaperIntakeBlocker(options.operation || this.operationScope?.getStore())
+			: options.exclusive !== false && options.kind !== "cloud" ? this.getActivePaperIntake(options.operation || this.operationScope?.getStore()) : null;
+		if (blocker) {
+			if (!options.silent) showRectoNotice(rectoUiText("recovery.active", { label: localizeBatchDisplayText(blocker.label, "progress.defaultLabel") }), { tone: "attention" });
+			return null;
+		}
 		const current = options.operation || this.operationScope?.getStore();
 		this.throwIfUnloaded(current);
 		const operation = current && !current.finished ? current : this.createOperationContext(label);
 		operation.label = label;
-		if (options.exclusive !== false) this.activeOperation = operation;
+		if (options.kind) operation.kind = options.kind;
+		if (options.intake) {
+			operation.kind = "intake";
+			this.paperIntakeOperation = operation;
+		} else if (options.exclusive !== false) this.activeOperation = operation;
 		return operation;
+	}
+
+	// T195：正在跑的那批添加论文（自己除外）。
+	getActivePaperIntake(self = null) {
+		const intake = this.paperIntakeOperation;
+		return intake && !intake.finished && intake !== self ? intake : null;
+	}
+
+	// 新一批添加论文能不能开始：另一批还在跑，或有非转换类的独占操作（Zotero 同步、删除、重新导入……）就等。
+	getPaperIntakeBlocker(self = null) {
+		const intake = this.getActivePaperIntake(self);
+		if (intake) return intake;
+		const active = this.activeOperation;
+		return active && active !== self && active.kind !== "cloud" ? active : null;
+	}
+
+	// 独占操作开始前要看的「当前谁在占着」：独占操作，或正在跑的添加论文。
+	getBlockingOperation() {
+		return this.activeOperation || this.getActivePaperIntake();
 	}
 
 	finishOperation(operation, options = {}) {
@@ -18286,6 +18850,7 @@ class RectoPlugin extends obsidian.Plugin {
 		// Wrapped entries own the context until their outermost finally. Legacy
 		// callers may finish a cloud slot before the entry's index/cleanup tail.
 		if (this.activeOperation === operation) this.activeOperation = null;
+		if (this.paperIntakeOperation === operation) this.paperIntakeOperation = null;
 		if (operation.managed && !options.complete) { this.notifyTaskQueueChanged(); this.scheduleLocalTaskQueue(); return; }
 		operation.finished = true;
 		this.operationResources?.release(operation);
@@ -21778,15 +22343,24 @@ class RectoPlugin extends obsidian.Plugin {
 			// 不会因为目录已存在而重新分配后缀 stem、复制出第二份 PDF。
 			this.throwIfUnloaded(operation);
 			setStage("保存论文对象", `${tasks.length} 篇`);
-			this.folderMap = nextFolderMap;
-			this.convertedFolders = nextConvertedFolders;
+			// T195：添加论文不再独占，建档期间转换结果可能同时写回别的论文。只把本批这几条并进当前的 folderMap /
+			// convertedFolders，不拿开始时的整份副本覆盖回去；保存失败也只撤回本批这几条。
+			const plannedIds = plannedTasks.map(task => task.recordId);
+			const addedConverted = nextConvertedFolders.filter(id => !previousConvertedFolders.includes(id));
+			this.folderMap = { ...(this.folderMap || {}), ...Object.fromEntries(plannedIds.map(id => [id, nextFolderMap[id]])) };
+			this.convertedFolders = uniqueStrings([...(this.convertedFolders || []), ...addedConverted]);
 			this.zoteroImportProjectionPending = true;
 			try {
 				await this.save();
 				objectCommitted = true;
 			} catch (error) {
-				this.folderMap = previousFolderMap;
-				this.convertedFolders = previousConvertedFolders;
+				const restored = { ...(this.folderMap || {}) };
+				for (const id of plannedIds) {
+					if (previousFolderMap && Object.prototype.hasOwnProperty.call(previousFolderMap, id)) restored[id] = previousFolderMap[id];
+					else delete restored[id];
+				}
+				this.folderMap = restored;
+				this.convertedFolders = (this.convertedFolders || []).filter(id => !addedConverted.includes(id));
 				this.zoteroImportProjectionPending = previousProjectionPending;
 				throw error;
 			}
@@ -22047,10 +22621,10 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 	}
 
-	async paperIntakeJson(url, headers = {}, signal = null) {
+	async paperIntakeJson(url, headers = {}, signal = null, options = {}) {
 		const get = () => this.paperIntakeFetch(url, { headers: { Accept: "application/json", ...headers }, timeoutMs: 30000 });
 		let response = await get();
-		if (response.error || response.status === 429 || response.status >= 500) {
+		if (response.error || (response.status === 429 && options.retry429 !== false) || response.status >= 500) {
 			await sleep(1500, signal);
 			response = await get();
 		}
@@ -22126,18 +22700,36 @@ class RectoPlugin extends obsidian.Plugin {
 			landings.push(...(part.landings || []));
 			if (part.isOa) isOa = true;
 		};
+		// T194：整条参考文献先交给 Crossref 引用解析，认准了就当 DOI 走；认不准再用切出的题名（切不出就用整条）找。
+		const email = PAPER_INTAKE_UNPAYWALL_EMAIL;
+		const validEmail = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+		const version = this.manifest && this.manifest.version ? this.manifest.version : "dev";
+		const crossrefHeaders = validEmail ? { "User-Agent": `Recto/${version} (Obsidian plugin; paper intake; mailto:${email})` } : {};
+		const searchTitle = row.kind === "citation" ? String(row.citationTitle || row.citation || "") : String(row.title || "");
+		if (row.kind === "citation" && !doi && !arxivId && row.citation) {
+			const result = await this.paperIntakeJson(`https://api.crossref.org/works?rows=5&select=DOI,title,author,issued,published&query.bibliographic=${encodeURIComponent(String(row.citation).slice(0, 1000))}`, crossrefHeaders, signal);
+			sources.crossref_citation = result.status;
+			const picked = pickPaperIntakeCitationMatch(result.data && result.data.message && result.data.message.items, row);
+			if (picked) doi = picked.doi;
+			check();
+		}
+		const yearFitsValue = value => {
+			const year = Number((String(value || "").match(/(?:19|20)\d{2}/) || [""])[0]) || 0;
+			return !row.year || !year || Math.abs(year - Number(row.year)) <= 1;
+		};
 		if (doi) {
 			const result = await this.paperIntakeJson(`https://api.openalex.org/works/doi:${encodeURIComponent(doi)}`, {}, signal);
 			sources.openalex = result.status;
 			work = result.data;
-		} else if (!arxivId && row.title) {
-			const result = await this.paperIntakeJson(`https://api.openalex.org/works?per-page=5&search=${encodeURIComponent(row.title)}`, {}, signal);
+		} else if (!arxivId && searchTitle) {
+			const result = await this.paperIntakeJson(`https://api.openalex.org/works?per-page=5&search=${encodeURIComponent(searchTitle)}`, {}, signal);
 			sources.openalex = result.status;
 			const results = Array.isArray(result.data && result.data.results) ? result.data.results : [];
-			work = results.find(item => paperIntakeSimilarity(item && (item.title || item.display_name), row.title) >= 0.9) || null;
-			if (!work && results[0] && paperIntakeSimilarity(results[0].title || results[0].display_name, row.title) >= 0.5) {
-				nearMatch = { title: String(results[0].title || results[0].display_name || ""), doi: normalizePaperIntakeDoi(results[0].doi) };
-			}
+			const score = item => paperIntakeSimilarity(item && (item.title || item.display_name), searchTitle);
+			work = results.find(item => score(item) >= 0.9 && yearFitsValue(item && item.publication_year)) || null;
+			// 只有相近的：记下排第一的那篇，留给用户一键确认（T194）。年份对不上的同名论文也走这里，不自动认。
+			const near = !work ? results.find(item => score(item) >= 0.5) : null;
+			if (near) nearMatch = buildPaperIntakeNearMatch(near);
 		}
 		check();
 		if (work) {
@@ -22150,36 +22742,46 @@ class RectoPlugin extends obsidian.Plugin {
 		if (doi.startsWith("10.48550/arxiv.")) {
 			arxivId = arxivId || doi.slice("10.48550/arxiv.".length);
 		}
-		const email = PAPER_INTAKE_UNPAYWALL_EMAIL;
 		// T107：PDF 已在手（拖入的文件）时只查书目信息，不找全文。
 		const metadataOnly = options.metadataOnly === true;
-		if (!metadataOnly && doi && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-			const result = await this.paperIntakeJson(`https://api.unpaywall.org/v2/${encodeURIComponent(doi)}?email=${encodeURIComponent(email)}`, {}, signal);
-			sources.unpaywall = result.status;
-			merge(collectUnpaywallPaperIntake(result.data));
-		}
+		// T197-A：Unpaywall / Semantic Scholar / Crossref 互不依赖，单篇内并行查；S2 免密钥常年 429，不重试白等；
+		// Crossref 通过 User-Agent 附带 mailto 进官方 Polite Pool，避免并发 3 篇时撞匿名池 429。
+		const [unpaywallResult, s2Result, crossrefResult] = await Promise.all([
+			!metadataOnly && doi && validEmail
+				? this.paperIntakeJson(`https://api.unpaywall.org/v2/${encodeURIComponent(doi)}?email=${encodeURIComponent(email)}`, {}, signal)
+				: null,
+			!metadataOnly && (doi || arxivId)
+				? this.paperIntakeJson(`https://api.semanticscholar.org/graph/v1/paper/${encodeURIComponent(doi ? `DOI:${doi}` : `ARXIV:${arxivId}`)}?fields=title,openAccessPdf,externalIds,abstract`, {}, signal, { retry429: false })
+				: null,
+			doi && !doi.startsWith("10.48550/")
+				? this.paperIntakeJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, crossrefHeaders, signal)
+				: null,
+		]);
 		check();
-		if (!metadataOnly && (doi || arxivId)) {
-			const id = doi ? `DOI:${doi}` : `ARXIV:${arxivId}`;
-			const result = await this.paperIntakeJson(`https://api.semanticscholar.org/graph/v1/paper/${encodeURIComponent(id)}?fields=title,openAccessPdf,externalIds,abstract`, {}, signal);
-			sources.semantic_scholar = result.status;
-			const part = collectSemanticScholarPaperIntake(result.data);
+		if (unpaywallResult) {
+			sources.unpaywall = unpaywallResult.status;
+			merge(collectUnpaywallPaperIntake(unpaywallResult.data));
+		}
+		if (s2Result) {
+			sources.semantic_scholar = s2Result.status;
+			const part = collectSemanticScholarPaperIntake(s2Result.data);
 			merge(part);
 			arxivId = arxivId || part.arxivId;
-			s2Abstract = result.data && typeof result.data.abstract === "string" ? result.data.abstract : "";
+			s2Abstract = s2Result.data && typeof s2Result.data.abstract === "string" ? s2Result.data.abstract : "";
 		}
-		check();
-		if (doi && !doi.startsWith("10.48550/")) {
-			const result = await this.paperIntakeJson(`https://api.crossref.org/works/${encodeURIComponent(doi)}`, {}, signal);
-			sources.crossref = result.status;
-			crossref = result.data && result.data.message || null;
+		if (crossrefResult) {
+			sources.crossref = crossrefResult.status;
+			crossref = crossrefResult.data && crossrefResult.data.message || null;
 			merge(collectCrossrefPaperIntake(crossref));
 		}
 		for (const url of paperIntakePublisherRuleUrls(doi, landing)) addPaperIntakeCandidate(candidates, url, "publisher_rule");
 		for (const item of landings) addPaperIntakeCandidate(candidates, item.url, "landing_meta", item.version);
 		check();
-		const arxivTitle = !arxivId && !doi && row.title ? row.title : (!arxivId && work ? work.title : "");
-		if (arxivId || arxivTitle) {
+		const arxivTitle = !arxivId && !doi && searchTitle ? searchTitle : (!arxivId && work ? work.title : "");
+		let arxivChecked = false;
+		const lookupArxiv = async () => {
+			if (arxivChecked || (!arxivId && !arxivTitle)) return false;
+			arxivChecked = true;
 			const query = arxivId ? `id_list=${encodeURIComponent(arxivId)}`
 				: `max_results=5&search_query=${encodeURIComponent(`ti:"${(String(arxivTitle).match(/[\p{L}\p{N}]+/gu) || []).slice(0, 18).join(" ")}"`)}`;
 			let response = await this.paperIntakeFetch(`https://export.arxiv.org/api/query?${query}`, { timeoutMs: 60000 });
@@ -22190,73 +22792,107 @@ class RectoPlugin extends obsidian.Plugin {
 			sources.arxiv = response.error ? "error" : response.status;
 			if (response.status === 200) {
 				const entries = parseArxivAtomPaperIntake(new TextDecoder("utf-8").decode(response.bytes));
+				// T197-A：arXiv 题名兜底同样核对年份，避免老引用撞上另一年的同名预印本。
 				arxivEntry = arxivId ? entries.find(entry => entry.id === arxivId) || null
-					: entries.find(entry => paperIntakeSimilarity(entry.title, arxivTitle) >= 0.9) || null;
-				if (arxivEntry) arxivId = arxivEntry.id;
+					: entries.find(entry => paperIntakeSimilarity(entry.title, arxivTitle) >= 0.9 && yearFitsValue(entry && entry.published)) || null;
+				if (arxivEntry) {
+					arxivId = arxivEntry.id;
+					return true;
+				}
 			}
+			return false;
+		};
+		// T197-A：缺书目时的 arXiv 号（如裸 arXiv 输入）、或手上还没 PDF 候选（或 metadataOnly 还没查到书目）时立即查 arXiv API；
+		// 已有 OpenAlex / Crossref 书目且已知 arXiv 号时直接用 arxiv.org/pdf/<id>，不必再排 3 秒/篇的 export.arxiv.org 队列；
+		// 已有出版商/OA PDF 候选但不知 arXiv 号时先试下 PDF，拿不到再查 arXiv 题名兜底。
+		const needArxivMeta = !!(arxivId && !work && !crossref);
+		if (needArxivMeta || (metadataOnly ? (!work && !crossref && arxivTitle) : (!arxivId && !candidates.length && arxivTitle))) {
+			await lookupArxiv();
+			check();
 		}
 		if (arxivId) addPaperIntakeCandidate(candidates, `https://arxiv.org/pdf/${arxivId}`, "arxiv", "submittedVersion");
-		const built = buildPaperIntakeMetadata({ crossref, openalex: work, arxiv: arxivEntry, row: { ...row, arxivId }, doi, arxivId });
-		const baseMetadata = row.metadata ? normalizeZoteroItemMetadata(row.metadata) : built && built.metadata;
-		// T100-S：摘要尽量补全，取不到就留空；只补缺，不覆盖已核实的元数据。
-		const enriched = applyPaperIntakeFieldEnrichment(baseMetadata, { abstracts: [
-			{ source: "crossref", text: crossref && crossref.abstract },
-			{ source: "arxiv", text: arxivEntry && arxivEntry.summary },
-			{ source: "semantic_scholar", text: s2Abstract },
-			{ source: "openalex", text: rebuildOpenAlexAbstract(work && work.abstract_inverted_index) },
-		] }, row.fieldSources || (row.metadata ? {} : {}));
-		const metadata = enriched.metadata;
-		const fieldSources = enriched.sources;
-		const title = getZoteroMetadataField(metadata, "title") || row.title || "";
-		const identityMeta = row.identityMetadata ? normalizeZoteroItemMetadata(row.identityMetadata) : null;
-		const creators = (metadata && metadata.creators && metadata.creators.length ? metadata.creators : identityMeta && identityMeta.creators) || [];
-		// Semantic Scholar 免密钥时常年 429，而它给的开放全文 OpenAlex / Unpaywall 基本都有——
-		// 把它的限流也算「不完整」会让几乎每篇待补都挂一句警告，等于没有警告（真机实测）。
-		const incompleteSources = Object.entries(sources)
-			.filter(([name, status]) => status === "error" || Number(status) >= 500 || (status === 429 && name !== "semantic_scholar"))
-			.map(([name]) => name);
+		const buildSnapshot = () => {
+			const built = buildPaperIntakeMetadata({ crossref, openalex: work, arxiv: arxivEntry, row: { ...row, arxivId }, doi, arxivId });
+			const baseMetadata = row.metadata ? normalizeZoteroItemMetadata(row.metadata) : built && built.metadata;
+			// T100-S：摘要尽量补全，取不到就留空；只补缺，不覆盖已核实的元数据。
+			const enriched = applyPaperIntakeFieldEnrichment(baseMetadata, { abstracts: [
+				{ source: "crossref", text: crossref && crossref.abstract },
+				{ source: "arxiv", text: arxivEntry && arxivEntry.summary },
+				{ source: "semantic_scholar", text: s2Abstract },
+				{ source: "openalex", text: rebuildOpenAlexAbstract(work && work.abstract_inverted_index) },
+			] }, row.fieldSources || (row.metadata ? {} : {}));
+			const metadata = enriched.metadata;
+			const fieldSources = enriched.sources;
+			const title = getZoteroMetadataField(metadata, "title") || row.title || "";
+			const identityMeta = row.identityMetadata ? normalizeZoteroItemMetadata(row.identityMetadata) : null;
+			const creators = (metadata && metadata.creators && metadata.creators.length ? metadata.creators : identityMeta && identityMeta.creators) || [];
+			// Semantic Scholar 免密钥时常年 429，而它给的开放全文 OpenAlex / Unpaywall 基本都有——
+			// 把它的限流也算「不完整」会让几乎每篇待补都挂一句警告，等于没有警告（真机实测）。
+			const incompleteSources = Object.entries(sources)
+				.filter(([name, status]) => status === "error" || Number(status) >= 500 || (status === 429 && name !== "semantic_scholar"))
+				.map(([name]) => name);
+			return { metadata, fieldSources, title, creators, incompleteSources };
+		};
+		let snap = buildSnapshot();
 		if (metadataOnly) {
 			const found = !!(work || crossref || arxivEntry);
-			if (!found) return { status: "waiting", reason: incompleteSources.length ? "network" : "pdf_unidentified", metadata: null, fieldSources: null,
-				title: "", doi, arxivId, nearMatch, incompleteSources, attempts: [], sources };
+			if (!found) return { status: "waiting", reason: snap.incompleteSources.length ? "network" : "pdf_unidentified", metadata: null, fieldSources: null,
+				title: "", doi, arxivId, nearMatch, incompleteSources: snap.incompleteSources, attempts: [], sources };
 			// 用户亲手填的 DOI/题名不再核对（扫描件没有文字层，核对必然失败）；自动线索必须过正文核对。
 			const identity = typeof options.pdfText === "string"
-				? checkPaperIntakePdfIdentity({ text: options.pdfText, title, creators }) : { ok: true, arxivStamp: false };
+				? checkPaperIntakePdfIdentity({ text: options.pdfText, title: snap.title, creators: snap.creators }) : { ok: true, arxivStamp: false };
 			if (!identity.ok) return { status: "waiting", reason: "pdf_unidentified", metadata: null, fieldSources: null,
-				title: "", doi: "", arxivId: "", nearMatch: null, incompleteSources, attempts: [], sources };
-			return { status: "ready", metadata, fieldSources, title, edition: identity.arxivStamp ? "author_preprint" : "user_file", sourceUrl: "", sources };
+				title: "", doi: "", arxivId: "", nearMatch: null, incompleteSources: snap.incompleteSources, attempts: [], sources };
+			return { status: "ready", metadata: snap.metadata, fieldSources: snap.fieldSources, title: snap.title, edition: identity.arxivStamp ? "author_preprint" : "user_file", sourceUrl: "", sources };
 		}
 		const queue = rankPaperIntakeCandidates(candidates);
 		const attempts = [];
-		for (let index = 0; index < queue.length && attempts.length < PAPER_INTAKE_MAX_ATTEMPTS; index++) {
+		const tryCandidate = async (candidate, queueIndex, currentQueue) => {
 			check();
-			const candidate = queue[index];
-			const response = await this.paperIntakeFetch(candidate.url, { headers: { Accept: "application/pdf,*/*;q=0.8" }, timeoutMs: 90000 });
+			// T197-A：落地页（landing_meta）只是几 KB HTML，10 秒无响应即判死链/被墙；直链 PDF 给 30 秒（原 90 秒会让两条死链卡满 3 分钟）。
+			const timeoutMs = candidate.source === "landing_meta" ? 10000 : 30000;
+			const response = await this.paperIntakeFetch(candidate.url, { headers: { Accept: "application/pdf,*/*;q=0.8" }, timeoutMs });
 			const attempt = { url: candidate.url, source: candidate.source, version: candidate.version, status: response.status };
 			if (!response.error && isPaperIntakePdfBytes(response.bytes) && response.bytes.length <= PAPER_INTAKE_MAX_PDF_BYTES) {
 				let extracted;
 				try { extracted = await this.extractPaperIntakePdfText(response.bytes); }
-				catch { attempts.push({ ...attempt, result: "unreadable" }); continue; }
-				const identity = checkPaperIntakePdfIdentity({ text: extracted.head || extracted.text, title, creators });
-				if (!identity.ok) { attempts.push({ ...attempt, result: identity.reason }); continue; }
+				catch { attempts.push({ ...attempt, result: "unreadable" }); return null; }
+				const identity = checkPaperIntakePdfIdentity({ text: extracted.head || extracted.text, title: snap.title, creators: snap.creators });
+				if (!identity.ok) { attempts.push({ ...attempt, result: identity.reason }); return null; }
 				attempts.push({ ...attempt, result: "ok" });
 				const edition = candidate.source === "arxiv" || identity.arxivStamp ? "author_preprint"
 					: PAPER_INTAKE_EDITIONS[candidate.version] || "repository_or_author_version";
-				return { status: "ready", bytes: response.bytes, pages: extracted.pages, metadata, fieldSources, title, edition,
+				return { status: "ready", bytes: response.bytes, pages: extracted.pages, metadata: snap.metadata, fieldSources: snap.fieldSources, title: snap.title, edition,
 					sourceUrl: candidate.url, pdfSource: candidate.source, authorsChecked: identity.authorsChecked, attempts, sources };
 			}
 			const text = new TextDecoder("utf-8").decode(response.bytes.subarray(0, 400000));
 			const result = classifyPaperIntakeResponse({ status: response.status, headers: response.headers, text, error: response.error, byteLength: response.bytes.length });
 			attempts.push({ ...attempt, result });
-			if (result === "not_pdf" && !candidate.fromMeta) {
+			if (currentQueue && result === "not_pdf" && !candidate.fromMeta) {
 				const found = extractPaperIntakeCitationPdfUrl(text, candidate.url);
-				if (found && !queue.some(item => item.url === found)) queue.splice(index + 1, 0, { ...candidate, url: found, fromMeta: true });
+				if (found && !currentQueue.some(item => item.url === found)) currentQueue.splice(queueIndex + 1, 0, { ...candidate, url: found, fromMeta: true });
+			}
+			return null;
+		};
+		for (let index = 0; index < queue.length && attempts.length < PAPER_INTAKE_MAX_ATTEMPTS; index++) {
+			const ready = await tryCandidate(queue[index], index, queue);
+			if (ready) return ready;
+		}
+		if (!arxivChecked && arxivTitle) {
+			await lookupArxiv();
+			check();
+			snap = buildSnapshot();
+			if (arxivId) {
+				const arxivCandidate = { url: `https://arxiv.org/pdf/${arxivId}`, source: "arxiv", version: "submittedVersion", note: "" };
+				queue.push(arxivCandidate);
+				const ready = await tryCandidate(arxivCandidate, -1, null);
+				if (ready) return ready;
 			}
 		}
 		const reason = resolvePaperIntakeReason(attempts, { hasDoi: !!doi || !!arxivId, hadCandidates: queue.length > 0, isOa });
 		const links = uniqueStrings([doi && !doi.startsWith("10.48550/") ? `https://doi.org/${doi}` : "", landing,
 			...attempts.filter(item => ["bot_check", "access_required", "not_pdf"].includes(item.result)).map(item => item.url)].filter(Boolean)).slice(0, 4);
-		return { status: "waiting", reason, links, metadata, fieldSources, title, doi, arxivId, nearMatch, incompleteSources, attempts, sources };
+		return { status: "waiting", reason, links, metadata: snap.metadata, fieldSources: snap.fieldSources, title: snap.title, doi, arxivId, nearMatch, incompleteSources: snap.incompleteSources, attempts, sources };
 	}
 
 	async readPaperIntakeLandingPage(url) {
@@ -22287,6 +22923,10 @@ class RectoPlugin extends obsidian.Plugin {
 			browserNonce: crypto.randomBytes(4).toString("hex"),
 			...(row.destination === "zotero" ? { destination: "zotero" } : {}),
 			...(resolved && resolved.fieldSources ? { fieldSources: resolved.fieldSources } : {}),
+			// T194：整条引用、题名的年份与「是不是这篇」的候选跟着待补走，重试与确认都用得上。
+			...(row.kind === "citation" && row.citation ? { citation: row.citation } : {}),
+			...(row.year ? { year: row.year } : {}),
+			...(resolved && resolved.nearMatch ? { nearMatch: resolved.nearMatch } : {}),
 		}])[0];
 	}
 
@@ -22302,7 +22942,7 @@ class RectoPlugin extends obsidian.Plugin {
 		const wantsZotero = list.some(row => row.destination === "zotero");
 		if (wantsZotero && !String(this.settings.sourceFolder || "").trim()) throw createRectoUiError("paperIntake.destinationZoteroHint");
 		const zoteroContext = wantsZotero ? await this.getZoteroIntakeContext() : null;
-		const operation = this.beginOperation(rectoUiText("paperIntake.operation"), { operation: options.operation });
+		const operation = this.beginOperation(rectoUiText("paperIntake.operation"), { operation: options.operation, intake: true, exclusive: false });
 		if (!operation) return null;
 		const signal = operation.controller.signal;
 		const report = { added: [], duplicates: [], waiting: [], failed: [], cancelled: false };
@@ -22326,11 +22966,13 @@ class RectoPlugin extends obsidian.Plugin {
 		};
 		const releaseSlot = () => { const next = slotWaiters.shift(); if (next) next(); else inFlight--; };
 		// 从不 reject：错误带回给按顺序处理的那一步，提前开始的解析在循环提前结束时也不会留下未处理的 rejection。
-		const resolveAt = async row => {
+		// T197-A：拿到并发槽位时即回报 resolving，界面实时展示同时查找中的各篇。
+		const resolveAt = async (rowIndex, row) => {
 			if (earlyDuplicateOf(row)) return {};
 			await acquireSlot();
 			try {
 				if (signal.aborted) return { cancelled: true };
+				notify(rowIndex, row, "resolving");
 				return { resolved: row.kind === "pdf" ? await this.identifyPaperIntakeFile(row, signal)
 					: row.localPath ? { status: "ready", metadata: normalizeZoteroItemMetadata(row.metadata), fieldSources: row.fieldSources || null, edition: row.edition || "", sourceUrl: row.sourceUrl || "" }
 					: await this.resolvePaperIntakeRow(row, { signal }) };
@@ -22349,9 +22991,8 @@ class RectoPlugin extends obsidian.Plugin {
 				const early = earlyDuplicateOf(row);
 				if (early) { report.duplicates.push({ row, recordId: early }); notify(index, row, "duplicate"); continue; }
 				for (let ahead = index; ahead < Math.min(list.length, index + PAPER_INTAKE_RESOLVE_AHEAD); ahead++) {
-					if (!started.has(ahead)) started.set(ahead, resolveAt(list[ahead]));
+					if (!started.has(ahead)) started.set(ahead, resolveAt(ahead, list[ahead]));
 				}
-				notify(index, row, "resolving");
 				const outcome = await started.get(index);
 				started.delete(index);
 				if (outcome.cancelled || (outcome.error && isCancellationError(outcome.error, signal))) { report.cancelled = true; break; }
@@ -22483,15 +23124,18 @@ class RectoPlugin extends obsidian.Plugin {
 		const wanted = ids ? new Set(ids) : null;
 		const rows = this.getPaperIntakePending().filter(item => !wanted || wanted.has(item.id)).map(item => {
 			if (item.localFile) return this.buildPaperIntakeFileRow(item);
+			const shared = { pendingId: item.id, fieldSources: item.fieldSources, destination: item.destination,
+				collectionParts: item.collectionParts, quickNote: item.quickNote, metadata: item.metadata };
+			// T194：整条引用按原文重新解析（Crossref 引用解析 + 切出的题名），不退化成拿整条去搜题名。
+			const cited = !item.doi && !item.arxivId && item.citation ? parsePaperIntakeLine(item.citation) : null;
+			if (cited && cited.kind === "citation") return { ...cited, ...shared, metadata: null };
 			const url = !item.doi && !item.arxivId && /^https?:\/\//i.test(item.title) ? item.title : "";
 			return {
-				pendingId: item.id,
-				fieldSources: item.fieldSources,
-				destination: item.destination,
+				...shared,
 				kind: item.doi ? "doi" : item.arxivId ? "arxiv" : url ? "url" : "title",
 				doi: item.doi, arxivId: item.arxivId, title: item.doi || item.arxivId || url ? "" : item.title, raw: item.title,
 				...(url ? { url } : {}),
-				collectionParts: item.collectionParts, quickNote: item.quickNote, metadata: item.metadata,
+				...(item.year ? { year: item.year } : {}),
 			};
 		});
 		return await this.addPapersFromIntake(rows, options);
@@ -22507,6 +23151,29 @@ class RectoPlugin extends obsidian.Plugin {
 			return await this.addPapersFromIntake([{ ...this.buildPaperIntakeFileRow(item), userHint: true,
 				doi: row.doi || "", arxivId: row.arxivId || "", title: row.doi || row.arxivId ? "" : row.title || "" }], { fromInbox: true });
 		}
+		return await this.addPapersFromIntake([{ ...row, pendingId: item.id, destination: item.destination,
+			collectionParts: item.collectionParts, quickNote: item.quickNote }]);
+	}
+
+	// T194：用户回答「是不是这篇」。是：按候选的 DOI（没有就按它的完整题名）重新加入，沿用原条目编号；
+	// 不是：去掉候选，条目照旧留在待补，等用户改题名或填 DOI。
+	async answerPaperIntakeNearMatch(id, accept) {
+		const item = this.getPaperIntakePending().find(entry => entry.id === id);
+		if (!item || !item.nearMatch) return null;
+		if (!accept) {
+			this.settings.paperIntakePending = this.getPaperIntakePending().map(entry => {
+				if (entry.id !== id) return entry;
+				const { nearMatch, ...rest } = entry;
+				return rest;
+			});
+			await this.save();
+			this.notifyPaperIntakeChanged();
+			return { declined: true };
+		}
+		const near = item.nearMatch;
+		const row = near.doi
+			? { kind: "doi", doi: near.doi, arxivId: "", title: "", raw: near.doi }
+			: { kind: "title", doi: "", arxivId: "", title: near.title, ...(near.year ? { year: near.year } : {}), raw: near.title };
 		return await this.addPapersFromIntake([{ ...row, pendingId: item.id, destination: item.destination,
 			collectionParts: item.collectionParts, quickNote: item.quickNote }]);
 	}
@@ -22628,16 +23295,17 @@ class RectoPlugin extends obsidian.Plugin {
 		return await this.addPapersFromIntake([{ ...this.buildPaperIntakeFileRow(item), asFile: true }], { fromInbox: true });
 	}
 
-	// T128：扩展从论文页读到的身份 → 书目信息。先按 DOI（没有 DOI 才按题名）查数据库；查不到就用页面自己的题名与作者，
+	// T128：扩展从论文页读到的身份 → 书目信息。先按 DOI / arXiv（都没有才按题名）查数据库；查不到就用页面自己的题名与作者，
 	// 之后照样过 PDF 正文核对（题名不足 4 个词又没有作者时核对不会通过）。网络不通返回 network，留待下一轮。
 	async resolvePaperIntakePageIdentity(page) {
 		const doi = normalizePaperIntakeDoi(page && page.doi);
+		const arxivId = normalizePaperIntakeArxivId(page && page.arxivId);
 		const title = String(page && page.title || "").replace(/\s+/g, " ").trim();
-		if (!doi && paperIntakeWords(title).size < 2) return { status: "unknown" };
-		const resolved = await this.resolvePaperIntakeRow({ doi, arxivId: "", title: doi ? "" : title }, { metadataOnly: true });
+		if (!doi && !arxivId && paperIntakeWords(title).size < 2) return { status: "unknown" };
+		const resolved = await this.resolvePaperIntakeRow({ doi, arxivId, title: doi || arxivId ? "" : title }, { metadataOnly: true });
 		if (resolved.status === "ready" && resolved.metadata) return { status: "ready", metadata: resolved.metadata, fieldSources: resolved.fieldSources || null };
 		if (resolved.reason === "network") return { status: "network" };
-		const built = title ? buildPaperIntakeMetadata({ row: { title, doi } }) : null;
+		const built = title ? buildPaperIntakeMetadata({ row: { title, doi, arxivId } }) : null;
 		if (!built) return { status: "unknown" };
 		const creators = (page.authors || []).map(splitPaperIntakePersonName).filter(Boolean);
 		return { status: "ready", metadata: normalizeZoteroItemMetadata({ ...built.metadata, creators }), fieldSources: null };
@@ -22712,14 +23380,15 @@ class RectoPlugin extends obsidian.Plugin {
 	// options.trustCandidates：扩展刚亲眼看到文件存进去的文件夹，当前文件夹里有旧文件也照样切换。
 	async detectPaperIntakeInbox(candidates = this.getPaperIntakeInboxCandidates(), options = {}) {
 		const tokens = new Set(this.getPaperIntakePending().map(item => paperIntakeBrowserToken(item.id, item.browserNonce)));
-		if (!tokens.size) return "";
 		const since = Number(options.since) || 0;
 		const hasTaskFile = async dir => {
 			let names;
 			try { names = await fs.promises.readdir(dir); } catch { return false; }
 			for (const name of names) {
 				const file = parsePaperIntakeBrowserFile(name);
-				if (!file || !tokens.has(file.token)) continue;
+				const saveFile = !file ? parsePaperIntakeSaveFile(name) : null;
+				const match = (file && tokens.has(file.token)) || (saveFile && saveFile.ext === "json");
+				if (!match) continue;
 				if (!since) return true;
 				try { if ((await fs.promises.stat(nodePath.join(dir, name))).mtimeMs >= since) return true; } catch { /* 刚被移走 */ }
 			}
@@ -22861,30 +23530,158 @@ class RectoPlugin extends obsidian.Plugin {
 		})) === true;
 	}
 
+	// T197：把扩展「存当前页」写出的 recto-save-<token>.json（及配套 .pdf）转成入库行、待补项或拖入暂存件。
+	async collectPaperIntakeBrowserSaves(saveJsons, savePdfs) {
+		const rows = [];
+		const pendingItems = [];
+		const cleanupJsonPaths = [];
+		const stagedFiles = [];
+		let duplicates = 0;
+		const destination = this.isPaperIntakeZoteroReady() && this.settings && this.settings.paperIntakeDestination === "zotero" ? "zotero" : "local";
+		const toPending = async (record, reasonOverride = "", rejectedFile = "") => {
+			const hasIdentity = !!(record.doi || record.arxivId || paperIntakeWords(record.title).size >= 2);
+			let metadata = null;
+			let fieldSources = null;
+			if (hasIdentity) {
+				try {
+					const found = await this.resolvePaperIntakePageIdentity(record);
+					if (found.status === "ready" && found.metadata) {
+						metadata = found.metadata;
+						fieldSources = found.fieldSources || null;
+					}
+				} catch { /* 退回页面自身信息 */ }
+				if (!metadata && record.title) {
+					const built = buildPaperIntakeMetadata({ row: { title: record.title, doi: record.doi, arxivId: record.arxivId } });
+					if (built && built.metadata) {
+						const creators = (record.authors || []).map(splitPaperIntakePersonName).filter(Boolean);
+						metadata = normalizeZoteroItemMetadata({ ...built.metadata, creators });
+					}
+				}
+			}
+			const enriched = metadata ? applyPaperIntakeFieldEnrichment(metadata, { abstracts: [{ source: "page", text: record.abstract }], keywords: record.keywords }, fieldSources || {})
+				: { metadata: null, sources: fieldSources };
+			const doi = getZoteroMetadataField(enriched.metadata, "DOI") || record.doi || "";
+			const title = getZoteroMetadataField(enriched.metadata, "title") || record.title || record.pageUrl;
+			const kind = doi ? "doi" : record.arxivId ? "arxiv" : record.title ? "title" : "url";
+			const row = { kind, doi, arxivId: record.arxivId, title: doi || record.arxivId ? "" : title, url: record.pageUrl, destination, collectionParts: [] };
+			const item = this.buildPaperIntakePendingItem(row, {
+				reason: reasonOverride || mapPaperIntakeSaveReason(record.reason, hasIdentity),
+				links: record.pageUrl ? [record.pageUrl] : [],
+				metadata: enriched.metadata,
+				fieldSources: enriched.sources,
+				title, doi, arxivId: record.arxivId,
+			});
+			return rejectedFile ? normalizePaperIntakePending([{ ...item, rejectedFile }])[0] : item;
+		};
+		for (const [token, jsonPath] of saveJsons) {
+			let stat;
+			let text = "";
+			try {
+				stat = await fs.promises.stat(jsonPath);
+				if (!stat.isFile() || stat.size > PAPER_INTAKE_PAGE_META_MAX_BYTES) continue;
+				text = await fs.promises.readFile(jsonPath, "utf8");
+			} catch { continue; }
+			const record = parsePaperIntakeSaveRecord(text);
+			if (!record) continue;
+			if (record.pdf === "none") {
+				if (findPaperIntakeDuplicate(this.folderMap, { doi: record.doi, arxivId: record.arxivId, title: record.title }, null)) {
+					duplicates++;
+					cleanupJsonPaths.push(jsonPath);
+					continue;
+				}
+				const item = await toPending(record);
+				if (item) pendingItems.push(item);
+				cleanupJsonPaths.push(jsonPath);
+				continue;
+			}
+			const pdfPath = savePdfs.get(token) || "";
+			if (!pdfPath) {
+				if (Date.now() - stat.mtimeMs < 5000) continue;
+				const item = await toPending(record, mapPaperIntakeSaveReason("no-pdf", !!(record.doi || record.arxivId || paperIntakeWords(record.title).size >= 2)));
+				if (item) pendingItems.push(item);
+				cleanupJsonPaths.push(jsonPath);
+				continue;
+			}
+			let bytes;
+			try {
+				const pdfStat = await fs.promises.stat(pdfPath);
+				if (!pdfStat.isFile() || pdfStat.size < 5 || pdfStat.size > PAPER_INTAKE_MAX_PDF_BYTES) throw new Error("not_pdf");
+				bytes = new Uint8Array(await fs.promises.readFile(pdfPath));
+				if (!isPaperIntakePdfBytes(bytes)) throw new Error("not_pdf");
+			} catch {
+				const item = await toPending(record, "not_pdf");
+				if (item) pendingItems.push(item);
+				cleanupJsonPaths.push(jsonPath);
+				continue;
+			}
+			let head = "";
+			try {
+				const extracted = await this.extractPaperIntakePdfText(bytes);
+				head = extracted.head || extracted.text || "";
+			} catch { head = ""; }
+			const found = await this.resolvePaperIntakePageIdentity(record);
+			if (found.status === "network") continue; // 网络不通：文件留在中转文件夹，下一轮再认
+			if (found.status === "ready" && found.metadata) {
+				const baseMetadata = found.metadata;
+				const title = getZoteroMetadataField(baseMetadata, "title") || record.title;
+				const doi = getZoteroMetadataField(baseMetadata, "DOI") || record.doi || "";
+				const identity = checkPaperIntakePdfIdentity({ text: head, title, creators: baseMetadata.creators || [] });
+				const enriched = applyPaperIntakeFieldEnrichment(baseMetadata, { abstracts: [{ source: "page", text: record.abstract }], keywords: record.keywords }, found.fieldSources || {});
+				if (identity.ok) {
+					rows.push({
+						kind: "browser_save", destination, doi, arxivId: record.arxivId, title, raw: title || record.pageUrl,
+						metadata: enriched.metadata, fieldSources: enriched.sources, collectionParts: [], quickNote: "",
+						localPath: pdfPath, cleanupFiles: [pdfPath, jsonPath],
+						edition: identity.arxivStamp ? "author_preprint" : "browser_download", sourceUrl: record.pageUrl,
+					});
+				} else {
+					const item = await toPending({ ...record, doi, title }, "identity_mismatch", pdfPath);
+					if (item) pendingItems.push(item);
+					cleanupJsonPaths.push(jsonPath);
+				}
+				continue;
+			}
+			// 页面没有身份信息（如直接打开裸 PDF 链接点保存）：交给拖入 PDF 的正文线索识别管线。
+			stagedFiles.push({ pdfPath, jsonPath, bytes, name: nodePath.basename(pdfPath), destination });
+		}
+		return { rows, pendingItems, cleanupJsonPaths, stagedFiles, duplicates };
+	}
+
 	// 收件箱只在用户指定目录后启用；只读该目录第一层、只复制不移动，配不准的不猜。
 	async checkPaperIntakeInbox(options = {}) {
 		const folder = this.getPaperIntakeInboxFolder();
 		const pending = this.getPaperIntakePending();
-		if (!folder || !pending.length) return { skipped: true, reason: folder ? "no-pending" : "no-inbox" };
-		if (this.activeOperation || this.paperIntakeInboxRunning) return { skipped: true, reason: "busy" };
+		if (!folder) return { skipped: true, reason: "no-inbox" };
+		if (this.getPaperIntakeBlocker() || this.paperIntakeInboxRunning) return { skipped: true, reason: "busy" };
 		this.paperIntakeInboxRunning = true;
 		try {
 			let entries;
 			try { entries = await fs.promises.readdir(folder, { withFileTypes: true }); }
 			catch { return { skipped: true, reason: "unreadable" }; }
-			const earliest = Math.min(...pending.map(item => Date.parse(item.createdAt) || Date.now())) - 10 * 60 * 1000;
+			const saveJsons = new Map();
+			const savePdfs = new Map();
+			for (const entry of entries) {
+				const saveFile = entry.isFile() ? parsePaperIntakeSaveFile(entry.name) : null;
+				if (!saveFile) continue;
+				const full = nodePath.join(folder, entry.name);
+				if (saveFile.ext === "json") saveJsons.set(saveFile.token, full);
+				else savePdfs.set(saveFile.token, full);
+			}
+			if (!pending.length && !saveJsons.size) return { skipped: true, reason: "no-pending" };
+			const earliest = pending.length ? Math.min(...pending.map(item => Date.parse(item.createdAt) || Date.now())) - 10 * 60 * 1000 : Date.now();
 			if (!this.paperIntakeInboxSeen) this.paperIntakeInboxSeen = new Map();
 			const stats = [];
 			const pageMeta = new Map();
 			for (const entry of entries) {
-				const browserFile = entry.isFile() ? parsePaperIntakeBrowserFile(entry.name) : null;
+				if (!entry.isFile() || parsePaperIntakeSaveFile(entry.name)) continue;
+				const browserFile = parsePaperIntakeBrowserFile(entry.name);
 				if (browserFile && browserFile.ext === "json") pageMeta.set(browserFile.token, nodePath.join(folder, entry.name));
 				// T125：只有本次取件开始后出现的文件才算「收到本批」；文件夹里以前留下的同号文件不算，否则永远不去别处找。
 				const watch = this.paperIntakeBrowserWatch;
 				if (browserFile && watch && !watch.seen && watch.tokens.has(browserFile.token)) {
 					try { if ((await fs.promises.stat(nodePath.join(folder, entry.name))).mtimeMs >= this.getPaperIntakeWatchSince()) watch.seen = true; } catch { /* 刚被移走 */ }
 				}
-				if (!entry.isFile() || !/\.pdf$/i.test(entry.name)) continue;
+				if (!pending.length || !/\.pdf$/i.test(entry.name)) continue;
 				const filePath = nodePath.join(folder, entry.name);
 				try {
 					const stat = await fs.promises.stat(filePath);
@@ -22972,30 +23769,83 @@ class RectoPlugin extends obsidian.Plugin {
 				this.notifyPaperIntakeChanged();
 			}
 			const loosePending = pending.filter(item => !tokenHandled.has(item.id));
-			const { matches, review } = matchPaperIntakeInbox(loosePending, looseFiles.map(file => file.fingerprint));
-			ambiguous.push(...review.map(item => loosePending[item.pendingIndex].id));
-			for (const match of matches) {
-				const item = loosePending[match.pendingIndex];
-				const file = looseFiles[match.fileIndex];
-				const metadata = item.metadata || (buildPaperIntakeMetadata({ row: item }) || {}).metadata || null;
-				const title = getZoteroMetadataField(metadata, "title") || item.title;
-				const identity = checkPaperIntakePdfIdentity({ text: file.text, title, creators: metadata && metadata.creators || [] });
-				// 收件箱会在后台自动加入，宁可漏配也不能错配（T100 真机：通用题名把另一篇的 PDF 当成了自己）。
-				// 自动加入只认强证据：前两页有 DOI 或完整题名，且已知作者时作者也要对上；只凭词覆盖率的一律交给人工。
-				const strong = identity.ok && (match.score >= 1.5 || identity.titlePhrase) && (identity.authorsChecked || !(metadata && metadata.creators && metadata.creators.length));
-				if (!strong) { ambiguous.push(item.id); continue; }
-				rows.push({ pendingId: item.id, destination: item.destination, kind: "inbox", doi: item.doi, arxivId: item.arxivId, title, raw: item.title, metadata,
-					collectionParts: item.collectionParts, quickNote: item.quickNote, localPath: file.filePath,
-					edition: identity.arxivStamp ? "author_preprint" : "manual_download", sourceUrl: "" });
+			if (loosePending.length && looseFiles.length) {
+				const { matches, review } = matchPaperIntakeInbox(loosePending, looseFiles.map(file => file.fingerprint));
+				ambiguous.push(...review.map(item => loosePending[item.pendingIndex].id));
+				for (const match of matches) {
+					const item = loosePending[match.pendingIndex];
+					const file = looseFiles[match.fileIndex];
+					const metadata = item.metadata || (buildPaperIntakeMetadata({ row: item }) || {}).metadata || null;
+					const title = getZoteroMetadataField(metadata, "title") || item.title;
+					const identity = checkPaperIntakePdfIdentity({ text: file.text, title, creators: metadata && metadata.creators || [] });
+					// 收件箱会在后台自动加入，宁可漏配也不能错配（T100 真机：通用题名把另一篇的 PDF 当成了自己）。
+					// 自动加入只认强证据：前两页有 DOI 或完整题名，且已知作者时作者也要对上；只凭词覆盖率的一律交给人工。
+					const strong = identity.ok && (match.score >= 1.5 || identity.titlePhrase) && (identity.authorsChecked || !(metadata && metadata.creators && metadata.creators.length));
+					if (!strong) { ambiguous.push(item.id); continue; }
+					rows.push({ pendingId: item.id, destination: item.destination, kind: "inbox", doi: item.doi, arxivId: item.arxivId, title, raw: item.title, metadata,
+						collectionParts: item.collectionParts, quickNote: item.quickNote, localPath: file.filePath,
+						edition: identity.arxivStamp ? "author_preprint" : "manual_download", sourceUrl: "" });
+				}
 			}
-			if (!rows.length) return { matched: 0, review: ambiguous.length };
-			this.paperIntakeInboxRunning = false;
-			const report = await this.addPapersFromIntake(rows, { fromInbox: true });
-			const added = report ? report.added.length : 0;
-			if (report) await this.cleanupPaperIntakeAfterImport(report);
+			// T197：扩展「存当前页」来件（recto-save-*.json / .pdf），不依赖待补队列。
+			const saved = saveJsons.size ? await this.collectPaperIntakeBrowserSaves(saveJsons, savePdfs)
+				: { rows: [], pendingItems: [], cleanupJsonPaths: [], stagedFiles: [], duplicates: 0 };
+			rows.push(...saved.rows);
+			let savedPendingAdded = 0;
+			if (saved.pendingItems.length) {
+				const existing = this.getPaperIntakePending();
+				const incomingById = new Map(saved.pendingItems.map(item => [item.id, item]));
+				savedPendingAdded = incomingById.size;
+				this.settings.paperIntakePending = normalizePaperIntakePending([...incomingById.values(), ...existing.filter(item => !incomingById.has(item.id))]);
+				await this.save();
+				this.notifyPaperIntakeChanged();
+			}
+			for (const jsonPath of saved.cleanupJsonPaths) {
+				if (this.isPaperIntakeInboxBrowserFile(jsonPath)) await fs.promises.unlink(jsonPath).catch(() => {});
+			}
+			let inboxAdded = 0;
+			let browserSaveAdded = 0;
+			let browserSaveDuplicates = saved.duplicates;
+			if (rows.length) {
+				this.paperIntakeInboxRunning = false;
+				const report = await this.addPapersFromIntake(rows, { fromInbox: true });
+				if (report) {
+					for (const item of report.added || []) {
+						if (item.row && item.row.kind === "browser_save") browserSaveAdded++;
+						else inboxAdded++;
+					}
+					for (const item of report.duplicates || []) {
+						if (item.row && item.row.kind === "browser_save") browserSaveDuplicates++;
+					}
+					await this.cleanupPaperIntakeAfterImport(report);
+				}
+			}
+			if (saved.stagedFiles.length) {
+				this.paperIntakeInboxRunning = false;
+				for (const entry of saved.stagedFiles) {
+					const stagedReport = await this.addPaperIntakeFiles([{ name: entry.name, bytes: entry.bytes }], { destination: entry.destination });
+					if (!stagedReport) continue;
+					browserSaveAdded += stagedReport.added.length;
+					savedPendingAdded += stagedReport.waiting.length;
+					browserSaveDuplicates += stagedReport.duplicates.length;
+					if (stagedReport.added.length || stagedReport.waiting.length || stagedReport.duplicates.length) {
+						for (const filePath of [entry.pdfPath, entry.jsonPath]) {
+							if (this.isPaperIntakeInboxBrowserFile(filePath)) await fs.promises.unlink(filePath).catch(() => {});
+						}
+					}
+				}
+			}
+			if (saved.cleanupJsonPaths.length || saved.stagedFiles.length) await this.removePaperIntakeInboxIfEmpty();
 			// 后台轮询配上也要说一声：PDF 是用户自己刚下载的，论文悄悄出现在 Hub 里反而让人疑惑。
-			if (added) showRectoNotice(rectoUiText("paperIntake.inboxAdded", { count: added }), { tone: "success" });
-			return { matched: added, review: ambiguous.length };
+			if (browserSaveAdded) showRectoNotice(rectoUiText("paperIntake.browserSavedAdded", { count: browserSaveAdded }), { tone: "success" });
+			if (inboxAdded) showRectoNotice(rectoUiText("paperIntake.inboxAdded", { count: inboxAdded }), { tone: "success" });
+			if (savedPendingAdded) showRectoNotice(rectoUiText("paperIntake.browserSavedPending", { count: savedPendingAdded }), { tone: "attention" });
+			else if (browserSaveDuplicates && !browserSaveAdded && !inboxAdded) showRectoNotice(rectoUiText("paperIntake.browserSavedDuplicate"), { tone: "neutral" });
+			return {
+				matched: inboxAdded + browserSaveAdded,
+				review: ambiguous.length,
+				...(saveJsons.size ? { savedAdded: browserSaveAdded, savedPending: savedPendingAdded, savedDuplicates: browserSaveDuplicates } : {}),
+			};
 		} finally {
 			this.paperIntakeInboxRunning = false;
 		}
@@ -23045,7 +23895,8 @@ class RectoPlugin extends obsidian.Plugin {
 		if (!this.isPaperIntakeAgentEnabled() || this.paperIntakeAgentRunning) return { processed: 0 };
 		const folder = this.getPaperIntakeAgentFolderPath();
 		if (!folder) return { processed: 0 };
-		if (this.activeOperation) { this.schedulePaperIntakeAgentRun(5000); return { processed: 0, busy: true }; }
+		// T195：转换 / 翻译进行中不再挡住 Agent 入库，只等另一批添加论文或会改动论文库结构的独占操作。
+		if (this.getPaperIntakeBlocker()) { this.schedulePaperIntakeAgentRun(5000); return { processed: 0, busy: true }; }
 		this.paperIntakeAgentRunning = true;
 		let processed = 0;
 		try {
@@ -23438,13 +24289,23 @@ class RectoPlugin extends obsidian.Plugin {
 	// 起不到备份作用，反而让人困惑。没有副本的文件（「丢弃」核验未过的、「清理收件箱」的孤儿）仍然只移到回收站。
 	async cleanupPaperIntakeAfterImport(report) {
 		// T104：固定开启。只删已逐字节核验进论文库的扩展下载文件，论文库里留有同样一份。
-		if (!report || !Array.isArray(report.added)) return { cleaned: 0 };
+		if (!report) return { cleaned: 0 };
 		let cleaned = 0;
-		for (const item of report.added) {
+		for (const item of Array.isArray(report.added) ? report.added : []) {
 			const row = item.row || {};
 			if (!Array.isArray(row.cleanupFiles) || !row.cleanupFiles.length || !row.localPath) continue;
 			const result = await this.cleanupPaperIntakeFiles(item.recordId, row.cleanupFiles, row.localPath);
 			cleaned += result.cleaned;
+		}
+		// T197：浏览器「存当前页」遇到库里已有的论文，删掉本次临时保存的 recto-save-*，免得每轮重复扫。
+		for (const item of Array.isArray(report.duplicates) ? report.duplicates : []) {
+			const row = item.row || {};
+			if (row.kind !== "browser_save" || !Array.isArray(row.cleanupFiles) || !row.cleanupFiles.length) continue;
+			if (!item.recordId || !(this.folderMap && this.folderMap[item.recordId])) continue;
+			for (const filePath of row.cleanupFiles) {
+				if (!this.isPaperIntakeInboxBrowserFile(filePath) || !parsePaperIntakeSaveFile(nodePath.basename(String(filePath))) || !fs.existsSync(filePath)) continue;
+				try { await fs.promises.unlink(filePath); cleaned++; } catch { /* 留待下次清理 */ }
+			}
 		}
 		await this.removePaperIntakeInboxIfEmpty();
 		return { cleaned };
@@ -23470,7 +24331,8 @@ class RectoPlugin extends obsidian.Plugin {
 
 	isPaperIntakeInboxBrowserFile(filePath) {
 		const folder = this.getPaperIntakeInboxFolder();
-		return !!folder && !!parsePaperIntakeBrowserFile(nodePath.basename(String(filePath || "")))
+		const base = nodePath.basename(String(filePath || ""));
+		return !!folder && !!(parsePaperIntakeBrowserFile(base) || parsePaperIntakeSaveFile(base))
 			&& nodePath.resolve(nodePath.dirname(String(filePath))) === nodePath.resolve(folder);
 	}
 
@@ -23547,9 +24409,9 @@ class RectoPlugin extends obsidian.Plugin {
 		try { entries = await fs.promises.readdir(folder, { withFileTypes: true }); } catch { return { cleaned: 0 }; }
 		let cleaned = 0;
 		for (const entry of entries) {
-			const parsed = entry.isFile() ? parsePaperIntakeBrowserFile(entry.name) : null;
+			const parsed = entry.isFile() ? (parsePaperIntakeBrowserFile(entry.name) || parsePaperIntakeSaveFile(entry.name)) : null;
 			const filePath = nodePath.join(folder, entry.name);
-			if (!parsed || live.has(parsed.token) || keep.has(nodePath.resolve(filePath))) continue;
+			if (!parsed || (parsed.kind !== "save" && live.has(parsed.token)) || keep.has(nodePath.resolve(filePath))) continue;
 			const outcome = await this.trashPaperIntakeInboxFile(filePath);
 			if (outcome === "unavailable") {
 				showRectoNotice(rectoUiText("paperIntake.trashUnavailable"), { tone: "attention" });
@@ -23593,25 +24455,44 @@ class RectoPlugin extends obsidian.Plugin {
 		return !!watch && !watch.seen && now - watch.at >= PAPER_INTAKE_REDETECT_MS;
 	}
 
+	async pollPaperIntakeInboxNow() {
+		if (this.isUnloading) return;
+		const hasPending = this.getPaperIntakePending().length > 0;
+		if (hasPending && this.shouldRedetectPaperIntakeInbox()) {
+			await this.detectPaperIntakeInbox(undefined, { since: this.getPaperIntakeWatchSince() });
+			if (this.getPaperIntakeInboxFolder()) await this.checkPaperIntakeInbox({ quiet: true });
+			this.maybeWarnPaperIntakeNoFile();
+			return;
+		}
+		if (!this.getPaperIntakeInboxFolder()) {
+			await this.detectPaperIntakeInbox();
+			if (!this.getPaperIntakeInboxFolder()) return;
+		}
+		await this.checkPaperIntakeInbox({ quiet: true });
+		if (hasPending) this.maybeWarnPaperIntakeNoFile();
+	}
+
 	startPaperIntakeInboxWatcher() {
 		if (this.paperIntakeInboxTimer || typeof window === "undefined") return;
 		let tick = 0;
 		// 平时每 60 秒看一次；刚点过「在浏览器中取件」的 20 分钟内每 10 秒看一次，下载完很快就能进库。
+		// T197：没有待补条目时也巡检中转文件夹，收浏览器「存当前页」写出的 recto-save-*。
 		this.paperIntakeInboxTimer = window.setInterval(() => {
 			tick++;
 			if (!(Number(this.paperIntakeInboxFastUntil) > Date.now()) && tick % 6 !== 0) return;
-			if (!this.getPaperIntakePending().length) return;
-			if (!this.shouldRedetectPaperIntakeInbox()) {
-				if (!this.getPaperIntakeInboxFolder()) return;
-				void this.checkPaperIntakeInbox({ quiet: true }).then(() => this.maybeWarnPaperIntakeNoFile()).catch(() => {});
-				return;
-			}
-			// 取件进行中：没有中转文件夹，或已配置的文件夹 15 秒还没收到本批文件，就去候选位置认，认到了当场配对。
-			void this.detectPaperIntakeInbox(undefined, { since: this.getPaperIntakeWatchSince() })
-				.then(() => this.getPaperIntakeInboxFolder() ? this.checkPaperIntakeInbox({ quiet: true }) : null)
-				.then(() => this.maybeWarnPaperIntakeNoFile()).catch(() => {});
+			void this.pollPaperIntakeInboxNow().catch(() => {});
 		}, 10 * 1000);
 		if (typeof this.registerInterval === "function") this.registerInterval(this.paperIntakeInboxTimer);
+		// T197：切回 Obsidian 时立刻看一次中转文件夹（5 秒节流），在浏览器点完「存到 Recto」切回来马上收件。
+		if (typeof this.registerDomEvent === "function") {
+			this.registerDomEvent(window, "focus", () => {
+				if (this.isUnloading) return;
+				const now = Date.now();
+				if (now - (this.paperIntakeInboxFocusAt || 0) < 5000) return;
+				this.paperIntakeInboxFocusAt = now;
+				void this.pollPaperIntakeInboxNow().catch(() => {});
+			});
+		}
 	}
 
 	async openSystemPath(target) {
@@ -23660,7 +24541,85 @@ class RectoPlugin extends obsidian.Plugin {
 	// T82-D-S：启动延迟 / 打开 Hub / 设置页「立即同步」共用。自动路径静默降级，不弹错。
 	// T83-A：未点过「一键导入」不开静默导入；路径探测与冷却判定仍可走，但这里直接跳过整轮。
 	async maybeRunZoteroAutoCheck(options = {}) {
-		return await this.withOperationContext("maybeRunZoteroAutoCheck", operation => this.maybeRunZoteroAutoCheckScoped({ ...options, operation }));
+		// T196：切回窗口、Hub 定时、打开 Hub 可能同时到来；自动触发的只留一个在途，「立即同步」不受限。
+		if (!options.force && this.zoteroAutoCheckInFlight) return { skipped: true, reason: "in-flight" };
+		const run = this.withOperationContext("maybeRunZoteroAutoCheck", operation => this.maybeRunZoteroAutoCheckScoped({ ...options, operation }));
+		if (!options.force) this.zoteroAutoCheckInFlight = run;
+		try { return await run; }
+		finally { if (this.zoteroAutoCheckInFlight === run) this.zoteroAutoCheckInFlight = null; }
+	}
+
+	// T196：探针（本地 API 版本号；没权限/异常时附上数据库 + -wal 修改时间指纹）。测试可整体替换。
+	async probeZoteroLibraryForAutoCheck(options = {}) {
+		const probe = await probeZoteroLocalLibraryVersion({ signal: options.signal });
+		if (probe.state === "forbidden" || probe.state === "unavailable") {
+			try { probe.dbFingerprint = readZoteroDatabaseFingerprint(this.getZoteroDatabasePath()); }
+			catch { probe.dbFingerprint = ""; }
+		}
+		return probe;
+	}
+
+	// T196：focus / Hub 定时两个新入口（启动与打开 Hub 两个老入口直接调 maybeRunZoteroAutoCheck）。
+	registerZoteroAutoCheckTriggers() {
+		if (typeof window === "undefined") return;
+		if (typeof this.registerDomEvent === "function") {
+			this.registerDomEvent(window, "focus", () => { this.triggerZoteroAutoProbe("focus"); });
+		}
+		if (typeof this.registerInterval === "function") {
+			this.registerInterval(window.setInterval(() => { this.triggerZoteroAutoProbe("hub-timer"); }, ZOTERO_AUTO_PROBE_HUB_INTERVAL_MS));
+		}
+	}
+
+	triggerZoteroAutoProbe(kind, now = Date.now()) {
+		const gate = shouldTriggerZoteroAutoProbe({
+			kind, now,
+			unloading: !!this.isUnloading,
+			startupPending: !!this.zoteroAutoCheckTimer,
+			lastFocusProbeAt: this.zoteroAutoProbeFocusAt,
+			hubOpen: kind === "hub-timer" && !!this.app?.workspace?.getLeavesOfType?.(RECTO_HUB_VIEW_TYPE)?.length,
+		});
+		if (!gate.trigger) return false;
+		if (kind === "focus") this.zoteroAutoProbeFocusAt = now;
+		void this.maybeRunZoteroAutoCheck().catch((error) => {
+			console.warn("Recto: zotero auto-check failed", getSanitizedErrorMessage(error));
+		});
+		return true;
+	}
+
+	scheduleZoteroAutoCheckFollowUp(delayMs) {
+		if (!(delayMs > 0) || this.isUnloading) return;
+		if (this.zoteroAutoCheckFollowUpTimer) clearTimeout(this.zoteroAutoCheckFollowUpTimer);
+		const timer = setTimeout(() => {
+			if (this.zoteroAutoCheckFollowUpTimer === timer) this.zoteroAutoCheckFollowUpTimer = null;
+			if (this.isUnloading) return;
+			void this.maybeRunZoteroAutoCheck({ followUp: true }).catch((error) => {
+				console.warn("Recto: zotero auto-check failed", getSanitizedErrorMessage(error));
+			});
+		}, delayMs);
+		if (timer && typeof timer.unref === "function") timer.unref();
+		this.zoteroAutoCheckFollowUpTimer = timer;
+	}
+
+	// 记指纹 + 安排稍后再查。必须在持久化 save() 之前调用，指纹随同一次保存落盘。
+	settleZoteroAutoCheckProbe(decision, outcome = {}) {
+		if (!decision) return null;
+		const settled = settleZoteroAutoCheckRun({
+			ran: outcome.ran !== false,
+			isFollowUp: !!outcome.isFollowUp,
+			fingerprint: decision.fingerprint,
+			probeState: decision.probeState,
+			reason: decision.reason,
+			degraded: !!outcome.degraded,
+			newPendingCount: outcome.newPendingCount || 0,
+			followUp: this.zoteroAutoCheckFollowUp || null,
+		});
+		if (settled.recordFingerprint) this.zoteroAutoCheckFingerprint = decision.fingerprint;
+		if (outcome.ran !== false && !settled.waitingRetry && Array.isArray(outcome.pendingKeys)) {
+			this.zoteroPendingAttachmentBaseline = new Set(outcome.pendingKeys);
+		}
+		this.zoteroAutoCheckFollowUp = settled.followUp || null;
+		this.scheduleZoteroAutoCheckFollowUp(settled.followUpAfterMs);
+		return settled;
 	}
 
 	async maybeRunZoteroAutoCheckScoped(options = {}) {
@@ -23671,29 +24630,47 @@ class RectoPlugin extends obsidian.Plugin {
 		})) {
 			return { skipped: true, reason: "not-opted-in" };
 		}
-		const decision = shouldRunZoteroAutoCheck({
+		const configured = !!(this.hasNodeSqlite && this.settings.sourceFolder);
+		let probe = { state: "closed" };
+		if (configured) {
+			try { probe = await this.probeZoteroLibraryForAutoCheck({ signal: options.operation?.controller?.signal }); }
+			catch (error) {
+				if (isCancellationError(error, options.operation?.controller?.signal)) throw error;
+				probe = { state: "closed" };
+			}
+		}
+		const decision = decideZoteroAutoCheckRun({
+			probe,
+			syncedFingerprint: this.zoteroAutoCheckFingerprint,
 			lastCheckAt: this.zoteroLastAutoCheckAt,
+			lastAttemptAt: this.zoteroAutoCheckAttemptAt,
 			now: Date.now(),
 			cooldownMs: ZOTERO_AUTO_CHECK_COOLDOWN_MS,
 			force,
+			busy: !!this.getBlockingOperation(),
 		});
-		if (!decision.run) return { skipped: true, reason: decision.reason };
-		// 这道门在 beginOperation 之前，走不到那边的忙碌提示；不补一句的话，用户在设置页点
-		// 「立即同步」撞上别的任务时是彻底静默的。自动轮询（force = false）照旧沉默。
-		if (this.activeOperation) {
-			if (force) showRectoNotice(rectoUiText("recovery.active", { label: localizeBatchDisplayText(this.activeOperation.label, "progress.defaultLabel") }), { tone: "attention" });
+		if (decision.reason === "busy") {
+			// 这道门在 beginOperation 之前，走不到那边的忙碌提示；不补一句的话，用户在设置页点
+			// 「立即同步」撞上别的任务时是彻底静默的。自动轮询（force = false）照旧沉默。
+			if (force) showRectoNotice(rectoUiText("recovery.active", { label: localizeBatchDisplayText(this.getBlockingOperation().label, "progress.defaultLabel") }), { tone: "attention" });
 			return { skipped: true, reason: "busy" };
 		}
-		if (!this.hasNodeSqlite || !this.settings.sourceFolder) {
+		if (!decision.run) {
+			this.settleZoteroAutoCheckProbe(decision, { ran: false, isFollowUp: !!options.followUp });
+			return { skipped: true, reason: decision.reason };
+		}
+		if (!configured) {
 			return { skipped: true, reason: "not-configured" };
 		}
 		if (!this.getValidatedBaseFolder()) return { skipped: true, reason: "no-base" };
+		this.zoteroAutoCheckAttemptAt = Date.now();
 
 		let mtimeMs = null;
 		try {
 			mtimeMs = fs.statSync(this.getZoteroDatabasePath()).mtimeMs;
 		} catch (error) {
 			this.persistZoteroAutoCheckState({ status: "degraded" });
+			this.settleZoteroAutoCheckProbe(decision, { degraded: true });
 			await this.save().catch(() => {});
 			this.refreshSettingsStatusIfOpen();
 			return { skipped: true, reason: "mtime-unreadable", degraded: true };
@@ -23757,6 +24734,14 @@ class RectoPlugin extends obsidian.Plugin {
 			const degraded = incomplete || projectionFailed
 				|| Object.entries(this.folderMap || {}).some(([recordId, info]) => info && !isLocalPaperRecord(info, recordId)
 					&& info.zoteroSyncState !== "orphaned" && info.zoteroPdfImportPending);
+			// T196：附件条目已建、PDF 还没落到 storage（Connector / 同步下载的竞态）→ 先不记指纹，稍后再查。
+			const pendingFiles = collectZoteroPendingAttachmentKeys({
+				metadata,
+				folderMap: this.folderMap,
+				baseline: this.zoteroPendingAttachmentBaseline || null,
+				hasStoragePdf: key => { try { return this.hasCurrentZoteroStoragePdf(key); } catch { return true; } },
+			});
+			this.settleZoteroAutoCheckProbe(decision, { degraded, newPendingCount: pendingFiles.newPendingKeys.length, pendingKeys: pendingFiles.pendingKeys });
 			this.persistZoteroAutoCheckState({
 				lastCheckAt: Date.now(),
 				mtimeMs: degraded ? null : mtimeMs,
@@ -23791,6 +24776,7 @@ class RectoPlugin extends obsidian.Plugin {
 		} catch (error) {
 			// 自动路径一律不弹错：锁库、网盘暂不可读、运行时无 sqlite 都记状态等下一轮。
 			this.persistZoteroAutoCheckState({ status: "degraded" });
+			if (!isCancellationError(error, operation.controller?.signal)) this.settleZoteroAutoCheckProbe(decision, { degraded: true });
 			await this.save().catch(() => {});
 			this.refreshSettingsStatusIfOpen();
 			if (force) {
@@ -25738,7 +26724,7 @@ class RectoPlugin extends obsidian.Plugin {
 			showRectoNotice(rectoUiText("task.retryMissing"), { tone: "attention" });
 			return null;
 		}
-		const operation = this.beginOperation("重试论文结果");
+		const operation = this.beginOperation("重试论文结果", { kind: "cloud" });
 		if (!operation) return null;
 		try {
 			const result = await this.retryBackendTask(existing.taskId, { signal: operation.controller.signal });
@@ -26841,7 +27827,7 @@ class RectoPlugin extends obsidian.Plugin {
 				await this.withOperationContext("local-task-queue", async operation => {
 					operation.localIntentIds = new Set(items.map(item => item.id));
 					try {
-						if (!this.beginOperation(rectoUiText("task.cloudProcessing"), { silent: true, operation })) return;
+						if (!this.beginOperation(rectoUiText("task.cloudProcessing"), { silent: true, operation, kind: "cloud" })) return;
 						operation.queuedRemaining = items.length;
 						const valid = [], changed = [];
 						for (const item of items) {
@@ -26993,7 +27979,7 @@ class RectoPlugin extends obsidian.Plugin {
 		if (!markdownOnly && !base) { await this.diagnosticExit("LIBRARY_PATH_INVALID"); return; }
 		this.throwIfUnloaded(operation);
 		if (!options.localQueueExecution) return await this.enqueueLocalTaskIntents(tasks, { operation: operation });
-		const started = this.beginOperation(rectoUiText("task.cloudProcessing"), { reuseCurrent: options.localQueueExecution === true, operation });
+		const started = this.beginOperation(rectoUiText("task.cloudProcessing"), { reuseCurrent: options.localQueueExecution === true, operation, kind: "cloud" });
 		if (!started) { await this.diagnosticExit("OPERATION_BUSY"); return; }
 		let modal = null;
 		let suspended = false;
@@ -27641,7 +28627,7 @@ class RectoPlugin extends obsidian.Plugin {
 
 	async deleteSelectedPapersScoped(candidates) {
 		if (!candidates || !candidates.length) return;
-		if (this.activeOperation || this.paperReimportRecoveryPromise) {
+		if (this.getBlockingOperation() || this.paperReimportRecoveryPromise) {
 			showRectoNotice(rectoUiText("reimport.taskRunning"), { tone: "attention" });
 			return;
 		}
@@ -27902,7 +28888,7 @@ class RectoPlugin extends obsidian.Plugin {
 			showRectoNotice(rectoUiText("delete.missing"), { tone: "attention" });
 			return;
 		}
-		if (this.activeOperation || this.paperReimportRecoveryPromise) {
+		if (this.getBlockingOperation() || this.paperReimportRecoveryPromise) {
 			showRectoNotice(rectoUiText("reimport.taskRunning"), { tone: "attention" });
 			return;
 		}
@@ -31813,7 +32799,7 @@ function createRectoHubViewClass(api) {
 			const reimportIds = new Set(this.plugin.hubReimportRecordIds || []);
 			if (this.plugin.settings?.paperReimport?.recordId) reimportIds.add(this.plugin.settings.paperReimport.recordId);
 			return isHubContextActionBlocked(entries, action, {
-				processing: !!this.processActionRunning || (action === "delete" && !!this.plugin.activeOperation),
+				processing: !!this.processActionRunning || (action === "delete" && !!(typeof this.plugin.getBlockingOperation === "function" ? this.plugin.getBlockingOperation() : this.plugin.activeOperation)),
 				locks: this.plugin.hubContextActionLocks,
 				reimportIds,
 				localRecordIds: new Set([...(this.plugin.hubContextActionRecords?.values() || [])].flat()),
@@ -34565,7 +35551,7 @@ class RectoPaperIntakeQuickAdd {
 	}
 
 	async submit() {
-		if (this.running) return;
+		if (this.running || this.progressRows.some(item => item.answering)) return;
 		const rows = parsePaperIntakeInput(this.inputText);
 		if (!rows.length) return;
 		const parts = this.getTarget();
@@ -34595,7 +35581,8 @@ class RectoPaperIntakeQuickAdd {
 				const failedKeys = new Set(report.failed.map(item => paperIntakeRowKey(item.row)));
 				for (const row of this.progressRows) {
 					const item = waitingById.get(row.key);
-					if (item) Object.assign(row, { state: "waiting", reason: item.reason, title: item.title, doi: item.doi || row.doi, label: item.title || row.label });
+					if (item) Object.assign(row, { state: "waiting", reason: item.reason, title: item.title, doi: item.doi || row.doi, label: item.title || row.label,
+						nearMatch: item.nearMatch || null });
 					else if (failedKeys.has(row.key)) row.state = "failed";
 				}
 				// 待补的已记进左栏「待补 PDF」，留在框里只会被重复提交；只有失败的才留着让用户改。
@@ -34615,7 +35602,7 @@ class RectoPaperIntakeQuickAdd {
 	}
 
 	async submitFiles() {
-		if (this.running) return;
+		if (this.running || this.progressRows.some(item => item.answering)) return;
 		const picked = await this.plugin.pickExternalPdfFiles();
 		if (!picked.length) return;
 		const parts = this.getTarget();
@@ -34656,6 +35643,33 @@ class RectoPaperIntakeQuickAdd {
 		}
 	}
 
+	// T194：在框里直接回答「是不是这篇」。是：行改成候选的题名再核对结果；不是：收起提问，条目留在待补。
+	async answerNearMatch(row, accept) {
+		if (this.running || this.progressRows.some(item => item.answering)) return;
+		const near = row.nearMatch;
+		row.answering = true;
+		if (accept) row.state = "resolving";
+		this.renderProgress();
+		try {
+			const result = await this.plugin.answerPaperIntakeNearMatch(row.key, accept);
+			if (!result) {
+				if (accept) row.state = "waiting";
+				return;
+			}
+			row.nearMatch = null;
+			if (accept && near) Object.assign(row, { title: near.title, doi: near.doi || row.doi, label: near.title, state: "waiting" });
+			const after = this.plugin.getPaperIntakePending().find(item => item.id === row.key);
+			if (after) Object.assign(row, { reason: after.reason, nearMatch: after.nearMatch || null });
+		} catch (error) {
+			if (accept) row.state = "waiting";
+			this.error = getUserFacingErrorMessage(error, rectoUiText("paperIntake.failed"));
+		} finally {
+			row.answering = false;
+			this.reconcile();
+			this.renderProgress();
+		}
+	}
+
 	// 待补条目在别处被补齐（中转文件夹、浏览器取件）时，框里对应的行跟着改成「已加入」。
 	reconcile() {
 		if (this.running || !this.progressRows.length) return;
@@ -34668,12 +35682,17 @@ class RectoPaperIntakeQuickAdd {
 		this.progressEl.empty();
 		if (this.progressRows.length) {
 			const list = this.progressEl.createEl("ul", { cls: "recto-intake-rows" });
+			const anyAnswering = this.progressRows.some(item => item.answering);
 			for (const row of this.progressRows) {
 				const item = list.createEl("li", { cls: `recto-intake-row is-${row.state}` });
 				item.createSpan({ cls: "recto-intake-row-label", text: row.label });
 				const stateKey = row.isFile && ["resolving", "ready"].includes(row.state) ? `file_${row.state}` : row.state;
 				const state = item.createSpan({ cls: "recto-intake-row-state", text: rectoUiText(`paperIntake.state.${stateKey}`) });
 				if (row.state === "waiting" && row.reason) state.setAttribute("title", rectoUiText(`paperIntake.reason.${row.reason}`));
+				if (row.state === "waiting" && row.nearMatch) {
+					item.addClass("has-near");
+					renderPaperIntakeNearMatch(item, row.nearMatch, { disabled: this.running || anyAnswering, onAnswer: (button, accept) => { void this.answerNearMatch(row, accept); } });
+				}
 			}
 		}
 		if (!this.error) return;
@@ -34681,6 +35700,24 @@ class RectoPaperIntakeQuickAdd {
 		setChromeIcon(box.createSpan({ cls: "rc-icon" }), "triangle-alert");
 		box.createSpan({ text: this.error });
 	}
+}
+
+// T194：题名只找到相近的一篇时，行内问「是不是《X》（年份 · 第一作者）？」——不弹窗，同一批其余论文照常处理。
+function renderPaperIntakeNearMatch(parent, nearMatch, options = {}) {
+	const box = parent.createDiv({ cls: "recto-intake-near" });
+	const detail = [nearMatch.year || "", nearMatch.author || ""].filter(Boolean).join(" · ");
+	const question = box.createSpan({ cls: "recto-intake-near-question" });
+	question.createSpan({ text: rectoUiText("paperIntake.nearMatchBefore") });
+	question.createSpan({ cls: "recto-intake-near-title", text: nearMatch.title });
+	question.createSpan({ text: rectoUiText(detail ? "paperIntake.nearMatchAfterDetail" : "paperIntake.nearMatchAfter", { detail }) });
+	const actions = box.createDiv({ cls: "recto-intake-near-actions" });
+	for (const [key, accept] of [["paperIntake.nearMatchYes", true], ["paperIntake.nearMatchNo", false]]) {
+		const button = actions.createEl("button", { text: rectoUiText(key) });
+		button.setAttr("type", "button");
+		button.disabled = !!options.disabled;
+		button.addEventListener("click", () => { if (typeof options.onAnswer === "function") options.onAnswer(button, accept); });
+	}
+	return box;
 }
 
 // T105：Hub 左栏「待补 PDF」对应的主区面板：取件、重试与逐条处理。
@@ -34764,6 +35801,13 @@ class RectoPaperIntakePendingPanel {
 			discardButton.setAttr("type", "button");
 			discardButton.disabled = this.running || this.busyIds.has(item.id);
 			discardButton.addEventListener("click", () => this.runAction(discardButton, () => this.plugin.discardPaperIntakeRejectedFile(item.id), item.id));
+		}
+		if (item.nearMatch) {
+			row.addClass("has-extra");
+			renderPaperIntakeNearMatch(copy, item.nearMatch, {
+				disabled: this.running || this.busyIds.has(item.id),
+				onAnswer: (button, accept) => this.runAction(button, () => this.plugin.answerPaperIntakeNearMatch(item.id, accept), item.id),
+			});
 		}
 		if (showEdit) this.renderEdit(copy, item);
 		const buttons = row.createDiv({ cls: "recto-intake-pending-buttons" });
@@ -38015,15 +39059,18 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		}
 		try { await this.plugin.save(() => {
 			if (settings.sourceFolder !== prev) throw new Error("Zotero source changed while choosing a folder");
+			const previousFingerprint = this.plugin.zoteroAutoCheckFingerprint;
 			const previousRecords = recordsCleared ? {
 				convertedFolders: this.plugin.convertedFolders, folderMap: this.plugin.folderMap,
 				readingStates: this.plugin.readingStates, paperFlags: this.plugin.paperFlags,
 			} : null;
 			const cleared = { convertedFolders: [], folderMap: {}, readingStates: {}, paperFlags: {} };
 			settings.sourceFolder = normalized;
+			this.plugin.zoteroAutoCheckFingerprint = "";
 			if (recordsCleared) Object.assign(this.plugin, cleared);
 			return () => {
 				if (settings.sourceFolder === normalized) settings.sourceFolder = prev;
+				this.plugin.zoteroAutoCheckFingerprint = previousFingerprint;
 				if (previousRecords) {
 					this.plugin.convertedFolders = [...new Set([...(previousRecords.convertedFolders || []), ...(this.plugin.convertedFolders || [])])];
 					// Restore removed entries without overwriting registrations made while save was pending.
@@ -38037,6 +39084,13 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		catch {
 			setRectoInlineFeedback(this, "zotero", rectoUiText("settings.zoteroSaveFailed"));
 			return false;
+		}
+		this.plugin.zoteroPendingAttachmentBaseline = null;
+		this.plugin.zoteroAutoCheckFollowUp = null;
+		this.plugin.zoteroAutoCheckAttemptAt = 0;
+		if (this.plugin.zoteroAutoCheckFollowUpTimer) {
+			clearTimeout(this.plugin.zoteroAutoCheckFollowUpTimer);
+			this.plugin.zoteroAutoCheckFollowUpTimer = null;
 		}
 		if (recordsCleared) await this.plugin.writePaperJsonlIndex();
 		return true;
@@ -38422,13 +39476,15 @@ if (process.env.NODE_ENV === "test") {
 		NOTE_REFERENCES_BLOCK_OPEN, NOTE_REFERENCES_BLOCK_CLOSE, NOTE_MANUSCRIPT_MARKER, NOTE_BIB_MARKER, RectoNoteReferencesModal,
 		rewritePaperPathReferences, planPaperRenameFileMoves, updatePaperRenameAliases, readPaperRenameAliases, sanitizeStem,
 		normalizePaperIntakeDoi, normalizePaperIntakeArxivId, parsePaperIntakeInput, paperIntakeWords, paperIntakeSimilarity, paperIntakeRowKey,
+		parsePaperIntakeLine, parsePaperIntakeCitation, extractPaperIntakeCitationTitle, parsePaperIntakeBibtex, parsePaperIntakeRis, findPaperIntakeArxivInText,
+		pickPaperIntakeCitationMatch, paperIntakeTitleContainment, buildPaperIntakeNearMatch, normalizePaperIntakeNearMatch, renderPaperIntakeNearMatch,
 		addPaperIntakeCandidate, collectOpenAlexPaperIntake, collectUnpaywallPaperIntake, collectSemanticScholarPaperIntake,
 		collectCrossrefPaperIntake, paperIntakePublisherRuleUrls, parseArxivAtomPaperIntake, rankPaperIntakeCandidates,
 		classifyPaperIntakeResponse, extractPaperIntakeCitationPdfUrl, isPaperIntakePdfBytes, checkPaperIntakePdfIdentity,
 		resolvePaperIntakeReason, buildPaperIntakeMetadata, createPaperIntakeRecordId, isLocalPaperRecord, buildLocalPaperImportTask,
 		findPaperIntakeDuplicate, fingerprintPaperIntakePdfText, matchPaperIntakeInbox, normalizePaperIntakePending,
 		RectoPaperIntakeQuickAdd, RectoPaperIntakePendingPanel, extractPaperIntakeLandingIdentity, hubCollectionPathToParts, paperIntakeHostPolicy, buildPaperIntakeProgress, PAPER_INTAKE_REASONS, paperIntakeBrowserToken, buildPaperIntakeBrowserUrl, paperIntakeTokenFromFileName,
-		reconcilePaperIntakeProgress, parsePaperIntakeRequest, buildPaperIntakeResult, buildPaperIntakeContext, buildPaperIntakeAgentGuide, RECTO_COMPANIONS, RECTO_INTAKE_SKILL_VERSION, PAPER_INTAKE_UNPAYWALL_EMAIL, buildZoteroIntakeItem, resolveZoteroIntakeCollection, findZoteroIntakeDuplicate, parsePaperIntakeBrowserFile, describePaperIntakeBrowserProgram, cleanPaperIntakeAbstract, rebuildOpenAlexAbstract, cleanPaperIntakeKeywords, applyPaperIntakeFieldEnrichment,
+		reconcilePaperIntakeProgress, parsePaperIntakeRequest, buildPaperIntakeResult, buildPaperIntakeContext, buildPaperIntakeAgentGuide, RECTO_COMPANIONS, RECTO_INTAKE_SKILL_VERSION, PAPER_INTAKE_UNPAYWALL_EMAIL, buildZoteroIntakeItem, resolveZoteroIntakeCollection, findZoteroIntakeDuplicate, parsePaperIntakeBrowserFile, parsePaperIntakeSaveFile, parsePaperIntakeSaveRecord, mapPaperIntakeSaveReason, describePaperIntakeBrowserProgram, cleanPaperIntakeAbstract, rebuildOpenAlexAbstract, cleanPaperIntakeKeywords, applyPaperIntakeFieldEnrichment,
 		parsePaperIntakePageMetadata, paperIntakeExtensionReloadDue, readRectoCompanionManifestVersion,
 		showRectoNotice, rectoNoticeHistory, bindRectoInlineFeedback, setRectoInlineFeedback, rectoTaskResultText, RectoNotificationBatches,
 		RectoOperationResources,
@@ -38502,6 +39558,16 @@ if (process.env.NODE_ENV === "test") {
 		describeBaseFolderMismatchText,
 		describeZoteroSyncPreviewRow,
 		shouldRunZoteroAutoCheck,
+		probeZoteroLocalLibraryVersion,
+		shouldTriggerZoteroAutoProbe,
+		readZoteroDatabaseFingerprint,
+		decideZoteroAutoCheckRun,
+		settleZoteroAutoCheckRun,
+		collectZoteroPendingAttachmentKeys,
+		ZOTERO_AUTO_PROBE_FOCUS_THROTTLE_MS,
+		ZOTERO_AUTO_PROBE_HUB_INTERVAL_MS,
+		ZOTERO_AUTO_CHECK_DB_MTIME_MIN_INTERVAL_MS,
+		ZOTERO_AUTO_CHECK_FOLLOW_UP_DELAYS_MS,
 		isZoteroAutoCheckTransientError,
 		classifyZoteroAutoImportCandidates,
 		countPendingAmbiguousGroups,

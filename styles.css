@@ -801,6 +801,41 @@
 	overflow-wrap: anywhere;
 }
 
+/* T194：题名只找到相近的一篇时行内问「是不是这篇」；待补行与快速添加框共用。 */
+.recto-intake-near {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--rc-gap-1) var(--rc-gap-2);
+	margin-top: var(--rc-gap-1);
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}
+
+.recto-intake-near-question {
+	min-width: 0;
+	overflow-wrap: anywhere;
+}
+
+.recto-intake-near-title {
+	color: var(--text-normal);
+}
+
+.recto-intake-near-actions {
+	display: inline-flex;
+	flex: 0 0 auto;
+	gap: var(--rc-gap-2);
+}
+
+.recto-intake-row.has-near {
+	flex-wrap: wrap;
+}
+
+.recto-intake-row .recto-intake-near {
+	flex-basis: 100%;
+	margin-top: 0;
+}
+
 /* Batch confirmation: a compact title, explanation and action group. */
 .modal.recto-decision-modal.recto-batch-confirm-modal {
 	width: var(--rc-confirm-width);
@@ -6759,7 +6794,8 @@ label.recto-sync-preview-row {
 	.recto-hub-detail-sub,
 	.recto-hub-detail-kv > :not(.recto-hub-detail-key),
 	.recto-hub-detail-brief,
-	.recto-hub-note-input
+	.recto-hub-note-input,
+	.recto-intake-near-title
 ) {
 	font-family: var(--rc-font-content);
 }
