@@ -4,7 +4,7 @@ Recto (RectoPaper on the Community store) turns a paper library into Obsidian fi
 
 Everything listed here is stable within its major version: we only **add** fields, keys, methods and events. Removing or changing something listed here is a breaking change: it gets a new major version, is announced in the release notes, and the old form keeps working for at least one release with a console warning. Anything **not** listed here (CSS class names, internal methods, `data.json`, file contents beyond what is described) is internal and may change in any release.
 
-Contract versions: **paper record schema 1**, **plugin API 1.1.0**. A contract test in Recto's development repository checks this document against the code on every change, so what you read here is what the plugin does.
+Contract versions: **paper record schema 1**, **plugin API 1.2.0**. A contract test in Recto's development repository checks this document against the code on every change, so what you read here is what the plugin does.
 
 ## 1. Who owns what
 
@@ -12,8 +12,8 @@ Recto updates never touch files you own. Files Recto owns may be regenerated, so
 
 | Owner | What | On Recto updates and re-runs |
 |---|---|---|
-| **Recto** | `papers.jsonl`; paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder; `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
-| **You** | Each paper's note file `note-<stem>.md`; the note template `paper-note-template.md` (section 7); the library `AGENTS.md` once it exists (Recto only creates it when missing); everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
+| **Recto** | `papers.jsonl`; `_recto/AGENT-GUIDE.md`; paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder; `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
+| **You** | Each paper's note file `note-<stem>.md`; the note template `paper-note-template.md` (section 7); the library `AGENTS.md` once it exists (Recto only creates it when missing, pointing to `_recto/AGENT-GUIDE.md`); everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
 
 Put your own notes, tags and properties in `note-<stem>.md` (or anywhere else you like), not in Recto's artifacts.
 
@@ -24,9 +24,10 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
 ```
 <library>/
   papers.jsonl                 machine index, one paper per line (section 3)
-  AGENTS.md                    guide for AI agents (yours after creation)
+  AGENTS.md                    entry guide for AI agents (yours after creation)
+  _recto/AGENT-GUIDE.md        Recto-managed agent guide (auto-updated)
   paper-note-template.md       your note template (optional, section 7)
-  _recto-intake/               file hand-off for agents that add papers
+  _recto-intake/               file hand-off for agents that add, organize or delete papers
   <stem>/                      one folder per paper
     <stem>.pdf                 PDF copy
     src-<stem>.md              source full text (older papers: en-<stem>.md)
@@ -113,7 +114,7 @@ Recto writes these keys into the frontmatter of the files it generates. Read the
 
 Lines ending in a `^rc-NNNNNN` block anchor are Recto's alignment anchors between source and translation. You can link to them (`[[file#^rc-000012]]`); do not rename or remove them.
 
-## 5. Plugin API 1.1.0
+## 5. Plugin API 1.2.0
 
 ```js
 const recto = this.app.plugins.plugins.recto?.api;   // undefined if Recto is not enabled
@@ -138,6 +139,9 @@ Recto fires `recto:api-ready` (with the api as argument) on the workspace when i
 | `getHubSelection()` | string[] | 1.1.0. `record_id`s of the papers selected in the Hub; `[]` when the Hub is closed. |
 | `registerPaperMenuItem(options)` | function | 1.1.0. Adds an item to the Hub's paper context menu. Returns the function that removes it. |
 | `registerPaperDetailSection(options)` | function | 1.1.0. Adds a section to the Hub's paper detail pane. Returns the function that removes it. |
+| `getPaperStructure(recordId, target?)` | Promise\<object \| null\> | 1.2.0. Compact structural map of a converted paper (`pages`, `headings[]` with `^rc-` anchor ranges and PDF pages, `figures[]` with captions). `target`: `source` (default) or `translation`. |
+| `readPaperPassage(recordId, block, options?)` | Promise\<object \| null\> | 1.2.0. Reads one `^rc-` anchored block with surrounding context (`before`, `after`), enclosing heading, PDF `pageNumber` and `bbox`. |
+| `buildOpenUri(recordId, options?)` | string \| null | 1.2.0. Builds an `obsidian://recto-open` deep link for external tools (`{ target?, block?, page?, vault? }`). |
 
 Returned objects are copies; changing them changes nothing in Recto.
 
@@ -370,3 +374,36 @@ Read: {{translation_link}} · Original: {{source_link}} · PDF: {{pdf_link}}
 
 ## My notes
 ```
+
+## 8. Sidecar read-only subset (`recto/sidecar-v1.json`)
+
+Each converted paper has a `recto/sidecar-v1.json` structural map. The full file is large and internal; only the minimal read-only subset below is guaranteed stable within schema version 1 so scripts and AI agents can map `^rc-NNNNNN` block anchors to PDF pages and read figure/table metadata without loading the whole file into an LLM context.
+
+| Path | Type | Meaning |
+|---|---|---|
+| `schema` | `"recto-sidecar"` | Format identifier. |
+| `version` | `1` | Sidecar schema version. |
+| `pages.length` | number | Total PDF page count. |
+| `blocks[].ordinal` | integer | Block number matching `^rc-NNNNNN` (zero-padded to 6 digits). |
+| `blocks[].pageIndex` | integer \| null | Zero-based PDF page index (`pageNumber = pageIndex + 1`). `null` when no page applies. |
+| `blocks[].type` | string | Structural kind, e.g. `title`, `paragraph`, `list`, `image`, `chart`, `table`, `formula`. |
+| `blocks[].bbox` | number[4] \| null | Normalised `[x0, y0, x1, y1]` box on the PDF page (`0..1000`, y downward). |
+| `blocks[].content` | object | Block payload (`text`, optional `captions[]`). |
+
+## 9. Deep link (`obsidian://recto-open`)
+
+Use `obsidian://recto-open` from **outside** Obsidian (terminals, external agents, web tools) to jump directly to a paper, a `^rc-` paragraph anchor, or a PDF page. Inside Obsidian notes, always use native wikilinks (`[[src-…#^rc-000123|Smith 2020]]`) so notes keep working even without Recto.
+
+```text
+obsidian://recto-open?vault=<vault-name>&paper=<record_id>&target=source&block=rc-000123
+obsidian://recto-open?vault=<vault-name>&paper=<record_id>&target=pdf&block=rc-000123
+obsidian://recto-open?vault=<vault-name>&paper=<record_id>&target=pdf&page=5
+```
+
+| Parameter | Required | Meaning |
+|---|---|---|
+| `paper` | Yes | Paper `record_id` from `papers.jsonl` (alias: `record_id`). |
+| `target` | No | One of `source`, `translation`, `pdf`, `summary`, `note`. Defaults to `pdf` when only `page` is given, else `source`. |
+| `block` | No | Block anchor (`rc-000123`, `^rc-000123`, or `123`). Jumps to the paragraph in `source`/`translation`, or resolves its PDF page via `sidecar-v1.json` when `target=pdf`. |
+| `page` | No | 1-based PDF page number (positive integer, used with `target=pdf`). |
+| `vault` | Recommended | Obsidian vault name (handled by Obsidian when multiple vaults are open). |
