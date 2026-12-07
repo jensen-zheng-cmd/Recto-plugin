@@ -12,8 +12,10 @@ Recto updates never touch files you own. Files Recto owns may be regenerated, so
 
 | Owner | What | On Recto updates and re-runs |
 |---|---|---|
-| **Recto** | `papers.jsonl`; `_recto/AGENT-GUIDE.md`; paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder; `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
-| **You** | Each paper's note file `note-<stem>.md`; the note template `paper-note-template.md` (section 7); the library `AGENTS.md` once it exists (Recto only creates it when missing, pointing to `_recto/AGENT-GUIDE.md`); everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
+| **Recto** | `papers.jsonl`; `_recto/AGENT-GUIDE.md`; the marked block at the top of the library `AGENTS.md` (from `<!-- recto:begin -->` to `<!-- recto:end -->`); paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder; `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
+| **You** | Each paper's note file `note-<stem>.md`; the note template `paper-note-template.md` (section 7); everything in the library `AGENTS.md` outside the marked block; everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
+
+The library `AGENTS.md` is read by AI agents. Recto keeps its top block current with each release and never touches the rest of the file. When Recto first finds an `AGENTS.md` without the block, it replaces the file if it is unchanged from one of Recto's earlier default versions, and otherwise adds the block above your text.
 
 Put your own notes, tags and properties in `note-<stem>.md` (or anywhere else you like), not in Recto's artifacts.
 
@@ -24,10 +26,10 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
 ```
 <library>/
   papers.jsonl                 machine index, one paper per line (section 3)
-  AGENTS.md                    entry guide for AI agents (yours after creation)
+  AGENTS.md                    entry guide for AI agents (top block Recto's, the rest yours)
   _recto/AGENT-GUIDE.md        Recto-managed agent guide (auto-updated)
   paper-note-template.md       your note template (optional, section 7)
-  _recto-intake/               file hand-off for agents that add, organize or delete papers
+  _recto-intake/               file hand-off for agents that add, convert, translate, organize, delete or restore papers
   <stem>/                      one folder per paper
     <stem>.pdf                 PDF copy
     src-<stem>.md              source full text (older papers: en-<stem>.md)
@@ -242,7 +244,7 @@ module.exports = class MyPaperHelper extends Plugin {
 
 ### What the API does not do
 
-No writes, no conversion or translation, no account, credit or session access. Those stay inside Recto, behind its own confirmations. Menu items and detail sections run your code; they do not give it any extra access to Recto. If you need an action that is not here, open an issue on the public repository and describe the use case.
+The JS API is read-only: no writes, no conversion or translation, no account, credit or session access. AI agents that work through files use the `_recto-intake/` hand-off folder instead, which works only after the user turns on *AI assistants* in Recto settings; with it on, agents may add, convert, translate, organize and delete papers, and restore deleted papers within 7 days. Menu items and detail sections run your code; they do not give it any extra access to Recto. If you need an action that is not here, open an issue on the public repository and describe the use case.
 
 ## 6. Styling with CSS snippets
 
