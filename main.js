@@ -548,6 +548,15 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.readChoice.source": "原文",
 		"hub.readChoice.translation": "译文",
 		"hub.readChoice.pdf": "PDF",
+		"hub.read.bilingual": "阅读双语对照",
+		"hub.readChoice.bilingual": "双语对照",
+		"hub.translateStyle": "选择默认阅读方式",
+		"hub.translateStyle.plain": "默认阅读纯译文",
+		"hub.translateStyle.bilingual": "默认阅读双语对照",
+		"bilingual.missingSource": "缺少原文或译文，无法生成双语对照",
+		"bilingual.pathTaken": "已有同名文件且不是 Recto 生成的双语对照，未覆盖",
+		"bilingual.noAnchors": "译文缺少段落锚点，无法生成双语对照",
+		"bilingual.editedKept": "双语对照里有你的改动，未按最新译文更新",
 		"hub.chooseReadAction": "选择阅读类型",
 		"hub.readPreferenceFailed": "阅读偏好未保存，请重试",
 		"hub.openTranslation": "打开译文",
@@ -1933,6 +1942,15 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.readChoice.source": "Original",
 		"hub.readChoice.translation": "Translation",
 		"hub.readChoice.pdf": "PDF",
+		"hub.read.bilingual": "Read bilingual",
+		"hub.readChoice.bilingual": "Bilingual",
+		"hub.translateStyle": "Choose default reading",
+		"hub.translateStyle.plain": "Read translation only by default",
+		"hub.translateStyle.bilingual": "Read bilingual by default",
+		"bilingual.missingSource": "The original or the translation is missing, so the bilingual view cannot be made",
+		"bilingual.pathTaken": "A file with the same name exists and was not made by Recto; it was left untouched",
+		"bilingual.noAnchors": "The translation has no paragraph anchors, so the bilingual view cannot be made",
+		"bilingual.editedKept": "The bilingual view has your edits, so it was not updated to the latest translation",
 		"hub.chooseReadAction": "Choose reading type",
 		"hub.readPreferenceFailed": "Reading preference was not saved. Try again.",
 		"hub.openTranslation": "Open translation",
@@ -3353,6 +3371,7 @@ const RECTO_MANAGED_AGENT_GUIDE = [
 	"- `title_original` 是原文标题（任何阶段不改写）；`title_zh` 为中文译文标题（无译文为 `null`）。展示用 `title_zh ?? title_original`，排序与去重以原文为准。",
 	"- `cite_label` 是常用简称（如 `Smith et al. 2020`），`citekey` 是 Zotero / Better BibTeX 引用键，`csl` 是标准 CSL-JSON 条目（`csl.id` 为全库唯一稳定的引用键）。排参考文献、换期刊格式或导出 BibTeX 时一律以 `csl` 为准，缺字段如实保留，不要猜测。",
 	"- `summary_path`、`ch_path`、`source_path`、`pdf_path`、`translations[].path` 均相对于本目录，空值表示该层不可用。**以 `papers.jsonl` 登记的路径为准，跳过目录内未登记的临时或历史文件。**",
+	"- 论文目录里的 `bi-<语言>-<论文>.md` 是 Recto 由原文与译文合成的双语阅读版，只给人读：检索、摘录与引用一律用 `source_path` / `ch_path`，不要读它，也不要改写它。",
 	"- `keywords` 来自 AI 摘要，`zotero.tags` 来自 Zotero，两者来源不同，不要混用。",
 	"",
 	"## 2. 渐进阅读与证据链（段落 → PDF 页码）",
@@ -3522,6 +3541,9 @@ const DEFAULT_SETTINGS = {
 	// T208 修订：中宽档（561–960px）左右只停靠一侧，"nav" | "detail"；另一侧可临时浮出，浮层里的图钉换边。
 	hubMediumDock: "nav",
 	hubReadAction: "translation",
+	// T217：译文怎么读——"plain" 纯译文 | "bilingual" 沉浸式双语（原文段落后跟译文引用块，bi-*.md）。
+	// 不进设置页，在 Hub 翻译按钮与「阅读 ▾」下拉里改；见 normalizeRectoTranslationStyle。
+	translationStyle: "plain",
 	paperNoteStyle: "blank",
 	// T124：论文目录与文件命名。老用户保持「title」；新安装在 loadPluginData 里改成「作者 年份 - 题名」。
 	paperNaming: { preset: "title", template: "" },
@@ -4400,7 +4422,21 @@ const HUB_READING_ICON_PATHS = {
 	"recto-source": ["M6 5V3h12v2M12 3v14M9 17h6M7 21h10"],
 	"recto-pdf": ["M5 2h9l5 5v15H5zM14 2v5h5", "M9.5 18v-8h3a2.25 2.25 0 0 1 0 4.5h-3"],
 	"recto-pdf-compare": ["M2 4h8v16H2zM4.5 10h3M4.5 14h3", "M14 4h4l4 4v12h-8zM18 4v4h4"],
+	// T217-R：阅读类型自成一组——原文 T、译文「文」、双语 = 一段原文下跟一段引用、PDF 页；
+	// 动作（翻译 languages、转换 file-cog、对照 columns-2 / recto-pdf-compare）不与之共用图标。
+	"recto-translation": ["M12 3v2.5", "M4.5 6.5h15", "M15.5 6.5c-1 6-4.5 10.5-11 14", "M8.5 6.5c1 6 4.5 10.5 11 14"],
+	"recto-bilingual": ["M4 5h16M4 9h11", "M4 14v6", "M8 15h12M8 19h8"],
 };
+
+// T217-R：recto-* 自绘图标也登记进 Obsidian（addIcon 是 100×100 视野，按 24 格放大），
+// 原生 Menu、页头 addAction、ribbon 才能直接用同一个图标名，不再退成 file-text / columns-2。
+function registerRectoReadingIcons() {
+	if (typeof obsidian.addIcon !== "function") return;
+	for (const [name, paths] of Object.entries(HUB_READING_ICON_PATHS)) {
+		if (!name.startsWith("recto-")) continue;
+		obsidian.addIcon(name, `<g transform="scale(4.1667)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${paths.map(d => `<path d="${d}"/>`).join("")}</g>`);
+	}
+}
 // T109：左栏分类的文件夹画成两块——后板与前盖，展开时前盖向前倒下（CSS 对 `d` 做过渡，
 // styles.css 里同一组路径必须与这里逐字一致，tests/hub-view.test.js 守着）。有子分类的文件夹
 // 收起时主体缩到右上、左下垫一层，表示「里面还有」；展开时垫层并入、主体回到全尺寸。
@@ -4451,7 +4487,7 @@ function syncHubNavFolderArt(host, expanded) {
 }
 
 const HUB_READ_ACTIONS = ["source", "translation", "pdf"];
-const HUB_READ_ICONS = { source: "recto-source", translation: "languages", pdf: "recto-pdf" };
+const HUB_READ_ICONS = { source: "recto-source", translation: "recto-translation", pdf: "recto-pdf" };
 function resolveHubReadActions(entry, preference) {
 	const available = HUB_READ_ACTIONS.filter(action => !!entry[`${action}Path`]);
 	const primary = available.includes(preference) ? preference
@@ -5882,6 +5918,151 @@ function buildRectoSidecarFromMarkdown(markdown, options = {}) {
 	};
 }
 
+// ── T217 沉浸式双语版（原文段落 + 紧跟其后的译文引用块）──────────────────────
+// 纯本地派生：按原文与译文共有的 `^rc-NNNNNN` 段落锚点交错拼装，不走后端、不扣页数。
+// 产物 `bi-<译文文件名>` 与原文 / 译文同目录（图片相对路径照用）；论文库删除、重置、改名都按目录或
+// `<前缀>-<stem>.md` 处理，它跟着走。原文 / 译文变了以后靠前言里两份哈希认出过期：
+// 正文没被手改过就整份重写，手改过就不碰（用户在里面做的标注不能被静默冲掉）。
+const RECTO_BILINGUAL_PREFIX = "bi-";
+const RECTO_BILINGUAL_ROLE = "bilingual";
+const RECTO_BILINGUAL_CSS_CLASS = "recto-bilingual";
+// 拼装格式版本：改了拼装规则就加一，没手改过的旧双语版下次打开时按新格式重写。
+const RECTO_BILINGUAL_FORMAT = 1;
+const RECTO_TRANSLATION_STYLES = ["plain", "bilingual"];
+// 阅读类型图标（自绘，见 HUB_READING_ICON_PATHS）：一段原文下跟一段引用。
+const RECTO_BILINGUAL_ICON = "recto-bilingual";
+const RECTO_BILINGUAL_ANCHOR = /(?:^|\s)\^rc-(\d{6})(?:-d\d{2})?\s*$/;
+// 简繁「参考文献」用 \u 转义：字面汉字会被界面字体子集的提取器当成界面文案。汉字后没有 \b 可用，改用前瞻。
+const RECTO_BILINGUAL_REFERENCES_HEADING = /^#{1,6}\s*(?:references|bibliography|\u53c2\s*\u8003\s*\u6587\s*\u732e|\u53c3\s*\u8003\s*\u6587\s*\u737b)(?=\s|$|[(\[\uff08\u3010])/i;
+
+function normalizeRectoTranslationStyle(value) {
+	return RECTO_TRANSLATION_STYLES.includes(value) ? value : "plain";
+}
+
+// 译文路径 → 双语版路径：同目录，文件名前加 `bi-`（`zh-X.md` → `bi-zh-X.md`，旧版 `ch-X.md` → `bi-ch-X.md`）。
+function rectoBilingualPathFor(translationPath) {
+	const path = String(translationPath || "");
+	const slash = path.lastIndexOf("/");
+	const name = path.slice(slash + 1);
+	if (!/\.md$/i.test(name) || name.startsWith(RECTO_BILINGUAL_PREFIX)) return "";
+	return `${path.slice(0, slash + 1)}${RECTO_BILINGUAL_PREFIX}${name}`;
+}
+
+function stripRectoBilingualFrontmatter(markdown) {
+	const text = String(markdown || "").replace(/\r\n/g, "\n");
+	if (!text.startsWith("---\n")) return text;
+	const end = text.indexOf("\n---", 3);
+	if (end < 0) return text;
+	const after = text.indexOf("\n", end + 4);
+	return after < 0 ? "" : text.slice(after + 1);
+}
+
+// 把正文切成「以锚点行收尾」的块；锚点前没有锚点的行并进下一块，文末剩余的行自成一块（无锚点）。
+function splitRectoBilingualBlocks(body) {
+	const blocks = [];
+	let lines = [];
+	let fence = "";
+	for (const line of String(body || "").split("\n")) {
+		lines.push(line);
+		const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+		if (fenceMatch) {
+			if (!fence) fence = fenceMatch[1][0];
+			else if (fenceMatch[1][0] === fence) fence = "";
+			continue;
+		}
+		if (fence) continue;
+		const anchor = line.match(RECTO_BILINGUAL_ANCHOR);
+		if (!anchor) continue;
+		blocks.push({ ordinal: anchor[1], text: trimRectoBilingualBlankLines(lines) });
+		lines = [];
+	}
+	const tail = trimRectoBilingualBlankLines(lines);
+	if (tail) blocks.push({ ordinal: "", text: tail });
+	return blocks.filter(block => block.text);
+}
+
+function trimRectoBilingualBlankLines(lines) {
+	let start = 0;
+	let end = lines.length;
+	while (start < end && !lines[start].trim()) start++;
+	while (end > start && !lines[end - 1].trim()) end--;
+	return lines.slice(start, end).join("\n");
+}
+
+function stripRectoBilingualAnchors(text) {
+	return String(text || "").split("\n")
+		.map(line => line.replace(/(^|\s)\^rc-\d{6}(?:-d\d{2})?\s*$/, "$1").replace(/\s+$/, ""))
+		.join("\n").trim();
+}
+
+// 只有正文段落配译文：公式、代码、表格、图片、HTML 与「译文和原文一样」的块不重复一遍。
+function rectoBilingualNeedsTranslation(sourceText, translationText) {
+	const translated = stripRectoBilingualAnchors(translationText);
+	if (!translated) return false;
+	const plain = value => value.replace(/\s+/g, " ").trim();
+	if (plain(translated) === plain(stripRectoBilingualAnchors(sourceText))) return false;
+	return !/^(?:\$\$|```|~~~|<|\||!\[)/.test(translated);
+}
+
+function formatRectoBilingualQuote(translationText) {
+	return stripRectoBilingualAnchors(translationText).split("\n")
+		.map(line => line.replace(/^#{1,6}\s+/, ""))
+		.map(line => line.trim() ? `> ${line}` : ">")
+		.join("\n");
+}
+
+// sourceMarkdown / translationMarkdown 是两份文件的完整文本（含前言）；meta 写进双语版前言。
+// 返回 { markdown, body, pairs }；一对锚点都对不上时 pairs = 0，调用方不要落盘。
+function buildRectoBilingualMarkdown(sourceMarkdown, translationMarkdown, meta = {}) {
+	const translations = new Map();
+	for (const block of splitRectoBilingualBlocks(stripRectoBilingualFrontmatter(translationMarkdown))) {
+		if (!block.ordinal) continue;
+		if (!translations.has(block.ordinal)) translations.set(block.ordinal, []);
+		translations.get(block.ordinal).push(block.text);
+	}
+	const parts = [];
+	let pairs = 0;
+	let inReferences = false;
+	for (const block of splitRectoBilingualBlocks(stripRectoBilingualFrontmatter(sourceMarkdown))) {
+		parts.push(block.text);
+		const firstLine = block.text.split("\n").find(line => line.trim()) || "";
+		if (/^#{1,6}\s/.test(firstLine)) inReferences = RECTO_BILINGUAL_REFERENCES_HEADING.test(firstLine);
+		if (inReferences || !block.ordinal || !translations.has(block.ordinal)) continue;
+		const matched = translations.get(block.ordinal);
+		translations.delete(block.ordinal);
+		pairs++;
+		for (const text of matched) {
+			if (rectoBilingualNeedsTranslation(block.text, text)) parts.push(formatRectoBilingualQuote(text));
+		}
+	}
+	const body = `${parts.join("\n\n")}\n`;
+	const fields = {
+		"recto-artifact-role": RECTO_BILINGUAL_ROLE,
+		// 让阅读页认得出这是双语版：译文引用块用正文色（styles.css「T217」一段）。
+		cssclasses: [RECTO_BILINGUAL_CSS_CLASS],
+		"recto-source-path": meta.sourcePath || "",
+		"recto-translation-path": meta.translationPath || "",
+		"recto-bilingual-format": RECTO_BILINGUAL_FORMAT,
+		"recto-bilingual-source-hash": meta.sourceHash || "",
+		"recto-bilingual-translation-hash": meta.translationHash || "",
+		"recto-bilingual-body-hash": meta.bodyHash ? meta.bodyHash(body) : "",
+	};
+	const head = Object.entries(fields).map(([key, value]) => `${key}: ${JSON.stringify(value)}`).join("\n");
+	return { markdown: `---\n${head}\n---\n\n${body}`, body, pairs };
+}
+
+// 已有的双语版现在什么状态：foreign = 不是 Recto 写的（同名用户文件，别碰）；
+// fresh = 原文译文与拼装格式都没变；stale = 过期且正文没被手改，可以整份重写；edited = 过期但用户改过正文。
+function inspectRectoBilingualFile(markdown, expected = {}) {
+	const text = String(markdown || "").replace(/\r\n/g, "\n");
+	const fields = parseSimpleFrontmatter(text);
+	if (fields["recto-artifact-role"] !== RECTO_BILINGUAL_ROLE) return "foreign";
+	if (String(fields["recto-bilingual-format"]) === String(RECTO_BILINGUAL_FORMAT)
+		&& fields["recto-bilingual-source-hash"] === expected.sourceHash
+		&& fields["recto-bilingual-translation-hash"] === expected.translationHash) return "fresh";
+	const body = stripRectoBilingualFrontmatter(text).replace(/^\n/, "");
+	return expected.bodyHash && fields["recto-bilingual-body-hash"] === expected.bodyHash(body) ? "stale" : "edited";
+}
 function normalizeRectoPdfBbox(value) {
 	return Array.isArray(value) && value.length === 4 && value.every(item => Number.isFinite(Number(item)))
 		? value.map(Number)
@@ -16572,7 +16753,7 @@ class RectoPdfCompareSession {
 
 // ── T161 论文阅读页页头动作 ─────────────────────────────────────────
 // 判定写在这里（纯函数，挂进 __test）；取值、view.addAction 落 DOM 与执行在 plugin/reader-actions.js。
-// 只给论文对象的文件挂：原文 / 译文 / PDF / 笔记 / 摘要。论文目录里的其他文件（图片、recto/ 结构信息）不挂。
+// 只给论文对象的文件挂：原文 / 译文 / 双语版（T217）/ PDF / 笔记 / 摘要。论文目录里的其他文件（图片、recto/ 结构信息）不挂。
 const RECTO_READER_ACTION_CLASS = "recto-reader-action";
 
 // paper: { folder, stem, sourcePath, translationPaths, notePath }，路径都是 vault 相对路径。
@@ -16586,6 +16767,8 @@ function classifyRectoPaperFileRole(filePath, paper) {
 	if (path === paper.notePath) return "note";
 	if (path === paper.sourcePath) return "source";
 	if ((paper.translationPaths || []).includes(path)) return "translation";
+	// T217：双语版 = 某份译文文件名前加 bi-。
+	if ((paper.translationPaths || []).some(translation => rectoBilingualPathFor(translation) === path)) return "bilingual";
 	const base = name.slice(0, -3);
 	if (base === `${SUMMARY_FILE_PREFIX}${paper.stem}`) return "summary";
 	if (base === `src-${paper.stem}` || base === `${EN_MARKDOWN_PREFIX}${paper.stem}`) return "source";
@@ -16623,6 +16806,8 @@ function describeRectoReaderSwitchMenu(state = {}) {
 	if (!role || role === "note") return [];
 	const candidates = [
 		state.hasTranslation ? { kind: "view", id: "translation", icon: HUB_READ_ICONS.translation, label: "hub.read.translation", checked: role === "translation" } : null,
+		// T217：有原文和译文就能看双语版——文件不在也列出，点了当场生成。
+		state.hasTranslation && state.hasSource ? { kind: "view", id: "bilingual", icon: RECTO_BILINGUAL_ICON, label: "hub.read.bilingual", checked: role === "bilingual" } : null,
 		state.hasSource ? { kind: "view", id: "source", icon: HUB_READ_ICONS.source, label: "hub.read.source", checked: role === "source" } : null,
 		state.hasPdf ? { kind: "view", id: "pdf", icon: HUB_READ_ICONS.pdf, label: "hub.read.pdf", checked: role === "pdf" } : null,
 		state.hasSummary ? { kind: "view", id: "summary", icon: "list-filter", label: "hub.openSummary", checked: role === "summary" } : null,
@@ -17365,6 +17550,7 @@ class RectoPlugin extends obsidian.Plugin {
 		this.checkHostNetworkCapability();
 		this.addSettingTab(new RectoSettingTab(this.app, this));
 		if (typeof obsidian.addIcon === "function") obsidian.addIcon(RECTO_ICON_ID, RECTO_ICON_SVG);
+		registerRectoReadingIcons();
 		this.registerView(RECTO_HUB_VIEW_TYPE, (leaf) => new (getRectoHubViewClass())(leaf, this));
 		this.addLocalizedCommand("open-hub", "command.openHub", () => { void this.activateRectoHub(); });
 		this.addLocalizedCommand("start-hub-tour", "command.startHubTour", () => { void this.startRectoHubTour(); });
@@ -20758,14 +20944,9 @@ class RectoPlugin extends obsidian.Plugin {
 			const els = [];
 			// addAction 把新按钮插在已有按钮的左边，倒着加，页头才按 actions 的顺序从左到右排。
 			for (const action of [...actions].reverse()) {
-				const custom = !!HUB_READING_ICON_PATHS[action.icon];
-				const el = view.addAction(custom ? "columns-2" : action.icon, rectoUiText(action.label), event => {
+				const el = view.addAction(action.icon, rectoUiText(action.label), event => {
 					void this.runRectoReaderAction(view, action.id, event, el);
 				});
-				if (custom) {
-					setChromeIcon(el, action.icon);
-					el.querySelector("svg")?.classList.add("svg-icon");
-				}
 				el.classList.add(RECTO_READER_ACTION_CLASS);
 				el.setAttribute("data-recto-reader-action", action.id);
 				if (action.active) el.classList.add("is-active");
@@ -20877,6 +21058,7 @@ class RectoPlugin extends obsidian.Plugin {
 			else if (id === "dual-pane" || id === "pdf-compare") await this.toggleRectoReaderCompare(view, id, recordId);
 			else if (id === "switch-view") this.showRectoReaderSwitchMenu(view, recordId, event, anchor);
 			else if (id === "open-note") await this.openPaperNote(recordId, this.getPaperNoteStyle(), { split: true });
+			else if (id === "open-translation" && this.getRectoTranslationStyle() === "bilingual") await this.openRectoReaderBilingual(recordId, { view });
 			else if (id === "open-pdf" || id === "open-translation" || id === "open-source") await this.openRectoReaderFileOnLeft(view, this.getRectoReaderPaperPath(recordId, id.slice(5)));
 			else if (id === "mark") this.showRectoReaderMarkMenu(recordId, event, anchor);
 			else if (id === "cite") this.showRectoReaderCiteMenu(recordId, event, anchor);
@@ -20909,6 +21091,13 @@ class RectoPlugin extends obsidian.Plugin {
 		if (kind === "source") return paper.sourcePath;
 		if (kind === "summary") return paper.summaryPath || "";
 		return paper.translationPaths.find(exists) || "";
+	}
+
+	// T217：本篇的双语版（没有就生成）。options.view = 笔记页「在左侧打开」。
+	async openRectoReaderBilingual(recordId, options = {}) {
+		const paper = this.getRectoReaderPaper(recordId);
+		if (!paper) throw new Error(rectoUiText("hub.fileMissing"));
+		return await this.openRectoBilingual(paper.sourcePath, this.getRectoReaderPaperPath(recordId, "translation"), options);
 	}
 
 	// T208：阅读页右上角发起转换/翻译——与 Hub 走同一条登录与任务队列门控（不变量 15）。
@@ -20954,10 +21143,13 @@ class RectoPlugin extends obsidian.Plugin {
 		if (!items.length) return;
 		const menu = new obsidian.Menu();
 		for (const item of items) {
-			const icon = HUB_READING_ICON_PATHS[item.icon] ? "file-text" : item.icon;
 			menu.addItem(menuItem => {
-				menuItem.setTitle(rectoUiText(item.label)).setIcon(icon).onClick(() => {
+				menuItem.setTitle(rectoUiText(item.label)).setIcon(item.icon).onClick(() => {
 					if (item.checked) return;
+					if (item.id === "bilingual") {
+						void this.openRectoReaderBilingual(recordId).catch(error => showRectoNotice(getUserFacingErrorMessage(error, rectoUiText("hub.context.failed")), { tone: "error" }));
+						return;
+					}
 					const path = this.getRectoReaderPaperPath(recordId, item.id);
 					const file = path ? this.app.vault.getAbstractFileByPath(path) : null;
 					if (file instanceof obsidian.TFile) void this.openRectoFile(file);
@@ -21152,6 +21344,71 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 	}
 
+	// ── T217 沉浸式双语版：读写与打开 ─────────────────────────────────
+	// 拼装规则在 translation/bilingual.js（纯核）。这里只管：偏好、按需生成 / 更新文件、打开。
+	// 偏好 settings.translationStyle 不进设置页：Hub 翻译按钮与「阅读 ▾」的下拉里改（用户 2026-12-08）。
+	getRectoTranslationStyle() {
+		return normalizeRectoTranslationStyle(this.settings?.translationStyle);
+	}
+
+	async setRectoTranslationStyle(style) {
+		const next = normalizeRectoTranslationStyle(style);
+		if (this.settings.translationStyle === next) return;
+		const previous = this.settings.translationStyle;
+		this.settings.translationStyle = next;
+		try { await this.save(); } catch (error) { this.settings.translationStyle = previous; throw error; }
+	}
+
+	// 生成或更新 sourcePath + translationPath 的双语版，返回 { path, status }：
+	// created / updated / fresh / edited（手改过且已过期，保留不动）。失败抛出用户可读的错误。
+	async ensureRectoBilingualFile(sourcePath, translationPath) {
+		const vault = this.app.vault;
+		const source = sourcePath ? vault.getAbstractFileByPath(sourcePath) : null;
+		const translation = translationPath ? vault.getAbstractFileByPath(translationPath) : null;
+		const path = rectoBilingualPathFor(translationPath);
+		if (!(source instanceof obsidian.TFile) || !(translation instanceof obsidian.TFile) || !path) throw new Error(rectoUiText("bilingual.missingSource"));
+		const sourceText = await vault.read(source);
+		const translationText = await vault.read(translation);
+		const expected = { sourceHash: documentContentHash(sourceText), translationHash: documentContentHash(translationText), bodyHash: documentContentHash };
+		const existing = vault.getAbstractFileByPath(path);
+		let state = "";
+		if (existing) {
+			if (!(existing instanceof obsidian.TFile)) throw new Error(rectoUiText("bilingual.pathTaken"));
+			state = inspectRectoBilingualFile(await vault.read(existing), expected);
+			if (state === "foreign") throw new Error(rectoUiText("bilingual.pathTaken"));
+			if (state === "fresh" || state === "edited") return { path, status: state };
+		}
+		const built = buildRectoBilingualMarkdown(sourceText, translationText, { sourcePath, translationPath, ...expected });
+		if (!built.pairs) throw new Error(rectoUiText("bilingual.noAnchors"));
+		if (existing) await vault.modify(existing, built.markdown);
+		else await vault.create(path, built.markdown);
+		return { path, status: existing ? "updated" : "created" };
+	}
+
+	// 打开双语版（没有就当场生成，过期且没手改就先更新）。
+	async openRectoBilingual(sourcePath, translationPath, options = {}) {
+		const { path, status } = await this.ensureRectoBilingualFile(sourcePath, translationPath);
+		if (status === "edited") showRectoNotice(rectoUiText("bilingual.editedKept"), { tone: "attention" });
+		const file = this.app.vault.getAbstractFileByPath(path);
+		if (!(file instanceof obsidian.TFile)) throw new Error(rectoUiText("hub.fileMissing"));
+		if (options.view) return await this.openRectoReaderFileOnLeft(options.view, path);
+		return await this.openRectoFile(file);
+	}
+
+	// 译文写回之后：偏好是双语就生成 / 更新；偏好是纯译文但已有双语版，也顺手更新（免得它过期）。
+	// 双语版只是派生物，失败只记日志，绝不影响译文本身的成功。
+	async refreshRectoBilingualAfterTranslation(sourcePath, translationPath, log = () => {}) {
+		const path = rectoBilingualPathFor(translationPath);
+		if (!path) return;
+		if (this.getRectoTranslationStyle() !== "bilingual" && !this.app.vault.getAbstractFileByPath(path)) return;
+		try {
+			const { status } = await this.ensureRectoBilingualFile(sourcePath, translationPath);
+			if (status === "created" || status === "updated") log(`  保存双语版: ${path}`);
+			else if (status === "edited") log(`  双语版有手动改动，未按新译文更新: ${path}`);
+		} catch (error) {
+			log(`  ⚠ 双语版未生成：${getUserFacingErrorMessage(error)}`);
+		}
+	}
 	// ── T162 选区浮动条 ──────────────────────────────────────────────
 	// 只在论文的原文 / 译文 / 笔记里选中文字时出现；按钮组合与文本变换见 reader/selection-format.js。
 	// 拖选过程中不出现（按下鼠标时收起，松开再判断），键盘选中走 selectionchange。只管主窗口。
@@ -21574,7 +21831,7 @@ class RectoPlugin extends obsidian.Plugin {
 
 	readRectoHeadingNavItems(view) {
 		const role = this.getRectoSelectionTarget(view.file)?.role || "";
-		if (role !== "source" && role !== "translation") return { role, items: [] };
+		if (role !== "source" && role !== "translation" && role !== "bilingual") return { role, items: [] };
 		return { role, items: buildRectoHeadingNavItems(this.app.metadataCache.getFileCache(view.file)?.headings) };
 	}
 
@@ -22271,12 +22528,7 @@ class RectoPlugin extends obsidian.Plugin {
 		const cfg = { ...DEFAULT_SETTINGS.ribbonButtons, ...(this.settings.ribbonButtons || {}) };
 		for (const btn of RIBBON_BUTTONS) {
 			if (!cfg[btn.key]) continue;
-			const customIcon = !!HUB_READING_ICON_PATHS[btn.icon];
-			const el = this.addRibbonIcon(customIcon ? "columns-2" : btn.icon, rectoUiText({ hub: "hub.viewTitle", addPapers: "paperIntake.open", dualPane: "command.toggleDualPane", pdfCompare: "command.togglePdfCompare", externalPdf: "command.convertExternalPdf" }[btn.key]), () => this[btn.action]());
-			if (customIcon) {
-				setChromeIcon(el, btn.icon);
-				el.querySelector("svg")?.classList.add("svg-icon");
-			}
+			const el = this.addRibbonIcon(btn.icon, rectoUiText({ hub: "hub.viewTitle", addPapers: "paperIntake.open", dualPane: "command.toggleDualPane", pdfCompare: "command.togglePdfCompare", externalPdf: "command.convertExternalPdf" }[btn.key]), () => this[btn.action]());
 			this.ribbonIconEls.push(el);
 		}
 	}
@@ -27927,6 +28179,14 @@ class RectoPlugin extends obsidian.Plugin {
 			return true;
 		}
 		const path = this.resolveHubTargetPath(entry, action);
+		// T217：译文样式是双语时，凡是落到译文上的打开（阅读译文、双击、任务完成后的「打开」）都换成双语版。
+		if (path && path === entry.translationPath && entry.sourcePath && this.getRectoTranslationStyle() === "bilingual") {
+			try { return !!await this.openRectoBilingual(entry.sourcePath, entry.translationPath); }
+			catch (error) {
+				showRectoNotice(getUserFacingErrorMessage(error, rectoUiText("hub.context.failed")), { tone: "error" });
+				return false;
+			}
+		}
 		const file = path ? this.app.vault.getAbstractFileByPath(path) : null;
 		if (!(file instanceof obsidian.TFile)) {
 			showRectoNotice(rectoUiText("hub.fileMissing"), { tone: "attention" });
@@ -29249,6 +29509,11 @@ class RectoPlugin extends obsidian.Plugin {
 			log("  论文结构信息已更新");
 		}
 		this.throwIfUnloaded(operation);
+		// T217：库内论文顺带生成 / 更新沉浸式双语版（纯本地派生，失败只记日志）。
+		if (!markdownTask && !isRectoExternalTask(task)) {
+			await this.refreshRectoBilingualAfterTranslation(task.namingVersion === 1 ? task.sourcePath : this.getSourceMarkdownPath(stem, subFolder, "en"), translationPath, log);
+			this.throwIfUnloaded(operation);
+		}
 		const projectedQuality = markdownTask || task.namingVersion === 1 ? null : extractHubTranslationQuality(prepared.sidecar);
 		if (projectedQuality && task && task.recordId && this.folderMap && this.folderMap[task.recordId]) {
 			this.folderMap[task.recordId] = { ...this.folderMap[task.recordId], translationQuality: projectedQuality };
@@ -34058,11 +34323,15 @@ function createRectoHubViewClass(api) {
 			const actions = existing || this.detailEl.createDiv({ cls: "recto-hub-detail-actions" });
 			actions.empty();
 			const state = resolveHubReadActions(entry, this.plugin.settings.hubReadAction);
+			// T217：译文样式是双语时，「阅读译文」打开的是双语版，按钮名与图标跟着换。
+			const bilingual = this.plugin.getRectoTranslationStyle() === "bilingual" && !!entry.sourcePath;
+			const readLabel = action => rectoUiText(action === "translation" && bilingual ? "hub.read.bilingual" : `hub.read.${action}`);
+			const readIcon = action => action === "translation" && bilingual ? RECTO_BILINGUAL_ICON : HUB_READ_ICONS[action];
 			if (state.primary) {
 				const split = actions.createDiv({ cls: "recto-hub-read-split" });
 				const primary = split.createEl("button", { cls: "mod-cta recto-hub-read-primary" });
-				setChromeIcon(primary.createSpan({ cls: "rc-icon" }), HUB_READ_ICONS[state.primary]);
-				const label = rectoUiText(`hub.read.${state.primary}`);
+				setChromeIcon(primary.createSpan({ cls: "rc-icon" }), readIcon(state.primary));
+				const label = readLabel(state.primary);
 				primary.createSpan({ cls: "recto-hub-read-label", text: label });
 				primary.dataset.hubAction = state.primary;
 				markHubDragFile(primary, entry[`${state.primary}Path`]);
@@ -34092,7 +34361,7 @@ function createRectoHubViewClass(api) {
 				if (HUB_READ_ACTIONS.includes(action) || action === "summary") markHubDragFile(button, entry[`${action}Path`]);
 			};
 			const separator = () => { if (icons.children.length) icons.createSpan({ cls: "recto-hub-action-separator", attr: { "aria-hidden": "true" } }); };
-			for (const action of state.secondary) addIcon(action, HUB_READ_ICONS[action], rectoUiText(`hub.read.${action}`), true);
+			for (const action of state.secondary) addIcon(action, readIcon(action), readLabel(action), true);
 			addIcon("summary", "list-filter", rectoUiText("hub.openSummary"), !!entry.summaryPath);
 			if (entry.translationPath && (entry.sourcePath || entry.pdfPath)) separator();
 			addIcon("dual-pane", "columns-2", rectoUiText("hub.dualPane"), !!(entry.translationPath && entry.sourcePath));
@@ -34290,10 +34559,20 @@ function createRectoHubViewClass(api) {
 		}
 
 		openReadMenu(entry, state, actions, split, toggle) {
-			this.openActionMenu(toggle, rectoUiText("hub.chooseReadAction"), HUB_READ_ACTIONS.map(action => ({
-				id: action, icon: HUB_READ_ICONS[action], label: rectoUiText(`hub.readChoice.${action}`),
-				selected: action === state.primary, disabled: !state.available.includes(action),
-			})), action => {
+			// T217：「译文」后面多一项「双语对照」——两项都是 hubReadAction = translation，差在译文样式。
+			const style = this.plugin.getRectoTranslationStyle();
+			const choices = [];
+			for (const action of HUB_READ_ACTIONS) {
+				choices.push({ id: action, icon: HUB_READ_ICONS[action], label: rectoUiText(`hub.readChoice.${action}`),
+					selected: action === state.primary && (action !== "translation" || style === "plain" || !entry.sourcePath),
+					disabled: !state.available.includes(action) });
+				if (action === "translation") choices.push({ id: "bilingual", icon: RECTO_BILINGUAL_ICON, label: rectoUiText("hub.readChoice.bilingual"),
+					selected: state.primary === "translation" && style === "bilingual" && !!entry.sourcePath,
+					disabled: !state.available.includes("translation") || !entry.sourcePath });
+			}
+			this.openActionMenu(toggle, rectoUiText("hub.chooseReadAction"), choices, choice => {
+				const action = choice === "bilingual" ? "translation" : choice;
+				if (choice === "bilingual" || choice === "translation") this.plugin.settings.translationStyle = choice === "bilingual" ? "bilingual" : "plain";
 				this.plugin.settings.hubReadAction = action;
 				this.renderOpenActions(entry, actions);
 				actions.querySelector(".recto-hub-read-toggle").focus();
@@ -34431,7 +34710,23 @@ function createRectoHubViewClass(api) {
 				convert.setAttribute("title", rectoUiText("hub.convertHint"));
 			}
 			if (translatable) {
-				const translate = box.createEl("button", { cls: summary.unconverted ? "" : "mod-cta" });
+				// T217：翻译按钮右侧小箭头选「译文样式」（纯译文 / 双语对照），选了只记偏好、不开始翻译。
+				const cta = summary.unconverted ? "" : "mod-cta";
+				const split = box.createDiv({ cls: "recto-hub-read-split recto-hub-translate-split" });
+				const translate = split.createEl("button", { cls: `${cta} recto-hub-read-primary`.trim() });
+				const styleLabel = rectoUiText("hub.translateStyle");
+				const toggle = split.createEl("button", { cls: `${cta} recto-hub-read-toggle`.trim(), attr: { "aria-label": styleLabel, "aria-haspopup": "menu", "aria-expanded": "false", title: styleLabel } });
+				setChromeIcon(toggle.createSpan({ cls: "rc-icon" }), "chevron-down");
+				toggle.disabled = !!this.processActionRunning;
+				toggle.addEventListener("click", () => {
+					if (this.readMenuCleanup) this.closeReadMenu();
+					else this.openTranslateStyleMenu(toggle);
+				});
+				toggle.addEventListener("keydown", event => {
+					if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+					event.preventDefault(); event.stopPropagation();
+					if (!this.readMenuCleanup) this.openTranslateStyleMenu(toggle);
+				});
 				setChromeIcon(translate.createSpan({ cls: "rc-icon" }), "languages");
 				translate.createSpan({
 					text: summary.total > 1 ? rectoUiText("hub.translateSelected", { count: translatable }) : rectoUiText("hub.translateThis"),
@@ -34444,6 +34739,20 @@ function createRectoHubViewClass(api) {
 			}
 			// T83-N-R：后处理开关搬去了设置页「高级设置」。Hub 这里不再摆第二个入口——
 			// 它当时是主题原生复选框，与设置页的拨杆不是同一套控件；档位改由上传确认弹窗如实告知。
+		}
+
+		openTranslateStyleMenu(toggle) {
+			const current = this.plugin.getRectoTranslationStyle();
+			this.openActionMenu(toggle, rectoUiText("hub.translateStyle"), RECTO_TRANSLATION_STYLES.map(style => ({
+				id: style, icon: style === "bilingual" ? RECTO_BILINGUAL_ICON : HUB_READ_ICONS.translation,
+				label: rectoUiText(`hub.translateStyle.${style}`), selected: style === current,
+			})), async style => {
+				try { await this.plugin.setRectoTranslationStyle(style); }
+				catch { showRectoNotice(rectoUiText("hub.readPreferenceFailed"), { tone: "error" }); }
+				// 「阅读 ▾」的标签跟着样式变（阅读译文 / 阅读双语对照），整块详情重画。
+				this.renderDetail?.();
+				this.detailEl?.querySelector(".recto-hub-translate-split .recto-hub-read-toggle")?.focus();
+			});
 		}
 
 		renderBatchDetail() {
@@ -34860,7 +35169,7 @@ function createRectoHubViewClass(api) {
 				for (const role of ["pdf", "source", "translation", "summary"]) {
 					const files = this.plugin.getHubContextFiles(entries, role);
 					const key = role === "pdf" ? "hub.readChoice.pdf" : `hub.context.${role}`;
-					add(child, countLabel(key, entries.length - files.missing), "file-text", `copy:${role}`,
+					add(child, countLabel(key, entries.length - files.missing), role === "summary" ? "list-filter" : HUB_READ_ICONS[role], `copy:${role}`,
 						!files.paths.length || !["win32", "darwin"].includes(process.platform));
 				}
 			});
@@ -42454,6 +42763,14 @@ if (process.env.NODE_ENV === "test") {
 		isRectoMarkdownTranslationTask,
 		resolveRectoMarkdownTranslationTarget,
 		buildRectoSidecarFromMarkdown,
+		// T217 沉浸式双语版纯核。
+		buildRectoBilingualMarkdown,
+		inspectRectoBilingualFile,
+		rectoBilingualPathFor,
+		normalizeRectoTranslationStyle,
+		RECTO_BILINGUAL_ICON,
+		HUB_READ_ICONS,
+		HUB_READING_ICON_PATHS,
 		buildRectoAnchoredMarkdown,
 		withRectoTranslationSourcePath,
 		splitRectoMarkdownBlocks,

@@ -34,6 +34,7 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
     <stem>.pdf                 PDF copy
     src-<stem>.md              source full text (older papers: en-<stem>.md)
     <language>-<stem>.md       translations, e.g. zh-<stem>.md (older papers: ch-<stem>.md)
+    bi-<language>-<stem>.md    bilingual reading view (optional): each source paragraph followed by its translation as a quote; derived from the two files above and rewritten when they change, unless you edited it
     br-<stem>.md               AI summary (optional)
     note-<stem>.md             your note (yours)
     recto/sidecar-v1.json      structural map of the converted document
@@ -105,14 +106,19 @@ Recto writes these keys into the frontmatter of the files it generates. Read the
 | `recto-document-id` | source, translations | Document identity. |
 | `recto-source-revision-id` | source, translations | Revision of the source text. |
 | `recto-sidecar` | source | Path of the paper's `sidecar-v1.json`. |
-| `recto-artifact-role` | source, translations | `source` or `translation`. |
+| `recto-artifact-role` | source, translations, bilingual views | `source`, `translation` or `bilingual`. |
 | `recto-naming-version` | source, translations | File naming scheme version (`1` = `src-` / `<language>-` names). |
 | `recto-source-language` | source | Detected source language id. |
 | `recto-source-language-evidence` | source | How the source language was determined. |
 | `recto-translation-language` | translations | Target language id. |
 | `recto-translation-alignment` | translations | Alignment ruleset the translation was checked against. |
-| `recto-source-path` | translations | Vault path of the source the translation belongs to. |
+| `recto-source-path` | translations, bilingual views | Vault path of the source the file belongs to. |
 | `recto-source-hash` | translations | Hash of the source text the translation was made from. |
+| `recto-translation-path` | bilingual views | Vault path of the translation the bilingual view was built from. |
+| `recto-bilingual-format` | bilingual views | Version of the layout rules the view was built with. |
+| `recto-bilingual-source-hash` | bilingual views | SHA-256 of the source file when the view was built. |
+| `recto-bilingual-translation-hash` | bilingual views | SHA-256 of the translation file when the view was built. |
+| `recto-bilingual-body-hash` | bilingual views | SHA-256 of the body Recto wrote; a different body means you edited it, and Recto then leaves it alone. |
 
 Lines ending in a `^rc-NNNNNN` block anchor are Recto's alignment anchors between source and translation. You can link to them (`[[file#^rc-000012]]`); do not rename or remove them.
 
