@@ -62,21 +62,32 @@ Honest disclosure for Obsidian Community review and for users. 与真实行为�
 ## 操作诊断 / Operation diagnostics
 
 When you use conversion, translation or recovery, Recto records operation starts, stages and outcomes,
-including local checks that stop a request before submission. After cloud processing is enabled and
+including local checks that stop a request before submission. When another request to the Recto service
+(such as AI Q&A, account or purchase) fails and the plugin can only show a generic error, it records that
+failure as well. Errors in features that run only on your device (such as Zotero import or renaming and
+deleting papers) are not reported, and nothing of this kind is recorded while signed out or before cloud
+processing is enabled. After cloud processing is enabled and
 while signed in, it silently sends structured diagnostics to Recto for support. Reports contain random
 operation/request IDs, the associated task ID, plugin/app versions, plugin source hash, operating system, timing, numeric sizes,
-stable error codes and code locations/cause codes. They do not contain document text, PDF copies,
+stable error codes and code locations/cause codes; for file errors also the system call name (such as stat or mkdir) and the step that failed. They do not contain document text, PDF copies,
 filenames, local paths, passwords/tokens, arbitrary exception messages or HTTP bodies/headers.
 They are not forwarded to processing providers and do not track reading or browsing activity.
+The Recto service also records its own failed requests (server errors on any endpoint, and AI Q&A answers
+that fail or stop midway): the endpoint pattern with IDs removed, error code, stage and timing, linked to
+your account when signed in. Questions, answers and document text are never recorded.
 Recto also records, at startup and when side-by-side reading opens, whether a fixed list of Obsidian
 internals it depends on is available (capability name and available/missing only), once per plugin and
 app version, so compatibility breaks after an Obsidian update are noticed early.
 
 使用转换、翻译或恢复时，Recto 记录操作开始、阶段及结果，包括提交请求前的本地拦截。
+使用 AI 问答、账号、购买等其他 Recto 云端服务时，请求失败且插件只能给出通用提示的，也记录一条。
+只在本机运行的功能（如 Zotero 导入、改名或删除论文）出错不上报；未登录或未启用云端处理时，这类错误不记录。
 启用云端处理且登录后，插件静默向 Recto 上传结构化诊断，供排障使用；包括随机操作/请求编号、
-关联任务编号、插件/应用版本、插件源码哈希、操作系统、耗时、数字量级、稳定错误码、代码位置及原因链错误码。
+关联任务编号、插件/应用版本、插件源码哈希、操作系统、耗时、数字量级、稳定错误码、代码位置及原因链错误码；文件读写出错时另记系统调用名（如 stat、mkdir）与出错步骤名。
 诊断不含正文、PDF 副本、文件名、本地路径、密码/凭据、任意异常消息或请求/响应内容，
 不转发至处理供应商，不跟踪阅读或浏览行为。
+Recto 服务端也会记录自己处理失败的请求（任何接口的服务器错误，以及失败或中途中断的 AI 问答）：
+只记去掉编号的接口路径、错误码、阶段与耗时，登录时关联账号；从不记录问题、回答或文档内容。
 另外，启动时及打开双栏对照时，Recto 会检查它依赖的一组固定的 Obsidian 内部能力是否可用（只记能力名与可用/缺失），
 每个插件与应用版本只记一次，用于在 Obsidian 升级后尽早发现兼容问题。
 

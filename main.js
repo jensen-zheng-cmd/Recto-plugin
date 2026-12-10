@@ -1228,6 +1228,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"error.remoteTask": "处理未完成，请重试",
 		"error.resultIncomplete": "文档内容未能完整转换，请联系支持后再提交",
 		"error.resultTooLarge": "返回结果包超过传输限制",
+		"error.resultSlow": "网速不足，结果没能下载完",
 		"error.sessionExpired": "登录已失效，请重新登录",
 		"error.taskExpired": "任务已失效，请重新发起",
 		"error.busy": "暂时繁忙，请稍后重试",
@@ -1322,6 +1323,16 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"chat.busy": "上一条回答还在生成",
 		"chat.consentDeclined": "需要先同意云端处理才能提问",
 		"chat.removeQuote": "移除引用",
+		"chat.placeholderAnnot": "继续提问，或直接发送…",
+		"chat.annot.add": "引用",
+		"chat.annot.placeholder": "添加批注…",
+		"chat.annot.save": "确定",
+		"chat.annot.delete": "删除这条引用",
+		"chat.annot.remove": "移除",
+		"chat.annot.edit": "编辑批注",
+		"chat.annot.editorLabel": "引用批注",
+		"chat.annot.full": "一次最多附带 {count} 段引用",
+		"chat.annot.jump": "回到被引用的回答",
 		"chat.jumpToBottom": "回到底部",
 		"chat.history": "对话记录",
 		"chat.dismissNotice": "关闭提示",
@@ -2729,6 +2740,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"error.remoteTask": "Processing incomplete. Try again.",
 		"error.resultIncomplete": "Document content could not be fully converted. Contact support before submitting again.",
 		"error.resultTooLarge": "The result package exceeds the transfer limit.",
+		"error.resultSlow": "Network too slow. The result did not finish downloading.",
 		"error.sessionExpired": "Your session expired. Sign in again.",
 		"error.taskExpired": "This task expired. Start again.",
 		"error.busy": "Temporarily busy. Try again later.",
@@ -2823,6 +2835,16 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"chat.busy": "The previous answer is still being written.",
 		"chat.consentDeclined": "Agree to cloud processing first to ask questions.",
 		"chat.removeQuote": "Remove passage",
+		"chat.placeholderAnnot": "Ask more, or just send…",
+		"chat.annot.add": "Quote",
+		"chat.annot.placeholder": "Add a note…",
+		"chat.annot.save": "Done",
+		"chat.annot.delete": "Delete this excerpt",
+		"chat.annot.remove": "Remove",
+		"chat.annot.edit": "Edit note",
+		"chat.annot.editorLabel": "Excerpt note",
+		"chat.annot.full": "Up to {count} excerpts per message",
+		"chat.annot.jump": "Go to the quoted answer",
 		"chat.jumpToBottom": "Jump to bottom",
 		"chat.history": "Conversation history",
 		"chat.dismissNotice": "Dismiss",
@@ -3328,6 +3350,8 @@ function requestRectoHostNetwork(host, url, method, body, headers, timeout, opti
 			resolve({ status, bodyBuffer, bodyText: bodyBuffer.toString("utf-8") });
 		};
 		void run().catch(error => {
+			// 已经因超时 / 取消结束时，中止读取引发的 AbortError 可能是只读 code 的 DOMException，不能再改。
+			if (settled) return;
 			if (status !== null && error.code !== "RESPONSE_TOO_LARGE") error.code = "RESPONSE_INTERRUPTED";
 			fail(error);
 		});
@@ -8411,6 +8435,23 @@ function sanitizeLogText(value) {
 const RECTO_DIAGNOSTIC_TTL_MS = 30 * 24 * 60 * 60 * 1000;
 const RECTO_DIAGNOSTIC_MAX_BATCH_BYTES = 60000;
 const RECTO_DIAGNOSTIC_METRICS = ["items", "pages", "characters", "bytes", "attempt", "failureCount", "httpStatus", "durationMs", "dropped", "expiredUnacknowledged", "queueResets", "neededPages", "availablePages", "shortfallPages"];
+// T234：Node 异步文件操作的错误不带 JS 调用栈（没有代码帧），只剩 ENOENT 这类码，定位不了是哪一步。
+// 补两个机器字段：syscall = Node 写在错误上的系统调用名（只收这张表里的词，路径与原文仍不出本机）；
+// step = 出错时走到的步骤名，由抛错处标在 error.rectoDiagnosticStep 上（如写回的 pdf_copy）。
+const RECTO_DIAGNOSTIC_SYSCALLS = ["open", "close", "read", "write", "stat", "lstat", "fstat", "mkdir", "rmdir", "rm", "unlink", "rename", "copyfile",
+	"scandir", "readdir", "opendir", "access", "realpath", "utime", "chmod", "link", "symlink", "readlink", "ftruncate", "fsync", "watch"];
+// T234：从 Obsidian 社区商店安装或更新时，Obsidian 会在 main.js 末尾追加这一行（18 字节）；Recto 自更新与
+// 发版同步不会。不去掉的话同一官方版本会上报两个 buildId，巡检会把商店用户误判成改版（12-10 就误判过一次）。
+const RECTO_STORE_SOURCEMAP_MARKER = Buffer.from("\n/* nosourcemap */");
+function stripRectoStoreSourcemapMarker(source) {
+	const n = RECTO_STORE_SOURCEMAP_MARKER.length;
+	return source.length >= n && source.subarray(source.length - n).equals(RECTO_STORE_SOURCEMAP_MARKER) ? source.subarray(0, source.length - n) : source;
+}
+function rectoDiagnosticErrorExtras(error) {
+	const syscall = RECTO_DIAGNOSTIC_SYSCALLS.includes(error?.syscall) ? error.syscall : null;
+	const step = typeof error?.step === "string" && /^[a-z][a-z0-9_]{0,39}$/.test(error.step) ? error.step : null;
+	return { ...(syscall ? { syscall } : {}), ...(step ? { step } : {}) };
+}
 function rectoDiagnosticTag(value, fallback = "unknown") {
 	return typeof value === "string" && /^[a-zA-Z][a-zA-Z0-9_.:-]{0,79}$/.test(value) ? value : fallback;
 }
@@ -8434,13 +8475,22 @@ function buildRectoDiagnosticError(error, depth = 0) {
 	return { name: ["Error", "TypeError", "SyntaxError", "RangeError", "ReferenceError", "URIError", "EvalError", "AggregateError", "AbortError", "DOMException"].includes(error.name) ? error.name : "Error", code: classifyRectoDiagnosticError(error),
 		publicCode: /^[A-Z][A-Z0-9_]{1,79}$/.test(error.backendErrorCode || "") ? error.backendErrorCode : "unknown",
 		uiKey: Object.prototype.hasOwnProperty.call(RECTO_UI_MESSAGES.en, error.rectoUiKey || "") ? error.rectoUiKey : "unknown", frames,
+		...rectoDiagnosticErrorExtras({ syscall: error.syscall, step: error.rectoDiagnosticStep }),
 		cause: error.cause === error ? null : buildRectoDiagnosticError(error.cause, depth + 1) };
 }
 function classifyRectoDiagnosticError(error) {
 	if (error?.code) return /^[A-Z][A-Z0-9_]{1,79}$/.test(error.code) ? error.code : "UNCLASSIFIED_EXCEPTION";
 	if (error?.backendErrorCode) return rectoDiagnosticTag(error.backendErrorCode, "BACKEND_REQUEST_FAILED");
 	if (error?.rectoUiKey) return "LOCAL_PRODUCT_ERROR";
+	// T233：后端没给错误码的 HTTP 失败按状态码记，别混进「未分类异常」（账本 E005 认的是那一类）。
+	if (Number.isSafeInteger(error?.httpStatus) && error.httpStatus >= 400 && error.httpStatus <= 599) return `BACKEND_HTTP_${error.httpStatus}`;
+	const httpMessage = /^Backend HTTP (\d{3})\b/.exec(String(error?.message || ""));
+	if (httpMessage) return `BACKEND_HTTP_${httpMessage[1]}`;
 	const message = String(error?.message || "");
+	// Electron net.fetch 的传输失败只有「net::ERR_名字」这句消息、没有 code，也没有 main.js 帧。
+	// 名字是 Chromium 的固定机器码，原样留作 NET_ERR_*：断网、超时、证书错在诊断里分得开。
+	const chromiumNetError = /\bnet::(ERR_[A-Z0-9_]{1,72})\b/.exec(message);
+	if (chromiumNetError) return `NET_${chromiumNetError[1]}`;
 	for (const [pattern, code] of [
 		[/输出文件已存在|output file already exists/i, "OUTPUT_ALREADY_EXISTS"],
 		[/Response too large/i, "RESPONSE_TOO_LARGE"],
@@ -8498,7 +8548,8 @@ function normalizeStoredDiagnosticEntry(entry) {
 			publicCode: /^[A-Z][A-Z0-9_]{1,79}$/.test(error.publicCode || "") ? error.publicCode : "unknown",
 			uiKey: Object.prototype.hasOwnProperty.call(RECTO_UI_MESSAGES.en, error.uiKey || "") ? error.uiKey : "unknown",
 			frames: (Array.isArray(error.frames) ? error.frames : []).slice(0, 15).filter(f => f?.module === "main.js" && Number.isSafeInteger(f.line) && f.line > 0 && Number.isSafeInteger(f.column) && f.column > 0)
-				.map(f => ({ symbol: rectoDiagnosticTag(f.symbol), module: "main.js", line: f.line, column: f.column })), cause: cleanError(error.cause, depth + 1) };
+				.map(f => ({ symbol: rectoDiagnosticTag(f.symbol), module: "main.js", line: f.line, column: f.column })),
+			...rectoDiagnosticErrorExtras(error), cause: cleanError(error.cause, depth + 1) };
 	};
 	const route = typeof e.route === "string" && /^\/api\/v1\/tasks(?:\/(?:translation|capabilities|:taskId(?:\/(?:upload|sidecar|submit|run-real|result|result\/ack|cancel|retry))?))?$/.test(e.route) ? e.route : null;
 	return { userId: normalizeRectoUuid(entry.userId) || null, attempts: Math.max(0, Math.min(20, Number(entry.attempts) || 0)), nextAttemptAt: Math.max(0, Math.min(Date.now() + 3600000, Number(entry.nextAttemptAt) || 0)),
@@ -8769,16 +8820,42 @@ function backendPublicErrorText(code, params, locale = activeRectoUiLocale) {
 	return translateRectoUi(locale, BACKEND_PUBLIC_ERROR_KEYS[item.code], safeParams);
 }
 
+// T233：和 Recto 云端服务打交道时出的错，界面只能给一句通用提示的，交给插件静默上报（onload 挂上、onunload 摘掉）。
+// 只报服务端相关的错（isRectoServiceError）：纯本地功能的错误不自动上报——Obsidian 开发者政策禁止客户端遥测。
+// 上报只带错误码与代码位置（buildRectoDiagnosticError），不带异常原文；转换 / 翻译链路已记过的不重复记。
+let rectoUnexpectedErrorReporter = null;
+function isRectoServiceError(error) {
+	if (!error || typeof error !== "object") return false;
+	return Number.isSafeInteger(error.httpStatus) || !!error.backendErrorCode || error.responseReceived === true
+		|| /^Backend (?:HTTP \d{3}|stream error)\b/.test(String(error.message || ""));
+}
+function setRectoUnexpectedErrorReporter(reporter) {
+	rectoUnexpectedErrorReporter = typeof reporter === "function" ? reporter : null;
+}
+function reportRectoGenericFallback(error, stage) {
+	if (!rectoUnexpectedErrorReporter || !error) return;
+	try { rectoUnexpectedErrorReporter(error, { stage, code: "UI_GENERIC_ERROR" }); } catch { /* 上报永不影响提示 */ }
+}
+
 function getUserFacingErrorMessage(error, fallback = rectoUiText("error.default")) {
-	if (error && error.backendErrorCode) return backendPublicErrorText(error.backendErrorCode, error.backendErrorParams);
+	if (error && error.backendErrorCode) {
+		if (!normalizeBackendPublicError(error.backendErrorCode, error.backendErrorParams)) reportRectoGenericFallback(error, "unknown_backend_code");
+		return backendPublicErrorText(error.backendErrorCode, error.backendErrorParams);
+	}
 	const safeFallback = activeRectoUiLocale === "en" && /[\u3400-\u9fff]/.test(String(fallback || ""))
 		? rectoUiText("error.default") : fallback;
-	if (error && error.rectoUiKey) return rectoUiText(error.rectoUiKey, error.rectoUiParams);
+	if (error && error.rectoUiKey) {
+		if (error.rectoUiKey === "error.default") reportRectoGenericFallback(error, "generic_ui_key");
+		return rectoUiText(error.rectoUiKey, error.rectoUiParams);
+	}
 	const code = String((error && error.code) || "").trim().toUpperCase();
 	if (code === "RECTO_CLOUD_CONSENT_REQUIRED") return rectoUiText("error.cloudConsent");
 	if (code === "RECTO_REMOTE_TASK_FAILED") return rectoUiText("error.remoteTask");
 	const message = getSanitizedErrorMessage(error).trim();
-	if (!message) return safeFallback;
+	if (!message) {
+		reportRectoGenericFallback(error, "empty_message");
+		return safeFallback;
+	}
 	if (/insufficient credits/i.test(message) || /账户额度不足/.test(message)) {
 		return rectoUiText("error.insufficientCredits");
 	}
@@ -8788,14 +8865,24 @@ function getUserFacingErrorMessage(error, fallback = rectoUiText("error.default"
 		if (status === 401 || status === 403) return rectoUiText("error.sessionExpired");
 		if (status === 404) return rectoUiText("error.taskExpired");
 		if (status === 408 || status === 425 || status === 429) return rectoUiText("error.busy");
-		if (status >= 500) return rectoUiText("error.unavailable");
+		if (status >= 500) {
+			reportRectoGenericFallback(error, "http_5xx");
+			return rectoUiText("error.unavailable");
+		}
+		reportRectoGenericFallback(error, "http_4xx");
 		return rectoUiText("error.invalidSubmission");
 	}
 	if (isCancellationError(error)) return rectoUiText("error.cancelled");
 	if (isRetryableBackendRequestError(error)) return rectoUiText("error.network");
-	if (USER_FACING_TECHNICAL_ERROR_PATTERN.test(message)) return safeFallback;
+	if (USER_FACING_TECHNICAL_ERROR_PATTERN.test(message)) {
+		reportRectoGenericFallback(error, "technical_message");
+		return safeFallback;
+	}
 	// 本地校验大多已经是短中文句；纯英文自由文本通常来自运行时或服务端，不能原样进界面。
-	if (!/[\u3400-\u9fff]/.test(message)) return safeFallback;
+	if (!/[\u3400-\u9fff]/.test(message)) {
+		reportRectoGenericFallback(error, "runtime_message");
+		return safeFallback;
+	}
 	if (activeRectoUiLocale === "en") {
 		const key = RECTO_UI_ZH_STATIC_KEYS.get(message);
 		return key ? rectoUiText(key) : safeFallback;
@@ -17715,6 +17802,10 @@ const RECTO_CHAT_QUESTION_MAX_BYTES = 8 * 1024;
 const RECTO_CHAT_SSE_MAX_EVENT_BYTES = 256 * 1024;
 const RECTO_CHAT_CONVERSATION_TITLE_CHARS = 40;
 const RECTO_CHAT_NOTE_QUESTION_CHARS = 200;
+// T229 回答里的引用批注：每条问题最多几条、引文与批注各多少字（拼进问题后仍要落在 8 KB 问题上限里）。
+const RECTO_CHAT_ANNOTATION_MAX = 5;
+const RECTO_CHAT_ANNOTATION_TEXT_CHARS = 400;
+const RECTO_CHAT_ANNOTATION_NOTE_CHARS = 500;
 // 「继续」一轮的用户内容：本轮由后端换成它自己的固定追问；进历史时用这句，前缀缓存保持稳定。
 const RECTO_CHAT_CONTINUE_PROMPT = "Continue the previous answer from where it stopped, without repeating what was already written.";
 const RECTO_CHAT_ABRIDGED_MARKER = "[\u2026 section abridged \u2026]";
@@ -18636,6 +18727,48 @@ function normalizeRectoChatStoredQuote(raw) {
 	return quote;
 }
 
+// ── T229 回答里的引用批注 ─────────────────────────────────────────
+// 用户在 AI 回答里选一段、写一句批注，随下一条问题发出。对话文件里存结构化的 annotations: [{ text, note, messageId? }]，
+// 发给模型时由 composeRectoChatQuestionText 拼进问题文字（后端不认新字段，也不用改）。
+function shapeRectoChatAnnotationText(value) {
+	const text = String(value || "").replace(/\r\n?/g, "\n").replace(/[ \t ]+/g, " ").replace(/ *\n */g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+	if (!text) return "";
+	return truncateRectoChatChars(text, RECTO_CHAT_ANNOTATION_TEXT_CHARS).text; // 超长截到上限并以 … 收尾（幂等）
+}
+
+function normalizeRectoChatAnnotations(raw) {
+	if (!Array.isArray(raw)) return [];
+	const list = [];
+	for (const item of raw) {
+		if (list.length >= RECTO_CHAT_ANNOTATION_MAX) break;
+		if (!item || typeof item !== "object" || typeof item.text !== "string") continue;
+		const text = shapeRectoChatAnnotationText(item.text); // 幂等：截短后补的 … 不会再被截一次
+		if (!text) continue;
+		const note = typeof item.note === "string" ? truncateRectoChatChars(item.note.replace(/\r\n?/g, "\n").trim(), RECTO_CHAT_ANNOTATION_NOTE_CHARS).text : "";
+		const annotation = { text, note };
+		if (typeof item.messageId === "string" && item.messageId && item.messageId.length <= 64) annotation.messageId = item.messageId;
+		list.push(annotation);
+	}
+	return list;
+}
+
+// 给模型看的问题文字：没有批注时原样返回 content（老对话、老历史逐字不变）。
+function composeRectoChatQuestionText(content, annotations) {
+	const question = String(content || "").trim();
+	const list = normalizeRectoChatAnnotations(annotations);
+	if (!list.length) return question;
+	const single = list.length === 1;
+	const parts = [single ? "About this excerpt from your earlier answer:" : "About these excerpts from your earlier answers:"];
+	list.forEach((item, index) => {
+		const quoted = item.text.split("\n").map(line => (line ? `> ${line}` : ">")).join("\n");
+		const lines = [single ? quoted : `Excerpt ${index + 1}:\n${quoted}`];
+		if (item.note) lines.push(`My note: ${item.note}`);
+		parts.push(lines.join("\n"));
+	});
+	parts.push(question ? `My question: ${question}` : single ? "Please respond to my note on the excerpt above." : "Please respond to my notes on the excerpts above.");
+	return parts.join("\n\n");
+}
+
 // 单条消息：id / role / content 类型不对 → 丢这一条；可选字段类型不对 → 只丢那个字段。
 // 未知或 streaming 状态（写到一半崩了）→ 有内容记 incomplete，无内容记 error，并补「回答中断」。
 function normalizeRectoChatMessage(raw) {
@@ -18650,6 +18783,8 @@ function normalizeRectoChatMessage(raw) {
 		message.kind = RECTO_CHAT_MESSAGE_KINDS.includes(raw.kind) ? raw.kind : "ask";
 		const quote = normalizeRectoChatStoredQuote(raw.quote);
 		if (quote) message.quote = quote;
+		const annotations = normalizeRectoChatAnnotations(raw.annotations); // T229
+		if (annotations.length) message.annotations = annotations;
 		return message;
 	}
 	if (RECTO_CHAT_MESSAGE_STATUSES.includes(raw.status)) message.status = raw.status;
@@ -18735,8 +18870,11 @@ function selectRectoChatHistory(messages, options = {}) {
 		i++;
 		if (typeof assistant.content !== "string" || !assistant.content.trim()) continue;
 		if (!["complete", "incomplete", "stopped"].includes(assistant.status)) continue;
-		const content = user.kind === "continue" || typeof user.content !== "string" || !user.content.trim()
-			? (user.kind === "continue" ? RECTO_CHAT_CONTINUE_PROMPT : "") : user.content;
+		// T229：带批注的问题进历史时与发出时一样，拼成同一段文字。
+		const content = user.kind === "continue" ? RECTO_CHAT_CONTINUE_PROMPT
+			: typeof user.content !== "string" ? ""
+				: user.annotations?.length ? composeRectoChatQuestionText(user.content, user.annotations)
+					: user.content.trim() ? user.content : "";
 		if (!content) continue;
 		const entry = { role: "user", content };
 		const quoteText = user.quote && typeof user.quote.text === "string" ? user.quote.text.trim() : "";
@@ -18985,8 +19123,14 @@ function buildRectoChatTranscript(messages, options = {}) {
 		if (message.role === "user") {
 			if (message.kind === "continue") continue;
 			const question = message.content.replace(/\s+/g, " ").trim();
-			if (!question) continue;
-			let block = label ? `**${label}** ${question}` : question;
+			const annotations = normalizeRectoChatAnnotations(message.annotations);
+			if (!question && !annotations.length) continue;
+			let block = label ? `**${label}** ${question}`.trimEnd() : question;
+			for (const item of annotations) { // T229：批注的引文作引用块，批注隔一空行跟在后面（紧跟会被当成引用的懒续行）
+				block += `${block ? "\n" : ""}${item.text.split("\n").map(line => (line ? `> ${line}` : ">")).join("\n")}`;
+				if (item.note) block += `\n\n${item.note.replace(/\s+/g, " ")}\n`;
+			}
+			block = block.trimEnd();
 			const quote = message.quote && typeof message.quote.text === "string" ? message.quote.text.trim() : "";
 			if (quote) block += `\n${quote.split("\n").map(line => line.trim() ? `> ${line}` : ">").join("\n")}`;
 			parts.push(block);
@@ -20398,6 +20542,9 @@ function copyRectoChatMessagesForScope(messages, options = {}) {
 			if (user.quote.section) copiedUser.quote.section = user.quote.section;
 			if (options.keepQuoteAnchor && user.quote.anchor) copiedUser.quote.anchor = user.quote.anchor;
 		}
+		// T229：批注照搬文字；messageId 指向原对话里的回答，换了 id 就不再对得上，去掉。
+		const annotations = normalizeRectoChatAnnotations(user.annotations).map(item => ({ text: item.text, note: item.note }));
+		if (annotations.length) copiedUser.annotations = annotations;
 		const copiedAssistant = { id: newId(), role: "assistant", content: convert(assistant.content, "assistant"), createdAt: assistant.createdAt || "", status: assistant.status, savedToNote: false };
 		if (assistant.finishReason) copiedAssistant.finishReason = assistant.finishReason;
 		out.push(copiedUser, copiedAssistant);
@@ -20505,6 +20652,7 @@ class RectoPlugin extends obsidian.Plugin {
 		this.browserLoginListeners = new Set();
 		await this.loadPluginData();
 		this.initializeOperationDiagnostics();
+		this.registerRectoErrorReporting();
 		this.refreshUiLanguage({ initial: true });
 		// T190：styles.css 被 Obsidian 安装时静默丢掉的话，在这里补回来（不挡启动）。
 		void this.ensureRectoStylesheet().catch(error => {
@@ -20784,6 +20932,7 @@ class RectoPlugin extends obsidian.Plugin {
 		this.taskFeedback?.destroy();
 		this.taskReceiptNotice?.hide?.();
 		this.activeStatusProgress?.stopSpinner();
+		setRectoUnexpectedErrorReporter(null);
 		if (this.diagnosticUploadTimer) clearInterval(this.diagnosticUploadTimer);
 		this.diagnosticQueue?.stop();
 		// 保留对照关联记忆，供下次启动恢复。
@@ -21069,7 +21218,11 @@ class RectoPlugin extends obsidian.Plugin {
 		const repeated = entry.lastFailure === clean;
 		entry.lastFailure = clean;
 		entry.failureCount = repeated ? (Number(entry.failureCount) || 0) + 1 : 1;
+		// T234：余额不足等用户充值前每次都一样，自动重试只会白发请求（12-10 一篇 30 秒内重试了 3 次）。
+		// 立即停下，充值后在任务面板手动重试。
 		entry.blocked = reason?.rectoUiKey === "error.resultTooLarge"
+			|| reason?.backendErrorCode === "INSUFFICIENT_CREDITS" || reason?.rectoUiKey === "error.insufficientCredits"
+			|| classifyRectoDiagnosticError(reason) === "INSUFFICIENT_CREDITS"
 			|| entry.failureCount >= PENDING_BACKEND_DETERMINISTIC_FAILURES;
 		await this.save();
 		this.notifyTaskQueueChanged();
@@ -21169,7 +21322,8 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	hasRetryablePendingBackendTasks() {
-		return (this.pendingBackendTasks || []).some(entry => entry && !entry.blocked);
+		// T230：网速不足没下完的结果，本次打开期间不再自动领（见 requestBackendTaskResult）。
+		return (this.pendingBackendTasks || []).some(entry => entry && !entry.blocked && !this.slowResultTaskIds?.has(entry.taskId));
 	}
 
 	schedulePendingBackendTaskRecovery(delayMs = 15000) {
@@ -21282,6 +21436,8 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 		try {
 			this.scheduleLocalTaskQueue();
+			// 用户主动恢复：网速不足的那几篇也一起再领一次。
+			for (const entry of this.pendingBackendTasks || []) if (id === null || entry.taskId === id) this.slowResultTaskIds?.delete(entry.taskId);
 			return await this.recoverPendingBackendTasks(id === null ? {} : { taskId: id });
 		} catch (error) {
 			if (this.isUnloading || isCancellationError(error, this.getActiveSignal())) return { recovered: 0, dropped: 0, kept: count };
@@ -21392,6 +21548,7 @@ class RectoPlugin extends obsidian.Plugin {
 				const taskId = entry && entry.taskId;
 				if (!taskId) { summary.dropped++; return; }
 				if (!this.pendingBackendTasks?.includes(entry) || this.hubQueueAbandonIds?.has(taskId)) return;
+				if (this.slowResultTaskIds?.has(taskId)) { summary.kept++; return; }
 				const ownerAccountId = entry.task?.ownerAccountId || entry.task?.diagnosticUserId;
 				if (ownerAccountId && ownerAccountId !== operation?.account.backendUserId) {
 					this.pendingBackendLastRecoveryError = rectoUiText("recovery.signIn");
@@ -21743,7 +21900,9 @@ class RectoPlugin extends obsidian.Plugin {
 		const base = this.app?.vault?.adapter?.getBasePath?.();
 		const dir = this.manifest?.dir || `${this.app?.vault?.configDir || ".obsidian"}/plugins/${this.manifest?.id || "recto"}`;
 		const sourceFile = base ? nodePath.join(base, dir, "main.js") : (typeof __filename === "string" ? __filename : null);
-		try { this.diagnosticBuildId = crypto.createHash("sha256").update(fs.readFileSync(sourceFile)).digest("hex"); } catch { this.diagnosticBuildId = null; }
+		try { this.diagnosticBuildId = crypto.createHash("sha256").update(stripRectoStoreSourcemapMarker(fs.readFileSync(sourceFile))).digest("hex"); } catch { this.diagnosticBuildId = null; }
+		this.recordedDiagnosticErrors = new WeakSet();
+		this.unexpectedErrorCounts = new Map();
 		const filePath = options.filePath || (base ? nodePath.join(base, dir, ".recto-diagnostics.json") : "");
 		this.hostProbeFile = options.hostProbeFile || (filePath ? nodePath.join(nodePath.dirname(filePath), ".recto-host-probe.json") : "");
 		if (filePath) this.diagnosticQueue = new RectoDiagnosticQueue(filePath,
@@ -21900,10 +22059,48 @@ class RectoPlugin extends obsidian.Plugin {
 			userId: normalizeRectoUuid(recovered.task?.diagnosticUserId) || context.userId,
 			itemId: normalizeRectoUuid(recovered.task?.diagnosticItemId) || context.itemId,
 		} : context;
+		if (input.error && typeof input.error === "object") this.recordedDiagnosticErrors?.add(input.error);
 		try {
 			await this.diagnosticQueue.append(resolved.userId, buildRectoDiagnosticEvent(resolved, input));
 			return true;
 		} catch { return false; } // queue tracks persistence gaps; never interrupt business work
+	}
+	// T233：转换 / 翻译以外、和 Recto 云端服务打交道时（AI 问答、账号、购买……）出的错，界面退回通用提示
+	// （getUserFacingErrorMessage）时静默记一条。三道门（用户 2026-12-10 拍板）：
+	// - 只报服务端相关的错（isRectoServiceError）；Zotero 导入、改名删除、界面异常等纯本地错误不报——
+	//   Obsidian 开发者政策禁止客户端遥测，也不挂全局未捕获异常监听；
+	// - 必须已登录且已同意云端处理，否则连本地都不记（不会等同意后再补传）；
+	// - 已被操作诊断记过的、取消、网络中断不记；同一处每次启动最多 3 条、总共 30 条，免得刷屏。
+	// 只带错误码与代码位置，范围写在 PRIVACY.md「操作诊断」。
+	registerRectoErrorReporting() {
+		setRectoUnexpectedErrorReporter((error, input) => { void this.reportRectoUnexpectedError(error, input); });
+	}
+	async reportRectoUnexpectedError(error, input = {}) {
+		if (!this.diagnosticQueue || !error || this.isUnloading || !isRectoServiceError(error)) return false;
+		const userId = normalizeRectoUuid(this.settings?.backendUserId);
+		if (!userId || !this.settings?.backendSessionToken || typeof this.hasCloudProcessingConsent !== "function" || !this.hasCloudProcessingConsent()) return false;
+		if (typeof error === "object") {
+			if (this.recordedDiagnosticErrors?.has(error)) return false;
+			this.recordedDiagnosticErrors?.add(error);
+		}
+		// 转换 / 翻译操作进行中：那条链路自己会记，别重复。
+		if (this.diagnosticScope?.getStore()) return false;
+		// 网络中断（含 408 / 429）是用户侧，日报本来就会筛掉；5xx 例外，服务端挂了也得在客户端留个底。
+		if (isCancellationError(error) || (isRetryableBackendRequestError(error) && !/\bBackend HTTP 5\d\d\b/.test(String(error.message || "")))) return false;
+		const stage = rectoDiagnosticTag(input.stage, "ui_error");
+		const code = rectoDiagnosticTag(input.code, "UI_GENERIC_ERROR");
+		const detail = buildRectoDiagnosticError(typeof error === "object" ? error : new Error(String(error)));
+		const key = `${stage}|${code}|${detail?.code}|${detail?.frames?.[0]?.symbol || ""}`;
+		const counts = this.unexpectedErrorCounts || (this.unexpectedErrorCounts = new Map());
+		const total = [...counts.values()].reduce((sum, n) => sum + n, 0);
+		if ((counts.get(key) || 0) >= 3 || total >= 30) return false;
+		counts.set(key, (counts.get(key) || 0) + 1);
+		const context = { operationId: crypto.randomUUID(), operation: "service_error", pluginVersion: this.manifest?.version || "0.0.0", buildId: this.diagnosticBuildId };
+		try {
+			await this.diagnosticQueue.append(userId,
+				buildRectoDiagnosticEvent(context, { stage, scope: "operation", outcome: "failed", code, error }));
+			return true;
+		} catch { return false; }
 	}
 	resolveDiagnosticTask(value) {
 		return (this.pendingBackendTasks || []).find(e => typeof value === "string" ? e.taskId === value
@@ -32164,6 +32361,14 @@ class RectoPlugin extends obsidian.Plugin {
 				signal: options.signal,
 			}, operation);
 		} catch (error) {
+			// T230（用户 2026-12-10 拍板）：领结果保持 120 秒总时限。收到响应头后仍没下完 = 网太慢，不是断了：
+			// 同样的网速重下一遍也下不完，只会占满带宽（12-09：28.5 MB、约 70 KB/s，从零重下 8 次）。
+			// 所以只用一句 toast 告诉用户网速不足，不出重试按钮；本次打开期间后台不再自动领这篇，
+			// 下次打开 Obsidian 时自动再领一次（集合只在内存里，重启即清空）。手动「立即恢复」不受限。
+			if (error?.code === "REQUEST_DEADLINE_EXCEEDED" && error.responseReceived) {
+				error.rectoUiKey = "error.resultSlow";
+				(this.slowResultTaskIds ||= new Set()).add(String(taskId));
+			}
 			if (error?.code === "RESPONSE_TOO_LARGE") {
 				error.rectoUiKey = "error.resultTooLarge";
 				// The same payload cannot shrink on retry. Stop every automatic path,
@@ -32186,7 +32391,7 @@ class RectoPlugin extends obsidian.Plugin {
 				return await this.requestBackendTaskResult(taskId, { timeout: 120000, signal }, operation);
 			} catch (error) {
 				if (isCancellationError(error, signal)) throw error;
-				if (!isRetryableBackendRequestError(error) || attempt >= maxAttempts) throw error;
+				if (error?.rectoUiKey === "error.resultSlow" || !isRetryableBackendRequestError(error) || attempt >= maxAttempts) throw error;
 				if (modal) modal.log(`结果领取暂时未完成，准备重试（${attempt}/${maxAttempts}）：${getUserFacingErrorMessage(error, "网络连接不稳定，请稍后重试。")}`);
 				await sleep(waitMs, signal);
 			}
@@ -32723,9 +32928,12 @@ class RectoPlugin extends obsidian.Plugin {
 		this.throwIfUnloaded(operation);
 		const exMd = this.app.vault.getAbstractFileByPath(mdPath) || (task.namingVersion === 1 && this.app.vault.getFiles?.().find(file => file.path.toLowerCase() === mdPath.toLowerCase()));
 		if (task.namingVersion === 1 && exMd && await this.app.vault.read(exMd) !== mdText) throw new Error(documentLanguageText("原文文件已存在，已保留，未覆盖。", "The source file already exists and was preserved."));
+		// T234：文件系统错误没有代码帧，记下走到哪一步，诊断里随错误带上（rectoDiagnosticStep）。
+		let writeStep = "folder";
 		try {
 		await this.ensureFolder(subFolder, { operation });
 
+		writeStep = "images";
 		for (const resource of resources) {
 			this.throwIfUnloaded(operation);
 			const resourcePath = obsidian.normalizePath(`${subFolder}/${resource.relativePath}`);
@@ -32738,17 +32946,20 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 		if (resources.length) log(`  保存图片资源: ${resources.length} 个`);
 		if (sidecarBundle) {
+			writeStep = "sidecar";
 			await this.writeBackendSidecarBundle(subFolder, sidecarBundle, operation);
 			log("  论文结构信息已保存");
 		}
 
 		this.throwIfUnloaded(operation);
+		writeStep = "source_markdown";
 		if (exMd) await this.app.vault.modify(exMd, mdText);
 		else await this.app.vault.create(mdPath, mdText);
 		log(`  保存MD: ${mdPath}`);
 
 		let translationText = null;
 		let translationWritten = false;
+		writeStep = "translation";
 		if (translationRaw) {
 			const translationPath = this.getTranslationPath(stem, subFolder);
 			if (obsidian.normalizePath(translationPath) === obsidian.normalizePath(mdPath)) {
@@ -32765,6 +32976,7 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 
 		let pdfDest = "";
+		writeStep = "pdf_copy";
 		// T84：库外产物默认**不留 PDF 副本**。那个选项的语义是「我要 PDF 对照」——对照要 bbox，
 		// bbox 只在 sidecar 里，而 sidecar 又必须与 PDF 副本同在一个目录，所以两者同开同关。
 		if (task.path && (!external || task.keepSourcePdf === true)) {
@@ -32776,6 +32988,7 @@ class RectoPlugin extends obsidian.Plugin {
 		// 库外任务不请求摘要，所以这里一般拿不到 summaryRaw；这道 `!external` 不是多余的——
 		// `getSummaryPath` 解析到的是 **baseFolder 下**的路径，万一后端仍返回摘要，
 		// 不挡就会往论文库里丢一个不属于任何论文的 br-*.md。
+		writeStep = "summary";
 		if (summaryRaw && !external) {
 			const srcLink = `[[${mdPath}]]`;
 			const pdfLink = pdfDest
@@ -32798,6 +33011,9 @@ class RectoPlugin extends obsidian.Plugin {
 		if (translationSkippedReason && modal) modal.itemPartial = "translation";
 		return stem;
 		} catch (error) {
+			if (error && typeof error === "object" && !error.rectoDiagnosticStep) {
+				try { error.rectoDiagnosticStep = writeStep; } catch { /* 冻结对象：不标也照常回滚抛出 */ }
+			}
 			let rollbackError = null;
 			if (!subFolderExisted) {
 				try {
@@ -32814,7 +33030,10 @@ class RectoPlugin extends obsidian.Plugin {
 			if (external && this.externalStemReservations instanceof Set) {
 				this.externalStemReservations.delete(obsidian.normalizePath(`${task.outputRoot}/${stem}`));
 			}
-			if (rollbackError) throw new Error(`${getSanitizedErrorMessage(error)}；半成品目录回滚失败: ${getSanitizedErrorMessage(rollbackError)}`);
+			if (rollbackError) {
+				// 原错误挂在 cause 上，诊断的原因链里还能看到它的码与步骤（文案照旧）。
+				throw Object.assign(new Error(`${getSanitizedErrorMessage(error)}；半成品目录回滚失败: ${getSanitizedErrorMessage(rollbackError)}`, { cause: error }), { rectoDiagnosticStep: "rollback" });
+			}
 			throw error;
 		}
 	}
@@ -35550,7 +35769,8 @@ class RectoPlugin extends obsidian.Plugin {
 		if (isRectoChatQuotaExhausted(chat.quota)) return { status: "quota" };
 		const kind = input.kind === "continue" || input.kind === "quick" ? input.kind : "ask";
 		const text = kind === "continue" ? "" : String(input.text || "").trim();
-		if (!input.retryMessageId && kind !== "continue" && !text) return { status: "empty" };
+		const annotations = kind === "continue" ? [] : normalizeRectoChatAnnotations(input.annotations); // T229：只带批注、不打字也能发
+		if (!input.retryMessageId && kind !== "continue" && !text && !annotations.length) return { status: "empty" };
 		if (!await this.ensureCloudProcessingConsent({ interactive: true })) return { status: "consent" };
 		if (chat.stream) return { status: "busy" };
 		const paper = this.describeRectoChatPaper(recordId);
@@ -35575,6 +35795,7 @@ class RectoPlugin extends obsidian.Plugin {
 			userMessage = { id: crypto.randomUUID(), role: "user", content: text, createdAt: now, kind };
 			const quote = kind === "continue" ? null : normalizeRectoChatStoredQuote(input.quote);
 			if (quote) userMessage.quote = quote;
+			if (annotations.length) userMessage.annotations = annotations;
 			userIndex = conversation.messages.length;
 		}
 		const quote = userMessage.quote || null;
@@ -35591,7 +35812,7 @@ class RectoPlugin extends obsidian.Plugin {
 			context: entry.context,
 			contextLanguage: paper.contextLanguage,
 			priorMessages: conversation.messages.slice(0, userIndex),
-			question: { text: userMessage.content, kind: userMessage.kind === "continue" ? "continue" : "ask", quote },
+			question: { text: composeRectoChatQuestionText(userMessage.content, userMessage.annotations), kind: userMessage.kind === "continue" ? "continue" : "ask", quote },
 		});
 		if (built.overLimit) return { status: "error", errorKey: built.overLimit === "question" ? "chat.error.questionTooLong" : "chat.error.tooLarge" };
 		// 乐观显示：user + assistant（streaming）。ready 之前都只在内存里。
@@ -35644,7 +35865,9 @@ class RectoPlugin extends obsidian.Plugin {
 			if (isNew && !conversation.messages.length) chat.conversations.delete(conversation.id);
 			if (!replaced && kind !== "continue") {
 				const draft = chat.drafts.get(recordId);
-				if (!draft || (!String(draft.text || "").trim() && !draft.quote)) chat.drafts.set(recordId, { text: userMessage.content, quote: userMessage.quote || null });
+				if (!draft || (!String(draft.text || "").trim() && !draft.quote && !draft.annotations?.length)) {
+					chat.drafts.set(recordId, { text: userMessage.content, quote: userMessage.quote || null, annotations: userMessage.annotations || [], conversationId: conversation.id });
+				}
 			}
 			if (outcome.errorKey && outcome.errorKind !== "cancelled") chat.notices.set(recordId, { key: outcome.errorKey, params: outcome.errorParams || {} });
 		} else {
@@ -36394,7 +36617,8 @@ class RectoPlugin extends obsidian.Plugin {
 		if (isRectoChatQuotaExhausted(chat.quota)) return { status: "quota" };
 		const kind = input.kind === "continue" || input.kind === "quick" ? input.kind : "ask";
 		const text = kind === "continue" ? "" : String(input.text || "").trim();
-		if (!input.retryMessageId && kind !== "continue" && !text) return { status: "empty" };
+		const annotations = kind === "continue" ? [] : normalizeRectoChatAnnotations(input.annotations); // T229
+		if (!input.retryMessageId && kind !== "continue" && !text && !annotations.length) return { status: "empty" };
 		if (!await this.ensureCloudProcessingConsent({ interactive: true })) return { status: "consent" };
 		if (chat.stream) return { status: "busy" };
 		const requested = input.scope.kind === "collection"
@@ -36427,6 +36651,7 @@ class RectoPlugin extends obsidian.Plugin {
 			replaced = conversation.messages[index];
 		} else {
 			userMessage = { id: crypto.randomUUID(), role: "user", content: text, createdAt: now, kind };
+			if (annotations.length) userMessage.annotations = annotations;
 			userIndex = conversation.messages.length;
 		}
 		const handles = createRectoLibraryHandles(conversation.handles);
@@ -36445,7 +36670,7 @@ class RectoPlugin extends obsidian.Plugin {
 			documents,
 			priorMessages: conversation.messages.slice(0, userIndex),
 			history,
-			question: { text: userMessage.content, kind: userMessage.kind === "continue" ? "continue" : "ask" },
+			question: { text: composeRectoChatQuestionText(userMessage.content, userMessage.annotations), kind: userMessage.kind === "continue" ? "continue" : "ask" },
 			round,
 			steps,
 		});
@@ -37773,6 +37998,332 @@ class RectoChatMessageRenderer {
 		this.disposed = true;
 	}
 }
+// ── T229 论文 AI 问答：回答里的引用批注 ─────────────────────────────
+// 在 AI 回答里选一段 → 选区旁出「引用」小按钮 → 浮窗里写一句批注（回车确认）→ 输入框上方多一张卡片，回答里那段保持淡淡高亮。
+// 比 YOLO 多一步：加完还能改——点卡片或点回答里的高亮，浮窗重新弹出，可改字、可删除。批注随下一条问题发出，
+// 由插件拼进问题文字（composeRectoChatQuestionText），后端不用改。
+// 按钮与浮窗挂在 .recto-chat-body（相对定位）里而不是 body 上：随面板走、吃 recto-ui 外形层，弹出窗口里也一样。
+// 高亮用 CSS Custom Highlight（同 T219 的选段标记），不改回答 DOM；回答重渲后 Range 失效，高亮自然消失，批注本身还在。
+const RECTO_CHAT_ANNOT_HIGHLIGHT = "recto-chat-annot";
+const RECTO_CHAT_ANNOT_ACTIVE_HIGHLIGHT = "recto-chat-annot-active";
+
+class RectoChatAnnotations {
+	constructor(view) {
+		this.view = view;
+		this.items = []; // { text, note, messageId, range }
+		this.owner = ""; // 这些批注属于哪段对话：对话换了就清掉
+		this.editor = null; // { item, isNew, from, el, input }
+		this.pending = null; // 当前可引用的选区 { range, text, messageId }
+		this.checkTimer = null;
+	}
+
+	mount(bodyEl, listEl) {
+		const view = this.view;
+		this.bodyEl = bodyEl;
+		this.listEl = listEl;
+		this.trigger = bodyEl.createEl("button", { cls: "recto-chat-annot-trigger is-hidden", attr: { type: "button" } });
+		setChromeIcon(this.trigger.createSpan({ cls: "recto-chat-annot-trigger-icon" }), "quote");
+		this.triggerLabel = this.trigger.createSpan({ text: rectoUiText("chat.annot.add") });
+		this.trigger.addEventListener("mousedown", event => event.preventDefault()); // 按下按钮不清掉选区
+		this.trigger.addEventListener("click", () => this.addFromSelection());
+		const doc = bodyEl.ownerDocument;
+		view.registerDomEvent(view.logEl, "mouseup", () => this.scheduleCheck());
+		view.registerDomEvent(view.logEl, "keyup", event => { if (event.shiftKey || event.key === "Shift") this.scheduleCheck(); });
+		view.registerDomEvent(view.logEl, "click", event => this.onLogClick(event));
+		view.registerDomEvent(view.logEl, "scroll", () => this.onScroll(), { passive: true });
+		view.registerDomEvent(doc, "selectionchange", () => this.onSelectionChange());
+		view.registerDomEvent(doc, "pointerdown", event => this.onOutsidePointer(event), { capture: true });
+	}
+
+	refreshLanguage() {
+		if (this.triggerLabel) this.triggerLabel.setText(rectoUiText("chat.annot.add"));
+	}
+
+	get win() {
+		return this.bodyEl?.ownerDocument?.defaultView || window;
+	}
+
+	// ── 选区 → 「引用」按钮 ───────────────────────────────────────
+	scheduleCheck() {
+		if (this.checkTimer) this.win.clearTimeout(this.checkTimer);
+		this.checkTimer = this.win.setTimeout(() => {
+			this.checkTimer = null;
+			this.checkSelection();
+		}, 0);
+	}
+
+	// 只认整段落在同一条已完成回答里的选区（流式中的回答 DOM 还在变）。
+	readSelection() {
+		const selection = this.bodyEl?.ownerDocument?.getSelection?.();
+		if (!selection || selection.isCollapsed || !selection.rangeCount) return null;
+		const range = selection.getRangeAt(0);
+		const host = node => (node?.nodeType === 1 ? node : node?.parentElement)?.closest?.(".recto-chat-md") || null;
+		const md = host(range.startContainer);
+		if (!md || md !== host(range.endContainer) || !this.view.logEl.contains(md)) return null;
+		const message = md.closest(".recto-chat-msg.is-assistant");
+		if (!message || message.classList.contains("is-streaming")) return null;
+		const text = shapeRectoChatAnnotationText(selection.toString());
+		if (!text) return null;
+		return { range: range.cloneRange(), text, messageId: message.dataset.messageId || "" };
+	}
+
+	checkSelection() {
+		if (this.editor || !this.bodyEl) return;
+		this.pending = this.readSelection();
+		if (!this.pending) { this.hideTrigger(); return; }
+		const full = this.items.length >= RECTO_CHAT_ANNOTATION_MAX;
+		this.trigger.toggleClass("is-full", full);
+		this.trigger.setAttribute("title", full ? rectoUiText("chat.annot.full", { count: RECTO_CHAT_ANNOTATION_MAX }) : "");
+		this.trigger.removeClass("is-hidden");
+		const rect = this.lastRect(this.pending.range);
+		const body = this.bodyEl.getBoundingClientRect();
+		if (!rect) { this.hideTrigger(); return; }
+		const width = this.trigger.offsetWidth, height = this.trigger.offsetHeight;
+		const left = Math.min(Math.max(rect.right - body.left - width / 2, 8), Math.max(8, body.width - width - 12));
+		// 放在选区末行下方（多行选区放上方会压住前一行）；贴着底边放不下才挪到选区首行上方。
+		let top = rect.bottom - body.top + 6;
+		if (top + height > body.height - 4) top = (this.pending.range.getBoundingClientRect?.().top ?? rect.top) - body.top - height - 6;
+		this.trigger.style.left = `${Math.round(left)}px`;
+		this.trigger.style.top = `${Math.round(top)}px`;
+	}
+
+	hideTrigger() {
+		this.pending = null;
+		this.trigger?.addClass("is-hidden");
+	}
+
+	onSelectionChange() {
+		if (this.trigger && !this.trigger.hasClass("is-hidden") && !this.readSelection()) this.hideTrigger();
+	}
+
+	lastRect(range) {
+		if (!range || !range.startContainer?.isConnected) return null;
+		const rects = Array.from(range.getClientRects?.() || []).filter(rect => rect.width || rect.height);
+		return rects[rects.length - 1] || range.getBoundingClientRect?.() || null;
+	}
+
+	addFromSelection() {
+		const pending = this.pending || this.readSelection();
+		if (!pending) { this.hideTrigger(); return; }
+		if (this.items.length >= RECTO_CHAT_ANNOTATION_MAX) {
+			showRectoNotice(rectoUiText("chat.annot.full", { count: RECTO_CHAT_ANNOTATION_MAX }), { tone: "attention", brief: true });
+			return;
+		}
+		this.bodyEl.ownerDocument.getSelection?.()?.removeAllRanges(); // 收起真选区，换成批注高亮
+		this.openEditor({ text: pending.text, note: "", messageId: pending.messageId, range: pending.range }, { isNew: true, from: "range" });
+	}
+
+	// ── 浮窗：写 / 改批注 ─────────────────────────────────────────
+	openEditor(item, options = {}) {
+		this.closeEditor({ save: true, quiet: true }); // 另一个浮窗开着：先收下它
+		this.hideTrigger();
+		const isNew = !!options.isNew;
+		const from = options.from === "list" || !item.range?.startContainer?.isConnected ? "list" : "range";
+		const el = this.bodyEl.createDiv({ cls: "recto-chat-annot-editor", attr: { role: "dialog", "aria-label": rectoUiText("chat.annot.editorLabel") } });
+		el.createDiv({ cls: "recto-chat-annot-editor-quote", text: item.text });
+		const row = el.createDiv({ cls: "recto-chat-annot-editor-row" });
+		const input = row.createEl("textarea", {
+			cls: "recto-chat-annot-input",
+			attr: { rows: "1", maxlength: String(RECTO_CHAT_ANNOTATION_NOTE_CHARS), placeholder: rectoUiText("chat.annot.placeholder"), "aria-label": rectoUiText("chat.annot.placeholder") },
+		});
+		input.value = item.note || "";
+		input.addEventListener("input", () => { this.fitInput(input); this.position(); });
+		input.addEventListener("keydown", event => {
+			if (event.isComposing || event.keyCode === 229) return;
+			if (event.key === "Enter" && !event.shiftKey) {
+				event.preventDefault();
+				this.closeEditor({ save: true, focus: true });
+			} else if (event.key === "Escape") {
+				event.preventDefault();
+				event.stopPropagation();
+				this.closeEditor({ save: false, focus: true }); // 新的就不加，旧的不改
+			}
+		});
+		const actions = row.createDiv({ cls: "recto-chat-annot-editor-actions" });
+		if (!isNew) this.view.createIconButton(actions, "trash-2", "chat.annot.delete", () => this.remove(item, { focus: true })).addClass("is-danger");
+		this.view.createIconButton(actions, "corner-down-left", "chat.annot.save", () => this.closeEditor({ save: true, focus: true }));
+		this.editor = { item, isNew, from, el, input };
+		this.updateHighlights();
+		this.renderList();
+		this.fitInput(input);
+		this.position();
+		this.win.requestAnimationFrame(() => {
+			if (this.editor?.input !== input) return;
+			input.focus();
+			input.setSelectionRange(input.value.length, input.value.length);
+		});
+	}
+
+	fitInput(input) {
+		input.style.height = "auto";
+		input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
+	}
+
+	// 从回答里打开：贴在选段下方（放不下就上方）；从卡片打开：贴在对话区底边，正好在卡片上面。
+	position() {
+		const editor = this.editor;
+		if (!editor) return;
+		const body = this.bodyEl.getBoundingClientRect();
+		const width = editor.el.offsetWidth, height = editor.el.offsetHeight;
+		const pad = 8;
+		let left = pad, top = body.height - height - pad;
+		const rect = editor.from === "range" ? this.lastRect(editor.item.range) : null;
+		if (rect) {
+			left = rect.left - body.left;
+			top = rect.bottom - body.top + 6;
+			if (top + height > body.height - pad) top = rect.top - body.top - height - 6;
+		}
+		left = Math.min(Math.max(left, pad), Math.max(pad, body.width - width - pad - 4));
+		top = Math.min(Math.max(top, pad), Math.max(pad, body.height - height - pad));
+		editor.el.style.left = `${Math.round(left)}px`;
+		editor.el.style.top = `${Math.round(top)}px`;
+	}
+
+	closeEditor(options = {}) {
+		const editor = this.editor;
+		if (!editor) return;
+		this.editor = null;
+		if (options.save) {
+			editor.item.note = truncateRectoChatChars(editor.input.value.replace(/\r\n?/g, "\n").trim(), RECTO_CHAT_ANNOTATION_NOTE_CHARS).text;
+			if (editor.isNew && this.items.length < RECTO_CHAT_ANNOTATION_MAX) {
+				this.items.push(editor.item);
+				this.owner = this.view.conversationId;
+			}
+		}
+		editor.el.remove();
+		this.updateHighlights();
+		if (options.quiet) return;
+		this.view.render();
+		if (options.focus) this.view.focusComposer();
+	}
+
+	remove(item, options = {}) {
+		if (this.editor?.item === item) this.closeEditor({ save: false, quiet: true });
+		this.items = this.items.filter(other => other !== item);
+		this.updateHighlights();
+		this.view.render();
+		if (options.focus) this.view.focusComposer();
+	}
+
+	onOutsidePointer(event) {
+		const target = event.target;
+		if (!this.editor || !target || this.editor.el.contains(target)) return;
+		if (target.closest?.(".recto-chat-annot") && this.listEl?.contains(target)) return; // 卡片自己的点击来处理
+		this.closeEditor({ save: true }); // 点别处 = 收下（不丢已打的字），Esc 才是放弃
+	}
+
+	// 点回答里的批注高亮 → 重新打开那条的浮窗。
+	onLogClick(event) {
+		if (this.editor || event.button !== 0) return;
+		const selection = this.bodyEl.ownerDocument.getSelection?.();
+		if (selection && !selection.isCollapsed) return;
+		const item = this.itemAtPoint(event.clientX, event.clientY);
+		if (item) this.openEditor(item, { from: "range" });
+	}
+
+	itemAtPoint(x, y) {
+		const doc = this.bodyEl.ownerDocument;
+		let node = null, offset = 0;
+		if (typeof doc.caretPositionFromPoint === "function") {
+			const position = doc.caretPositionFromPoint(x, y);
+			if (position) { node = position.offsetNode; offset = position.offset; }
+		} else if (typeof doc.caretRangeFromPoint === "function") {
+			const caret = doc.caretRangeFromPoint(x, y);
+			if (caret) { node = caret.startContainer; offset = caret.startOffset; }
+		}
+		if (!node) return null;
+		for (const item of this.items) {
+			const range = item.range;
+			if (!range || !range.startContainer?.isConnected) continue;
+			try { if (range.isPointInRange(node, offset)) return item; } catch {}
+		}
+		return null;
+	}
+
+	onScroll() {
+		if (this.trigger && !this.trigger.hasClass("is-hidden")) this.hideTrigger();
+		if (this.editor?.from === "range") this.position();
+	}
+
+	// ── 回答里的高亮 ───────────────────────────────────────────────
+	updateHighlights() {
+		const win = this.win;
+		const registry = win?.CSS?.highlights;
+		if (!registry || typeof win.Highlight !== "function") return;
+		const live = item => item?.range && item.range.startContainer?.isConnected && !item.range.collapsed;
+		const active = this.editor && live(this.editor.item) ? this.editor.item : null;
+		const ranges = this.items.filter(item => item !== active && live(item)).map(item => item.range);
+		if (ranges.length) registry.set(RECTO_CHAT_ANNOT_HIGHLIGHT, new win.Highlight(...ranges));
+		else registry.delete(RECTO_CHAT_ANNOT_HIGHLIGHT);
+		if (active) registry.set(RECTO_CHAT_ANNOT_ACTIVE_HIGHLIGHT, new win.Highlight(active.range));
+		else registry.delete(RECTO_CHAT_ANNOT_ACTIVE_HIGHLIGHT);
+	}
+
+	// ── 输入框上方的卡片 ───────────────────────────────────────────
+	renderList() {
+		const el = this.listEl;
+		if (!el) return;
+		el.empty();
+		el.toggleClass("is-hidden", !this.items.length);
+		for (const item of this.items) {
+			const card = el.createDiv({ cls: "recto-chat-annot", attr: { role: "button", tabindex: "0", "aria-label": rectoUiText("chat.annot.edit") } });
+			card.toggleClass("is-active", this.editor?.item === item);
+			setChromeIcon(card.createSpan({ cls: "recto-chat-annot-icon" }), "quote");
+			const body = card.createDiv({ cls: "recto-chat-annot-body" });
+			body.createDiv({ cls: "recto-chat-annot-text", text: item.text });
+			if (item.note) body.createDiv({ cls: "recto-chat-annot-note", text: item.note });
+			this.view.createIconButton(card, "x", "chat.annot.remove", event => {
+				event.stopPropagation();
+				this.remove(item, { focus: true });
+			});
+			const open = () => {
+				if (this.editor?.item === item) this.closeEditor({ save: true, focus: true });
+				else this.openEditor(item, { from: "list" });
+			};
+			card.addEventListener("click", open);
+			card.addEventListener("keydown", event => {
+				if (event.target !== card || (event.key !== "Enter" && event.key !== " ")) return;
+				event.preventDefault();
+				open();
+			});
+		}
+	}
+
+	// ── 与输入区、草稿、对话切换的衔接 ─────────────────────────────
+	hasItems() {
+		return this.items.length > 0;
+	}
+
+	// 发出时用的纯数据（不带 Range）。
+	snapshot() {
+		return this.items.map(item => ({ text: item.text, note: item.note, ...(item.messageId ? { messageId: item.messageId } : {}) }));
+	}
+
+	restore(list, owner) {
+		if (this.items.length) return; // 等待期间又加了新的：不覆盖
+		this.items = normalizeRectoChatAnnotations(list).map(item => ({ ...item, range: null }));
+		this.owner = this.items.length ? String(owner || "") : "";
+	}
+
+	// 对话换了（选了别的对话 / 新对话 / 换论文）：批注引的是原对话的回答，清掉。
+	syncConversation(conversationId) {
+		if (this.items.length && conversationId && this.owner && conversationId !== this.owner) this.clear();
+	}
+
+	clear() {
+		this.closeEditor({ save: false, quiet: true });
+		this.hideTrigger();
+		this.items = [];
+		this.owner = "";
+		this.updateHighlights();
+	}
+
+	dispose() {
+		if (this.checkTimer) this.win.clearTimeout(this.checkTimer);
+		this.checkTimer = null;
+		this.clear();
+	}
+}
 // ── T218 论文 AI 问答：右侧栏视图（规格 §3.8）──────────────────────────
 // 工厂 + 懒 getter（同 Hub）：测试里的 obsidian 桩没有真 ItemView，顶层 extends 会在 require 时就崩。
 // 视图只管显示与输入：流、对话、写盘、额度都在插件实例上（plugin/chat.js），视图经 handleRectoChatChange 收变化。
@@ -37794,6 +38345,7 @@ function createRectoChatViewClass(api) {
 			this.scopeInfo = null; // 跨论文范围的 { count, changed }（范围变化 / 论文增删时重算）
 			this.conversationId = "";
 			this.quote = null;
+			this.annotations = new RectoChatAnnotations(this); // T229：回答里的引用批注
 			this.messageViews = new Map();
 			this.logMode = "";
 			this.renderTimer = null;
@@ -37840,6 +38392,7 @@ function createRectoChatViewClass(api) {
 			this.noticeEl = this.composerEl.createDiv({ cls: "recto-chat-notice is-hidden", attr: { role: "alert" } });
 			this.bannerEl = this.composerEl.createDiv({ cls: "recto-chat-banner is-hidden" });
 			this.quoteEl = this.composerEl.createDiv({ cls: "recto-chat-quote is-hidden" });
+			this.annotsEl = this.composerEl.createDiv({ cls: "recto-chat-annots is-hidden" });
 			this.chipsEl = this.composerEl.createDiv({ cls: "recto-chat-chips is-hidden" });
 			const field = this.composerEl.createDiv({ cls: "recto-chat-field" });
 			// 输入组整框可点（T227）：点在框的留白上也落到输入框里。
@@ -37859,6 +38412,7 @@ function createRectoChatViewClass(api) {
 			this.registerDomEvent(this.rootEl, "click", event => this.onRootClick(event), { capture: true });
 			this.registerDomEvent(this.rootEl, "auxclick", event => this.onRootClick(event), { capture: true });
 			this.registerDomEvent(this.rootEl, "mouseover", event => this.onRootHover(event), { capture: true });
+			this.annotations.mount(body, this.annotsEl);
 			this.unsubscribeLogin = this.plugin.onBrowserLoginChanged(() => this.plugin.refreshRectoChatAccount());
 			this.opened = true;
 			this.syncPaper(this.plugin.getRectoChatState().recordId, { force: true });
@@ -37872,6 +38426,7 @@ function createRectoChatViewClass(api) {
 			if (this.renderTimer) clearTimeout(this.renderTimer);
 			this.renderTimer = null;
 			this.saveDraft();
+			this.annotations.dispose();
 			this.disposeMessages();
 			if (this.spacerObserver) this.spacerObserver.disconnect();
 			this.spacerObserver = null;
@@ -37891,6 +38446,7 @@ function createRectoChatViewClass(api) {
 		refreshUiLanguage() {
 			if (!this.opened) return;
 			for (const button of [this.conversationButton, this.newButton, this.moreButton]) button.setAttribute("aria-label", rectoUiText(button.dataset.label));
+			this.annotations.refreshLanguage();
 			this.disposeMessages();
 			this.render();
 		}
@@ -37968,6 +38524,7 @@ function createRectoChatViewClass(api) {
 			this.recordId = next;
 			this.conversationId = "";
 			this.quote = null;
+			this.annotations.clear();
 			this.inputEl.value = "";
 			this.restoreDraft();
 			this.disposeMessages();
@@ -38002,6 +38559,7 @@ function createRectoChatViewClass(api) {
 			this.scopeAuto = !!options.auto;
 			this.conversationId = "";
 			if (this.scope.kind !== "paper") this.quote = null;
+			this.annotations.clear();
 			this.inputEl.value = "";
 			this.restoreDraft();
 			this.disposeMessages();
@@ -38042,7 +38600,8 @@ function createRectoChatViewClass(api) {
 			if (!key || !this.inputEl) return;
 			const chat = this.plugin.getRectoChatState();
 			const text = this.inputEl.value;
-			if (text.trim() || this.quote) chat.drafts.set(key, { text, quote: this.quote });
+			const annotations = this.annotations.snapshot();
+			if (text.trim() || this.quote || annotations.length) chat.drafts.set(key, { text, quote: this.quote, annotations, conversationId: this.annotations.owner });
 			else chat.drafts.delete(key);
 		}
 
@@ -38058,11 +38617,13 @@ function createRectoChatViewClass(api) {
 			if (!typed.trim()) this.inputEl.value = back;
 			else if (back.trim() && !typed.includes(back.trim())) this.inputEl.value = `${back.trimEnd()}\n\n${typed}`;
 			if (!this.quote && draft.quote) this.quote = draft.quote;
+			if (draft.annotations?.length) this.annotations.restore(draft.annotations, draft.conversationId);
 			this.resizeInput();
 		}
 
 		startNewConversation() {
 			this.conversationId = "";
+			this.annotations.clear(); // 批注引的是旧对话里的回答
 			this.disposeMessages();
 			this.render();
 			this.focusComposer();
@@ -38110,6 +38671,7 @@ function createRectoChatViewClass(api) {
 			this.lastState = state;
 			const conversation = this.conversationId ? this.plugin.getRectoChatConversation(this.conversationId) : null;
 			if (this.conversationId && !conversation) this.conversationId = "";
+			this.annotations.syncConversation(this.conversationId);
 			this.paperEl.setText(info ? info.title : rectoUiText("chat.viewTitle"));
 			this.paperEl.setAttribute("title", info ? info.title : "");
 			this.renderScopeButton(info);
@@ -38279,6 +38841,7 @@ function createRectoChatViewClass(api) {
 
 		buildMessage(message) {
 			const el = this.logEl.createDiv({ cls: `recto-chat-msg is-${message.role}` });
+			el.dataset.messageId = message.id; // T229：批注记下引自哪条回答
 			if (this.isCrossConversation()) el.dataset.cross = "1";
 			const entry = { el, role: message.role, contentKey: "", bodyEl: null, renderer: null, extraEl: null };
 			if (message.role === "user") return entry;
@@ -38304,7 +38867,7 @@ function createRectoChatViewClass(api) {
 
 		updateMessage(entry, message, isLast, state) {
 			if (message.role === "user") {
-				const key = JSON.stringify([message.content, message.kind, message.quote || null]);
+				const key = JSON.stringify([message.content, message.kind, message.quote || null, message.annotations || null]);
 				if (entry.contentKey === key) return;
 				entry.contentKey = key;
 				entry.el.empty();
@@ -38313,8 +38876,9 @@ function createRectoChatViewClass(api) {
 					entry.el.createSpan({ cls: "recto-chat-continue-tag", text: rectoUiText("chat.continueTag") });
 					return;
 				}
+				for (const item of message.annotations || []) this.renderAnnotationRef(entry.el, item);
 				if (message.quote) this.renderQuoteRef(entry.el, message.quote);
-				entry.el.createDiv({ cls: "recto-chat-user-text", text: message.content });
+				if (message.content.trim() || !message.annotations?.length) entry.el.createDiv({ cls: "recto-chat-user-text", text: message.content });
 				return;
 			}
 			const streaming = message.status === "streaming";
@@ -38383,6 +38947,24 @@ function createRectoChatViewClass(api) {
 				ref.addEventListener("click", open);
 				ref.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); } });
 			}
+		}
+
+		// T229：提问气泡里的批注——引文（同选段引用的外形）+ 批注；点一下滚回被引的那条回答。
+		renderAnnotationRef(parent, item) {
+			const ref = parent.createDiv({ cls: "recto-chat-quote-ref recto-chat-annot-ref" });
+			ref.createDiv({ cls: "recto-chat-quote-text", text: item.text });
+			if (item.note) ref.createDiv({ cls: "recto-chat-annot-ref-note", text: item.note });
+			if (!item.messageId) return;
+			ref.addClass("is-clickable");
+			ref.setAttribute("role", "button");
+			ref.setAttribute("tabindex", "0");
+			ref.setAttribute("aria-label", rectoUiText("chat.annot.jump"));
+			const jump = () => {
+				const target = this.messageViews.get(item.messageId);
+				if (target?.el?.isConnected) target.el.scrollIntoView({ block: "start", behavior: this.prefersReducedMotion() ? "auto" : "smooth" });
+			};
+			ref.addEventListener("click", jump);
+			ref.addEventListener("keydown", event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); jump(); } });
 		}
 
 		renderMessageExtra(entry, message, isLast, state) {
@@ -38593,9 +39175,10 @@ function createRectoChatViewClass(api) {
 			}
 			this.renderBanner(state);
 			this.renderQuote();
+			this.annotations.renderList();
 			this.renderQuickPrompts(state);
 			this.inputEl.disabled = state.inputDisabled;
-			const placeholder = this.quote ? "chat.placeholderQuote"
+			const placeholder = this.annotations.hasItems() ? "chat.placeholderAnnot" : this.quote ? "chat.placeholderQuote"
 				: this.scope.kind === "library" ? "chat.placeholderLibrary" : this.scope.kind === "collection" ? "chat.placeholderCollection" : "chat.placeholder";
 			this.inputEl.setAttribute("placeholder", rectoUiText(placeholder));
 			this.inputEl.setAttribute("aria-label", rectoUiText(placeholder));
@@ -38608,7 +39191,7 @@ function createRectoChatViewClass(api) {
 			const state = this.lastState;
 			if (!state || !this.sendButton) return;
 			const stop = !!state.streamHere;
-			const ready = !stop && state.canSend && !!this.inputEl.value.trim();
+			const ready = !stop && state.canSend && (!!this.inputEl.value.trim() || this.annotations.hasItems()); // 带着批注可以不打字直接发
 			const icon = stop ? "square" : "arrow-up";
 			if (this.sendButton.dataset.icon !== icon) {
 				this.sendButton.empty();
@@ -38717,7 +39300,8 @@ function createRectoChatViewClass(api) {
 			if (state.streaming) { showRectoNotice(rectoUiText("chat.busy"), { tone: "attention", brief: true }); return; }
 			if (!state.canSend) return;
 			const text = input.text || this.inputEl.value.trim();
-			if (!text) return;
+			const annotations = input.keepComposer ? [] : this.annotations.snapshot(); // T229：输入框上方的批注随这一问发出
+			if (!text && !annotations.length) return;
 			const quote = input.keepComposer ? null : this.quote;
 			const options = this.turnOptions();
 			await this.runTurn(() => this.plugin.sendRectoChatTurn({
@@ -38726,12 +39310,14 @@ function createRectoChatViewClass(api) {
 				conversationId: this.conversationId,
 				text,
 				quote,
+				annotations,
 				kind: input.kind || "ask",
 				onStarted: (conversationId, userMessageId) => {
 					options.onStarted(conversationId, userMessageId);
 					if (input.keepComposer) return;
 					this.inputEl.value = "";
 					this.quote = null;
+					this.annotations.clear();
 					this.resizeInput();
 				},
 			}));
@@ -48710,6 +49296,7 @@ if (process.env.NODE_ENV === "test") {
 		buildMultipartBody,
 		truncateNameKeepingExtension,
 		getUserFacingErrorMessage,
+		setRectoUnexpectedErrorReporter,
 		createBackendHttpError,
 		backendPublicErrorText,
 		getZoteroUserFacingErrorMessage,
@@ -48821,6 +49408,8 @@ if (process.env.NODE_ENV === "test") {
 		describeRectoChatViewState, selectRectoChatCitationTarget, buildRectoChatTranscript, RectoChatMessageRenderer,
 		normalizeBackendPublicError,
 		stabilizeRectoChatStreamTail, // T227 流式尾块稳定化
+		RECTO_CHAT_ANNOTATION_MAX, RECTO_CHAT_ANNOTATION_TEXT_CHARS, RECTO_CHAT_ANNOTATION_NOTE_CHARS, // T229 回答里的引用批注
+		shapeRectoChatAnnotationText, normalizeRectoChatAnnotations, composeRectoChatQuestionText, RectoChatAnnotations,
 		// T222 分类 / 全库问答：本地检索索引与只读工具（纯核）。
 		RECTO_LIBRARY_TOOL_NAMES, RECTO_LIBRARY_RESULT_MAX_BYTES, createRectoLibraryHandles, parseRectoLibraryHandle,
 		assignRectoLibraryHandle, tokenizeRectoLibraryText, parseRectoLibraryQuery, buildRectoLibraryPaperMeta, buildRectoLibraryPaperBody,

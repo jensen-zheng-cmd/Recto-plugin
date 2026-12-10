@@ -2682,6 +2682,15 @@ label.recto-sync-preview-row {
 	background-color: color-mix(in srgb, var(--text-selection) 55%, transparent);
 }
 
+/* T229 问答回答里被引用批注的片段：与选段标记同一种淡底；正在编辑的那条用整份选区色，看得出浮窗说的是哪段。 */
+::highlight(recto-chat-annot) {
+	background-color: color-mix(in srgb, var(--text-selection) 55%, transparent);
+}
+
+::highlight(recto-chat-annot-active) {
+	background-color: var(--text-selection);
+}
+
 /* T219 引用回跳：编辑模式给段落所在行闪一下再淡出，与双栏对照同一条 keyframes；阅读模式直接用 .recto-aligned-block。 */
 .markdown-source-view .cm-line.recto-chat-flash-line {
 	border-radius: 4px;
@@ -5943,6 +5952,11 @@ label.recto-sync-preview-row {
 	.recto-chat-user-text,
 	.recto-chat-quote-text,
 	.recto-chat-quote-section,
+	.recto-chat-annot-text,
+	.recto-chat-annot-note,
+	.recto-chat-annot-ref-note,
+	.recto-chat-annot-editor-quote,
+	.recto-chat-annot-input,
 	.recto-chat-input,
 	.recto-chat-paper-title,
 	.recto-chat-scope-title,
@@ -6611,6 +6625,195 @@ body:not(.styled-scrollbars) .recto-ui.recto-chat .recto-chat-log {
 	min-width: 0;
 }
 
+/* --- T229 回答里的引用批注 --- */
+/* 「引用」：选区旁的小胶囊，外形同「回到底部」。 */
+.recto-ui.recto-chat button.recto-chat-annot-trigger {
+	position: absolute;
+	z-index: 3;
+	display: inline-flex;
+	align-items: center;
+	gap: var(--rc-gap-1);
+	height: 26px;
+	padding: 0 10px 0 var(--rc-gap-2);
+	border-radius: 999px;
+	box-shadow: var(--rc-ui-shadow-lg);
+	font-size: var(--font-ui-smaller);
+}
+
+.recto-ui.recto-chat .recto-chat-annot-trigger-icon,
+.recto-ui.recto-chat .recto-chat-annot-icon {
+	display: inline-flex;
+	flex: 0 0 auto;
+	color: var(--rc-ui-muted);
+}
+
+.recto-ui.recto-chat :is(.recto-chat-annot-trigger-icon, .recto-chat-annot-icon) svg {
+	width: 14px;
+	height: 14px;
+}
+
+.recto-ui.recto-chat button.recto-chat-annot-trigger.is-full {
+	color: var(--rc-ui-faint);
+}
+
+/* T229-R 浮在正文上的胶囊（「引用」「回到底部」）底色必须不透明：外形层按钮的悬停色是半透明 hover 与 popover 的混色，
+   叠在正文上会透出下面的字。这里描边换成浮层描边、投影用大投影，悬停色叠在不透明的 popover 底上（渐变层 + 底色）。 */
+.recto-ui.recto-chat button:is(.recto-chat-annot-trigger, .recto-chat-jump),
+.recto-ui.recto-chat button:is(.recto-chat-annot-trigger, .recto-chat-jump):active {
+	border-color: var(--rc-ui-border);
+	background: var(--rc-ui-popover);
+	box-shadow: var(--rc-ui-shadow-lg);
+	color: var(--rc-ui-fg);
+}
+
+.recto-ui.recto-chat button:is(.recto-chat-annot-trigger, .recto-chat-jump):hover:not(:disabled) {
+	background: linear-gradient(var(--rc-ui-hover), var(--rc-ui-hover)) var(--rc-ui-popover);
+	box-shadow: var(--rc-ui-shadow-lg);
+}
+
+.recto-ui.recto-chat button.recto-chat-annot-trigger:hover .recto-chat-annot-trigger-icon {
+	color: var(--rc-ui-fg);
+}
+
+/* 浮窗：菜单同款外框（popover 底 + 描边 + 大投影，10px 圆角）；上面是引文（中性竖线，同引用条），
+   下面一行批注框 + 删除 / 确定。批注框不再套框：浮窗本身就是框。 */
+.recto-ui.recto-chat .recto-chat-annot-editor {
+	position: absolute;
+	z-index: 4;
+	box-sizing: border-box;
+	width: min(320px, calc(100% - 2 * var(--rc-gap-2)));
+	display: flex;
+	flex-direction: column;
+	gap: var(--rc-gap-1);
+	padding: var(--rc-gap-2) var(--rc-gap-1) var(--rc-gap-1) var(--rc-gap-2);
+	border: 1px solid var(--rc-ui-border);
+	border-radius: var(--rc-radius-m);
+	background: var(--rc-ui-popover);
+	box-shadow: var(--rc-ui-shadow-lg);
+}
+
+.recto-ui.recto-chat .recto-chat-annot-editor-quote {
+	margin-inline-end: var(--rc-gap-1);
+	padding-inline-start: var(--rc-gap-2);
+	border-inline-start: 2px solid var(--rc-ui-input);
+	color: var(--rc-ui-muted);
+	font-size: var(--font-ui-smaller);
+	line-height: 1.5;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	-webkit-box-orient: vertical;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	white-space: pre-wrap;
+}
+
+.recto-ui.recto-chat .recto-chat-annot-editor-row {
+	display: flex;
+	align-items: flex-end;
+	gap: 2px;
+}
+
+.recto-ui.recto-chat textarea.recto-chat-annot-input,
+.recto-ui.recto-chat textarea.recto-chat-annot-input:hover,
+.recto-ui.recto-chat textarea.recto-chat-annot-input:is(:focus, :focus-visible) {
+	flex: 1 1 auto;
+	min-width: 0;
+	min-height: 28px;
+	max-height: 120px;
+	padding: 4px 0;
+	border: none;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	resize: none;
+	font-size: var(--font-ui-small);
+	line-height: 1.5;
+}
+
+.recto-ui.recto-chat .recto-chat-annot-editor-actions {
+	display: flex;
+	flex: 0 0 auto;
+	gap: 2px;
+}
+
+.recto-ui.recto-chat .recto-chat-annot-editor-actions .recto-chat-icon-button {
+	width: 28px;
+	height: 28px;
+}
+
+.recto-ui.recto-chat .recto-chat-annot-editor-actions .recto-chat-icon-button.is-danger:hover:not(:disabled) {
+	color: var(--rc-danger);
+}
+
+/* 输入框上方的批注卡片：一行引文（淡）+ 一行批注（正文色），整张可点开浮窗再编辑；正在编辑的那张描 ring 色。 */
+.recto-ui.recto-chat .recto-chat-annots {
+	display: flex;
+	flex-direction: column;
+	gap: var(--rc-gap-1);
+}
+
+.recto-ui.recto-chat .recto-chat-annot {
+	display: flex;
+	align-items: flex-start;
+	gap: var(--rc-gap-1);
+	padding: 5px 3px 5px var(--rc-gap-2);
+	border: 1px solid var(--rc-ui-border);
+	border-radius: 8px;
+	background: var(--rc-ui-field);
+	color: var(--rc-ui-muted);
+	font-size: var(--font-ui-smaller);
+	line-height: 1.45;
+	cursor: pointer;
+	transition: background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+.recto-ui.recto-chat .recto-chat-annot:hover {
+	background: var(--rc-ui-hover);
+}
+
+.recto-ui.recto-chat .recto-chat-annot.is-active {
+	border-color: var(--rc-ui-ring);
+	background: var(--rc-selected);
+}
+
+.recto-ui.recto-chat .recto-chat-annot-icon {
+	margin-top: 2px;
+}
+
+.recto-ui.recto-chat .recto-chat-annot-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+.recto-ui.recto-chat :is(.recto-chat-annot-text, .recto-chat-annot-note) {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.recto-ui.recto-chat .recto-chat-annot-note {
+	color: var(--rc-ui-fg);
+}
+
+.recto-ui.recto-chat .recto-chat-annot .recto-chat-icon-button {
+	width: 20px;
+	height: 20px;
+	border-radius: 4px;
+}
+
+.recto-ui.recto-chat .recto-chat-annot .recto-chat-icon-button svg {
+	width: 14px;
+	height: 14px;
+}
+
+/* 提问气泡里的批注：引文沿用选段引用的外形，批注接在下面用正文色。 */
+.recto-ui.recto-chat .recto-chat-annot-ref-note {
+	margin-top: 2px;
+	color: var(--rc-ui-fg);
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
 .recto-ui.recto-chat .recto-chat-chips {
 	display: flex;
 	flex-wrap: wrap;
@@ -6776,6 +6979,7 @@ body:not(.styled-scrollbars) .recto-ui.recto-chat-hover .markdown-preview-view {
 @media (prefers-reduced-motion: reduce) {
 	.recto-ui.recto-chat .recto-chat-spin { animation: none; }
 	.recto-ui.recto-chat .recto-chat-field { transition: none; }
+	.recto-ui.recto-chat .recto-chat-annot { transition: none; }
 }
 
 /* ===== Canvas PDF 卡片撑满（T127）=====
