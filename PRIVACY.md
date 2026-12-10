@@ -2,7 +2,7 @@
 
 Honest disclosure for Obsidian Community review and for users. 与真实行为一致，不美化。
 
-最后更新 / Last updated: 2026-12-05
+最后更新 / Last updated: 2026-12-10
 
 ## 什么会离开本机 / What leaves your computer
 
@@ -26,6 +26,38 @@ Honest disclosure for Obsidian Community review and for users. 与真实行为�
   translate one file does not upload the rest of your vault.
   主动选择**翻译已有 Markdown 文件**时，该文件文本会以结构化内容发送至 Recto，并可能交由第三方
   服务处理。选择一个文件不会上传 vault 中的其他笔记。
+
+- When you **ask a question in AI Q&A** (signed in, after agreeing to cloud processing), the plugin
+  sends the current paper's full text (abridged when very long; references removed), the passage you
+  selected, your question and the earlier turns of this conversation to the Recto backend, which
+  passes them to a third-party model service to write the answer. Recto's servers do not keep the
+  question, the answer or the paper text; they record only usage (number of questions, token counts,
+  context size and timing; kept 180 days) for the free daily allowance and cost control. The
+  third-party service handles the content under its own terms and may keep it briefly (for example,
+  in a cache); we do not promise zero retention or that it is never used for training. Conversations
+  are saved only in your vault, in each paper's `recto/chats/` folder, so they travel with whatever
+  sync or backup tool you use for the vault; deleting one follows your Obsidian trash setting.
+  使用 **AI 问答**提问时（需登录并已同意云端处理），插件会把当前论文正文（过长时精简、去掉参考文献）、
+  你选中的段落、你的问题与本段对话此前的内容发送至 Recto 后端，再交由第三方模型服务生成回答。Recto
+  服务器不保存问题、回答与论文正文，只记录用量（提问次数、token 数、上下文大小与耗时，保留 180 天），
+  用于每日免费额度与成本控制。第三方服务按其条款处理，可能短期保留（例如缓存）；我们不承诺第三方零保留
+  或不用于训练。对话只保存在你的库里（每篇论文文件夹下的 `recto/chats/`），会随你给库用的同步 / 备份
+  工具同步；删除对话按 Obsidian 的回收站设置处理。
+
+- When you **ask about a category or your whole library** (AI Q&A Beta, off until you turn it on in
+  Recto settings), the model asks to search within that scope. The search runs on your computer, and
+  the plugin sends only what it finds: the titles, bibliographic details and abstracts of matching
+  papers, relevant passages, and snippets of your notes and quick notes. For a small category (up to
+  30 papers) it may instead send the text of every paper in it, together with your notes and quick
+  notes on those papers. It never sends your whole library.
+  This content is handled exactly like single-paper Q&A above (not kept on Recto's servers; usage
+  records also note whether a question covered one paper, a category or the library, and how many model
+  calls it took). These conversations are saved in your vault's paper library under `_recto/chats/`.
+  对**一个分类或整个论文库提问**时（AI 问答 Beta，需在 Recto 设置中开启），模型会请求在该范围内检索；
+  检索在你的电脑上完成，插件只发送检索到的内容：命中论文的题录与摘要、相关段落、你的笔记与速记片段。
+  分类中论文不多时（最多 30 篇），也可能直接发送该分类中每篇论文的正文，以及你对这些论文的笔记与速记。插件不会发送整个论文库。
+  这些内容的处理方式与上面的单篇问答相同（Recto 服务器不保存；用量记录另记提问范围是单篇、分类还是全库，
+  以及调用模型的轮数）。这类对话保存在论文库的 `_recto/chats/` 下。
 
 ## 操作诊断 / Operation diagnostics
 
@@ -135,12 +167,20 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   up based on upload age. A retry inside the failure window starts a new attempt and a new window
   when that attempt ends. Task outcome, receipt and file cleanup are separate metadata; diagnostic
   reports retain their independent **30-day** window. This is temporary verification, not a backup.
+  Exception: if the text-recognition result returned for a conversion fails our validation (even if
+  a backup service then completes the conversion), that raw recognition result, which contains the full
+  document text, is kept for **at most 7 days** from completion or failure, only to investigate the
+  conversion problem. No download endpoint serves it, and it is deleted when that period ends; the
+  task's other files are still deleted after 24 hours.
   **任务文件**（上传的 PDF 或文本结构、中间产物和结果包）从**完成或失败时起保留 24 小时**，
   插件确认本地写回后仍保留；领取不延长窗口。文件私有，管理员可凭鉴权在窗口内下载核验，须填写理由并记录审计。
   到期立即禁止任务文件接口访问，应用定时删除对象及历史版本，失败重试，终态文件生命周期兜底；故障期间物理删除可能延迟。
   取消请求立即清理并重试；未启动的上传任务 24 小时后过期。在途处理不按上传年龄清理。
   在失败窗口内重试会进入新一轮，结束后重新计算保留窗口。处理结果、领取和清理分别记录；诊断仍独立保留 **30 天**。
   这是临时核验窗口，不是永久备份。
+  例外：如果某次转换中文字识别服务返回的结果未通过我们的校验（即使随后改用备用服务完成了转换），
+  这份原始识别结果（含文档全文）从任务完成或失败时起**最长保留 7 天**，仅用于排查转换问题，
+  不通过任何下载接口提供，到期删除；该任务的其他文件仍在 24 小时后删除。
 
   Rollout: the T88-K backend migrations and private COS lifecycle rules went live on 2026-10-01.
   Acknowledgement now records receipt without immediately deleting the verification files.

@@ -12,8 +12,8 @@ Recto updates never touch files you own. Files Recto owns may be regenerated, so
 
 | Owner | What | On Recto updates and re-runs |
 |---|---|---|
-| **Recto** | `papers.jsonl`; `_recto/AGENT-GUIDE.md`; the marked block at the top of the library `AGENTS.md` (from `<!-- recto:begin -->` to `<!-- recto:end -->`); paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder; `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
-| **You** | Each paper's note file `note-<stem>.md`; the note template `paper-note-template.md` (section 7); everything in the library `AGENTS.md` outside the marked block; everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
+| **Recto** | `papers.jsonl`; `_recto/AGENT-GUIDE.md`; the marked block at the top of the library `AGENTS.md` (from `<!-- recto:begin -->` to `<!-- recto:end -->`); paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder (except `recto/chats/`); `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
+| **You** | Each paper's note file `note-<stem>.md`; AI Q&A conversations `recto/chats/*.json` inside each paper folder and `_recto/chats/*.json` for category and library questions (written by Recto while you chat, but user data that is never regenerated); the note template `paper-note-template.md` (section 7); everything in the library `AGENTS.md` outside the marked block; everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
 
 The library `AGENTS.md` is read by AI agents. Recto keeps its top block current with each release and never touches the rest of the file. When Recto first finds an `AGENTS.md` without the block, it replaces the file if it is unchanged from one of Recto's earlier default versions, and otherwise adds the block above your text.
 
@@ -28,6 +28,7 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
   papers.jsonl                 machine index, one paper per line (section 3)
   AGENTS.md                    entry guide for AI agents (top block Recto's, the rest yours)
   _recto/AGENT-GUIDE.md        Recto-managed agent guide (auto-updated)
+  _recto/chats/<id>.json       your AI Q&A conversations about a category or the whole library (user data, cannot be regenerated)
   paper-note-template.md       your note template (optional, section 7)
   _recto-intake/               file hand-off for agents that add, convert, translate, organize, delete or restore papers
   <stem>/                      one folder per paper
@@ -39,7 +40,12 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
     note-<stem>.md             your note (yours)
     recto/sidecar-v1.json      structural map of the converted document
     recto/evidence-v2.json.gz  parser evidence snapshot
+    recto/chats/<id>.json      your AI Q&A conversations (user data, cannot be regenerated)
 ```
+
+`recto/chats/` is the one part of the `recto/` folder that is **user data**: one JSON file per AI Q&A conversation about the paper (`"schema": "recto-chat"`, `"version": 1`, file name = conversation id). Recto writes it while you chat and moves it with the paper (rename, re-import, restore), but cannot recreate it. Do not delete or rewrite these files; reading them is fine.
+
+Conversations about a category or the whole library (AI Q&A Beta) live in `_recto/chats/<id>.json` at the library root, in the same `recto-chat` version 1 format. The rest of `_recto/` is Recto's and may be regenerated, but `_recto/chats/` is user data in the same way as `recto/chats/`: Recto never regenerates it, and you should not delete or rewrite these files either.
 
 `<stem>` is the paper's folder and file name stem (naming rule *Author Year - Title* by default). It only changes through Recto's rename action; use `record_id` as the stable identity, never the stem.
 
