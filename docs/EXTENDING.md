@@ -35,7 +35,7 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
     <stem>.pdf                 PDF copy
     src-<stem>.md              source full text (older papers: en-<stem>.md)
     <language>-<stem>.md       translations, e.g. zh-<stem>.md (older papers: ch-<stem>.md)
-    bi-<language>-<stem>.md    bilingual reading view (optional): each source paragraph followed by its translation as a quote; derived from the two files above and rewritten when they change, unless you edited it
+    bi-<language>-<stem>.md    bilingual reading view (optional): each source paragraph followed by its translation as a quote (a `recto-translation` callout when the translation holds a table, display math or a list); derived from the two files above and rewritten when they change, unless you edited it
     br-<stem>.md               AI summary (optional)
     note-<stem>.md             your note (yours)
     recto/sidecar-v1.json      structural map of the converted document

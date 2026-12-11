@@ -6181,7 +6181,14 @@ const RECTO_BILINGUAL_PREFIX = "bi-";
 const RECTO_BILINGUAL_ROLE = "bilingual";
 const RECTO_BILINGUAL_CSS_CLASS = "recto-bilingual";
 // 拼装格式版本：改了拼装规则就加一，没手改过的旧双语版下次打开时按新格式重写。
-const RECTO_BILINGUAL_FORMAT = 1;
+// 2（T236）：图片与图注同在一块时，图注译文不再随图片一起被跳过。
+// 3（T238）：含表格 / 块级公式 / 列表 / 代码的译文改放 callout；标题前没有锚点的译文不再挂到标题下。
+const RECTO_BILINGUAL_FORMAT = 3;
+// 实时预览不渲染普通引用块里的表格、块级公式与列表（T238 在隔离 Obsidian 实测：表格露出竖线、公式把 `>` 吃进去、
+// 列表露出 `-`；阅读模式正常），callout 在实时预览里整块交给阅读渲染器，所以这类译文块改放 callout。
+// styles.css「T238」一段把它画得和引用块一样（无标题栏、无底色、强调色竖线）。
+const RECTO_BILINGUAL_CALLOUT = "recto-translation";
+const RECTO_BILINGUAL_RICH_LINE = /^\s*(?:\||\$\$|```|~~~|<[a-z]|[-*+]\s|\d+[.)]\s)/i;
 const RECTO_TRANSLATION_STYLES = ["plain", "bilingual"];
 // 阅读类型图标（自绘，见 HUB_READING_ICON_PATHS）：一段原文下跟一段引用。
 const RECTO_BILINGUAL_ICON = "recto-bilingual";
@@ -6249,30 +6256,75 @@ function stripRectoBilingualAnchors(text) {
 		.join("\n").trim();
 }
 
-// 只有正文段落配译文：公式、代码、表格、图片、HTML 与「译文和原文一样」的块不重复一遍。
-function rectoBilingualNeedsTranslation(sourceText, translationText) {
-	const translated = stripRectoBilingualAnchors(translationText);
-	if (!translated) return false;
+// 块首的图片嵌入行（`![[…]]` / `![…](…)`）：转换结果里图片与紧随其后的图注同在一个锚点块，
+// 图片本身不配译文，去掉它们后剩下的图注照常当正文对待（T236）。
+const RECTO_BILINGUAL_EMBED_LINE = /^\s*!\[(?:\[[^\]]*\]\]|[^\]]*\]\([^)]*\))\s*$/;
+
+function stripRectoBilingualLeadingEmbeds(text) {
+	const lines = String(text || "").split("\n");
+	let start = 0;
+	while (start < lines.length && (!lines[start].trim() || RECTO_BILINGUAL_EMBED_LINE.test(lines[start]))) start++;
+	return lines.slice(start).join("\n");
+}
+
+// 公式、代码、图片、非表格的 HTML 与「译文和原文一样」的块不重复一遍。表格（Markdown 或 HTML）译文与原文不同时照常配：
+// 多是翻译时从表格图片转出的中文表，T238 起放进 callout、实时预览也能渲染（T217 时引用块里显示不了，所以曾一律跳过）。
+// 返回要放进引用块的译文（已去锚点）；不配译文时返回空串。
+function rectoBilingualTranslationText(sourceText, translationText) {
+	const translated = stripRectoBilingualAnchors(stripRectoBilingualLeadingEmbeds(translationText));
+	if (!translated) return "";
 	const plain = value => value.replace(/\s+/g, " ").trim();
-	if (plain(translated) === plain(stripRectoBilingualAnchors(sourceText))) return false;
-	return !/^(?:\$\$|```|~~~|<|\||!\[)/.test(translated);
+	if (plain(translated) === plain(stripRectoBilingualAnchors(stripRectoBilingualLeadingEmbeds(sourceText)))) return "";
+	return /^(?:\$\$|```|~~~|<(?!table[\s>])|!\[)/i.test(translated) ? "" : translated;
 }
 
 function formatRectoBilingualQuote(translationText) {
-	return stripRectoBilingualAnchors(translationText).split("\n")
-		.map(line => line.replace(/^#{1,6}\s+/, ""))
-		.map(line => line.trim() ? `> ${line}` : ">")
-		.join("\n");
+	const lines = String(translationText || "").split("\n");
+	const quote = line => line.trim() ? `> ${line}` : ">";
+	// 普通引用块里标题记号去掉（译文标题跟在原文标题后面，不再进大纲）；callout 里的小标题改成粗体，保留层次。
+	if (!lines.some(line => RECTO_BILINGUAL_RICH_LINE.test(line))) return lines.map(line => quote(line.replace(/^#{1,6}\s+/, ""))).join("\n");
+	// 代码围栏里的 `# …` 是代码注释，原样留着；本来就加粗的标题不再套一层（否则成了 ****标题****）。
+	let fence = "";
+	const body = lines.map(line => {
+		const fenceMatch = line.match(/^\s*(`{3,}|~{3,})/);
+		if (fenceMatch) {
+			if (!fence) fence = fenceMatch[1][0];
+			else if (fenceMatch[1][0] === fence) fence = "";
+			return quote(line);
+		}
+		if (fence) return quote(line);
+		return quote(line.replace(/^#{1,6}\s+(.+?)\s*$/, (_, text) => `**${text.replace(/^\*\*(.+)\*\*$/, "$1")}**`));
+	});
+	return [`> [!${RECTO_BILINGUAL_CALLOUT}]`, ...body].join("\n");
+}
+
+// 译文块以标题行收尾、前面却还有别的内容：这些内容的锚点在翻译时丢了（例如术语表被重排成几张表），
+// 按「没锚点的行归下一个锚点」会整段挂到这个标题下面。标题不会带正文，所以把前面的内容拆出来，
+// 归到上一个锚点（跟在上一段原文后面）；图片嵌入行照旧留给标题块，由 rectoBilingualTranslationText 去掉。
+function splitRectoBilingualHeadingOrphan(text) {
+	const lines = String(text || "").split("\n");
+	const last = lines.length - 1;
+	if (last < 1 || !/^#{1,6}\s/.test(lines[last])) return { orphan: "", own: text };
+	const orphan = trimRectoBilingualBlankLines(lines.slice(0, last));
+	if (!stripRectoBilingualLeadingEmbeds(orphan).trim()) return { orphan: "", own: text };
+	return { orphan, own: lines[last] };
 }
 
 // sourceMarkdown / translationMarkdown 是两份文件的完整文本（含前言）；meta 写进双语版前言。
 // 返回 { markdown, body, pairs }；一对锚点都对不上时 pairs = 0，调用方不要落盘。
 function buildRectoBilingualMarkdown(sourceMarkdown, translationMarkdown, meta = {}) {
 	const translations = new Map();
+	const add = (ordinal, text) => {
+		if (!translations.has(ordinal)) translations.set(ordinal, []);
+		translations.get(ordinal).push(text);
+	};
+	let previous = "";
 	for (const block of splitRectoBilingualBlocks(stripRectoBilingualFrontmatter(translationMarkdown))) {
 		if (!block.ordinal) continue;
-		if (!translations.has(block.ordinal)) translations.set(block.ordinal, []);
-		translations.get(block.ordinal).push(block.text);
+		const { orphan, own } = previous ? splitRectoBilingualHeadingOrphan(block.text) : { orphan: "", own: block.text };
+		if (orphan) add(previous, orphan);
+		add(block.ordinal, own);
+		previous = block.ordinal;
 	}
 	const parts = [];
 	let pairs = 0;
@@ -6286,7 +6338,8 @@ function buildRectoBilingualMarkdown(sourceMarkdown, translationMarkdown, meta =
 		translations.delete(block.ordinal);
 		pairs++;
 		for (const text of matched) {
-			if (rectoBilingualNeedsTranslation(block.text, text)) parts.push(formatRectoBilingualQuote(text));
+			const quoted = rectoBilingualTranslationText(block.text, text);
+			if (quoted) parts.push(formatRectoBilingualQuote(quoted));
 		}
 	}
 	const body = `${parts.join("\n\n")}\n`;
@@ -17610,6 +17663,7 @@ const RECTO_HEADING_NAV_MAX_DEPTH = 3;
 function cleanRectoHeadingText(text) {
 	return String(text || "")
 		.replace(/(?:^|\s+)\^[A-Za-z0-9-]+\s*$/, "")
+		.replace(/\[\^[^\]\s]+\]/g, "") // 脚注引用 [^1]（译文标题里见过，T237）
 		.replace(/!?\[\[([^\]|]*)\|([^\]]*)\]\]/g, "$2")
 		.replace(/!?\[\[([^\]]*)\]\]/g, "$1")
 		.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
@@ -17690,23 +17744,68 @@ function findRectoActiveTick(items, activeIndex) {
 
 // 行距（第二版）：刻度与标题同一行，收起与展开共用这一个行距，刻度在两种状态下不挪位。
 // 整列最多占栏高八成，最疏 28px；再密标题就挤不下一行字了，所以最密 22px，放不下时列表自己滚。
-function computeRectoHeadingTickPitch(tickCount, height) {
+// 双语版（T237）一行是原文标题 + 译文标题两行字：最密 38px、最疏 46px。
+function computeRectoHeadingTickPitch(tickCount, height, lines = 1) {
 	const count = Math.max(1, Number(tickCount) || 1);
 	const room = Math.max(0, Number(height) || 0) * 0.8;
-	return Math.max(22, Math.min(28, Math.floor(room / count)));
+	const [min, max] = lines >= 2 ? [38, 46] : [22, 28];
+	return Math.max(min, Math.min(max, Math.floor(room / count)));
 }
 
-// 这一栏要不要挂导览：开关开着、是论文原文 / 译文 / PDF、栏够宽、至少两个标题、不是手机。
+// 这一栏要不要挂导览：开关开着、是论文原文 / 译文 / 双语版（T237）/ PDF、栏够宽、至少两个标题、不是手机。
 function shouldShowRectoHeadingNav(state = {}) {
 	if (state.enabled === false || state.mobile) return false;
-	if (state.role !== "source" && state.role !== "translation" && state.role !== "pdf") return false;
+	if (!["source", "translation", "bilingual", "pdf"].includes(state.role)) return false;
 	if (!(Number(state.width) >= RECTO_HEADING_NAV_MIN_WIDTH)) return false;
 	return Number(state.count) >= 2;
 }
 
 // 导览身份：标题文字、层级、位置任一变了才重建 DOM，只是滚动时只改高亮。
 function rectoHeadingNavKey(items) {
-	return JSON.stringify((items || []).map(item => [item.text, item.depth, item.tick, item.line, item.pageIndex, item.fraction]));
+	return JSON.stringify((items || []).map(item => [item.text, item.subtext, item.depth, item.tick, item.line, item.pageIndex, item.fraction]));
+}
+
+// ── T237 双语版导览：每行带上对应的译文标题 ─────────────────────────
+// 双语版里的标题就是原文标题（带 `^rc-` 锚点），译文标题在双语版里只是引用块、不是标题，所以去译文文件的
+// metadataCache 里按锚点序号配。锚点优先从 cache.blocks 的行号认（宿主解析的块 ID），认不到再看标题文字结尾。
+function rectoHeadingAnchorsByLine(cache) {
+	const map = new Map();
+	for (const [id, block] of Object.entries(cache?.blocks || {})) {
+		const match = /^rc-(\d{6})$/i.exec(String(block?.id || id));
+		const line = block?.position?.start?.line;
+		if (match && Number.isInteger(line)) map.set(line, match[1]);
+	}
+	return map;
+}
+
+function rectoHeadingAnchorOf(heading, anchorsByLine) {
+	const line = Number(heading?.line ?? heading?.position?.start?.line);
+	if (anchorsByLine.has(line)) return anchorsByLine.get(line);
+	const match = /\^rc-(\d{6})\s*$/.exec(String(heading?.text ?? heading?.heading ?? ""));
+	return match ? match[1] : "";
+}
+
+// items：buildRectoHeadingNavItems 的结果（双语版自己的标题）；ownCache / translationCache：两份文件的 metadataCache。
+// 返回新数组，配上的条目多一个 subtext（与原文相同的不配）；译文缺失时原样返回。
+function attachRectoHeadingNavTranslations(items, ownCache, translationCache) {
+	if (!Array.isArray(items) || !items.length || !translationCache) return items || [];
+	const translationAnchors = rectoHeadingAnchorsByLine(translationCache);
+	const translated = new Map();
+	for (const heading of translationCache.headings || []) {
+		const ordinal = rectoHeadingAnchorOf(heading, translationAnchors);
+		const text = cleanRectoHeadingText(heading?.text ?? heading?.heading);
+		if (ordinal && text && !translated.has(ordinal)) translated.set(ordinal, text);
+	}
+	const ownAnchors = rectoHeadingAnchorsByLine(ownCache);
+	const ordinalByLine = new Map();
+	for (const heading of ownCache?.headings || []) {
+		const ordinal = rectoHeadingAnchorOf(heading, ownAnchors);
+		if (ordinal) ordinalByLine.set(Number(heading?.line ?? heading?.position?.start?.line), ordinal);
+	}
+	return items.map(item => {
+		const subtext = translated.get(ordinalByLine.get(item.line));
+		return subtext && subtext !== item.text ? { ...item, subtext } : item;
+	});
 }
 
 // ── T173 PDF 阅读页书签导览 ─────────────────────────────────────────
@@ -24959,7 +25058,8 @@ class RectoPlugin extends obsidian.Plugin {
 		// 栏宽变化主要靠每条导览自己的 ResizeObserver；拖分栏、缩放窗口时宿主的 resize 事件再兜一次。
 		this.registerEvent(this.app.workspace.on("resize", schedule));
 		this.registerEvent(this.app.metadataCache.on("changed", file => {
-			for (const entry of this.rectoHeadingNavViews?.values() || []) if (entry.view.file === file) { schedule(); return; }
+			// 双语版的副标题来自译文文件：译文的缓存晚到或改了，也要重排（T237）。
+			for (const entry of this.rectoHeadingNavViews?.values() || []) if (entry.view.file === file || entry.translationPath === file?.path) { schedule(); return; }
 			if (this.app.workspace.getActiveFile?.() === file) schedule();
 		}));
 		this.app.workspace.onLayoutReady(schedule);
@@ -24983,7 +25083,7 @@ class RectoPlugin extends obsidian.Plugin {
 			const view = leaf.view;
 			const type = view?.getViewType?.();
 			if (!enabled || (type !== "markdown" && type !== "pdf") || !view.file || !view.containerEl?.parentElement || !view.contentEl) return;
-			const { role, items } = type === "pdf" ? this.readRectoPdfNavItems(view) : this.readRectoHeadingNavItems(view);
+			const { role, items, translationPath = "" } = type === "pdf" ? this.readRectoPdfNavItems(view) : this.readRectoHeadingNavItems(view);
 			if (items.length < 2) return;
 			seen.add(view);
 			const key = `${type}\n${view.file.path}\n${rectoHeadingNavKey(items)}`;
@@ -24998,6 +25098,7 @@ class RectoPlugin extends obsidian.Plugin {
 				views.set(view, entry);
 			}
 			entry.role = role;
+			entry.translationPath = translationPath;
 			this.layoutRectoHeadingNav(entry);
 		});
 		for (const [view, entry] of views) {
@@ -25010,7 +25111,14 @@ class RectoPlugin extends obsidian.Plugin {
 	readRectoHeadingNavItems(view) {
 		const role = this.getRectoSelectionTarget(view.file)?.role || "";
 		if (role !== "source" && role !== "translation" && role !== "bilingual") return { role, items: [] };
-		return { role, items: buildRectoHeadingNavItems(this.app.metadataCache.getFileCache(view.file)?.headings) };
+		const cache = this.app.metadataCache.getFileCache(view.file);
+		const items = buildRectoHeadingNavItems(cache?.headings);
+		if (role !== "bilingual" || !items.length) return { role, items };
+		// T237：双语版每行下面再放一行译文标题；译文路径记在双语版前言里。
+		const translationPath = cache?.frontmatter?.["recto-translation-path"];
+		const translationFile = typeof translationPath === "string" && translationPath ? this.app.vault?.getAbstractFileByPath?.(translationPath) : null;
+		const translationCache = translationFile instanceof obsidian.TFile ? this.app.metadataCache.getFileCache(translationFile) : null;
+		return { role, items: attachRectoHeadingNavTranslations(items, cache, translationCache), translationPath: typeof translationPath === "string" ? translationPath : "" };
 	}
 
 	// ── Markdown 适配器：按源码行 ───────────────────────────────────────
@@ -25169,7 +25277,15 @@ class RectoPlugin extends obsidian.Plugin {
 			row.dataset.depth = String(item.depth);
 			row.dataset.index = String(item.index);
 			const label = make("span", "recto-heading-nav-label");
-			this.fillRectoHeadingNavRow(label, item.text);
+			if (item.subtext) {
+				// T237 双语版：原文标题在上、译文标题在下，与双语版正文同一顺序。
+				label.classList.add("has-subtext");
+				const main = make("span", "recto-heading-nav-text");
+				const sub = make("span", "recto-heading-nav-subtext");
+				this.fillRectoHeadingNavRow(main, item.text);
+				this.fillRectoHeadingNavRow(sub, item.subtext);
+				label.append(main, sub);
+			} else this.fillRectoHeadingNavRow(label, item.text);
 			row.append(label, make("span", "recto-heading-nav-tick"));
 			list.appendChild(row);
 			rows.push(row);
@@ -25262,7 +25378,8 @@ class RectoPlugin extends obsidian.Plugin {
 		el.style.height = `${height}px`;
 		el.style.right = `${Math.round(hostRect.right - rect.right) + gutter}px`;
 		// 收起与展开用同一个行距，刻度在两种状态下位置完全一致；放不下时列表自己滚。
-		el.style.setProperty("--rc-heading-nav-pitch", `${computeRectoHeadingTickPitch(entry.rows.length, height)}px`);
+		const lines = entry.items.some(item => item.tick && item.subtext) ? 2 : 1;
+		el.style.setProperty("--rc-heading-nav-pitch", `${computeRectoHeadingTickPitch(entry.rows.length, height, lines)}px`);
 		el.style.setProperty("--rc-heading-nav-room", `${Math.max(120, height - 24)}px`);
 		this.updateRectoHeadingNavActive(entry);
 	}
@@ -48984,7 +49101,7 @@ if (process.env.NODE_ENV === "test") {
 	RectoPlugin.__test = {
 		createRectoContextScope,
 		classifyRectoPaperFileRole, describeRectoReaderActions, describeRectoReaderSwitchMenu, describeRectoReaderMarkMenu, describeRectoReaderCiteMenu, rectoReaderActionsKey, RECTO_READER_ACTION_CLASS, parseRectoParagraphLink,
-		cleanRectoHeadingText, splitRectoHeadingMath, buildRectoHeadingNavItems, findRectoActiveHeading, findRectoActiveTick, computeRectoHeadingTickPitch, shouldShowRectoHeadingNav, rectoHeadingNavKey, RECTO_HEADING_NAV_CLASS, RECTO_HEADING_NAV_MIN_WIDTH,
+		cleanRectoHeadingText, splitRectoHeadingMath, buildRectoHeadingNavItems, findRectoActiveHeading, findRectoActiveTick, computeRectoHeadingTickPitch, shouldShowRectoHeadingNav, rectoHeadingNavKey, attachRectoHeadingNavTranslations, RECTO_HEADING_NAV_CLASS, RECTO_HEADING_NAV_MIN_WIDTH,
 		findRectoActiveByPosition, computeRectoPdfDestFraction, buildRectoPdfOutlineNavItems, computeRectoPdfOutlineTops, RECTO_PDF_OUTLINE_MAX_TICKS, RECTO_PDF_NAV_TOP_MARGIN,
 		describeRectoSelectionToolbar, findRectoInlineProtectedSpans, findRectoFormatSpans, applyRectoInlineFormat, projectRectoInlineText, rectoRenderedOccurrence, locateRectoRenderedSelection,
 		findRectoAnchoredBlocks, locateRectoAnchoredSelection, locateRectoUniqueSelection, findRectoParagraphRange, findRectoParagraphAnchor, buildRectoExcerptMarkdown, planRectoExcerptAppend, diffRectoTextChange, placeRectoSelectionToolbar, rectoOffsetToPos, locateRectoRenderedOccurrence, findRectoQuoteForLink, locateRectoQuoteInBlock, RECTO_SELECTION_TOOLBAR_CLASS,

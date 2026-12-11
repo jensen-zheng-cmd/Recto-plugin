@@ -2390,6 +2390,35 @@ label.recto-sync-preview-row {
 	--blockquote-border-color: var(--rc-accent, var(--text-accent));
 }
 
+/* T238：含表格 / 块级公式 / 列表的译文放在 callout（实时预览不渲染普通引用块里的这些格式）。
+   外观与上面的译文引用块一致：不要标题栏与底色，只留强调色竖线，正文色。实时预览与阅读模式同一套。 */
+.recto-bilingual .callout[data-callout="recto-translation"] {
+	margin-inline: 0;
+	padding: 0 0 0 var(--size-4-6, 24px);
+	border: 0;
+	border-inline-start: var(--blockquote-border-thickness, 2px) solid var(--rc-accent, var(--text-accent));
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	mix-blend-mode: normal;
+	color: var(--rc-text, var(--text-normal));
+}
+
+.recto-bilingual .callout[data-callout="recto-translation"] > .callout-title {
+	display: none;
+}
+
+.recto-bilingual .callout[data-callout="recto-translation"] > .callout-content {
+	padding: 0;
+}
+
+/* 阅读排版层的引用块是 3px 竖线、1em 内边距（上面 .recto-reader blockquote 一段），callout 跟着它走 */
+.recto-reader .markdown-preview-view.recto-bilingual .callout[data-callout="recto-translation"] {
+	margin-block: 1.1em;
+	padding: 0.2em 0 0.2em 1em;
+	border-inline-start-width: 3px;
+}
+
 /* Callout 的正文同样被包成 p，同样继承正文 2em 缩进——但 1.x 起阅读视图把 callout 渲染成
    `div.callout`（不再是 blockquote），所以上面那条命不中它。理由与引用块一样：盒子本身
    已有图标与左边框，段首再空两格会与图标错位。 */
@@ -5854,6 +5883,32 @@ label.recto-sync-preview-row {
 
 .recto-heading-nav-row[data-depth="1"] .recto-heading-nav-label {
 	padding-left: var(--rc-gap-3);
+}
+
+/* 双语版（T237）：原文标题在上、译文标题在下一行淡色；两行各自省略，行距由 JS 按两行算。 */
+.recto-heading-nav-label.has-subtext {
+	display: flex;
+	flex-direction: column;
+	gap: 1px;
+}
+
+.recto-heading-nav-text,
+.recto-heading-nav-subtext {
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+.recto-heading-nav-subtext {
+	/* 比原文标题略淡；不用 --rc-ui-faint：深色下它压在浮层底上只有约 3:1，达不到 AA */
+	color: color-mix(in srgb, var(--rc-ui-muted) 80%, var(--rc-ui-popover));
+	font-size: var(--font-ui-smaller);
+	font-weight: 400;
+}
+
+.recto-heading-nav-row.is-hover .recto-heading-nav-subtext,
+.recto-heading-nav-row.is-active .recto-heading-nav-subtext {
+	color: var(--rc-ui-muted);
 }
 
 .recto-heading-nav-tick {
