@@ -158,12 +158,17 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   per-day totals (counts, durations, page sums by operation, outcome, error code and plugin version)
   without account identifiers.
   **诊断日汇总**：诊断报告 30 天后删除；删除前，后端按天汇总成不含账号标识的总量（按操作、结果、错误码与插件版本的次数、耗时与页数）并长期保留。
-- The in-plugin feedback form stores only the submitting account, feedback category, message, and
-  submission time that the user actively submits. Feedback does **not**
+- The in-plugin feedback form stores only what the user actively submits: account, feedback category,
+  message, any screenshots attached (PNG, JPG, GIF or WebP, up to 6), the plugin version and the
+  submission time. With *AI assistants* turned on, the user's own agent can also submit feedback
+  through the `_recto-intake/` hand-off folder in the library; the plugin sends it with the user's
+  account, containing only the message and screenshots the agent wrote. Feedback does **not**
   automatically attach PDFs, paper text, vault paths, client logs, passwords, payment credentials,
   or session tokens.
-  插件内反馈表只保存用户主动提交时的登录账号、反馈类型、说明与提交时间；反馈**不会
-  自动附带** PDF、论文正文、Vault 路径、客户端日志、密码、支付凭据或会话 token。
+  插件内反馈表只保存用户主动提交的内容：登录账号、反馈类型、说明、所附截图（PNG、JPG、GIF 或 WebP，最多 6 张）、
+  插件版本与提交时间。开启「AI 助手」后，用户自己的 agent 也可以经论文库里的 `_recto-intake/` 交接文件夹提交反馈，
+  插件用用户的账号发出，内容同样只有 agent 写的说明与截图。反馈**不会自动附带** PDF、论文正文、Vault 路径、
+  客户端日志、密码、支付凭据或会话 token。
 
 ## 保留策略 / Retention
 
@@ -201,12 +206,12 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   product; contact the author if you need account closure.
   **账号记录**（邮箱、会员、额度账本、订单）会保留以便计费与支持。产品目前**没有自助销户入口**；
   如需关闭账号请联系作者。
-- **Feedback records** are retained while they remain useful for resolving the report and improving
-  the service, and are deleted if the linked account is deleted. Do not paste paper content or
-  secrets into the feedback form; use the contact information shown in the plugin to request deletion
-  or account closure.
-  **反馈记录**会在处理问题与改进服务仍有需要时保留。请勿把论文内容或秘密粘贴进反馈表单；如需删除
-  反馈或关闭账号，请使用插件内展示的联系方式；关联账号删除时，反馈记录一并删除。
+- **Feedback records** and their screenshots are retained while they remain useful for resolving the
+  report and improving the service, and are deleted if the linked account is deleted. Do not paste
+  paper content or secrets into the feedback form or screenshots; use the contact information shown
+  in the plugin to request deletion or account closure.
+  **反馈记录**及所附截图会在处理问题与改进服务仍有需要时保留。请勿把论文内容或秘密粘贴进反馈表单或截图；
+  如需删除反馈或关闭账号，请使用插件内展示的联系方式；关联账号删除时，反馈记录与截图一并删除。
 - Payment processing uses third-party payment rails through Recto's checkout pages; Recto does not
   ask the plugin to store card numbers.
   支付经 Recto 结账页走第三方支付通道；插件不采集或存储银行卡号。
