@@ -256,7 +256,7 @@ module.exports = class MyPaperHelper extends Plugin {
 
 ### What the API does not do
 
-The JS API is read-only: no writes, no conversion or translation, no account, credit or session access. AI agents that work through files use the `_recto-intake/` hand-off folder instead, which works only after the user turns on *AI assistants* in Recto settings; with it on, agents may add, convert, translate, organize and delete papers, restore deleted papers within 7 days, and send feedback (text and screenshots) to Recto on the user's behalf. Menu items and detail sections run your code; they do not give it any extra access to Recto. If you need an action that is not here, open an issue on the public repository and describe the use case.
+The JS API is read-only: no writes, no conversion or translation, no account, credit or session access. AI agents that work through files use the `_recto-intake/` hand-off folder instead, which works only after the user turns on *Agent* in Recto settings (Library → Connect your agent); with it on, agents may add, convert, translate, organize and delete papers, restore deleted papers within 7 days, and send feedback (text and screenshots) to Recto on the user's behalf. Menu items and detail sections run your code; they do not give it any extra access to Recto. If you need an action that is not here, open an issue on the public repository and describe the use case.
 
 ## 6. Styling with CSS snippets
 

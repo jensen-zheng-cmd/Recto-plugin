@@ -185,6 +185,43 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"reader.selection.nothing": "选中的文字没有格式。",
 		"reader.selection.failed": "操作没有完成",
 		"reader.headingNav.label": "本文标题",
+		"settings.setDirectory": "设置目录",
+		"settings.sections": "设置分类",
+		"settings.startGuide": "开始引导",
+		"settings.continueGuide": "跟随引导，了解如何管理和阅读论文。",
+		"settings.ownAssistant": "接入自己的 Agent",
+		"settings.readingGuide": "阅读功能导览",
+		"settings.readingGuideDesc": "打开一篇已转换的论文，体验对照、摘录和章节跳转。",
+		"settings.readingGuideLocked": "转换第一篇论文后即可体验对照、摘录和章节跳转。",
+		"settings.ribbonHint.hub": "浏览、筛选和管理论文。",
+		"settings.ribbonHint.addPapers": "通过链接、题名或 PDF 添加论文。",
+		"settings.ribbonHint.dualPane": "并排阅读原文和译文。",
+		"settings.ribbonHint.pdfCompare": "对照 PDF 查看正文中的段落。",
+		"settings.ribbonHint.externalPdf": "直接转换 PDF，无需加入论文库。",
+		"settings.translateConvert": "翻译与转换",
+		"settings.addPapers": "添加论文",
+		"settings.connectAgent": "连接你的 Agent",
+		"settings.library": "论文库",
+		"settings.help": "反馈与更新",
+		"settings.translation": "翻译与摘要",
+		"settings.questions": "论文问答",
+		"settings.conversionOptions": "PDF 转换优化",
+		"settings.typography": "阅读排版",
+		"settings.readerTools": "阅读工具",
+		"settings.librarySource": "存储与同步",
+		"settings.intakeTools": "浏览器取件",
+		"settings.namingAndCitation": "命名与引用",
+		"settings.appearance": "语言与外观",
+		"settings.guides": "引导与反馈",
+		"settings.support": "遇到问题或有建议？",
+		"settings.version": "当前版本 {version}",
+		"settings.checkingUpdates": "检查中…",
+		"settings.firstPaper": "跟随引导添加第一篇论文，或从 Zotero 导入。",
+		"settings.checkFolder": "找不到原来的论文库，请检查文件夹位置。",
+		"settings.signInAgain": "重新登录",
+		"settings.enableAndCopy": "开启并复制引导",
+		"settings.hideGuide": "收起说明",
+		"settings.folderAfterImport": "添加第一篇论文后即可在文件浏览器中定位。",
 		"settings.interface": "界面",
 		"settings.uiLanguage": "界面语言",
 		"settings.interfaceAccent": "界面强调色",
@@ -197,30 +234,21 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.interfaceSurfaceDesc": "中性灰不跟随 Obsidian 主题，只作用于论文库。",
 		"settings.interfaceSurface.theme": "跟随主题",
 		"settings.interfaceSurface.neutral": "中性灰",
-		"settings.uiLanguageDesc": "默认跟随 Obsidian。手动选择只改变 Recto 界面，不改变论文处理语言。",
+		"settings.uiLanguageDesc": "只影响 Recto 界面，译文和摘要语言单独设置。",
 		"settings.followObsidian": "跟随 Obsidian",
-		"settings.intro": "登录账号、指好 Zotero 文件夹，然后把论文导入论文库，就可以开始转换与翻译。",
+		"settings.intro": "从添加第一篇论文开始，熟悉转换与阅读流程。",
 		"settings.getStarted": "开始使用",
-		"settings.readingExperience": "阅读体验",
-		"settings.readingDesc": "切换立即生效，不修改任何文件内容。",
-		"settings.processingPreferences": "处理偏好",
-		"settings.processingDesc": "改动在下一次转换或翻译时生效。",
-		"settings.sidebarButtons": "侧边栏按钮",
-		"settings.externalFiles": "Zotero 之外的文件",
-		"settings.externalFilesDesc": "转换不在论文库里的 PDF，或翻译任意 Markdown。",
-		"settings.advanced": "高级设置",
-		"settings.advancedDesc": "界面语言、PDF 转换优化、对照阅读与插件更新",
+		"settings.sidebarButtons": "左侧功能区按钮",
+		"settings.externalFiles": "库外 PDF 与 Markdown",
 		"settings.feedback": "问题反馈",
 		"settings.pendingZotero": "当前有 {count} 项需要您选择：多 PDF 条目或 Zotero 里已删除的论文。自动同步不会删文件。",
-		"settings.account": "Recto 账号",
-		"settings.loggedIn": "已登录：{email}{verification}；{credits}。",
 		"settings.emailUnverified": "（邮箱未验证）",
-		"settings.openAccount": "打开账号面板",
+		"settings.openAccount": "账号与额度",
 		"settings.signInOrRegister": "登录 / 注册",
 		"settings.preferenceSyncFailed": "处理偏好同步未完成，请稍后重试。",
-		"settings.writeAnchors": "写入对照锚点",
+		"settings.writeAnchors": "在 Markdown 原文写入对照锚点",
 		"settings.writeAnchorsDesc": "向原文写入对照标记后，可使用双栏联动。默认关闭。",
-		"settings.outputLocation": "输出位置",
+		"settings.outputLocation": "PDF 输出位置",
 		"settings.outputLocationDesc": "产物写进所选目录下的同名子文件夹，必须在库内。固定目录也是「PDF 所在目录」的回退位置。",
 		"settings.currentFolder": "当前目录：",
 		"settings.chooseFolder": "选择文件夹",
@@ -245,7 +273,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.libraryInvalid": "论文库目录不可用，请检查设置",
 		"settings.chooseVaultFolder": "请选择当前仓库内的文件夹",
 		"settings.libraryMoved": "新论文保存到「{folder}」，已有论文仍在原处",
-		"settings.importLibrary": "导入 Zotero 论文库",
+		"settings.importLibrary": "Zotero 导入与同步",
 		"settings.autoSyncOn": "已开启自动同步：新的单 PDF 条目会静默入库；多 PDF 与已删除条目只记待确认，不自动删文件。点「立即同步」可立刻强制同步。",
 		"settings.autoSyncOff": "首次点「一键导入」并完成后才会开启自动同步。导入只在本地建文件夹与复制 PDF，不转换、不扣额度。",
 		"settings.checkNow": "立即同步",
@@ -256,10 +284,8 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.pendingChanges": "待确认的 Zotero 变化",
 		"settings.resolvePending": "处理待确认",
 		"settings.processing": "处理中…",
-		"settings.openLibrary": "打开论文库",
-		"settings.libraryActionsDesc": "转换、翻译与对照阅读都在这里完成。",
-		"settings.open": "打开",
-		"settings.replayOnboarding": "再看一次引导",
+		"settings.libraryActionsDesc": "了解如何查找论文、查看详情和管理分类。",
+		"settings.replayOnboarding": "完整新手引导",
 		"settings.replayTour": "论文库导览",
 		"settings.zoteroDetectedDesc": "已自动检测并填入 Zotero 数据目录；云端附件未下载时，转换会显示缺失。",
 		"settings.zoteroMissingDesc": "未找到 Zotero 数据目录，请手动选择",
@@ -277,10 +303,10 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"import.localApiUnverified": "当前 Zotero 没有可用于核对数据目录的存储附件，请关闭 Zotero 后同步，或先在 Zotero 中保存一个附件。",
 		"settings.zoteroEditPath": "选择或填写 Zotero 库位置",
 		"settings.zoteroSavePath": "保存",
-		"settings.zoteroNoPath": "未设置，请点击文件夹图标",
+		"settings.zoteroNoPath": "未设置，请选择数据目录",
 		"settings.zoteroLocation": "Zotero 库位置：{path}",
-		"settings.zoteroCheckHint": "· 点击「立即同步」同步论文更新",
-		"settings.zoteroImportHint": "· 点击「一键导入」导入论文并开启自动同步",
+		"settings.zoteroCheckHint": "自动同步已开启。多附件与删除操作需确认。",
+		"settings.zoteroImportHint": "首次导入后自动同步。导入仅复制文件，不扣额度。",
 		"settings.zoteroChooseDetected": "请选择 Zotero 数据目录",
 		"settings.zoteroChooseDetectedDesc": "请核对 Zotero 中“显示数据目录”的位置，再选择要连接的论文库。",
 		"settings.zoteroStorageMissing": "已找到数据目录，但附件文件夹尚不可访问。请在 Zotero 中下载 PDF 附件，并检查目录权限。",
@@ -290,7 +316,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.chooseZoteroFolder": "选择 Zotero 数据目录（可直接选择名为 storage 的文件夹）",
 		"settings.detected": "已检测",
 		"settings.zoteroDetected": "已检测到 Zotero 数据目录",
-		"settings.folderRenameHint": "在 Obsidian 文件浏览器里给这个文件夹改名或移动即可，这里会自动同步（正文里的链接也由 Obsidian 一并更新）。",
+		"settings.folderRenameHint": "在 Obsidian 文件浏览器中移动或改名，Recto 会跟随更新。",
 		"settings.vaultRelativePath": "Vault 内的相对路径。",
 		"settings.zoteroInaccessible": "Zotero 数据目录不可访问",
 		"settings.changeZoteroLibrary": "更换 Zotero 论文库",
@@ -302,16 +328,15 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.readerExampleTitle": "3.2 分布式一致性",
 		"settings.readerExampleFirst": "交替方向乘子法（ADMM）把全局最优潮流拆成区域子问题，只交换边界变量即可",
 		"settings.readerExampleLink": "迭代收敛",
-		"settings.readerExampleSecond": "自适应罚参数可将迭代次数降低约三成，且对初值不敏感。",
-		"settings.theme": "主题",
-		"settings.themeDesc": "安装思源宋体、霞鹜文楷等字体可获得更好效果，缺失时自动回退系统字体。",
+		"settings.readerExampleSecond": "调整罚参数后，算法对初值的变化更不敏感。",
+		"settings.theme": "阅读主题",
+		"settings.themeDesc": "未安装主题字体时使用系统字体。",
 		"settings.textWidth": "正文栏宽",
 		"settings.lineHeight": "行高",
 		"settings.fontScale": "字号缩放",
 		"settings.scope": "作用范围",
 		"settings.libraryOnly": "仅论文库",
 		"settings.wholeVault": "整个库",
-		"settings.showSidebarButtons": "显示在左侧边栏",
 		"settings.ribbonHub": "论文库",
 		"settings.ribbonDualPane": "双栏对照",
 		"settings.ribbonPdfCompare": "PDF 对照",
@@ -321,19 +346,19 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.pdfCleanup": "PDF 转换后处理",
 		"settings.pdfCleanupDesc": "开启后会进一步清理页眉页脚与伪标题、粘合跨页断句，并修正常见的上下标和词内空格问题。关掉后仅保留基础处理，适合排错与效果对比。",
 		"settings.reading": "阅读",
-		"settings.readerHeaderActions": "在论文页顶栏显示常用按钮",
-		"settings.readerHeaderActionsDesc": "论文的原文、译文、PDF 和笔记页右上角放对照、笔记、标记和引用按钮，不用回论文库。",
-		"settings.readerSelectionToolbar": "选中文字时显示格式按钮",
-		"settings.readerSelectionToolbarDesc": "在原文、译文和笔记里可以高亮、改黑体、清除格式；原文和译文里还可以把选中的文字摘到笔记或复制成引用。",
-		"settings.readerHeadingNav": "在论文页右侧显示标题导览",
-		"settings.readerHeadingNavDesc": "原文、译文页和带书签的论文 PDF 右边缘有一列细刻度，标出各节和当前读到哪；鼠标移上去展开目录，点一下跳过去。栏太窄时自动隐藏。",
-		"settings.dualPaneHighlight": "点击段落时在另一栏标出对应段落",
-		"settings.dualPaneHighlightDesc": "原文与译文双栏对照时，对侧为阅读视图才显示高亮。关掉后仍会联动定位和同步滚动。",
-		"settings.pdfHighlight": "点击段落时在 PDF 上标出对应位置",
-		"settings.pdfHighlightDesc": "关掉后仍然会跳页定位，只是不显示高亮框。",
+		"settings.readerHeaderActions": "页头快捷操作",
+		"settings.readerHeaderActionsDesc": "在论文右上角显示对照、笔记、标记和引用。",
+		"settings.readerSelectionToolbar": "选中文字时显示工具栏",
+		"settings.readerSelectionToolbarDesc": "高亮、加粗或清除格式。原文和译文还可摘录、复制引用。",
+		"settings.readerHeadingNav": "右侧目录",
+		"settings.readerHeadingNavDesc": "悬停查看章节，点击跳转。支持带书签的 PDF。",
+		"settings.dualPaneHighlight": "双栏段落高亮",
+		"settings.dualPaneHighlightDesc": "点击原文或译文时，在另一栏的阅读视图中高亮对应段落。",
+		"settings.pdfHighlight": "PDF 区域高亮",
+		"settings.pdfHighlightDesc": "点击段落时框出 PDF 中的对应位置。关闭后仍可跳页。",
 		"settings.updates": "更新",
 		"settings.autoUpdate": "自动更新 Recto",
-		"settings.autoUpdateDesc": "开启后，启动时发现新版本会自动下载并当场生效，不再询问；关闭则只提醒一次。更新包始终只从 Recto 的公开发布页获取，与社区商店同源。",
+		"settings.autoUpdateDesc": "启动时自动安装并启用新版。关闭时只提醒，更新来自 Recto 公开发布页。",
 		"settings.checkUpdates": "检查更新",
 		"settings.externalMode.source": "PDF 所在目录",
 		"settings.externalMode.fixed": "固定目录",
@@ -476,7 +501,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"feedback.imageTooMany": "最多附 {max} 张图片",
 		"feedback.imageTooLarge": "每张图片不能超过 {size} MB",
 		"feedback.imageUnsupported": "只支持 PNG、JPG、GIF、WebP 图片",
-		"feedback.agentSubmitted": "AI 助手已替你提交一条反馈",
+		"feedback.agentSubmitted": "Agent 已替你提交一条反馈",
 		"feedback.submit": "提交反馈",
 		"feedback.tooShort": "请至少填写 5 个字。",
 		"feedback.submitting": "正在提交…",
@@ -573,7 +598,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.openSource": "打开原文",
 		"hub.openSummary": "打开摘要",
 		"settings.autoSummary": "翻译时自动生成摘要",
-		"settings.autoSummaryDesc": "翻译库内论文时同时生成摘要，语言跟随输出语言；已有摘要将跳过，不额外扣翻译页。",
+		"settings.autoSummaryDesc": "仅限论文库内的翻译。保留已有摘要，不额外扣翻译页。",
 		"hub.summaryExists": "{count} 篇已有摘要，已保留并跳过生成。",
 		"hub.summaryFailed": "{stem}：摘要生成失败，译文仍可使用。",
 		"hub.translationFailedSummarySaved": "{stem}：译文未完成，已保存摘要；翻译额度已释放。",
@@ -628,7 +653,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.context.rename": "重命名…",
 		"settings.paperNaming": "论文命名",
 		"settings.paperNamingPreset": "命名方式",
-		"settings.paperNamingPresetDesc": "新入库论文的文件夹与文件名，Canvas、文件列表和链接里显示的就是它。例：{example}",
+		"settings.paperNamingPresetDesc": "新论文的文件夹与文件名示例：{example}",
 		"settings.paperNaming.title": "题名",
 		"settings.paperNaming.author-year": "作者 年份",
 		"settings.paperNaming.author-year-title": "作者 年份 - 题名",
@@ -637,11 +662,11 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.paperNamingTemplate": "自定义模板",
 		"settings.paperNamingTemplateDesc": "可用变量：{author}（Harvard 写法的作者）、{year}、{title}、{shortTitle}、{citekey}。",
 		"settings.paperNamingApply": "应用到已有论文",
-		"settings.paperNamingApplyDesc": "按当前命名方式重命名已入库的论文。先预览再执行；译文对照、笔记以及指向它们的链接（含 Canvas）一起更新。",
+		"settings.paperNamingApplyDesc": "预览后再执行，笔记、译文和相关链接会一起更新。",
 		"settings.paperNamingApplyButton": "预览改名…",
 		"settings.citationStyle": "参考文献格式",
-		"settings.citationStyleDesc": "Hub 详情栏引用按钮与右键「复制参考文献」默认用这个格式。示例：{example}",
-		"settings.citationStyle.auto": "跟随界面语言（中文 GB/T 7714，其他 APA 7）",
+		"settings.citationStyleDesc": "复制参考文献时使用。示例：{example}",
+		"settings.citationStyle.auto": "跟随界面语言",
 		"rename.title": "重命名论文",
 		"rename.intro": "{count} 篇论文的名字会改变。文件夹、PDF、原文、译文与笔记一起改名，指向它们的链接（含 Canvas）同步更新。",
 		"rename.introSingle": "修改这篇论文的文件夹与文件名，指向它的链接（含 Canvas）同步更新。",
@@ -695,6 +720,20 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"tour.nav.body": "点一个分类，中栏只显示这一类的论文；点「我的文库」回到全部。",
 		"tour.list.title": "中栏：论文列表",
 		"tour.list.body": "单击一篇，右栏显示它的详情；双击直接打开阅读。",
+		"tour.add.title": "以后加论文点这里",
+		"tour.add.body": "粘贴论文题名、arXiv 号或论文链接，一次能贴多行；PDF 也可以直接拖进论文列表。",
+		"tour.layout.dockNav.title": "论文库现在是两栏",
+		"tour.layout.dockNav.body": "左栏按分类和阅读状态找论文，中栏是论文列表；单击一篇，详情从右边弹出。论文库再宽一些，三栏就会并排。",
+		"tour.layout.dockDetail.title": "论文库现在是两栏",
+		"tour.layout.dockDetail.body": "中栏是论文列表，右栏显示选中那篇的详情和操作；分类收在左上角的 ☰ 里，指上去就会弹出。",
+		"tour.layout.single.title": "论文库现在是一栏",
+		"tour.layout.single.body": "论文库比较窄，一次只显示论文列表：分类收在左上角的 ☰ 里，点行尾的 › 看一篇的详情。论文库再宽一些就会分栏并排。",
+		"tour.nav.popover.title": "分类与阅读状态",
+		"tour.nav.popover.body": "分类收在左上角的 ☰ 里。点一个分类，列表只显示这一类的论文；点「我的文库」回到全部。",
+		"tour.list.single.title": "论文列表",
+		"tour.list.single.body": "双击一篇直接打开阅读；点行尾的 › 看它的详情。",
+		"tour.detail.single.title": "详情与操作",
+		"tour.detail.single.body": "这里显示选中那篇的作者、来源和速记。没转换的论文点「转换本篇」；转换好以后，从同一个位置打开正文、译文或 PDF。点「返回列表」回到论文列表。",
 		"tour.context.title": "右键：常用操作都在这里",
 		"tour.context.body": "在论文上点右键，可以复制参考文献，也可以在「标记为」里把它标成重点文献。",
 		"tour.context.try.title": "轮到你试试",
@@ -739,18 +778,51 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"tour.adding.waitingBody": "认不出这几篇是哪篇论文，先放在左栏「待补 PDF」里。补上信息就会进论文库；也可以换一种方式先放一篇进来。",
 		"tour.adding.openPending": "去看看",
 		"tour.chapter.convert": "转换",
-		"tour.convert.title": "最后：转换第一篇",
+		"tour.convert.title": "转换第一篇",
 		"tour.convert.body": "点「转换本篇」，把它转成 Markdown。",
-		"tour.convert.try.title": "最后：转换第一篇",
+		"tour.convert.try.title": "转换第一篇",
 		"tour.convert.try.body": "点「转换本篇」，把它转成 Markdown。",
 		"tour.signin.title": "注册 Recto 账号以继续",
 		"tour.signin.body": "PDF 转换免费。",
 		"tour.signin.go": "去注册",
 		"tour.progress.preparing": "正在准备转换…",
 		"tour.progress.title": "开始转换了",
-		"tour.progress.body": "进度看右下角，转好会提醒你。",
-		"tour.progress.bodyQuiet": "转好会提醒你。",
+		"tour.progress.body": "进度看右下角，转好会提醒你。之后点「翻译本篇」可生成译文，按页数用翻译额度。",
+		"tour.progress.bodyQuiet": "转好会提醒你。之后点「翻译本篇」可生成译文，按页数用翻译额度。",
 		"tour.progress.ok": "知道了",
+		"tour.chapter.agent": "Agent",
+		"tour.agent.title": "你的 Agent",
+		"tour.agent.intro.title": "接下来，交给你的 *Agent*",
+		"tour.agent.intro.body": "Codex、Claude Code 这类 Agent，能直接替你打理 Recto 论文库。",
+		"tour.agent.intro.next": "看看它能做什么",
+		"tour.agent.intake": "找来入库",
+		"tour.agent.sort": "分好类",
+		"tour.agent.translate": "译全文",
+		"tour.agent.intake.prompt": "“找 3 篇 Transformer 经典论文，*放进我的论文库*。”",
+		"tour.agent.sort.prompt": "“把这几篇按*研究方向*分好类。”",
+		"tour.agent.translate.prompt": "“把这 3 篇*整篇译成中文*，我对照着读。”",
+		"tour.agent.intake.heading": "论文库 / Transformer 入门",
+		"tour.agent.sort.heading": "Transformer",
+		"tour.agent.translate.heading": "Attention Is All You Need",
+		"tour.agent.translate.done": "3 篇已译好",
+		"tour.agent.meta1": "Vaswani 等 · 2017",
+		"tour.agent.meta2": "Devlin 等 · 2018",
+		"tour.agent.meta3": "Dosovitskiy 等 · 2020",
+		"tour.agent.folder1": "基础架构",
+		"tour.agent.folder2": "自然语言处理",
+		"tour.agent.folder3": "计算机视觉",
+		"tour.agent.section": "3.2 注意力",
+		"tour.agent.sample1": "自注意力让每个词都能参考句子里的其他词。",
+		"tour.agent.sample2": "这样模型就不再需要循环结构。",
+		"tour.agent.where": "设置 → Recto → 论文库 → 连接你的 Agent",
+		"tour.agent.copyAgain": "再复制一次",
+		"tour.agent.copiedTitle": "引导已复制",
+		"tour.agent.copiedDesc": "粘贴到 Codex 或 Claude Code 的对话框，发送后跟着提示试一次。",
+		"tour.agent.connectedTitle": "Recto 已收到 Agent 的请求",
+		"tour.agent.connectedDesc": "可以回到 Agent 的对话里查看处理结果了。",
+		"tour.agent.later": "稍后再复制",
+		"tour.agent.copyFailed": "复制失败，请重试或到设置中复制。",
+		"tour.agent.copyManual": "已开启 Agent 连接。请手动复制下方引导。",
 		"tour.adding.background": "后台继续",
 		"tour.chapter.reading": "阅读",
 		"tour.invite.title": "第一篇转好了",
@@ -1389,10 +1461,10 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"command.askSelectionInPaperChat": "就选中的段落问 AI",
 		"reader.action.chat": "AI 问答",
 		"reader.selection.askAi": "问 AI",
-		"settings.paperChatEnabled": "论文 AI 问答入口",
-		"settings.paperChatEnabledDesc": "在论文页标题栏显示「AI 问答」，选中文字时显示「问 AI」。提问需要登录，会把本篇正文、选段与对话发送到 Recto 云端。",
-		"settings.libraryChatBeta": "分类与全论文库问答（Beta）",
-		"settings.libraryChatBetaDesc": "在 AI 问答面板顶部加一个范围菜单，可以对一个分类或整个论文库提问。回答前模型会检索并阅读相关论文的正文、笔记与速记，这些内容会发送到 Recto 云端。功能仍在改进。",
+		"settings.paperChatEnabled": "在论文中显示「问 AI」",
+		"settings.paperChatEnabledDesc": "在页头和选中文字时显示入口。提问需登录，正文、选段和对话会发送至 Recto 云端。",
+		"settings.libraryChatBeta": "分类与全库问答（Beta）",
+		"settings.libraryChatBetaDesc": "可在问答面板切换提问范围。检索到的相关论文段落、笔记和速记片段会发送至 Recto 云端。",
 		"consent.chat": "使用 AI 问答时，会发送当前论文正文、你的问题与本段对话记录；Recto 服务器不保存这些内容，第三方模型服务按其条款处理，可能短期保留（例如缓存）。",
 		"update.applying": "{brand} 正在应用更新……",
 		"recovery.operationRunning": "已有任务正在运行：{label}",
@@ -1433,7 +1505,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"feedback.formFailed": "反馈未能发送，请重试",
 		"command.addPapers": "添加论文",
 		"paperIntake.noFileYet": "取件已开始 5 分钟，PDF 中转文件夹仍未收到文件。若浏览器标签页上的 Recto 图标显示「!」，请在该页登录或完成验证后刷新；否则请确认链接在已安装 Recto 浏览器扩展的浏览器中打开，且中转文件夹为该浏览器下载位置中的 Recto 文件夹（{folder}）。",
-		"paperIntake.noFileYetAuto": "取件已开始 5 分钟，Recto 仍未收到 PDF。若浏览器标签页上的 Recto 图标显示「!」，请在该页登录或完成验证后刷新；否则请确认已安装 Recto 浏览器扩展。浏览器的下载位置在别处时，扩展会打开一页请你交给 Obsidian，也可在 设置 → 添加论文 → PDF 中转文件夹 中选择。",
+		"paperIntake.noFileYetAuto": "取件已开始 5 分钟，Recto 仍未收到 PDF。若浏览器标签页上的 Recto 图标显示「!」，请在该页登录或完成验证后刷新；否则请确认已安装 Recto 浏览器扩展。浏览器的下载位置在别处时，扩展会打开一页请你交给 Obsidian，也可在 设置 → 论文库 → 浏览器取件 → PDF 中转文件夹 中选择。",
 		"paperIntake.rejectedFile": "PDF 中转文件夹里有一份未通过核验的文件：{file}",
 		"paperIntake.useRejected": "仍然加入",
 		"paperIntake.discardRejected": "丢弃",
@@ -1458,8 +1530,8 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"command.processIntakeRequests": "处理 Agent 的入库请求",
 		"paperIntake.agentProcessed": "已处理 Agent 的入库请求：加入 {added} 篇，待补 {waiting} 篇",
 		"paperIntake.agentCollections": "已按 Agent 的请求整理分类：完成 {count} 步",
-		"settings.paperIntakeAgent": "AI 助手入库",
-		"settings.paperIntakeAgentDesc": "允许 AI 助手为你检索、添加、转换和翻译论文。首次使用时，复制设置引导发给 AI 助手即可。",
+		"settings.paperIntakeAgent": "Agent",
+		"settings.paperIntakeAgentDesc": "将引导粘贴给 Codex、Claude Code 等 Agent，让它帮你检索、添加、分类、转换和翻译论文。",
 		"paperIntake.open": "添加论文",
 		"hub.add": "添加",
 		"hub.pendingBanner": "{count} 篇论文待补 PDF",
@@ -1586,14 +1658,16 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.paperIntakeExtensionPathCopied": "已打开扩展文件夹，路径已复制，可在「加载解压缩的扩展」中直接粘贴。",
 		"settings.paperIntakeInboxAuto": "自动识别",
 		"settings.paperIntakeAgentGuideCopy": "复制设置引导",
-		"settings.paperIntakeAgentGuideCopied": "已复制。粘贴给 AI 助手，它将安装 skill、说明用法并演示一次。",
-		"settings.paperIntakeAgentGuideUnavailable": "请先在「开始使用」中设置论文库文件夹。",
+		"settings.paperIntakeAgentGuideCopied": "已复制。粘贴给你的 Agent，它会安装 skill、说明用法并演示一次。",
+		"settings.paperIntakeAgentGuideUnavailable": "请先在「论文库」中设置论文库文件夹。",
 		"settings.paperIntakeCompanionFailed": "无法写出配套文件：{path}",
 		"settings.paperIntakeExtensionGuide": "安装说明",
 		"settings.paperIntakeExtensionStep1": "点击右侧文件夹图标，打开扩展文件夹（路径同时复制到剪贴板）。",
 		"settings.paperIntakeExtensionStep2": "在 Edge 中打开 {edge}（Chrome 为 {chrome}），开启「开发人员模式」。",
 		"settings.paperIntakeExtensionStep3": "点击「加载解压缩的扩展」，选择该文件夹（可直接粘贴路径）。",
-		"paperIntake.agentGuide": "请为 Obsidian 插件 Recto 配置「AI 助手入库」，按以下步骤进行：\n\n1. 安装 skill：将文件夹 {skill} 复制到你的 skills 目录（Codex 为 ~/.codex/skills/，Claude Code 为 ~/.claude/skills/，其他工具按其约定）。如不支持 skill，请记住该路径，每次添加论文前阅读其中的 SKILL.md。\n2. 说明用法：阅读 SKILL.md 后，用三四句话向我说明：今后如何请你添加、转换或翻译论文，论文存放在哪里，无法获取全文时如何处理，以及读论文、写综述时怎样按段落引用（规则见论文库里的 _recto/AGENT-GUIDE.md）。\n3. 演示一次：征得我同意后，将示例论文 {example} 加入分类「Recto 示例」，并报告结果。\n4. 询问我是否需要「浏览器取件」（借助浏览器中已有的登录下载付费论文）。如需要，按 {extension} 中的 README.md 指导我安装浏览器扩展。\n\n交接文件夹：{intake}",
+		"paperIntake.agentGuide": "请帮我把 Obsidian 插件 Recto 连接到你这里。每次只做一小步，用两三句话说完就等我回复，不要一次全列出来：\n\n1. 安装 skill：将文件夹 {skill} 复制到你的 skills 目录（Codex 为 ~/.codex/skills/，Claude Code 为 ~/.claude/skills/，其他工具按其约定）。如果那里已有同名文件夹，用这份整个替换，不要跳过。如不支持 skill，请记住该路径，每次处理论文前阅读其中的 SKILL.md。\n2. 阅读刚装好的 SKILL.md，按其中「First-time walkthrough」一节一步步带我上手，顺序以它为准。示例论文：{example}，放进分类「Recto 示例」。浏览器扩展在 {extension}。\n\n交接文件夹：{intake}",
+		"paperIntake.agentGuideNoExtension": "请帮我把 Obsidian 插件 Recto 连接到你这里。每次只做一小步，用两三句话说完就等我回复，不要一次全列出来：\n\n1. 安装 skill：将文件夹 {skill} 复制到你的 skills 目录（Codex 为 ~/.codex/skills/，Claude Code 为 ~/.claude/skills/，其他工具按其约定）。如果那里已有同名文件夹，用这份整个替换，不要跳过。如不支持 skill，请记住该路径，每次处理论文前阅读其中的 SKILL.md。\n2. 阅读刚装好的 SKILL.md，按其中「First-time walkthrough」一节一步步带我上手，顺序以它为准。示例论文：{example}，放进分类「Recto 示例」。\n\n交接文件夹：{intake}",
+		"paperIntake.agentConnectedNotice": "Agent 已连上 Recto，现在可以直接和它对话管论文库了。",
 	},
 	en: {
 		"command.openHub": "Open Recto paper library",
@@ -1707,6 +1781,43 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"reader.selection.nothing": "The selected text has no formatting.",
 		"reader.selection.failed": "The action didn't complete",
 		"reader.headingNav.label": "Headings in this paper",
+		"settings.setDirectory": "Set folder",
+		"settings.sections": "Settings sections",
+		"settings.startGuide": "Start tour",
+		"settings.continueGuide": "Take a quick tour of the library and reading tools.",
+		"settings.ownAssistant": "Connect your own agent",
+		"settings.readingGuide": "Reading tour",
+		"settings.readingGuideDesc": "Open a converted paper to try comparison, excerpts and section navigation.",
+		"settings.readingGuideLocked": "Convert a paper first to try comparison, excerpts and section navigation.",
+		"settings.ribbonHint.hub": "Browse, filter and organize papers.",
+		"settings.ribbonHint.addPapers": "Add a paper by link, title or PDF.",
+		"settings.ribbonHint.dualPane": "Read the original and translation side by side.",
+		"settings.ribbonHint.pdfCompare": "Locate a passage in the original PDF.",
+		"settings.ribbonHint.externalPdf": "Convert PDFs without adding them to the library.",
+		"settings.translateConvert": "Translate & convert",
+		"settings.addPapers": "Add papers",
+		"settings.connectAgent": "Connect your agent",
+		"settings.library": "Library",
+		"settings.help": "Feedback & updates",
+		"settings.translation": "Translation and summaries",
+		"settings.questions": "Paper Q&A",
+		"settings.conversionOptions": "PDF cleanup",
+		"settings.typography": "Typography",
+		"settings.readerTools": "Reading tools",
+		"settings.librarySource": "Storage and sync",
+		"settings.intakeTools": "Browser downloads",
+		"settings.namingAndCitation": "Names and citations",
+		"settings.appearance": "Language and appearance",
+		"settings.guides": "Tours and feedback",
+		"settings.support": "Questions or suggestions?",
+		"settings.version": "Current version {version}",
+		"settings.checkingUpdates": "Checking…",
+		"settings.firstPaper": "Add your first paper with the tour or import from Zotero.",
+		"settings.checkFolder": "Check the location of your missing library.",
+		"settings.signInAgain": "Sign in again",
+		"settings.enableAndCopy": "Enable and copy guide",
+		"settings.hideGuide": "Hide instructions",
+		"settings.folderAfterImport": "Add a paper to create this folder.",
 		"settings.interface": "Interface",
 		"settings.uiLanguage": "Interface language",
 		"settings.interfaceAccent": "Interface accent",
@@ -1719,30 +1830,21 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.interfaceSurfaceDesc": "Neutral gray ignores the Obsidian theme and applies to the library only.",
 		"settings.interfaceSurface.theme": "Follow theme",
 		"settings.interfaceSurface.neutral": "Neutral gray",
-		"settings.uiLanguageDesc": "Follows Obsidian by default. A manual choice changes only the Recto interface, not paper processing languages.",
+		"settings.uiLanguageDesc": "Translation and summary language are set separately.",
 		"settings.followObsidian": "Follow Obsidian",
-		"settings.intro": "Sign in, choose your Zotero folder, then import papers into your library to start converting and translating.",
+		"settings.intro": "Learn to add, convert and read your first paper.",
 		"settings.getStarted": "Get started",
-		"settings.readingExperience": "Reading experience",
-		"settings.readingDesc": "Changes take effect immediately and do not modify file contents.",
-		"settings.processingPreferences": "Processing preferences",
-		"settings.processingDesc": "Changes apply to the next conversion or translation.",
-		"settings.sidebarButtons": "Sidebar buttons",
-		"settings.externalFiles": "Files outside Zotero",
-		"settings.externalFilesDesc": "Convert PDFs outside the paper library or translate any Markdown file.",
-		"settings.advanced": "Advanced settings",
-		"settings.advancedDesc": "Interface language, PDF cleanup, comparison reading, and plugin updates",
+		"settings.sidebarButtons": "Left ribbon buttons",
+		"settings.externalFiles": "PDFs and Markdown outside the library",
 		"settings.feedback": "Send feedback",
 		"settings.pendingZotero": "{count} Zotero changes need your choice: entries with multiple PDFs or papers deleted from Zotero. Automatic sync will not delete files.",
-		"settings.account": "Recto account",
-		"settings.loggedIn": "Signed in: {email}{verification}; {credits}.",
 		"settings.emailUnverified": " (email not verified)",
-		"settings.openAccount": "Open account panel",
+		"settings.openAccount": "Account",
 		"settings.signInOrRegister": "Sign in / Register",
 		"settings.preferenceSyncFailed": "Could not sync processing preferences. Please try again later.",
-		"settings.writeAnchors": "Write comparison anchors",
+		"settings.writeAnchors": "Write alignment anchors to the original Markdown",
 		"settings.writeAnchorsDesc": "Adds comparison markers to the source for linked dual-pane scrolling. Off by default.",
-		"settings.outputLocation": "Output location",
+		"settings.outputLocation": "PDF output folder",
 		"settings.outputLocationDesc": "Results go into a same named subfolder of the selected location, which must be inside this vault. The fixed folder is also the fallback for “PDF folder”.",
 		"settings.currentFolder": "Current folder:",
 		"settings.chooseFolder": "Choose folder",
@@ -1767,7 +1869,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.libraryInvalid": "The library folder is unavailable. Check settings.",
 		"settings.chooseVaultFolder": "Choose a folder inside this vault.",
 		"settings.libraryMoved": "New papers will be saved in “{folder}”. Existing papers stay where they are.",
-		"settings.importLibrary": "Import Zotero library",
+		"settings.importLibrary": "Zotero import and sync",
 		"settings.autoSyncOn": "Automatic sync is on. New entries with one PDF are imported silently; entries with multiple PDFs and deleted entries await your choice. Files are never deleted automatically. Use “Sync now” to sync immediately.",
 		"settings.autoSyncOff": "Automatic sync starts after your first successful import. Import creates folders and copies PDFs locally; it does not convert papers or use credits.",
 		"settings.checkNow": "Sync now",
@@ -1778,10 +1880,8 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.pendingChanges": "Zotero changes needing review",
 		"settings.resolvePending": "Review changes",
 		"settings.processing": "Processing…",
-		"settings.openLibrary": "Open paper library",
-		"settings.libraryActionsDesc": "Convert, translate, and compare papers here.",
-		"settings.open": "Open",
-		"settings.replayOnboarding": "Replay onboarding",
+		"settings.libraryActionsDesc": "Learn to find papers, inspect details and organize collections.",
+		"settings.replayOnboarding": "Full onboarding tour",
 		"settings.replayTour": "Library tour",
 		"settings.zoteroDetectedDesc": "The Zotero data folder was detected and filled in. Conversion will report any cloud attachments that have not been downloaded.",
 		"settings.zoteroMissingDesc": "Zotero data folder not found. Select it manually.",
@@ -1799,10 +1899,10 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"import.localApiUnverified": "Zotero has no stored attachment to verify its data directory. Close Zotero to sync, or save an attachment in Zotero first.",
 		"settings.zoteroEditPath": "Choose or enter the Zotero library location",
 		"settings.zoteroSavePath": "Save",
-		"settings.zoteroNoPath": "Not set; click the folder icon",
+		"settings.zoteroNoPath": "Choose a data folder",
 		"settings.zoteroLocation": "Zotero location: {path}",
-		"settings.zoteroCheckHint": "· Sync now to update your library",
-		"settings.zoteroImportHint": "· Import to add papers and enable automatic sync",
+		"settings.zoteroCheckHint": "Automatic sync is on. Review multiple PDFs and removals manually.",
+		"settings.zoteroImportHint": "Importing copies files locally and enables auto-sync. No credits are used.",
 		"settings.zoteroChooseDetected": "Choose the Zotero data folder",
 		"settings.zoteroChooseDetectedDesc": "Compare these locations with Show Data Directory in Zotero, then choose the library to connect.",
 		"settings.zoteroStorageMissing": "The data folder was found, but its attachment folder is not accessible yet. Download PDF attachments in Zotero and check folder permissions.",
@@ -1812,7 +1912,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.chooseZoteroFolder": "Choose the Zotero data folder (you can select the folder named storage)",
 		"settings.detected": "Detected",
 		"settings.zoteroDetected": "Zotero data folder detected",
-		"settings.folderRenameHint": "Rename or move this folder in Obsidian's file explorer. This path will update automatically, along with links in your documents.",
+		"settings.folderRenameHint": "Move or rename it in the Obsidian file explorer. Recto follows the change.",
 		"settings.vaultRelativePath": "Path relative to this vault.",
 		"settings.zoteroInaccessible": "Zotero data folder is not accessible",
 		"settings.changeZoteroLibrary": "Change Zotero library",
@@ -1824,16 +1924,15 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.readerExampleTitle": "3.2 Distributed consensus",
 		"settings.readerExampleFirst": "The alternating direction method of multipliers (ADMM) splits global optimal power flow into regional subproblems and exchanges only boundary variables to ",
 		"settings.readerExampleLink": "converge",
-		"settings.readerExampleSecond": "Adaptive penalties can reduce the number of iterations by about 30% and are less sensitive to the initial values.",
-		"settings.theme": "Theme",
-		"settings.themeDesc": "Install fonts such as Source Han Serif or LXGW WenKai for the best result; system fonts are used when they are unavailable.",
+		"settings.readerExampleSecond": "Adaptive penalties reduce sensitivity to initial values.",
+		"settings.theme": "Reading theme",
+		"settings.themeDesc": "Missing fonts fall back to system fonts.",
 		"settings.textWidth": "Text width",
 		"settings.lineHeight": "Line height",
 		"settings.fontScale": "Font size",
 		"settings.scope": "Apply to",
 		"settings.libraryOnly": "Paper library only",
 		"settings.wholeVault": "Entire vault",
-		"settings.showSidebarButtons": "Show in left sidebar",
 		"settings.ribbonHub": "Paper library",
 		"settings.ribbonDualPane": "Side by side",
 		"settings.ribbonPdfCompare": "PDF comparison",
@@ -1843,19 +1942,19 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.pdfCleanup": "PDF postprocessing",
 		"settings.pdfCleanupDesc": "Further remove headers, footers, and false headings; join sentences across pages; and fix common superscript, subscript, and word spacing issues. Turn off to use basic processing for troubleshooting or comparison.",
 		"settings.reading": "Reading",
-		"settings.readerHeaderActions": "Show quick buttons on paper pages",
-		"settings.readerHeaderActionsDesc": "Adds compare, note, mark and cite buttons to the top right of a paper's source, translation, PDF and note pages, so you don't have to go back to the library.",
-		"settings.readerSelectionToolbar": "Show a toolbar when selecting text",
-		"settings.readerSelectionToolbarDesc": "Highlight, bold or clear formatting in sources, translations and notes; quote selected text from the source or translation into the note, or copy it as a quote.",
-		"settings.readerHeadingNav": "Show a heading outline on paper pages",
-		"settings.readerHeadingNavDesc": "A thin column of marks along the right edge of source and translation pages, and of paper PDFs that have bookmarks, shows each section and where you are. Hover to open the outline, click to jump. Hidden when the pane is too narrow.",
-		"settings.dualPaneHighlight": "Highlight matching paragraphs in the other pane",
-		"settings.dualPaneHighlightDesc": "In side by side reading, the opposite pane highlights a match only in Reading view. Turning this off keeps linked positioning and scroll sync.",
-		"settings.pdfHighlight": "Mark matching positions in the PDF",
-		"settings.pdfHighlightDesc": "Turning this off still navigates to the page, but hides the highlight box.",
+		"settings.readerHeaderActions": "Header actions",
+		"settings.readerHeaderActionsDesc": "Show comparison, note, status and citation actions in the paper header.",
+		"settings.readerSelectionToolbar": "Show selection toolbar",
+		"settings.readerSelectionToolbarDesc": "Highlight, bold or clear formatting. Excerpt and quote from originals and translations.",
+		"settings.readerHeadingNav": "Outline on the right",
+		"settings.readerHeadingNavDesc": "Hover to browse sections and click to jump. Includes PDFs with bookmarks.",
+		"settings.dualPaneHighlight": "Highlight matching paragraphs",
+		"settings.dualPaneHighlightDesc": "Click a paragraph to highlight its match in the other pane in reading view.",
+		"settings.pdfHighlight": "Highlight PDF regions",
+		"settings.pdfHighlightDesc": "Outline the matching PDF region on click. Page navigation works either way.",
 		"settings.updates": "Updates",
 		"settings.autoUpdate": "Update Recto automatically",
-		"settings.autoUpdateDesc": "When enabled, new versions download and take effect at startup without asking. When disabled, Recto shows one reminder. Updates come only from Recto's public release page, the same source as the community store.",
+		"settings.autoUpdateDesc": "Install and activate new releases at startup. Turn off for notifications only. Updates come from Recto’s public releases.",
 		"settings.checkUpdates": "Check for updates",
 		"settings.externalMode.source": "Same folder as PDF",
 		"settings.externalMode.fixed": "Fixed folder",
@@ -1998,7 +2097,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"feedback.imageTooMany": "You can attach up to {max} images",
 		"feedback.imageTooLarge": "Each image must be {size} MB or smaller",
 		"feedback.imageUnsupported": "Only PNG, JPG, GIF and WebP images are supported",
-		"feedback.agentSubmitted": "Your AI assistant submitted feedback for you",
+		"feedback.agentSubmitted": "Your agent submitted feedback for you",
 		"feedback.submit": "Send feedback",
 		"feedback.tooShort": "Enter at least 5 characters.",
 		"feedback.submitting": "Sending…",
@@ -2095,7 +2194,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.openSource": "Open original",
 		"hub.openSummary": "Open summary",
 		"settings.autoSummary": "Automatically summarize when translating",
-		"settings.autoSummaryDesc": "Generate a summary when translating library papers, using the output language. Existing summaries are skipped; no extra translation pages are charged.",
+		"settings.autoSummaryDesc": "For library translations only. Keeps existing summaries and uses no extra pages.",
 		"hub.summaryExists": "{count} papers already have summaries; their files were kept.",
 		"hub.summaryFailed": "{stem}: summary generation failed; the translation remains available.",
 		"hub.translationFailedSummarySaved": "{stem}: translation failed, but the summary was saved and translation pages released.",
@@ -2150,7 +2249,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.context.rename": "Rename…",
 		"settings.paperNaming": "Paper naming",
 		"settings.paperNamingPreset": "Naming format",
-		"settings.paperNamingPresetDesc": "Folder and file names for newly added papers — what you see on Canvas, in the file explorer and in links. Example: {example}",
+		"settings.paperNamingPresetDesc": "New folder and file name example: {example}",
 		"settings.paperNaming.title": "Title",
 		"settings.paperNaming.author-year": "Author Year",
 		"settings.paperNaming.author-year-title": "Author Year - Title",
@@ -2159,11 +2258,11 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.paperNamingTemplate": "Custom template",
 		"settings.paperNamingTemplateDesc": "Variables: {author} (Harvard style), {year}, {title}, {shortTitle}, {citekey}.",
 		"settings.paperNamingApply": "Apply to existing papers",
-		"settings.paperNamingApplyDesc": "Rename papers already in the library to the current format. You preview first; translations, notes and links to them (including Canvas) are updated too.",
+		"settings.paperNamingApplyDesc": "Preview changes first. Notes, translations and links update together.",
 		"settings.paperNamingApplyButton": "Preview renames…",
 		"settings.citationStyle": "Reference style",
-		"settings.citationStyleDesc": "Default style for the Hub detail citation button and \"Copy reference\" in the context menu. Example: {example}",
-		"settings.citationStyle.auto": "Follow interface language (Chinese: GB/T 7714, others: APA 7)",
+		"settings.citationStyleDesc": "Used when copying references. Example: {example}",
+		"settings.citationStyle.auto": "Match interface language",
 		"rename.title": "Rename papers",
 		"rename.intro": "{count} papers will get a new name. Folders, PDFs, sources, translations and notes are renamed together, and links to them (including Canvas) are updated.",
 		"rename.introSingle": "Change this paper's folder and file names. Links to it (including Canvas) are updated.",
@@ -2217,6 +2316,20 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"tour.nav.body": "Click a collection to show only its papers. Click “My library” to see everything again.",
 		"tour.list.title": "Middle: the paper list",
 		"tour.list.body": "Click a paper to see its details on the right. Double-click to open it for reading.",
+		"tour.add.title": "Add more papers here",
+		"tour.add.body": "Paste a paper title, arXiv ID or link, several lines at once. You can also drop PDFs onto the paper list.",
+		"tour.layout.dockNav.title": "The library has two columns right now",
+		"tour.layout.dockNav.body": "Find papers by collection and reading status on the left and browse the list in the middle. Click a paper and its details slide in from the right. Make the library wider to see all three columns side by side.",
+		"tour.layout.dockDetail.title": "The library has two columns right now",
+		"tour.layout.dockDetail.body": "Browse the list in the middle and see details and actions for the selected paper on the right. Collections are tucked into the ☰ button at the top left; hover it to open them.",
+		"tour.layout.single.title": "The library shows one column right now",
+		"tour.layout.single.body": "The library is narrow, so it shows only the paper list. Collections are in the ☰ button at the top left; click › at the end of a row to see a paper’s details. Make the library wider to see columns side by side.",
+		"tour.nav.popover.title": "Collections and reading status",
+		"tour.nav.popover.body": "Collections live in the ☰ button at the top left. Click a collection to show only its papers. Click “My library” to see everything again.",
+		"tour.list.single.title": "The paper list",
+		"tour.list.single.body": "Double-click a paper to open it for reading. Click › at the end of a row to see its details.",
+		"tour.detail.single.title": "Details and actions",
+		"tour.detail.single.body": "This shows the selected paper’s authors, source and quick notes. Click Convert for a paper that is not converted yet; afterwards, open the text, translation or PDF from the same place. Click Back to list to return.",
 		"tour.context.title": "Right-click for common actions",
 		"tour.context.body": "Right-click a paper to copy its reference, or use “Mark as” to flag it as a key paper.",
 		"tour.context.try.title": "Your turn",
@@ -2261,18 +2374,51 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"tour.adding.waitingBody": "Recto could not tell which papers these are, so they are waiting under Needs PDF in the left pane. Add the details and they join the library, or try another way first.",
 		"tour.adding.openPending": "Take a look",
 		"tour.chapter.convert": "Conversion",
-		"tour.convert.title": "Last step: convert your first paper",
+		"tour.convert.title": "Convert your first paper",
 		"tour.convert.body": "Click Convert this paper to turn it into Markdown.",
-		"tour.convert.try.title": "Last step: convert your first paper",
+		"tour.convert.try.title": "Convert your first paper",
 		"tour.convert.try.body": "Click Convert this paper to turn it into Markdown.",
 		"tour.signin.title": "Create a Recto account to continue",
 		"tour.signin.body": "PDF conversion is free.",
 		"tour.signin.go": "Sign up",
 		"tour.progress.preparing": "Preparing conversion…",
 		"tour.progress.title": "Conversion started",
-		"tour.progress.body": "Progress is in the bottom-right corner. You will be notified when it is done.",
-		"tour.progress.bodyQuiet": "You will be notified when it is done.",
+		"tour.progress.body": "Progress is in the bottom-right corner. You will be notified when it is done. Then Translate this paper creates a translation, using translation pages.",
+		"tour.progress.bodyQuiet": "You will be notified when it is done. Then Translate this paper creates a translation, using translation pages.",
 		"tour.progress.ok": "Got it",
+		"tour.chapter.agent": "Agent",
+		"tour.agent.title": "Your agent",
+		"tour.agent.intro.title": "Now hand it to *your agent*",
+		"tour.agent.intro.body": "Agents like Codex and Claude Code can work in your Recto library for you.",
+		"tour.agent.intro.next": "See what it can do",
+		"tour.agent.intake": "Add papers",
+		"tour.agent.sort": "Organize",
+		"tour.agent.translate": "Translate",
+		"tour.agent.intake.prompt": "“Find three classic Transformer papers and *add them to my library*.”",
+		"tour.agent.sort.prompt": "“Group these papers by *research topic*.”",
+		"tour.agent.translate.prompt": "“Translate *all three papers* into Chinese so I can read them side by side.”",
+		"tour.agent.intake.heading": "Library / Transformer essentials",
+		"tour.agent.sort.heading": "Transformers",
+		"tour.agent.translate.heading": "Attention Is All You Need",
+		"tour.agent.translate.done": "3 translated",
+		"tour.agent.meta1": "Vaswani et al. · 2017",
+		"tour.agent.meta2": "Devlin et al. · 2018",
+		"tour.agent.meta3": "Dosovitskiy et al. · 2020",
+		"tour.agent.folder1": "Architecture",
+		"tour.agent.folder2": "Language",
+		"tour.agent.folder3": "Computer vision",
+		"tour.agent.section": "3.2 Attention",
+		"tour.agent.sample1": "Self-attention lets each word draw on other words in the sentence.",
+		"tour.agent.sample2": "The model no longer needs recurrence.",
+		"tour.agent.where": "Settings → Recto → Library → Connect your agent",
+		"tour.agent.copyAgain": "Copy again",
+		"tour.agent.copiedTitle": "Setup guide copied",
+		"tour.agent.copiedDesc": "Paste it into a Codex or Claude Code chat and send it to start the walkthrough.",
+		"tour.agent.connectedTitle": "Recto received a request",
+		"tour.agent.connectedDesc": "Return to your agent to check the result.",
+		"tour.agent.later": "Copy later",
+		"tour.agent.copyFailed": "Copy failed. Retry or copy the guide in settings.",
+		"tour.agent.copyManual": "Agent connection enabled. Copy the guide below manually.",
 		"tour.adding.background": "Continue in background",
 		"tour.chapter.reading": "Reading",
 		"tour.invite.title": "Your first paper is ready",
@@ -2911,10 +3057,10 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"command.askSelectionInPaperChat": "Ask AI about the selected passage",
 		"reader.action.chat": "AI Q&A",
 		"reader.selection.askAi": "Ask AI",
-		"settings.paperChatEnabled": "Paper AI Q&A",
-		"settings.paperChatEnabledDesc": "Show “AI Q&A” in the paper title bar and “Ask AI” when you select text. Asking requires sign-in and sends this paper's text, the passage and the conversation to the Recto cloud.",
-		"settings.libraryChatBeta": "Category and library Q&A (Beta)",
-		"settings.libraryChatBetaDesc": "Adds a scope menu at the top of the AI Q&A panel so you can ask about a category or your whole library. Before answering, the model searches and reads the relevant papers' text, notes and quick notes, which are sent to the Recto cloud. Still being refined.",
+		"settings.paperChatEnabled": "Show Ask AI in papers",
+		"settings.paperChatEnabledDesc": "Show AI in the header and on text selection. Asking requires sign-in and sends the paper text, selection and chat to Recto.",
+		"settings.libraryChatBeta": "Collection and library Q&A (Beta)",
+		"settings.libraryChatBetaDesc": "Choose a scope in the chat panel. Relevant passages, notes and quick note excerpts are sent to Recto.",
 		"consent.chat": "When you use AI Q&A, the current paper's text, your question and this conversation are sent. Recto's servers don't keep them; the third-party model service handles them under its own terms and may keep them briefly (for example, in a cache).",
 		"update.applying": "Applying the {brand} update…",
 		"recovery.operationRunning": "Another task is running: {label}",
@@ -2955,7 +3101,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"feedback.formFailed": "Could not send feedback. Try again.",
 		"command.addPapers": "Add papers",
 		"paperIntake.noFileYet": "Nothing has reached the PDF transfer folder 5 minutes after fetching started. If the Recto icon on a browser tab shows \"!\", sign in or pass the check on that page, then reload it. Otherwise check that the links opened in the browser with the Recto extension, and that the transfer folder is the Recto folder in that browser's download location ({folder}).",
-		"paperIntake.noFileYetAuto": "Recto has not received a PDF 5 minutes after fetching started. If the Recto icon on a browser tab shows \"!\", sign in or pass the check on that page, then reload it. Otherwise check that the Recto browser extension is installed. If your browser saves downloads elsewhere, the extension opens a page asking you to send the folder to Obsidian; you can also choose it in Settings → Add papers → PDF transfer folder.",
+		"paperIntake.noFileYetAuto": "Recto has not received a PDF 5 minutes after fetching started. If the Recto icon on a browser tab shows \"!\", sign in or pass the check on that page, then reload it. Otherwise check that the Recto browser extension is installed. If your browser saves downloads elsewhere, the extension opens a page asking you to send the folder to Obsidian; you can also choose it in Settings → Library → Browser downloads → PDF transfer folder.",
 		"paperIntake.rejectedFile": "A file in the PDF transfer folder did not pass the check: {file}",
 		"paperIntake.useRejected": "Add anyway",
 		"paperIntake.discardRejected": "Discard",
@@ -2980,8 +3126,8 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"command.processIntakeRequests": "Process agent paper requests",
 		"paperIntake.agentProcessed": "Processed an agent request: {added} added, {waiting} need a PDF",
 		"paperIntake.agentCollections": "Organized collections for an agent request: {count} steps done",
-		"settings.paperIntakeAgent": "AI assistants",
-		"settings.paperIntakeAgentDesc": "Let AI assistants find, add, convert, and translate papers for you. To start, copy the setup guide and send it to your assistant.",
+		"settings.paperIntakeAgent": "Agent",
+		"settings.paperIntakeAgentDesc": "Paste the guide into Codex, Claude Code or another agent to find, add, organize, convert and translate papers.",
 		"paperIntake.open": "Add papers",
 		"hub.add": "Add",
 		"hub.pendingBanner": "{count} papers need a PDF",
@@ -3108,14 +3254,16 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.paperIntakeExtensionPathCopied": "Opened the extension folder and copied its path; paste it into \"Load unpacked\".",
 		"settings.paperIntakeInboxAuto": "Detected automatically",
 		"settings.paperIntakeAgentGuideCopy": "Copy setup guide",
-		"settings.paperIntakeAgentGuideCopied": "Copied. Paste it to your AI assistant; it will install the skill, explain how to use it, and run a demo.",
-		"settings.paperIntakeAgentGuideUnavailable": "Set the paper library folder under Get started first.",
+		"settings.paperIntakeAgentGuideCopied": "Copied. Paste it to your agent; it will install the skill, explain how to use it, and run a demo.",
+		"settings.paperIntakeAgentGuideUnavailable": "Set the paper library folder under Library first.",
 		"settings.paperIntakeCompanionFailed": "Could not write the companion files: {path}",
 		"settings.paperIntakeExtensionGuide": "How to install",
 		"settings.paperIntakeExtensionStep1": "Click the folder icon on the right to open the extension folder (its path is also copied).",
 		"settings.paperIntakeExtensionStep2": "In Edge, open {edge} ({chrome} in Chrome) and turn on developer mode.",
 		"settings.paperIntakeExtensionStep3": "Click \"Load unpacked\" and select that folder (you can paste the path).",
-		"paperIntake.agentGuide": "Please set up \"AI assistants\" for the Obsidian plugin Recto. Steps:\n\n1. Install the skill: copy the folder {skill} into your skills directory (Codex: ~/.codex/skills/, Claude Code: ~/.claude/skills/, other tools: their own location). If you have no skills mechanism, remember this path and read its SKILL.md before adding papers.\n2. Explain: after reading SKILL.md, tell me in three or four sentences how to ask you to add, convert or translate papers, where they are stored, what happens when no full text can be fetched, and how you cite papers paragraph by paragraph when reading or writing reviews (rules in _recto/AGENT-GUIDE.md in the library).\n3. Demo: with my consent, add the example paper {example} to the collection \"Recto examples\" and report the result.\n4. Ask whether I want \"Fetch in browser\" (downloading paywalled papers through my existing browser sign-in). If so, guide me through installing the browser extension using README.md in {extension}.\n\nHand-off folder: {intake}",
+		"paperIntake.agentGuide": "Please connect the Obsidian plugin Recto to you. Go one short step at a time and wait for my reply instead of listing everything at once:\n\n1. Install the skill: copy the folder {skill} into your skills directory (Codex: ~/.codex/skills/, Claude Code: ~/.claude/skills/, other tools: their own location). If a folder with the same name is already there, replace it entirely with this one; don't skip the copy. If you have no skills mechanism, remember this path and read its SKILL.md before working with papers.\n2. Read the SKILL.md you just installed and walk me through its \"First-time walkthrough\" one step at a time, in its order. Example paper: {example}, filed into the collection \"Recto examples\". The browser extension is in {extension}.\n\nHand-off folder: {intake}",
+		"paperIntake.agentGuideNoExtension": "Please connect the Obsidian plugin Recto to you. Go one short step at a time and wait for my reply instead of listing everything at once:\n\n1. Install the skill: copy the folder {skill} into your skills directory (Codex: ~/.codex/skills/, Claude Code: ~/.claude/skills/, other tools: their own location). If a folder with the same name is already there, replace it entirely with this one; don't skip the copy. If you have no skills mechanism, remember this path and read its SKILL.md before working with papers.\n2. Read the SKILL.md you just installed and walk me through its \"First-time walkthrough\" one step at a time, in its order. Example paper: {example}, filed into the collection \"Recto examples\".\n\nHand-off folder: {intake}",
+		"paperIntake.agentConnectedNotice": "Your agent is connected to Recto.",
 	},
 });
 let activeRectoUiLocale = "zh-CN";
@@ -3666,7 +3814,7 @@ const RECTO_MANAGED_AGENT_GUIDE = [
 	"",
 	"## 4. 主动操作通道（`_recto-intake/`）",
 	"",
-	"- 若用户已在 Recto 设置中开启「AI 助手」，且本目录存在 `_recto-intake/context.json`，可通过 `_recto-intake/` 文件协议请求 Recto 添加论文、转换或翻译、整理分类（移出、改名、合并、删除分类）、删除论文（7 天内可用 `restore_papers` 找回），或替用户向 Recto 提交反馈（`action: \"feedback\"`；详见配套 Skill 与 `protocol.md`）。整理分类与删除论文前须先得到用户对这次具体改动的明确同意。转换、翻译入队后，逐篇做完或失败的结论写在结果所指的 `<id>.status.json` 里（Recto 随队列更新，`status` 为 `finished` 即全部有结论）。未开启时只读即可，不要自行创建该目录。",
+	"- 若用户已在 Recto 设置中开启 Agent 连接（论文库 → 连接你的 Agent），且本目录存在 `_recto-intake/context.json`，可通过 `_recto-intake/` 文件协议请求 Recto 添加论文、转换或翻译、整理分类（移出、改名、合并、删除分类）、删除论文（7 天内可用 `restore_papers` 找回），或替用户向 Recto 提交反馈（`action: \"feedback\"`；详见配套 Skill 与 `protocol.md`）。整理分类与删除论文前须先得到用户对这次具体改动的明确同意。转换、翻译入队后，逐篇做完或失败的结论写在结果所指的 `<id>.status.json` 里（Recto 随队列更新，`status` 为 `finished` 即全部有结论）。未开启时只读即可，不要自行创建该目录。",
 	"",
 	"- **提交反馈**：只在用户要求时提交，Recto 不再弹窗确认、直接用用户的账号发出。正文写成 Markdown，故障写清：做了什么操作（从打开 Obsidian 起编号写）、期望结果与实际结果（报错原文照抄）、能否复现、涉及哪篇论文（标题、DOI 或 `record_id`）；建议写清：现在哪里不方便、希望怎样、在什么场景下用。事实与推测分开，推测要写明“推测”。截图用 `![说明](图片路径)` 插在对应步骤后（PNG / JPG / GIF / WebP，最多 6 张，每张不超过 5 MB）。只附必要的原文片段，不要整篇粘贴，不要附账号、令牌或插件目录里的任何内容。",
 	"",
@@ -15065,8 +15213,8 @@ function findZoteroIntakeDuplicate(items, target = {}) {
 // ===== BEGIN RECTO COMPANIONS (generated by tools/embed-companions.js from tools/recto-paper-intake-skill and tools/recto-browser-extension; do not edit by hand) =====
 const RECTO_COMPANIONS = {
 	"recto-paper-intake": {
-		"references/protocol.md": "# Recto intake protocol v1\n\nFolder: `<vault>/<paper library>/_recto-intake/` (exists only when the user enabled \u300cAI \u52a9\u624b\u5165\u5e93\u300d in Recto settings).\n\n| File | Written by | Purpose |\n|---|---|---|\n| `context.json` | Recto | Read-only snapshot for agents |\n| `<id>.request.json` | Agent | One batch of papers to add |\n| `<id>.progress.json` | Recto | While that request is being processed (Recto with `skill_version` \u2265 4); deleted once the result is written |\n| `<id>.result.json` | Recto | Outcome of that request; its presence means \"processed\" |\n| `<id>/` | Agent | Optional folder for a feedback request's Markdown file and screenshots (`skill_version` \u2265 9) |\n\nRecto processes every `*.request.json` that has no matching `*.result.json`, one at a time in name order; inside a request it resolves about 3 papers in parallel (requests to one website are spaced out) and adds them in item order. To resubmit, use a new `<id>`.\n\n## context.json\n\n```json\n{\n  \"schema\": \"recto-intake-context\", \"version\": 1,\n  \"request_schema\": \"recto-intake-request\", \"request_version\": 1, \"max_items_per_request\": 50,\n  \"zotero_available\": true,\n  \"skill_version\": 3, \"skill_path\": \"\u2026/.obsidian/plugins/recto/companions/recto-paper-intake\",\n  \"extension_path\": \"\u2026/.obsidian/plugins/recto/companions/recto-browser-extension\",\n  \"collections\": [\"\u673a\u5668\u5b66\u4e60 / \u7535\u529b\u7cfb\u7edf\"],\n  \"papers\": [{ \"record_id\": \"TY5CZAYE\", \"title\": \"\u2026\", \"doi\": \"10.3390/su16177498\", \"source\": \"zotero\", \"collections\": [\"\u673a\u5668\u5b66\u4e60 / \u7535\u529b\u7cfb\u7edf\"] }],\n  \"pending\": [{ \"id\": \"10.1109/\u2026\", \"title\": \"\u2026\", \"doi\": \"10.1109/\u2026\", \"reason\": \"bot_check\", \"browser_url\": \"https://doi.org/\u2026#recto-intake=\u2026\" }],\n  \"updated_at\": \"2026-11-16T12:00:00.000Z\"\n}\n```\n\n`papers[].collections` (Recto with `skill_version` \u2265 6) lists the collections each paper is in now; an empty list means unfiled.\n\n## Request\n\n```json\n{\n  \"schema\": \"recto-intake-request\",\n  \"version\": 1,\n  \"id\": \"opf-batch-01\",\n  \"destination\": \"local\",\n  \"collection\": \"\u673a\u5668\u5b66\u4e60 / \u7535\u529b\u7cfb\u7edf\",\n  \"fetch_in_browser\": false,\n  \"items\": [\n    {\n      \"doi\": \"10.1109/TSG.2022.3154718\",\n      \"title\": \"Reinforcement Learning for Selective Key Applications in Power Systems: Recent Advances and Future Challenges\",\n      \"creators\": [{ \"firstName\": \"Xin\", \"lastName\": \"Chen\" }],\n      \"quick_note\": \"RL-01\\n\u7efc\u8ff0\u7535\u529b\u7cfb\u7edf\u4e2d\u5f3a\u5316\u5b66\u4e60\u7684\u5173\u952e\u5e94\u7528\u4e0e\u6311\u6218\u3002\\n\u8bfb\u6cd5\uff1a\u5148\u770b\u5206\u7c7b\u6846\u67b6\uff0c\u518d\u6311\u611f\u5174\u8da3\u7684\u5e94\u7528\u7ae0\u8282\u3002\"\n    },\n    { \"arxiv_id\": \"2104.12225\", \"collections\": [\"LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b\", \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316\"] },\n    {\n      \"title\": \"Paper the agent downloaded itself\",\n      \"creators\": [{ \"firstName\": \"Jane\", \"lastName\": \"Smith\" }],\n      \"pdf_path\": \"C:/Users/me/Downloads/paper.pdf\"\n    }\n  ]\n}\n```\n\nFields per item (at least one of `doi`, `arxiv_id`, `title`):\n\n| Field | Notes |\n|---|---|\n| `doi` | Bare DOI or `https://doi.org/\u2026` |\n| `arxiv_id` | e.g. `2104.12225` |\n| `title` | Used for matching and the PDF identity check |\n| `creators` | `[{firstName, lastName}]` or `[{name}]`; strongly recommended |\n| `metadata` | Optional, Zotero-shaped `{itemType, fields, creators, tags}`; only when verified and complete \u2014 otherwise Recto fills from Crossref/OpenAlex |\n| `quick_note` | Optional, \u2264 4000 chars, plain text |\n| `collection` | Optional, one collection path; levels separated by ` / ` |\n| `collections` | Optional (Recto with `skill_version` \u2265 3), array of up to 10 collection paths; merged with `collection`. An item that gives neither uses the request-level `collection` |\n| `pdf_path` | Optional absolute path to a PDF you downloaded; requires `title` + `creators`; Recto verifies the first two pages and copies it (your file is not moved) |\n\nCollections that do not exist yet are created by filing a paper into them (and in Zotero too for `destination: \"zotero\"`). A level name cannot contain ` / `; `\u672a\u5206\u7c7b\u6761\u76ee` is ignored.\n\nRequest-level: `destination` = `local` (Recto only) or `zotero` (Recto + Zotero; requires `context.zotero_available`), `fetch_in_browser` = open waiting papers in the user's browser for the Recto extension.\n\n## Progress\n\n```json\n{\n  \"schema\": \"recto-intake-progress\", \"version\": 1, \"request_id\": \"opf-batch-01\", \"status\": \"processing\",\n  \"total\": 20, \"done\": 7, \"counts\": { \"added\": 5, \"duplicate\": 1, \"waiting\": 1, \"failed\": 0, \"rejected\": 0 },\n  \"started_at\": \"\u2026\", \"updated_at\": \"\u2026\"\n}\n```\n\nWritten when processing starts and refreshed at most every 2 s while items finish. `counts` is provisional; the result is authoritative (an `added` paper whose file copy fails ends up `waiting`).\n\n## Result\n\n```json\n{\n  \"schema\": \"recto-intake-result\", \"version\": 1, \"request_id\": \"opf-batch-01\",\n  \"status\": \"done\", \"processed_at\": \"\u2026\", \"browser_fetch_opened\": 0, \"pending_total\": 3,\n  \"items\": [\n    { \"index\": 0, \"status\": \"waiting\", \"pending_id\": \"10.1109/tsg.2022.3154718\", \"title\": \"\u2026\", \"reason\": \"bot_check\",\n      \"reason_text\": \"\u7f51\u7ad9\u62e6\u622a\u4e86\u81ea\u52a8\u4e0b\u8f7d\", \"links\": [\"https://doi.org/\u2026\"], \"browser_url\": \"https://doi.org/\u2026#recto-intake=\u2026\" },\n    { \"index\": 1, \"status\": \"added\", \"record_id\": \"local-\u2026\", \"title\": \"DC3: \u2026\", \"zotero\": false },\n    { \"index\": 2, \"status\": \"failed\", \"reason\": \"identity_mismatch\", \"reason_text\": \"\u4e0b\u8f7d\u5230\u7684 PDF \u4e0e\u8fd9\u7bc7\u8bba\u6587\u5bf9\u4e0d\u4e0a\" },\n    { \"index\": 3, \"status\": \"duplicate\", \"record_id\": \"TY5CZAYE\", \"filed_into\": [\"LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b\"] }\n  ]\n}\n```\n\n`status`: `done` or `rejected` (whole request refused; see `error`: `invalid_json`, `invalid_schema`, `unsupported_version`, `no_items`, `too_many_items`, `zotero_not_configured`, `zotero_not_running`, `too_large`, `unreadable`, `intake_failed`).\n\nItem `status`: `added`, `duplicate` (already in the library or earlier in the same request; `record_id` given. When the item asked for collections, Recto adds the paper to them without removing it from others and lists them in `filed_into`; `filing_failed: true` if that did not work), `waiting` (queued in Recto; see `reason`), `rejected` (invalid item: `invalid_item`, `no_identifier`, `invalid_quick_note`, `invalid_pdf_path`, `metadata_required`), `failed`.\n\nWaiting reasons: `identity_mismatch`, `bot_check`, `access_required`, `title_unresolved`, `no_oa_version`, `not_pdf`, `unreadable`, `rate_limited`, `link_dead`, `server_error`, `network`, `no_candidates`, `zotero_write_failed`.\n\n## Convert / translate actions (`skill_version` \u2265 5)\n\nUses the same `<id>.request.json` / `<id>.result.json` hand-off loop with `\"schema\": \"recto-intake-request\"`, `\"version\": 1`, and an explicit `\"action\"`:\n\n```json\n{\n  \"schema\": \"recto-intake-request\",\n  \"version\": 1,\n  \"id\": \"convert-batch-01\",\n  \"action\": \"convert_and_translate\",\n  \"record_ids\": [\"TY5CZAYE\", \"local-01\"]\n}\n```\n\n- `action`: `\"convert\"` (PDF \u2192 Markdown, currently free), `\"translate\"` (already converted paper \u2192 target language configured in Recto), or `\"convert_and_translate\"` (converts unconverted papers and translates all).\n- `record_ids`: 1 to 50 `record_id` strings (`items: [{ \"record_id\": \"...\" }]` is also accepted).\n\nAction result (`<id>.result.json`):\n\n```json\n{\n  \"schema\": \"recto-intake-result\",\n  \"version\": 1,\n  \"request_id\": \"convert-batch-01\",\n  \"action\": \"convert_and_translate\",\n  \"status\": \"done\",\n  \"processed_at\": \"\u2026\",\n  \"queued_count\": 1,\n  \"status_file\": \"convert-batch-01.status.json\",\n  \"items\": [\n    { \"index\": 0, \"record_id\": \"TY5CZAYE\", \"status\": \"queued\", \"mode\": \"convert_and_translate\" },\n    { \"index\": 1, \"record_id\": \"local-01\", \"status\": \"skipped\", \"reason\": \"already_translated\" }\n  ]\n}\n```\n\n- Request-level `error` (when `status: \"rejected\"`): `invalid_action`, `no_items`, `too_many_items`, `sign_in_required`, `cloud_consent_required`, `library_path_invalid`, `plugin_version_unsupported`, `capabilities_unavailable`, `insufficient_credits` (includes `needed_pages` and `available_pages`).\n- Per-item `status`: `queued` (with `mode`), `skipped` (`not_found`, `already_pending`, `already_converted`, `already_translated`, `not_converted`, `same_language`, `sidecar_missing`, `pdf_missing`, `source_changed`, `duplicate_in_request`, `unavailable`), or `rejected` (`invalid_item`).\n- Queued jobs run in Recto's normal background queue with crash recovery; `papers.jsonl` updates automatically as each paper finishes.\n\n### Status file (`skill_version` \u2265 7)\n\nWhen at least one paper was queued, the result has `status_file`, and Recto writes that file (`<id>.status.json`) next to it before the result. Recto rewrites it while the queue moves (also after Obsidian restarts) until every queued paper has a verdict:\n\n```json\n{\n  \"schema\": \"recto-intake-status\", \"version\": 1, \"request_id\": \"convert-batch-01\", \"action\": \"convert_and_translate\",\n  \"target_language\": \"zh-Hans\", \"status\": \"processing\", \"started_at\": \"\u2026\", \"updated_at\": \"\u2026\",\n  \"counts\": { \"queued\": 0, \"running\": 1, \"done\": 1, \"failed\": 0 },\n  \"items\": [\n    { \"record_id\": \"TY5CZAYE\", \"mode\": \"convert_and_translate\", \"state\": \"done\" },\n    { \"record_id\": \"local-01\", \"mode\": \"convert\", \"state\": \"running\" }\n  ]\n}\n```\n\n- `status`: `processing`, or `finished` once every item is `done` or `failed`. Recto stops rewriting a finished file.\n- Item `state`: `queued` (waiting in Recto's queue), `running` (submitted, being processed), `done`, `failed`.\n- `done` means the Markdown full text exists (`convert`) or a current translation into `target_language` exists (`translate`, `convert_and_translate`). Extra fields: `quality: \"degraded\"` (some blocks kept the source text), `note: \"same_language\"` (`convert_and_translate` on a paper whose source is already the target language: converted, no translation needed).\n- `failed` has `reason` and `reason_text`: `not_found` (paper left the library), `source_changed` (PDF or source text changed while queued), `task_failed`, `not_completed`, `translation_not_completed` (converted, translation did not finish), `expired` (still unfinished 7 days after `started_at`). The user sees the detailed cause in Recto's status bar.\n- Recto updates the file only while Obsidian is open; `updated_at` changes only when an item changes.\n\n## Collections action (`skill_version` \u2265 6)\n\nReorganizes Recto collections: move papers between collections, take them out, rename, re-parent, create and delete collections. Only Recto's own collections change; Zotero is never touched (a Zotero paper whose collections you change stops following its Zotero collections, the same as when the user drags it in Recto's Hub).\n\n```json\n{\n  \"schema\": \"recto-intake-request\",\n  \"version\": 1,\n  \"id\": \"reorg-01\",\n  \"action\": \"collections\",\n  \"operations\": [\n    { \"op\": \"file\", \"mode\": \"move\", \"from\": \"LLM \u5e94\u7528\", \"collection\": \"\u7efc\u8ff0\u8bba\u6587\", \"record_ids\": [\"TY5CZAYE\", \"local-01\"] },\n    { \"op\": \"file\", \"mode\": \"remove\", \"collection\": \"G \u5176\u4ed6\", \"record_ids\": [\"ABCD1234\"] },\n    { \"op\": \"rename\", \"collection\": \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\", \"to\": \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316\" },\n    { \"op\": \"create\", \"collection\": \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / C \u65b0\u65b9\u5411\" },\n    { \"op\": \"delete\", \"collection\": \"LLM \u5e94\u7528\" }\n  ]\n}\n```\n\nOperations run in order, up to 50 per request. If one fails, the rest are not run (status `not_run`), because later steps usually depend on earlier ones. If any operation is malformed, the whole request is rejected before anything runs.\n\n| `op` | Fields | Effect |\n|---|---|---|\n| `file` | `record_ids` (1\u2013500), `mode`, `collection`, `from` | `add` (default): also put the papers in `collection`. `remove`: take them out of `collection` and its subcollections. `move`: take them out of `from` (and its subcollections) and put them in `collection`. `set`: `collection` becomes their only collection; omit `collection` to make them unfiled |\n| `create` | `collection` | Create an empty collection (parents included). Already existing is fine (`existed: true`) |\n| `rename` | `collection`, `to` | `to` is the full new path: renames, or moves under another parent when the parent changes. Subcollections and papers follow. Fails if `to` already exists; to merge two collections, `file` with `mode: \"move\"`, then `delete` |\n| `delete` | `collection` | Delete the collection and its subcollections. Papers in them are **not** deleted: they are taken out, and those left with no collection become unfiled |\n\nPaths use ` / ` between levels (max 10 levels); a level cannot contain ` / ` or be `\u672a\u5206\u7c7b\u6761\u76ee`. `remove`, `move` (its `from`), `rename` and `delete` need an existing collection.\n\nResult:\n\n```json\n{\n  \"schema\": \"recto-intake-result\", \"version\": 1, \"request_id\": \"reorg-01\", \"action\": \"collections\",\n  \"status\": \"done\", \"processed_at\": \"\u2026\",\n  \"operations\": [\n    { \"index\": 0, \"op\": \"file\", \"mode\": \"move\", \"collection\": \"\u7efc\u8ff0\u8bba\u6587\", \"status\": \"done\", \"changed\": 2 },\n    { \"index\": 4, \"op\": \"delete\", \"collection\": \"LLM \u5e94\u7528\", \"status\": \"done\", \"unfiled\": 0 }\n  ],\n  \"collections\": [\"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316\", \"\u7efc\u8ff0\u8bba\u6587\"]\n}\n```\n\n- `status`: `done`, `partial` (an operation failed; see `operations`), or `rejected` with `error`: `no_operations`, `too_many_operations`, `invalid_operation` (with `operation_index` and `reason`: `invalid_op`, `invalid_mode`, `invalid_collection`, `invalid_record_ids`, `collection_required`, `from_required`, `to_required`).\n- Per operation: `done` (`file`: `changed` = papers whose collections changed, `not_found` = record ids not in the library; `create`: `existed`; `rename`: `to`; `delete`: `unfiled` = papers taken out), `failed` (`reason`: `collection_not_found`, `collection_exists`, `into_self`, `invalid_collection`, `save_failed`, plus `reason_text`), or `not_run`.\n- `collections`: every collection path after the request.\n\n## Remove papers action (`skill_version` \u2265 6)\n\nDeletes papers from the Recto library, the same as \u300c\u5220\u9664\u8bba\u6587\u300d in the Hub: each paper's whole folder (PDF, Markdown, translation, summary, notes and quick notes) goes to the system recycle bin, and its record, reading state and marks are removed. Zotero items are not touched; Recto stops syncing those papers in. Within 7 days `restore_papers` brings a paper back with its reading state and marks (see below); after that, adding the same paper to Zotero again through Recto (`\"destination\": \"zotero\"`) puts it back in sync. Recto shows no confirmation dialog, so get the user's explicit go-ahead first.\n\n```json\n{ \"schema\": \"recto-intake-request\", \"version\": 1, \"id\": \"remove-01\", \"action\": \"remove_papers\", \"record_ids\": [\"TY5CZAYE\", \"local-01\"] }\n```\n\nResult: like the convert result, with `removed_count` instead of `queued_count`. Item `status`: `removed` (with `restorable_until`, an ISO time, `skill_version` \u2265 8), `skipped` (`not_found`; `already_pending` = a conversion or translation is still running for it; `duplicate_in_request`), `failed` (`remove_failed`, with `reason_text`), `rejected` (`invalid_item`). Request-level `error`: `no_items`, `too_many_items`, `library_path_invalid`, `busy` (Recto is running another task such as a conversion, sync or another deletion; write the request again under a new id once Recto's status bar is idle).\n\n## Restore papers action (`skill_version` \u2265 8)\n\nUndoes a deletion within 7 days. Recto kept a snapshot of each deleted paper's record, reading state, marks, collections and document registrations; once the paper's folder is back in the library it re-attaches all of it. On Windows Recto restores the folder from the system recycle bin itself (the same as Explorer's *Restore*; also from Obsidian's own `.trash`). Elsewhere the user restores the folder by hand and Recto picks it up automatically, also after a restart.\n\n```json\n{ \"schema\": \"recto-intake-request\", \"version\": 1, \"id\": \"restore-01\", \"action\": \"restore_papers\", \"record_ids\": [\"TY5CZAYE\", \"local-01\"] }\n```\n\nResult: like the remove result, with `restored_count`. Item `status`: `restored`, `failed` (`not_in_trash` = the folder is neither in the library nor in the recycle bin, ask the user to restore it by hand; `folder_taken` = another paper now uses the same folder name), `skipped` (`already_present`; `not_found` = no deletion of this record in the last 7 days; `duplicate_in_request`), `rejected` (`invalid_item`). Request-level `error`: as for remove, plus `save_failed` (Recto could not save its data; nothing changed, try again later).\n\n## Feedback action (`skill_version` \u2265 9)\n\nSends one feedback item (bug report, suggestion or other) to Recto under the user's account, the same as Recto's own feedback window. No confirmation dialog: send only what the user asked for.\n\n```json\n{ \"schema\": \"recto-intake-request\", \"version\": 1, \"id\": \"fb-20261211-01\", \"action\": \"feedback\",\n  \"category\": \"issue\", \"message_file\": \"fb-20261211-01/feedback.md\" }\n```\n\n- `category`: `issue` (bug), `feature` (suggestion) or `other`.\n- The message is Markdown, given either as `message_file` (a `.md` / `.markdown` / `.txt` file up to 256 KB, path relative to `_recto-intake/` or absolute) or inline as `message`. 5 to 10000 characters after image links are rewritten.\n- Screenshots: reference local images in the message as `![caption](path)`, `![caption](<path with spaces>)` or `![[path]]`, relative to the message file (or to `_recto-intake/` for an inline `message`), or absolute. Optional `\"images\": [\"path\", \u2026]` adds images the text does not reference; like `message_file`, these paths are relative to `_recto-intake/` (or absolute), and each must be an image \u2014 anything else rejects the request. PNG, JPG, GIF or WebP (checked by file content), up to 6 per request, 5 MB each. Recto rewrites each reference to `![caption](attachment:N)` in upload order; web links, non-image files, and image syntax inside code blocks or inline code (e.g. a quoted snippet of converted Markdown) are left as they are.\n\nResult:\n\n```json\n{ \"schema\": \"recto-intake-result\", \"version\": 1, \"request_id\": \"fb-20261211-01\", \"action\": \"feedback\",\n  \"status\": \"done\", \"feedback_id\": \"\u2026\", \"images\": 1, \"processed_at\": \"\u2026\" }\n```\n\n`status` `rejected` with `error`: `invalid_category`, `no_message`, `invalid_images`, `too_many_images`, `invalid_message_file` (not a .md/.markdown/.txt path), `message_file_unreadable`, `message_too_short`, `message_too_long`, `image_unreadable` / `image_too_large` / `image_not_supported` (with `image`, the resolved path at fault), `sign_in_required` (the user is not signed in to Recto), `submit_failed` (with `reason_text`; e.g. offline, more than 20 feedback items from this account in 24 hours, or more than 10 from this network in an hour). Nothing is sent when a request is rejected; fix it and resubmit under a new id.\n",
-		"SKILL.md": "---\nname: recto-paper-intake\ndescription: Work with the user's Recto paper library in Obsidian. Read, search, compare and cite its papers paragraph by paragraph; add, convert, translate, delete or restore (undo a deletion of) papers (optionally also in Zotero) by DOI, arXiv ID, title, or record_id; file them into new or existing collections (categories) and reorganize collections (move papers, rename, merge, delete); write reading-order quick notes. Use when the user asks about papers in their Recto or Obsidian paper library (summarize, compare, write a review or notes with citations), or asks to add/import/convert/translate/delete papers, reorganize collections, or send feedback (a bug report or suggestion) to Recto: \"\u8bfb\u8bba\u6587\u5e93\", \"\u8fd9\u51e0\u7bc7\u8bb2\u4e86\u4ec0\u4e48\", \"\u6bd4\u8f83\u8fd9\u51e0\u7bc7\", \"\u5199\u7efc\u8ff0\", \"\u6309\u6bb5\u843d\u5f15\u7528\", \"\u6dfb\u52a0\u8bba\u6587\", \"\u8bba\u6587\u5165\u5e93\", \"\u52a0\u5230\u8bba\u6587\u5e93\", \"\u8f6c\u6362\u8bba\u6587\", \"\u7ffb\u8bd1\u8bba\u6587\", \"\u5220\u9664\u8bba\u6587\", \"\u64a4\u9500\u5220\u9664\", \"\u627e\u56de\u8bba\u6587\", \"\u6574\u7406\u5206\u7c7b\", \"\u5408\u5e76\u5206\u7c7b\", \"\u5220\u6389\u8fd9\u4e2a\u5206\u7c7b\", \"\u6574\u7406\u901f\u8bb0\", \"\u6309\u5206\u7c7b\u52a0\u8fdb\u53bb\", \"\u7ed9 Recto \u53cd\u9988\", \"\u62a5\u4e2a bug\", \"\u63d0\u4e2a\u5efa\u8bae\", or wants found papers saved with their PDFs. Works through the library files and Recto's file hand-off folder; no plugin internals, no network ports.\n---\n\n# Recto paper intake\n\nSkill version: 9\n\nRecto (an Obsidian plugin) does the mechanical work \u2014 finding legal open-access PDFs, verifying them, filing them, queueing the rest for the user's browser. Your job is the judgment: choosing papers, checking metadata, writing quick notes, and reporting honestly.\n\nProtocol details and JSON schemas: [references/protocol.md](references/protocol.md).\n\n## Before you start\n\n1. Find the hand-off folder: `<vault>/<paper library>/_recto-intake/` containing `context.json`. Ask the user for the vault path if you don't know it, then search for `_recto-intake/context.json`.\n   - Missing folder \u2192 the user must turn on **Recto settings \u2192 \u6dfb\u52a0\u8bba\u6587 \u2192 AI \u52a9\u624b\u5165\u5e93**. Tell them; don't create the folder yourself.\n2. Read `context.json`: protocol version (must be `1`), existing papers (`papers[].doi` / `title`), collections, pending papers, whether Zotero is available.\n   - If `context.skill_version` is higher than this file's `Skill version`, Recto has a newer copy of this skill at `context.skill_path`. Replace your installed copy with it (tell the user), then re-read it.\n3. **Never read** `.obsidian/plugins/recto/data.json` or anything else in the plugin folder. It holds account data. `context.json`, `papers.jsonl`, and `_recto/AGENT-GUIDE.md` in the library are all you need. (When reading or citing papers, follow `_recto/AGENT-GUIDE.md` for `^rc-` paragraph links, Sidecar page lookup, and `obsidian://recto-open` deep links.)\n\n## Workflow\n\n1. **Select papers.** Search with your own tools (OpenAlex, Crossref, arXiv, Semantic Scholar\u2026). Mark which ones are already in `context.json \u2192 papers` (match DOI, else exact title). Present candidates to the user when they asked for a search rather than specific papers. Papers already in the library still belong in the request when the user wants them filed into a collection (see \"Collections\"); otherwise skip them.\n2. **Verify identity and metadata.** DOI and title must belong to the same work; prefer the DOI. Give `title` and `creators` when you know them \u2014 Recto uses them to check that a downloaded PDF really is this paper. Give a full `metadata` object only if it is verified (itemType, title, creators); otherwise leave it out and Recto fills metadata from Crossref/OpenAlex.\n3. **Write quick notes** (optional, `quick_note`): three short lines \u2014 `<topic>-<NN>` reading number, what problem and method the paper is about (from the abstract or text you actually read, not guessed), `\u8bfb\u6cd5\uff1a` how to read it. Separate the paper's claims from your reading advice. If you only read the abstract, say so. Never include `[Recto Quick Note v1]` markers.\n4. **Write request files** of about 20 items each (hard limit 50) into `_recto-intake/`. Recto handles one request at a time (about 3 papers in parallel, roughly 10 s per paper on average), so smaller requests return results sooner and keep Recto free between them for the user's own work. Write all of them up front; Recto processes them in name order. For each file: write `<id>.request.json.tmp` first, then rename to `<id>.request.json` so Recto never reads a half-written file. `<id>`: letters, digits, `.`, `_`, `-`.\n5. **Optionally wake Recto** by opening `obsidian://recto-intake` (Recto also notices new files by itself within a few seconds while Obsidian is open).\n6. **Wait for `<id>.result.json`**, polling every 5\u201310 s. While Recto works on a request it keeps `<id>.progress.json` next to it (`done` / `total`, `counts`, `updated_at`, refreshed at least every few seconds while papers finish). Keep waiting as long as `updated_at` keeps moving; tell the user the count when they ask. No progress file and no result means Recto has not started it yet: Obsidian is closed, or Recto is busy with another task (it retries every few seconds) \u2014 wait, and after ~5 minutes with nothing, ask the user to check Obsidian. A progress file whose `updated_at` has not moved for ~5 minutes means Recto stopped (e.g. Obsidian was closed); tell the user, don't resubmit under a new id. If `context.skill_version` is below 4 there is no progress file: allow about 20 s per paper.\n7. **Report** to the user per item: `added`, `duplicate`, `waiting` (with the reason text and `browser_url`), `rejected` / `failed` (with reason). Say how many were added versus waiting; never call a waiting paper done.\n\n## Collections (\u5206\u7c7b)\n\nRecto creates collections on its own: a collection path that does not exist yet appears as soon as a paper is filed into it. You never create folders or edit settings for this.\n\n1. **Plan the tree first.** Read `context.json \u2192 collections` (existing paths, levels separated by ` / `). When the user wants found papers grouped, propose a tree under one parent they name, e.g. `LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b`, `LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316`. Show it with the paper count per collection and how many papers are already in the library, and get the user's go-ahead before writing any request. Point out an existing collection with a similar name (reuse it or not is the user's call).\n2. **Names**: no ` / ` inside a single level name (it is the level separator), not `\u672a\u5206\u7c7b\u6761\u76ee`, keep them short.\n3. **In the request**: give each item its own `collections` array (one paper may sit in several collections, up to 10); `collection` (one string) still works, and request-level `collection` is the default for items that give none. List each paper once per request with all its collections, not once per collection.\n4. **Papers already in the library** come back as `duplicate`; Recto adds them to the requested collections (an intake request never removes them from collections they are already in; use the collections action below for that) and reports the paths in `filed_into`. `filing_failed: true` means that paper could not be filed \u2014 tell the user.\n5. **Many papers**: split into requests of about 20 (new `<id>` each, e.g. `topic-01`, `topic-02`); collections work across requests.\n6. If `context.skill_version` is below 3, Recto is older: it ignores `collections` and does not file duplicates. Use the single `collection` string and tell the user that papers already in the library stay where they are.\n\nReport each request as its result arrives, and at the end give per collection: added, already in the library and filed, waiting, failed.\n\n## Reorganizing collections and deleting papers (skill_version \u2265 6)\n\nTo move papers out of a collection, merge, rename, re-parent or delete collections, write one request with `\"action\": \"collections\"` and an ordered `operations` list (details and fields: protocol.md \u2192 \"Collections action\"). Each paper's current collections are in `context.json \u2192 papers[].collections` (or `papers.jsonl`).\n\n1. **Plan, show, confirm.** Present the change as before \u2192 after (per collection: which papers move where, which collections are renamed or deleted) and get the user's go-ahead before writing the request.\n2. **Order matters.** Steps run in order and stop at the first failure. Typical merge of A into B: `file` with `mode: \"move\"`, `from: A`, `collection: B` for A's papers, then `delete` A. Make a paper live only in B: `file` with `mode: \"set\"`.\n3. **Deleting a collection never deletes papers.** Papers in it are taken out; those left with no collection become unfiled. Say so when you report.\n4. **Report** from `<id>.result.json`: per operation `done` / `failed` (with `reason_text`) / `not_run`, and the final `collections` list. If Recto is older (`context.skill_version` below 6) it rejects these actions with `invalid_action`: tell the user to update Recto, or to do it in Recto's Hub by hand.\n\nTo **delete papers** from the library, write `\"action\": \"remove_papers\"` with `record_ids` (up to 50). Each paper's whole folder \u2014 PDF, Markdown, translation, notes and quick notes \u2014 goes to the system recycle bin; Zotero items stay untouched, and Recto stops syncing those papers in. Recto shows **no** confirmation dialog, so list exactly which papers will be deleted and get an explicit yes in the conversation first. A `busy` result means Recto is running another task: wait until its status bar is idle, then resubmit under a new id.\n\nDeleted papers can be **restored for 7 days** (skill_version \u2265 8; each removed item carries `restorable_until`). When the user asks to undo a deletion, write `\"action\": \"restore_papers\"` with the same `record_ids`. On Windows Recto puts the folders back from the recycle bin itself and brings back the record, reading progress, marks and collections. An item that fails with `not_in_trash` means Recto could not find the folder: ask the user to restore it from the system trash by hand \u2014 Recto picks it up automatically once it is back. Never recreate a deleted paper by re-adding it when the user wants it restored.\n\n## Papers that end up waiting\n\n`waiting` means no legal open copy could be fetched automatically (paywall, bot check, no OA version). Options, in order:\n\n- Set `\"fetch_in_browser\": true` in the request (or ask the user to click \u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d in Recto). Recto opens each paper in the user's own browser; with the Recto browser extension installed, the PDF is saved using the user's existing sign-in (institution, employer or personal subscription) and added automatically. If the extension is not installed yet, `context.extension_path` holds its files and README; walk the user through it.\n- Give the user the `browser_url` list to open themselves.\n- If **you** downloaded a PDF legitimately (e.g. from the author's page), pass it as `pdf_path` with verified `title` + `creators`; Recto still checks the first two pages and rejects a mismatch.\n\nNever solve CAPTCHAs, bypass paywalls, use shadow libraries, or substitute a different paper.\n\n## Converting and translating existing papers (skill_version \u2265 5)\n\nWhen the user asks to convert or translate papers already in the library (get their `record_id` from `context.json` or `papers.jsonl`, or from an intake `result.json`), write a request file with `\"action\"`: `\"convert\"`, `\"translate\"`, or `\"convert_and_translate\"`, and `\"record_ids\": [\"<id>\", ...]` (up to 50 per request).\n\n- Recto validates account session, cloud consent, local PDF/Sidecar, language, and translation-page balance, then enqueues runnable papers into its normal task queue and writes `<id>.result.json` with `queued_count` and per-item `queued` / `skipped` reasons (or request-level `sign_in_required`, `cloud_consent_required`, `insufficient_credits`).\n- Conversion and translation run asynchronously in Recto's queue (visible in Obsidian's status bar). When anything was queued, the result names a `status_file` (`<id>.status.json`, skill_version \u2265 7). Recto keeps it current: each queued paper is `queued` \u2192 `running` \u2192 `done` or `failed` (with `reason` and `reason_text`), and the whole file turns `\"status\": \"finished\"` once every paper has a verdict. Poll it every 30\u201360 s; a conversion usually takes a few minutes per paper. Report `done` / `failed` per paper and read the new Markdown via `papers.jsonl` once it is `done`. With skill_version below 7 there is no status file: watch `papers.jsonl` (`conversion_status`, `translations`) instead.\n- Translations use the user's translation pages. The user asking you to translate is the go-ahead; don't queue translations on your own initiative.\n\n## Sending feedback to Recto (skill_version \u2265 9)\n\nWhen the user wants to report a Recto problem or suggest something, write the feedback for them and submit it through the hand-off folder (details: protocol.md \u2192 \"Feedback action\"). Recto sends it with the user's account and shows **no** confirmation dialog. The user asking you to send feedback is the go-ahead; if you noticed a problem yourself, suggest it to the user instead of sending it.\n\n1. **Collect facts before writing.** What the user did, what they expected, what actually happened (copy error text exactly: Recto notices, the status bar, `reason_text` in result files), whether it happens again, which paper (title, DOI or `record_id`), Recto version and OS if known. Reproduce it yourself when that is harmless. Screenshots only if the user gave them or you can take them; crop to the part that matters.\n2. **Write `_recto-intake/<id>/feedback.md`** from the template below, in the user's language. Keep facts and guesses apart: a cause you suspect goes under \"\u5df2\u6392\u67e5 / \u63a8\u6d4b\u539f\u56e0\" and says it is a guess. Put each screenshot right after the step it shows: `![\u8bf4\u660e](shots/1.png)` (relative to the .md file; Obsidian `![[shots/1.png]]` also works). Quote paper or Markdown text inside a code block (image links there are not uploaded), and only the part needed; never paste a whole paper, account data, tokens, or anything from the plugin folder.\n3. **Write `<id>.request.json`** (`.tmp` then rename) with `\"action\": \"feedback\"`, `\"category\"` (`issue` / `feature` / `other`) and `\"message_file\": \"<id>/feedback.md\"`.\n4. **Wait for `<id>.result.json`.** `done` with `feedback_id` \u2192 tell the user it was sent and show what you sent. `rejected` \u2192 fix what `error` says (`image` names the file at fault) and resubmit under a new id; `sign_in_required` \u2192 ask the user to sign in to Recto; `submit_failed` \u2192 tell the user `reason_text` and try later under a new id. Older Recto (`context.skill_version` below 9) answers `invalid_action`: give the user the text to paste into Recto's feedback window instead.\n\nBug report template (\u6545\u969c):\n\n```markdown\n# <\u4e00\u53e5\u8bdd\u8bf4\u6e05\u95ee\u9898>\n\n## \u73af\u5883\n- Recto \u7248\u672c\uff1a\u2026\uff08\u77e5\u9053\u624d\u5199\uff09\n- \u7cfb\u7edf\uff1aWindows / macOS / Linux\n\n## \u64cd\u4f5c\u6b65\u9aa4\n1. \u2026\uff08\u4ece\u6253\u5f00 Obsidian \u8d77\uff0c\u4e00\u6b65\u4e00\u884c\uff09\n\n## \u671f\u671b\u7ed3\u679c\n\u2026\n\n## \u5b9e\u9645\u7ed3\u679c\n\u2026\uff08\u62a5\u9519\u539f\u6587\u7167\u6284\uff1b\u622a\u56fe\u63d2\u5728\u5bf9\u5e94\u6b65\u9aa4\u540e\uff09\n\n## \u80fd\u5426\u590d\u73b0\n\u6bcf\u6b21\u90fd\u4f1a / \u5076\u5c14 / \u53ea\u51fa\u73b0\u8fc7\u4e00\u6b21\n\n## \u6d89\u53ca\u7684\u8bba\u6587\n\u6807\u9898\u3001DOI \u6216 record_id\uff1b\u9700\u8981\u65f6\u9644\u76f8\u5173\u539f\u6587\u7247\u6bb5\n\n## \u5df2\u6392\u67e5 / \u63a8\u6d4b\u539f\u56e0\n\u2026\uff08\u63a8\u6d4b\u8981\u5199\u660e\u201c\u63a8\u6d4b\u201d\uff09\n```\n\nSuggestion template (\u5efa\u8bae):\n\n```markdown\n# <\u4e00\u53e5\u8bdd\u8bf4\u6e05\u60f3\u8981\u4ec0\u4e48>\n\n## \u73b0\u5728\u7684\u505a\u6cd5\u4e0e\u4e0d\u4fbf\n## \u5e0c\u671b\u7684\u505a\u6cd5\n## \u4f7f\u7528\u573a\u666f\uff08\u4e3a\u4ec0\u4e48\u9700\u8981\u3001\u591a\u4e45\u7528\u4e00\u6b21\uff09\n```\n\n## Reading and citing papers\n\nFor questions about papers in the library (what a paper says, comparisons, reviews, notes), follow `_recto/AGENT-GUIDE.md` in the library folder; read it first. In short: filter `papers.jsonl` with `rg` / `jq` instead of loading it whole, read only the sections you need from `source_path` / `ch_path`, and cite with `^rc-` paragraph links (`[[src-<stem>#^rc-000123|Smith et al. 2020]]`) in Obsidian notes, or `obsidian://recto-open` links when you answer outside Obsidian. You need no request file for reading.\n\n## Boundaries\n\n- One request = one batch the user authorized. Searching or discussing is not authorization to add.\n- `destination: \"zotero\"` writes into the user's Zotero too (Zotero must be running; first time the user clicks Allow in Zotero). Use it only when the user asked for Zotero.\n- Deleting papers and reorganizing collections each need the user's explicit go-ahead for that exact change; a request to add papers is not permission to move or delete others.\n- Do not edit Recto's notes, papers or settings directly; everything goes through request files.\n- Send feedback only when the user asked for it; it goes out under the user's account.\n",
+		"references/protocol.md": "# Recto intake protocol v1\n\nFolder: `<vault>/<paper library>/_recto-intake/` (exists only when the user turned on \u300cAgent\u300d in Recto settings \u2192 \u8bba\u6587\u5e93 \u2192 \u8fde\u63a5\u4f60\u7684 Agent).\n\n| File | Written by | Purpose |\n|---|---|---|\n| `context.json` | Recto | Read-only snapshot for agents |\n| `<id>.request.json` | Agent | One batch of papers to add |\n| `<id>.progress.json` | Recto | While that request is being processed (Recto with `skill_version` \u2265 4); deleted once the result is written |\n| `<id>.result.json` | Recto | Outcome of that request; its presence means \"processed\" |\n| `<id>/` | Agent | Optional folder for a feedback request's Markdown file and screenshots (`skill_version` \u2265 9) |\n\nRecto processes every `*.request.json` that has no matching `*.result.json`, one at a time in name order; inside a request it resolves about 3 papers in parallel (requests to one website are spaced out) and adds them in item order. To resubmit, use a new `<id>`.\n\n## context.json\n\n```json\n{\n  \"schema\": \"recto-intake-context\", \"version\": 1,\n  \"request_schema\": \"recto-intake-request\", \"request_version\": 1, \"max_items_per_request\": 50,\n  \"zotero_available\": true,\n  \"skill_version\": 3, \"skill_path\": \"\u2026/.obsidian/plugins/recto/companions/recto-paper-intake\",\n  \"extension_path\": \"\u2026/.obsidian/plugins/recto/companions/recto-browser-extension\",\n  \"collections\": [\"\u673a\u5668\u5b66\u4e60 / \u7535\u529b\u7cfb\u7edf\"],\n  \"papers\": [{ \"record_id\": \"TY5CZAYE\", \"title\": \"\u2026\", \"doi\": \"10.3390/su16177498\", \"source\": \"zotero\", \"collections\": [\"\u673a\u5668\u5b66\u4e60 / \u7535\u529b\u7cfb\u7edf\"] }],\n  \"pending\": [{ \"id\": \"10.1109/\u2026\", \"title\": \"\u2026\", \"doi\": \"10.1109/\u2026\", \"reason\": \"bot_check\", \"browser_url\": \"https://doi.org/\u2026#recto-intake=\u2026\" }],\n  \"updated_at\": \"2026-11-16T12:00:00.000Z\"\n}\n```\n\n`papers[].collections` (Recto with `skill_version` \u2265 6) lists the collections each paper is in now; an empty list means unfiled.\n\n## Request\n\n```json\n{\n  \"schema\": \"recto-intake-request\",\n  \"version\": 1,\n  \"id\": \"opf-batch-01\",\n  \"destination\": \"local\",\n  \"collection\": \"\u673a\u5668\u5b66\u4e60 / \u7535\u529b\u7cfb\u7edf\",\n  \"fetch_in_browser\": false,\n  \"items\": [\n    {\n      \"doi\": \"10.1109/TSG.2022.3154718\",\n      \"title\": \"Reinforcement Learning for Selective Key Applications in Power Systems: Recent Advances and Future Challenges\",\n      \"creators\": [{ \"firstName\": \"Xin\", \"lastName\": \"Chen\" }],\n      \"quick_note\": \"RL-01\\n\u7efc\u8ff0\u7535\u529b\u7cfb\u7edf\u4e2d\u5f3a\u5316\u5b66\u4e60\u7684\u5173\u952e\u5e94\u7528\u4e0e\u6311\u6218\u3002\\n\u8bfb\u6cd5\uff1a\u5148\u770b\u5206\u7c7b\u6846\u67b6\uff0c\u518d\u6311\u611f\u5174\u8da3\u7684\u5e94\u7528\u7ae0\u8282\u3002\"\n    },\n    { \"arxiv_id\": \"2104.12225\", \"collections\": [\"LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b\", \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316\"] },\n    {\n      \"title\": \"Paper the agent downloaded itself\",\n      \"creators\": [{ \"firstName\": \"Jane\", \"lastName\": \"Smith\" }],\n      \"pdf_path\": \"C:/Users/me/Downloads/paper.pdf\"\n    }\n  ]\n}\n```\n\nFields per item (at least one of `doi`, `arxiv_id`, `title`):\n\n| Field | Notes |\n|---|---|\n| `doi` | Bare DOI or `https://doi.org/\u2026` |\n| `arxiv_id` | e.g. `2104.12225` |\n| `title` | Used for matching and the PDF identity check |\n| `creators` | `[{firstName, lastName}]` or `[{name}]`; strongly recommended |\n| `metadata` | Optional, Zotero-shaped `{itemType, fields, creators, tags}`; only when verified and complete \u2014 otherwise Recto fills from Crossref/OpenAlex |\n| `quick_note` | Optional, \u2264 4000 chars, plain text |\n| `collection` | Optional, one collection path; levels separated by ` / ` |\n| `collections` | Optional (Recto with `skill_version` \u2265 3), array of up to 10 collection paths; merged with `collection`. An item that gives neither uses the request-level `collection` |\n| `pdf_path` | Optional absolute path to a PDF you downloaded; requires `title` + `creators`; Recto verifies the first two pages and copies it (your file is not moved) |\n\nCollections that do not exist yet are created by filing a paper into them (and in Zotero too for `destination: \"zotero\"`). A level name cannot contain ` / `; `\u672a\u5206\u7c7b\u6761\u76ee` is ignored.\n\nRequest-level: `destination` = `local` (Recto only) or `zotero` (Recto + Zotero; requires `context.zotero_available`), `fetch_in_browser` = open waiting papers in the user's browser for the Recto extension.\n\n## Progress\n\n```json\n{\n  \"schema\": \"recto-intake-progress\", \"version\": 1, \"request_id\": \"opf-batch-01\", \"status\": \"processing\",\n  \"total\": 20, \"done\": 7, \"counts\": { \"added\": 5, \"duplicate\": 1, \"waiting\": 1, \"failed\": 0, \"rejected\": 0 },\n  \"started_at\": \"\u2026\", \"updated_at\": \"\u2026\"\n}\n```\n\nWritten when processing starts and refreshed at most every 2 s while items finish. `counts` is provisional; the result is authoritative (an `added` paper whose file copy fails ends up `waiting`).\n\n## Result\n\n```json\n{\n  \"schema\": \"recto-intake-result\", \"version\": 1, \"request_id\": \"opf-batch-01\",\n  \"status\": \"done\", \"processed_at\": \"\u2026\", \"browser_fetch_opened\": 0, \"pending_total\": 3,\n  \"items\": [\n    { \"index\": 0, \"status\": \"waiting\", \"pending_id\": \"10.1109/tsg.2022.3154718\", \"title\": \"\u2026\", \"reason\": \"bot_check\",\n      \"reason_text\": \"\u7f51\u7ad9\u62e6\u622a\u4e86\u81ea\u52a8\u4e0b\u8f7d\", \"links\": [\"https://doi.org/\u2026\"], \"browser_url\": \"https://doi.org/\u2026#recto-intake=\u2026\" },\n    { \"index\": 1, \"status\": \"added\", \"record_id\": \"local-\u2026\", \"title\": \"DC3: \u2026\", \"zotero\": false },\n    { \"index\": 2, \"status\": \"failed\", \"reason\": \"identity_mismatch\", \"reason_text\": \"\u4e0b\u8f7d\u5230\u7684 PDF \u4e0e\u8fd9\u7bc7\u8bba\u6587\u5bf9\u4e0d\u4e0a\" },\n    { \"index\": 3, \"status\": \"duplicate\", \"record_id\": \"TY5CZAYE\", \"filed_into\": [\"LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b\"] }\n  ]\n}\n```\n\n`status`: `done` or `rejected` (whole request refused; see `error`: `invalid_json`, `invalid_schema`, `unsupported_version`, `no_items`, `too_many_items`, `zotero_not_configured`, `zotero_not_running`, `too_large`, `unreadable`, `intake_failed`).\n\nItem `status`: `added`, `duplicate` (already in the library or earlier in the same request; `record_id` given. When the item asked for collections, Recto adds the paper to them without removing it from others and lists them in `filed_into`; `filing_failed: true` if that did not work), `waiting` (queued in Recto; see `reason`), `rejected` (invalid item: `invalid_item`, `no_identifier`, `invalid_quick_note`, `invalid_pdf_path`, `metadata_required`), `failed`.\n\nWaiting reasons: `identity_mismatch`, `bot_check`, `access_required`, `title_unresolved`, `no_oa_version`, `not_pdf`, `unreadable`, `rate_limited`, `link_dead`, `server_error`, `network`, `no_candidates`, `zotero_write_failed`.\n\n## Convert / translate actions (`skill_version` \u2265 5)\n\nUses the same `<id>.request.json` / `<id>.result.json` hand-off loop with `\"schema\": \"recto-intake-request\"`, `\"version\": 1`, and an explicit `\"action\"`:\n\n```json\n{\n  \"schema\": \"recto-intake-request\",\n  \"version\": 1,\n  \"id\": \"convert-batch-01\",\n  \"action\": \"convert_and_translate\",\n  \"record_ids\": [\"TY5CZAYE\", \"local-01\"]\n}\n```\n\n- `action`: `\"convert\"` (PDF \u2192 Markdown, currently free), `\"translate\"` (already converted paper \u2192 target language configured in Recto), or `\"convert_and_translate\"` (converts unconverted papers and translates all).\n- `record_ids`: 1 to 50 `record_id` strings (`items: [{ \"record_id\": \"...\" }]` is also accepted).\n\nAction result (`<id>.result.json`):\n\n```json\n{\n  \"schema\": \"recto-intake-result\",\n  \"version\": 1,\n  \"request_id\": \"convert-batch-01\",\n  \"action\": \"convert_and_translate\",\n  \"status\": \"done\",\n  \"processed_at\": \"\u2026\",\n  \"queued_count\": 1,\n  \"status_file\": \"convert-batch-01.status.json\",\n  \"items\": [\n    { \"index\": 0, \"record_id\": \"TY5CZAYE\", \"status\": \"queued\", \"mode\": \"convert_and_translate\" },\n    { \"index\": 1, \"record_id\": \"local-01\", \"status\": \"skipped\", \"reason\": \"already_translated\" }\n  ]\n}\n```\n\n- Request-level `error` (when `status: \"rejected\"`): `invalid_action`, `no_items`, `too_many_items`, `sign_in_required`, `cloud_consent_required`, `library_path_invalid`, `plugin_version_unsupported`, `capabilities_unavailable`, `insufficient_credits` (includes `needed_pages` and `available_pages`).\n- Per-item `status`: `queued` (with `mode`), `skipped` (`not_found`, `already_pending`, `already_converted`, `already_translated`, `not_converted`, `same_language`, `sidecar_missing`, `pdf_missing`, `source_changed`, `duplicate_in_request`, `unavailable`), or `rejected` (`invalid_item`).\n- Queued jobs run in Recto's normal background queue with crash recovery; `papers.jsonl` updates automatically as each paper finishes.\n\n### Status file (`skill_version` \u2265 7)\n\nWhen at least one paper was queued, the result has `status_file`, and Recto writes that file (`<id>.status.json`) next to it before the result. Recto rewrites it while the queue moves (also after Obsidian restarts) until every queued paper has a verdict:\n\n```json\n{\n  \"schema\": \"recto-intake-status\", \"version\": 1, \"request_id\": \"convert-batch-01\", \"action\": \"convert_and_translate\",\n  \"target_language\": \"zh-Hans\", \"status\": \"processing\", \"started_at\": \"\u2026\", \"updated_at\": \"\u2026\",\n  \"counts\": { \"queued\": 0, \"running\": 1, \"done\": 1, \"failed\": 0 },\n  \"items\": [\n    { \"record_id\": \"TY5CZAYE\", \"mode\": \"convert_and_translate\", \"state\": \"done\" },\n    { \"record_id\": \"local-01\", \"mode\": \"convert\", \"state\": \"running\" }\n  ]\n}\n```\n\n- `status`: `processing`, or `finished` once every item is `done` or `failed`. Recto stops rewriting a finished file.\n- Item `state`: `queued` (waiting in Recto's queue), `running` (submitted, being processed), `done`, `failed`.\n- `done` means the Markdown full text exists (`convert`) or a current translation into `target_language` exists (`translate`, `convert_and_translate`). Extra fields: `quality: \"degraded\"` (some blocks kept the source text), `note: \"same_language\"` (`convert_and_translate` on a paper whose source is already the target language: converted, no translation needed).\n- `failed` has `reason` and `reason_text`: `not_found` (paper left the library), `source_changed` (PDF or source text changed while queued), `task_failed`, `not_completed`, `translation_not_completed` (converted, translation did not finish), `expired` (still unfinished 7 days after `started_at`). The user sees the detailed cause in Recto's status bar.\n- Recto updates the file only while Obsidian is open; `updated_at` changes only when an item changes.\n\n## Collections action (`skill_version` \u2265 6)\n\nReorganizes Recto collections: move papers between collections, take them out, rename, re-parent, create and delete collections. Only Recto's own collections change; Zotero is never touched (a Zotero paper whose collections you change stops following its Zotero collections, the same as when the user drags it in Recto's Hub).\n\n```json\n{\n  \"schema\": \"recto-intake-request\",\n  \"version\": 1,\n  \"id\": \"reorg-01\",\n  \"action\": \"collections\",\n  \"operations\": [\n    { \"op\": \"file\", \"mode\": \"move\", \"from\": \"LLM \u5e94\u7528\", \"collection\": \"\u7efc\u8ff0\u8bba\u6587\", \"record_ids\": [\"TY5CZAYE\", \"local-01\"] },\n    { \"op\": \"file\", \"mode\": \"remove\", \"collection\": \"G \u5176\u4ed6\", \"record_ids\": [\"ABCD1234\"] },\n    { \"op\": \"rename\", \"collection\": \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\", \"to\": \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316\" },\n    { \"op\": \"create\", \"collection\": \"LLM \u52a0\u7535\u529b\u7cfb\u7edf / C \u65b0\u65b9\u5411\" },\n    { \"op\": \"delete\", \"collection\": \"LLM \u5e94\u7528\" }\n  ]\n}\n```\n\nOperations run in order, up to 50 per request. If one fails, the rest are not run (status `not_run`), because later steps usually depend on earlier ones. If any operation is malformed, the whole request is rejected before anything runs.\n\n| `op` | Fields | Effect |\n|---|---|---|\n| `file` | `record_ids` (1\u2013500), `mode`, `collection`, `from` | `add` (default): also put the papers in `collection`. `remove`: take them out of `collection` and its subcollections. `move`: take them out of `from` (and its subcollections) and put them in `collection`. `set`: `collection` becomes their only collection; omit `collection` to make them unfiled |\n| `create` | `collection` | Create an empty collection (parents included). Already existing is fine (`existed: true`) |\n| `rename` | `collection`, `to` | `to` is the full new path: renames, or moves under another parent when the parent changes. Subcollections and papers follow. Fails if `to` already exists; to merge two collections, `file` with `mode: \"move\"`, then `delete` |\n| `delete` | `collection` | Delete the collection and its subcollections. Papers in them are **not** deleted: they are taken out, and those left with no collection become unfiled |\n\nPaths use ` / ` between levels (max 10 levels); a level cannot contain ` / ` or be `\u672a\u5206\u7c7b\u6761\u76ee`. `remove`, `move` (its `from`), `rename` and `delete` need an existing collection.\n\nResult:\n\n```json\n{\n  \"schema\": \"recto-intake-result\", \"version\": 1, \"request_id\": \"reorg-01\", \"action\": \"collections\",\n  \"status\": \"done\", \"processed_at\": \"\u2026\",\n  \"operations\": [\n    { \"index\": 0, \"op\": \"file\", \"mode\": \"move\", \"collection\": \"\u7efc\u8ff0\u8bba\u6587\", \"status\": \"done\", \"changed\": 2 },\n    { \"index\": 4, \"op\": \"delete\", \"collection\": \"LLM \u5e94\u7528\", \"status\": \"done\", \"unfiled\": 0 }\n  ],\n  \"collections\": [\"LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316\", \"\u7efc\u8ff0\u8bba\u6587\"]\n}\n```\n\n- `status`: `done`, `partial` (an operation failed; see `operations`), or `rejected` with `error`: `no_operations`, `too_many_operations`, `invalid_operation` (with `operation_index` and `reason`: `invalid_op`, `invalid_mode`, `invalid_collection`, `invalid_record_ids`, `collection_required`, `from_required`, `to_required`).\n- Per operation: `done` (`file`: `changed` = papers whose collections changed, `not_found` = record ids not in the library; `create`: `existed`; `rename`: `to`; `delete`: `unfiled` = papers taken out), `failed` (`reason`: `collection_not_found`, `collection_exists`, `into_self`, `invalid_collection`, `save_failed`, plus `reason_text`), or `not_run`.\n- `collections`: every collection path after the request.\n\n## Remove papers action (`skill_version` \u2265 6)\n\nDeletes papers from the Recto library, the same as \u300c\u5220\u9664\u8bba\u6587\u300d in the Hub: each paper's whole folder (PDF, Markdown, translation, summary, notes and quick notes) goes to the system recycle bin, and its record, reading state and marks are removed. Zotero items are not touched; Recto stops syncing those papers in. Within 7 days `restore_papers` brings a paper back with its reading state and marks (see below); after that, adding the same paper to Zotero again through Recto (`\"destination\": \"zotero\"`) puts it back in sync. Recto shows no confirmation dialog, so get the user's explicit go-ahead first.\n\n```json\n{ \"schema\": \"recto-intake-request\", \"version\": 1, \"id\": \"remove-01\", \"action\": \"remove_papers\", \"record_ids\": [\"TY5CZAYE\", \"local-01\"] }\n```\n\nResult: like the convert result, with `removed_count` instead of `queued_count`. Item `status`: `removed` (with `restorable_until`, an ISO time, `skill_version` \u2265 8), `skipped` (`not_found`; `already_pending` = a conversion or translation is still running for it; `duplicate_in_request`), `failed` (`remove_failed`, with `reason_text`), `rejected` (`invalid_item`). Request-level `error`: `no_items`, `too_many_items`, `library_path_invalid`, `busy` (Recto is running another task such as a conversion, sync or another deletion; write the request again under a new id once Recto's status bar is idle).\n\n## Restore papers action (`skill_version` \u2265 8)\n\nUndoes a deletion within 7 days. Recto kept a snapshot of each deleted paper's record, reading state, marks, collections and document registrations; once the paper's folder is back in the library it re-attaches all of it. On Windows Recto restores the folder from the system recycle bin itself (the same as Explorer's *Restore*; also from Obsidian's own `.trash`). Elsewhere the user restores the folder by hand and Recto picks it up automatically, also after a restart.\n\n```json\n{ \"schema\": \"recto-intake-request\", \"version\": 1, \"id\": \"restore-01\", \"action\": \"restore_papers\", \"record_ids\": [\"TY5CZAYE\", \"local-01\"] }\n```\n\nResult: like the remove result, with `restored_count`. Item `status`: `restored`, `failed` (`not_in_trash` = the folder is neither in the library nor in the recycle bin, ask the user to restore it by hand; `folder_taken` = another paper now uses the same folder name), `skipped` (`already_present`; `not_found` = no deletion of this record in the last 7 days; `duplicate_in_request`), `rejected` (`invalid_item`). Request-level `error`: as for remove, plus `save_failed` (Recto could not save its data; nothing changed, try again later).\n\n## Feedback action (`skill_version` \u2265 9)\n\nSends one feedback item (bug report, suggestion or other) to Recto under the user's account, the same as Recto's own feedback window. No confirmation dialog: send only what the user asked for.\n\n```json\n{ \"schema\": \"recto-intake-request\", \"version\": 1, \"id\": \"fb-20261211-01\", \"action\": \"feedback\",\n  \"category\": \"issue\", \"message_file\": \"fb-20261211-01/feedback.md\" }\n```\n\n- `category`: `issue` (bug), `feature` (suggestion) or `other`.\n- The message is Markdown, given either as `message_file` (a `.md` / `.markdown` / `.txt` file up to 256 KB, path relative to `_recto-intake/` or absolute) or inline as `message`. 5 to 10000 characters after image links are rewritten.\n- Screenshots: reference local images in the message as `![caption](path)`, `![caption](<path with spaces>)` or `![[path]]`, relative to the message file (or to `_recto-intake/` for an inline `message`), or absolute. Optional `\"images\": [\"path\", \u2026]` adds images the text does not reference; like `message_file`, these paths are relative to `_recto-intake/` (or absolute), and each must be an image \u2014 anything else rejects the request. PNG, JPG, GIF or WebP (checked by file content), up to 6 per request, 5 MB each. Recto rewrites each reference to `![caption](attachment:N)` in upload order; web links, non-image files, and image syntax inside code blocks or inline code (e.g. a quoted snippet of converted Markdown) are left as they are.\n\nResult:\n\n```json\n{ \"schema\": \"recto-intake-result\", \"version\": 1, \"request_id\": \"fb-20261211-01\", \"action\": \"feedback\",\n  \"status\": \"done\", \"feedback_id\": \"\u2026\", \"images\": 1, \"processed_at\": \"\u2026\" }\n```\n\n`status` `rejected` with `error`: `invalid_category`, `no_message`, `invalid_images`, `too_many_images`, `invalid_message_file` (not a .md/.markdown/.txt path), `message_file_unreadable`, `message_too_short`, `message_too_long`, `image_unreadable` / `image_too_large` / `image_not_supported` (with `image`, the resolved path at fault), `sign_in_required` (the user is not signed in to Recto), `submit_failed` (with `reason_text`; e.g. offline, more than 20 feedback items from this account in 24 hours, or more than 10 from this network in an hour). Nothing is sent when a request is rejected; fix it and resubmit under a new id.\n",
+		"SKILL.md": "---\nname: recto-paper-intake\ndescription: Work with the user's Recto paper library in Obsidian. Read, search, compare and cite its papers paragraph by paragraph; add, convert, translate, delete or restore (undo a deletion of) papers (optionally also in Zotero) by DOI, arXiv ID, title, or record_id; file them into new or existing collections (categories) and reorganize collections (move papers, rename, merge, delete); write reading-order quick notes. Use when the user asks about papers in their Recto or Obsidian paper library (summarize, compare, write a review or notes with citations), or asks to add/import/convert/translate/delete papers, reorganize collections, or send feedback (a bug report or suggestion) to Recto: \"\u8bfb\u8bba\u6587\u5e93\", \"\u8fd9\u51e0\u7bc7\u8bb2\u4e86\u4ec0\u4e48\", \"\u6bd4\u8f83\u8fd9\u51e0\u7bc7\", \"\u5199\u7efc\u8ff0\", \"\u6309\u6bb5\u843d\u5f15\u7528\", \"\u6dfb\u52a0\u8bba\u6587\", \"\u8bba\u6587\u5165\u5e93\", \"\u52a0\u5230\u8bba\u6587\u5e93\", \"\u8f6c\u6362\u8bba\u6587\", \"\u7ffb\u8bd1\u8bba\u6587\", \"\u5220\u9664\u8bba\u6587\", \"\u64a4\u9500\u5220\u9664\", \"\u627e\u56de\u8bba\u6587\", \"\u6574\u7406\u5206\u7c7b\", \"\u5408\u5e76\u5206\u7c7b\", \"\u5220\u6389\u8fd9\u4e2a\u5206\u7c7b\", \"\u6574\u7406\u901f\u8bb0\", \"\u6309\u5206\u7c7b\u52a0\u8fdb\u53bb\", \"\u7ed9 Recto \u53cd\u9988\", \"\u62a5\u4e2a bug\", \"\u63d0\u4e2a\u5efa\u8bae\", or wants found papers saved with their PDFs. Works through the library files and Recto's file hand-off folder; no plugin internals, no network ports.\n---\n\n# Recto paper intake\n\nSkill version: 11\n\nRecto (an Obsidian plugin) does the mechanical work \u2014 finding legal open-access PDFs, verifying them, filing them, queueing the rest for the user's browser. Your job is the judgment: choosing papers, checking metadata, writing quick notes, and reporting honestly.\n\nProtocol details and JSON schemas: [references/protocol.md](references/protocol.md).\n\n## Before you start\n\n1. Find the hand-off folder: `<vault>/<paper library>/_recto-intake/` containing `context.json`. Ask the user for the vault path if you don't know it, then search for `_recto-intake/context.json`.\n   - Missing folder \u2192 the user must turn on **Recto settings \u2192 \u8bba\u6587\u5e93 \u2192 \u8fde\u63a5\u4f60\u7684 Agent \u2192 Agent** (English UI: Settings \u2192 Library \u2192 Connect your agent \u2192 Agent). Tell them; don't create the folder yourself.\n2. Read `context.json`: protocol version (must be `1`), existing papers (`papers[].doi` / `title`), collections, pending papers, whether Zotero is available.\n   - If `context.skill_version` is higher than this file's `Skill version`, Recto has a newer copy of this skill at `context.skill_path`. Replace your installed copy with it (tell the user), then re-read it.\n3. **Never read** `.obsidian/plugins/recto/data.json` or anything else in the plugin folder. It holds account data. `context.json`, `papers.jsonl`, and `_recto/AGENT-GUIDE.md` in the library are all you need. (When reading or citing papers, follow `_recto/AGENT-GUIDE.md` for `^rc-` paragraph links, Sidecar page lookup, and `obsidian://recto-open` deep links.)\n\n## First-time walkthrough (skill_version \u2265 10; browser-extension timing \u2265 11)\n\nWhen the user pasted Recto's setup guide (it ends with a hand-off folder path), get them started in short turns, waiting for the user between steps. Recto's own tour has already shown its interface, so don't re-teach it. Use the names exactly as Recto shows them: \u300c\u6dfb\u52a0\u300d, \u300c\u8bba\u6587\u5e93\u300d, \u300c\u5f85\u8865 PDF\u300d, \u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d (English UI: Add, library, Needs PDF, Browser downloads).\n\n1. **Three ways to add papers** \u2014 explain briefly, then move on:\n   - **By hand**: the \u300c\u6dfb\u52a0\u300d button at the top of Recto's \u8bba\u6587\u5e93 (the one the tour pointed at). Paste a paper title, arXiv ID or link, several lines at once; PDFs can be dropped onto the paper list.\n   - **Through you**: the user tells you what they want; you add a whole batch at once, filed into collections, with quick notes. Say that you hand the request to Recto through its hand-off folder and Recto fetches and files the PDFs exactly as the \u300c\u6dfb\u52a0\u300d button does. Don't call it MCP or an API.\n   - **From the browser**: with the Recto browser extension, one click on any paper page saves it to Recto, using the browser's existing sign-in for paywalled papers.\n2. **Demo**: with the user's go-ahead, add the example paper named in the guide into the collection the guide names (\u300cRecto \u793a\u4f8b\u300d in the Chinese guide, \"Recto examples\" in the English one), report the result, and tell the user where it now shows up in Recto. `duplicate` is fine and common: Recto's own tour offers the same example paper, so the user may already have added (and converted) it. Then it is simply filed into the demo collection too.\n3. **Browser extension** (skip when `context.extension_path` is empty) \u2014 depends on the demo result:\n   - The demo paper ended up in \u300c\u5f85\u8865 PDF\u300d (Needs PDF): offer the extension right here. Explain that the publisher blocked the automatic download or the paper is paywalled, and that the extension fetches it with their own sign-in.\n   - The demo paper arrived normally: don't ask about it as a separate step. Mention it as one line in step 4 instead, and walk them through it only if they say yes then (or later, when a paper ends up in \u300c\u5f85\u8865 PDF\u300d).\n\n   If they want it: ask which browser, then walk them through `README.md` in `context.extension_path` one step at a time (developer mode, load the unpacked folder, open Recto settings \u2192 \u8bba\u6587\u5e93, expand \u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d, and pick that browser under \u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d; English UI: Settings \u2192 Library \u2192 expand Browser downloads \u2192 Browser). Finally have them open any paper page and click the extension button, wait a few seconds for Recto to pick up the downloaded PDF, and check that the paper arrived (`context.json \u2192 papers` or the result they see in Recto); if it has not arrived after ~1 minute, check \u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d (PDF transfer folder) under the same Browser downloads section. The user does the clicking; never change browser settings yourself.\n4. **What else you can do** \u2014 one short list, no demos: reorganize collections (move, merge, rename, delete); write or tidy quick notes; convert or translate papers when asked (translation uses their pages); delete papers and restore them within 7 days; when something goes wrong, find out which step failed and, if they want, write and send feedback (bug report or suggestion) with screenshots. If step 3 was deferred, add one line: for paywalled papers you can fetch PDFs through their browser sign-in with the Recto browser extension, and you can set it up whenever they like.\n5. **Clean up** \u2014 depends on the demo result:\n   - `added` (new to the library): ask whether to delete it now (it can be restored within 7 days). Only on an explicit yes: `remove_papers` for it, then a `collections` request deleting the demo collection if it is now empty.\n   - `duplicate` (the user already had it): never offer to delete the paper itself. At most offer to delete the demo collection; deleting a collection never deletes papers.\n\nStick to this list; don't promote other features in the walkthrough. Everything later in this file still applies when the user asks.\n\n## Workflow\n\n1. **Select papers.** Search with your own tools (OpenAlex, Crossref, arXiv, Semantic Scholar\u2026). Mark which ones are already in `context.json \u2192 papers` (match DOI, else exact title). Present candidates to the user when they asked for a search rather than specific papers. Papers already in the library still belong in the request when the user wants them filed into a collection (see \"Collections\"); otherwise skip them.\n2. **Verify identity and metadata.** DOI and title must belong to the same work; prefer the DOI. Give `title` and `creators` when you know them \u2014 Recto uses them to check that a downloaded PDF really is this paper. Give a full `metadata` object only if it is verified (itemType, title, creators); otherwise leave it out and Recto fills metadata from Crossref/OpenAlex.\n3. **Write quick notes** (optional, `quick_note`): three short lines \u2014 `<topic>-<NN>` reading number, what problem and method the paper is about (from the abstract or text you actually read, not guessed), `\u8bfb\u6cd5\uff1a` how to read it. Separate the paper's claims from your reading advice. If you only read the abstract, say so. Never include `[Recto Quick Note v1]` markers.\n4. **Write request files** of about 20 items each (hard limit 50) into `_recto-intake/`. Recto handles one request at a time (about 3 papers in parallel, roughly 10 s per paper on average), so smaller requests return results sooner and keep Recto free between them for the user's own work. Write all of them up front; Recto processes them in name order. For each file: write `<id>.request.json.tmp` first, then rename to `<id>.request.json` so Recto never reads a half-written file. `<id>`: letters, digits, `.`, `_`, `-`.\n5. **Optionally wake Recto** by opening `obsidian://recto-intake` (Recto also notices new files by itself within a few seconds while Obsidian is open).\n6. **Wait for `<id>.result.json`**, polling every 5\u201310 s. While Recto works on a request it keeps `<id>.progress.json` next to it (`done` / `total`, `counts`, `updated_at`, refreshed at least every few seconds while papers finish). Keep waiting as long as `updated_at` keeps moving; tell the user the count when they ask. No progress file and no result means Recto has not started it yet: Obsidian is closed, or Recto is busy with another task (it retries every few seconds) \u2014 wait, and after ~5 minutes with nothing, ask the user to check Obsidian. A progress file whose `updated_at` has not moved for ~5 minutes means Recto stopped (e.g. Obsidian was closed); tell the user, don't resubmit under a new id. If `context.skill_version` is below 4 there is no progress file: allow about 20 s per paper.\n7. **Report** to the user per item: `added`, `duplicate`, `waiting` (with the reason text and `browser_url`), `rejected` / `failed` (with reason). Say how many were added versus waiting; never call a waiting paper done.\n\n## Collections (\u5206\u7c7b)\n\nRecto creates collections on its own: a collection path that does not exist yet appears as soon as a paper is filed into it. You never create folders or edit settings for this.\n\n1. **Plan the tree first.** Read `context.json \u2192 collections` (existing paths, levels separated by ` / `). When the user wants found papers grouped, propose a tree under one parent they name, e.g. `LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b`, `LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316`. Show it with the paper count per collection and how many papers are already in the library, and get the user's go-ahead before writing any request. Point out an existing collection with a similar name (reuse it or not is the user's call).\n2. **Names**: no ` / ` inside a single level name (it is the level separator), not `\u672a\u5206\u7c7b\u6761\u76ee`, keep them short.\n3. **In the request**: give each item its own `collections` array (one paper may sit in several collections, up to 10); `collection` (one string) still works, and request-level `collection` is the default for items that give none. List each paper once per request with all its collections, not once per collection.\n4. **Papers already in the library** come back as `duplicate`; Recto adds them to the requested collections (an intake request never removes them from collections they are already in; use the collections action below for that) and reports the paths in `filed_into`. `filing_failed: true` means that paper could not be filed \u2014 tell the user.\n5. **Many papers**: split into requests of about 20 (new `<id>` each, e.g. `topic-01`, `topic-02`); collections work across requests.\n6. If `context.skill_version` is below 3, Recto is older: it ignores `collections` and does not file duplicates. Use the single `collection` string and tell the user that papers already in the library stay where they are.\n\nReport each request as its result arrives, and at the end give per collection: added, already in the library and filed, waiting, failed.\n\n## Reorganizing collections and deleting papers (skill_version \u2265 6)\n\nTo move papers out of a collection, merge, rename, re-parent or delete collections, write one request with `\"action\": \"collections\"` and an ordered `operations` list (details and fields: protocol.md \u2192 \"Collections action\"). Each paper's current collections are in `context.json \u2192 papers[].collections` (or `papers.jsonl`).\n\n1. **Plan, show, confirm.** Present the change as before \u2192 after (per collection: which papers move where, which collections are renamed or deleted) and get the user's go-ahead before writing the request.\n2. **Order matters.** Steps run in order and stop at the first failure. Typical merge of A into B: `file` with `mode: \"move\"`, `from: A`, `collection: B` for A's papers, then `delete` A. Make a paper live only in B: `file` with `mode: \"set\"`.\n3. **Deleting a collection never deletes papers.** Papers in it are taken out; those left with no collection become unfiled. Say so when you report.\n4. **Report** from `<id>.result.json`: per operation `done` / `failed` (with `reason_text`) / `not_run`, and the final `collections` list. If Recto is older (`context.skill_version` below 6) it rejects these actions with `invalid_action`: tell the user to update Recto, or to do it in Recto's Hub by hand.\n\nTo **delete papers** from the library, write `\"action\": \"remove_papers\"` with `record_ids` (up to 50). Each paper's whole folder \u2014 PDF, Markdown, translation, notes and quick notes \u2014 goes to the system recycle bin; Zotero items stay untouched, and Recto stops syncing those papers in. Recto shows **no** confirmation dialog, so list exactly which papers will be deleted and get an explicit yes in the conversation first. A `busy` result means Recto is running another task: wait until its status bar is idle, then resubmit under a new id.\n\nDeleted papers can be **restored for 7 days** (skill_version \u2265 8; each removed item carries `restorable_until`). When the user asks to undo a deletion, write `\"action\": \"restore_papers\"` with the same `record_ids`. On Windows Recto puts the folders back from the recycle bin itself and brings back the record, reading progress, marks and collections. An item that fails with `not_in_trash` means Recto could not find the folder: ask the user to restore it from the system trash by hand \u2014 Recto picks it up automatically once it is back. Never recreate a deleted paper by re-adding it when the user wants it restored.\n\n## Papers that end up waiting\n\n`waiting` means no legal open copy could be fetched automatically (paywall, bot check, no OA version). Options, in order:\n\n- Set `\"fetch_in_browser\": true` in the request (or ask the user to click \u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d in Recto). Recto opens each paper in the user's own browser; with the Recto browser extension installed, the PDF is saved using the user's existing sign-in (institution, employer or personal subscription) and added automatically. If the extension is not installed yet, `context.extension_path` holds its files and README; walk the user through it.\n- Give the user the `browser_url` list to open themselves.\n- If **you** downloaded a PDF legitimately (e.g. from the author's page), pass it as `pdf_path` with verified `title` + `creators`; Recto still checks the first two pages and rejects a mismatch.\n\nNever solve CAPTCHAs, bypass paywalls, use shadow libraries, or substitute a different paper.\n\n## Converting and translating existing papers (skill_version \u2265 5)\n\nWhen the user asks to convert or translate papers already in the library (get their `record_id` from `context.json` or `papers.jsonl`, or from an intake `result.json`), write a request file with `\"action\"`: `\"convert\"`, `\"translate\"`, or `\"convert_and_translate\"`, and `\"record_ids\": [\"<id>\", ...]` (up to 50 per request).\n\n- Recto validates account session, cloud consent, local PDF/Sidecar, language, and translation-page balance, then enqueues runnable papers into its normal task queue and writes `<id>.result.json` with `queued_count` and per-item `queued` / `skipped` reasons (or request-level `sign_in_required`, `cloud_consent_required`, `insufficient_credits`).\n- Conversion and translation run asynchronously in Recto's queue (visible in Obsidian's status bar). When anything was queued, the result names a `status_file` (`<id>.status.json`, skill_version \u2265 7). Recto keeps it current: each queued paper is `queued` \u2192 `running` \u2192 `done` or `failed` (with `reason` and `reason_text`), and the whole file turns `\"status\": \"finished\"` once every paper has a verdict. Poll it every 30\u201360 s; a conversion usually takes a few minutes per paper. Report `done` / `failed` per paper and read the new Markdown via `papers.jsonl` once it is `done`. With skill_version below 7 there is no status file: watch `papers.jsonl` (`conversion_status`, `translations`) instead.\n- Translations use the user's translation pages. The user asking you to translate is the go-ahead; don't queue translations on your own initiative.\n\n## When something goes wrong\n\nWhen the user says a paper did not arrive, a conversion failed, or Recto \"did nothing\", look before guessing:\n\n- Your own requests: `<id>.result.json` (`reason` / `reason_text` per item, or a request-level `error`), `<id>.progress.json` (`updated_at` still moving?), and for convert / translate the `status_file`.\n- Papers waiting for a PDF: `context.json \u2192 pending` (`reason`, `browser_url`).\n- Paper state: `papers.jsonl` (`conversion_status`, `translations`).\n\nTell the user in plain words which step failed and what they can do (sign in, open the paper in the browser, retry later). If it looks like a Recto bug, offer to send feedback with the facts you found (next section); send only after they say yes.\n\n## Sending feedback to Recto (skill_version \u2265 9)\n\nWhen the user wants to report a Recto problem or suggest something, write the feedback for them and submit it through the hand-off folder (details: protocol.md \u2192 \"Feedback action\"). Recto sends it with the user's account and shows **no** confirmation dialog. The user asking you to send feedback is the go-ahead; if you noticed a problem yourself, suggest it to the user instead of sending it.\n\n1. **Collect facts before writing.** What the user did, what they expected, what actually happened (copy error text exactly: Recto notices, the status bar, `reason_text` in result files), whether it happens again, which paper (title, DOI or `record_id`), Recto version and OS if known. Reproduce it yourself when that is harmless. Screenshots only if the user gave them or you can take them; crop to the part that matters.\n2. **Write `_recto-intake/<id>/feedback.md`** from the template below, in the user's language. Keep facts and guesses apart: a cause you suspect goes under \"\u5df2\u6392\u67e5 / \u63a8\u6d4b\u539f\u56e0\" and says it is a guess. Put each screenshot right after the step it shows: `![\u8bf4\u660e](shots/1.png)` (relative to the .md file; Obsidian `![[shots/1.png]]` also works). Quote paper or Markdown text inside a code block (image links there are not uploaded), and only the part needed; never paste a whole paper, account data, tokens, or anything from the plugin folder.\n3. **Write `<id>.request.json`** (`.tmp` then rename) with `\"action\": \"feedback\"`, `\"category\"` (`issue` / `feature` / `other`) and `\"message_file\": \"<id>/feedback.md\"`.\n4. **Wait for `<id>.result.json`.** `done` with `feedback_id` \u2192 tell the user it was sent and show what you sent. `rejected` \u2192 fix what `error` says (`image` names the file at fault) and resubmit under a new id; `sign_in_required` \u2192 ask the user to sign in to Recto; `submit_failed` \u2192 tell the user `reason_text` and try later under a new id. Older Recto (`context.skill_version` below 9) answers `invalid_action`: give the user the text to paste into Recto's feedback window instead.\n\nBug report template (\u6545\u969c):\n\n```markdown\n# <\u4e00\u53e5\u8bdd\u8bf4\u6e05\u95ee\u9898>\n\n## \u73af\u5883\n- Recto \u7248\u672c\uff1a\u2026\uff08\u77e5\u9053\u624d\u5199\uff09\n- \u7cfb\u7edf\uff1aWindows / macOS / Linux\n\n## \u64cd\u4f5c\u6b65\u9aa4\n1. \u2026\uff08\u4ece\u6253\u5f00 Obsidian \u8d77\uff0c\u4e00\u6b65\u4e00\u884c\uff09\n\n## \u671f\u671b\u7ed3\u679c\n\u2026\n\n## \u5b9e\u9645\u7ed3\u679c\n\u2026\uff08\u62a5\u9519\u539f\u6587\u7167\u6284\uff1b\u622a\u56fe\u63d2\u5728\u5bf9\u5e94\u6b65\u9aa4\u540e\uff09\n\n## \u80fd\u5426\u590d\u73b0\n\u6bcf\u6b21\u90fd\u4f1a / \u5076\u5c14 / \u53ea\u51fa\u73b0\u8fc7\u4e00\u6b21\n\n## \u6d89\u53ca\u7684\u8bba\u6587\n\u6807\u9898\u3001DOI \u6216 record_id\uff1b\u9700\u8981\u65f6\u9644\u76f8\u5173\u539f\u6587\u7247\u6bb5\n\n## \u5df2\u6392\u67e5 / \u63a8\u6d4b\u539f\u56e0\n\u2026\uff08\u63a8\u6d4b\u8981\u5199\u660e\u201c\u63a8\u6d4b\u201d\uff09\n```\n\nSuggestion template (\u5efa\u8bae):\n\n```markdown\n# <\u4e00\u53e5\u8bdd\u8bf4\u6e05\u60f3\u8981\u4ec0\u4e48>\n\n## \u73b0\u5728\u7684\u505a\u6cd5\u4e0e\u4e0d\u4fbf\n## \u5e0c\u671b\u7684\u505a\u6cd5\n## \u4f7f\u7528\u573a\u666f\uff08\u4e3a\u4ec0\u4e48\u9700\u8981\u3001\u591a\u4e45\u7528\u4e00\u6b21\uff09\n```\n\n## Reading and citing papers\n\nFor questions about papers in the library (what a paper says, comparisons, reviews, notes), follow `_recto/AGENT-GUIDE.md` in the library folder; read it first. In short: filter `papers.jsonl` with `rg` / `jq` instead of loading it whole, read only the sections you need from `source_path` / `ch_path`, and cite with `^rc-` paragraph links (`[[src-<stem>#^rc-000123|Smith et al. 2020]]`) in Obsidian notes, or `obsidian://recto-open` links when you answer outside Obsidian. You need no request file for reading.\n\n## Boundaries\n\n- One request = one batch the user authorized. Searching or discussing is not authorization to add.\n- `destination: \"zotero\"` writes into the user's Zotero too (Zotero must be running; first time the user clicks Allow in Zotero). Use it only when the user asked for Zotero.\n- Deleting papers and reorganizing collections each need the user's explicit go-ahead for that exact change; a request to add papers is not permission to move or delete others.\n- Do not edit Recto's notes, papers or settings directly; everything goes through request files.\n- Send feedback only when the user asked for it; it goes out under the user's account.\n",
 	},
 	"recto-browser-extension": {
 		"background.js": "// Recto Paper Fetcher \u2014 background service worker (T100-R).\n// Only tabs that Recto opened with \"#recto-intake=<task>\" become jobs; every other tab is ignored.\n// A job follows its tab through redirects, finds the PDF, saves it as Downloads/Recto/recto-<task>.pdf\n// and closes the tab. Logins, CAPTCHAs and blocks are never handled here: the tab stays open for\n// the user, marked with \"!\" on the toolbar icon; reloading the page after fixing it resumes the job.\nimportScripts(\"resolver.js\");\nconst R = self.RectoResolver;\n\nconst MAX_STEPS = 6;\nconst MAX_WAITS = 8;\nconst WAIT_MS = 4000;\nconst SETTLE_MS = 1500;\nconst JOB_TTL_MS = 45 * 60 * 1000;\nconst OPEN_WAIT_MS = 25000;\n\nconst sleep = ms => new Promise(resolve => setTimeout(resolve, ms));\n\n// T182: once this extension listens to onDeterminingFilename (T144), the browser takes the name from that listener\n// even for the extension's own downloads, and the `filename` given to downloads.download is dropped (2026-11-29: the\n// PDF and metadata landed as \"<site name>.pdf\" and \"\u4e0b\u8f7d.json\", so Recto never found them). Remember the name per URL\n// and hand it back in the listener.\nconst ownNames = new Map();\n\nfunction downloadAs(url, filename) {\n\tconst target = R.stripFragment(url);\n\townNames.set(target, filename);\n\treturn chrome.downloads.download({ url: target, filename, conflictAction: \"overwrite\", saveAs: false });\n}\n\nasync function readJobs() {\n\treturn (await chrome.storage.session.get(\"jobs\")).jobs || {};\n}\n\nasync function writeJob(tabId, job) {\n\tconst jobs = await readJobs();\n\tif (job) jobs[tabId] = job;\n\telse delete jobs[tabId];\n\tawait chrome.storage.session.set({ jobs });\n}\n\nasync function badge(tabId, text, title) {\n\ttry {\n\t\tawait chrome.action.setBadgeText({ tabId, text });\n\t\tawait chrome.action.setBadgeBackgroundColor({ tabId, color: text === \"!\" ? \"#b3261e\" : text === \"\u2713\" ? \"#1e8e3e\" : \"#5f6368\" });\n\t\tif (title) await chrome.action.setTitle({ tabId, title });\n\t} catch { /* tab already closed */ }\n}\n\nconst USER_TITLES = {\n\tchallenge: \"Recto: this page needs you (sign-in, verification or a block). Fix it here, then reload the page.\",\n\taccess: \"Recto: no access to the PDF with the current sign-in. Sign in through your institution, then reload.\",\n\t\"no-pdf\": \"Recto: could not find the PDF on this page. Download it yourself into Downloads/Recto, or close the tab.\",\n\t\"not-pdf\": \"Recto: the site returned a web page instead of a PDF. Check the page, then reload.\",\n\t\"page-blocked\": \"Recto: this site is outside the extension's permissions. Download the PDF yourself.\",\n\ttimeout: \"Recto: gave up waiting. Reload the page to try again.\",\n};\n\nasync function handToUser(tabId, job, reason) {\n\tif (job && job.kind === \"save\") return saveNeedsUser(tabId, job, reason);\n\tawait writeJob(tabId, { ...job, state: \"user\", reason });\n\tawait badge(tabId, \"!\", USER_TITLES[reason] || USER_TITLES.challenge);\n}\n\nasync function evaluate(tabId, pageUrl = \"\") {\n\tlet job = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tif (Date.now() - job.startedAt > JOB_TTL_MS) return handToUser(tabId, job, \"timeout\");\n\tawait sleep(SETTLE_MS);\n\tjob = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tconst currentUrl = pageUrl || job.lastUrl || \"\";\n\tlet info = null;\n\tlet decision = null;\n\ttry {\n\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId }, func: R.collectPageInfo });\n\t\tinfo = result && result.result;\n\t} catch {\n\t\tdecision = R.resolveBlockedPageAction(currentUrl);\n\t}\n\tif (!decision) {\n\t\t// Keep the best page metadata seen along the way (IEEE: the article page has it, the stamp page does not).\n\t\tconst merged = R.mergePageMetadata(job.meta, R.buildPageMetadata(info || {}));\n\t\tif (merged && JSON.stringify(merged) !== JSON.stringify(job.meta)) {\n\t\t\tjob = { ...job, meta: merged };\n\t\t\tawait writeJob(tabId, job);\n\t\t}\n\t\tdecision = R.resolvePdfAction(info || {});\n\t}\n\tif (decision.action === \"wait\") {\n\t\tif (job.waits >= MAX_WAITS) return handToUser(tabId, job, \"challenge\");\n\t\tawait writeJob(tabId, { ...job, waits: job.waits + 1 });\n\t\tawait sleep(WAIT_MS);\n\t\treturn evaluate(tabId);\n\t}\n\tif (decision.action === \"navigate\") {\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tawait writeJob(tabId, plan.job);\n\t\tawait chrome.tabs.update(tabId, { url: decision.url });\n\t\treturn;\n\t}\n\tif (decision.action === \"open\") {\n\t\t// T144 (CNKI): the page itself follows the PDF link, so the site sees its own page as the referrer. The file\n\t\t// the browser then starts is claimed in onDeterminingFilename below; a sign-in page loads in this tab instead.\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tconst claimSince = Date.now();\n\t\tawait writeJob(tabId, { ...plan.job, claimUrl: decision.url, claimSince });\n\t\ttry {\n\t\t\tawait chrome.scripting.executeScript({ target: { tabId }, func: R.followLink, args: [decision.url] });\n\t\t} catch {\n\t\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t\t}\n\t\t// Nothing happened (no file, no new page): leave the tab to the user. A file that starts later is still claimed.\n\t\tawait sleep(OPEN_WAIT_MS);\n\t\tconst later = (await readJobs())[tabId];\n\t\tif (later && later.state === \"working\" && !later.downloadId && later.claimSince === claimSince) await handToUser(tabId, later, \"no-pdf\");\n\t\treturn;\n\t}\n\tif (decision.action === \"download\") {\n\t\t// Remember whether the page offered institutional access, so a failed download is explained as an access problem.\n\t\tjob = { ...job, accessHint: R.noAccess(info || {}) };\n\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t// A save task (T197) writes its record last, after the PDF (finishSave); Recto's own fetches write it first.\n\t\tif (job.kind !== \"save\" && job.meta && !job.metaSaved) {\n\t\t\t// Abstract + keywords go next to the PDF as recto-<task>.json (a data: URL, no network request).\n\t\t\ttry {\n\t\t\t\tconst metaDownloadId = await downloadAs(\n\t\t\t\t\t`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(job.meta))}`, R.metadataName(job.token));\n\t\t\t\tjob = { ...job, metaSaved: true, metaDownloadId };\n\t\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t\t} catch { /* metadata is optional */ }\n\t\t}\n\t\ttry {\n\t\t\tconst downloadId = await downloadAs(decision.url, R.pdfNameFor(job));\n\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\", downloadId });\n\t\t} catch {\n\t\t\tawait handToUser(tabId, job, \"not-pdf\");\n\t\t}\n\t\treturn;\n\t}\n\treturn handToUser(tabId, job, decision.reason || \"challenge\");\n}\n\n// T144: an unpacked extension keeps running the code it was loaded with until someone presses Reload, so after\n// Recto writes a newer copy (a plugin update) fetches would still follow the old rules (2026-11-23: CNKI support\n// was on disk, the browser still ran 0.1.4). Before a Recto tab is handled, compare the version on disk with the\n// running one; when it changed, reload, and the new code restarts the Recto tabs (their address keeps the\n// #recto-intake mark). Reads only this extension's own manifest.json.\nasync function reloadIfUpdated() {\n\tlet onDisk = \"\";\n\ttry {\n\t\tonDisk = (await (await fetch(chrome.runtime.getURL(\"manifest.json\"), { cache: \"no-store\" })).json()).version || \"\";\n\t} catch { return false; }\n\tif (!R.diskCopyChanged(chrome.runtime.getManifest().version, onDisk)) return false;\n\t// T182: session storage is cleared by the reload, and some sites drop the #recto-intake mark while redirecting\n\t// (ScienceDirect: \"\u2026?via=ihub\"). Put the mark back on every job tab first (a fragment change, the page stays), so\n\t// onInstalled below finds and restarts them.\n\tfor (const [tabId, job] of Object.entries(await readJobs().catch(() => ({})))) {\n\t\t// Save tasks (T197) are not restarted: their tabs never carried a mark.\n\t\tconst tab = job && job.token && job.kind !== \"save\" ? await chrome.tabs.get(Number(tabId)).catch(() => null) : null;\n\t\tif (tab && tab.url && !R.tokenFromUrl(tab.url)) await chrome.tabs.update(tab.id, { url: R.withIntakeMark(tab.url, job.token) }).catch(() => {});\n\t}\n\tchrome.runtime.reload();\n\treturn true;\n}\n\nchrome.runtime.onInstalled.addListener(async details => {\n\tif (details.reason !== \"update\") return;\n\t// Only tabs on the sites listed in the manifest expose their address here; only marked ones are reloaded.\n\tfor (const tab of await chrome.tabs.query({}).catch(() => [])) {\n\t\tif (R.tokenFromUrl(tab.url)) await chrome.tabs.reload(tab.id).catch(() => {});\n\t}\n});\n\nchrome.webNavigation.onBeforeNavigate.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst token = R.tokenFromUrl(details.url);\n\tif (!token) return;\n\tif (await reloadIfUpdated()) return;\n\tif (!R.shouldStartJob((await readJobs())[details.tabId], token)) return;\n\tawait writeJob(details.tabId, { token, lastUrl: details.url, state: \"working\", steps: 0, waits: 0, tried: [], startedAt: Date.now() });\n\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n});\n\nchrome.webNavigation.onCompleted.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst job = (await readJobs())[details.tabId];\n\tif (!job) return;\n\t// T197: a save task's background tab starts on about:blank before it is sent to the paper page.\n\tif (job.kind === \"save\" && !/^https?:/i.test(details.url || \"\")) return;\n\t// T182: a job tab reloaded after the site dropped the mark never passes onBeforeNavigate's check; check here too.\n\t// T197: not in the middle of a save task \u2014 a reload would drop it (session storage) before its record is written.\n\tif (job.kind !== \"save\") {\n\t\tif (await reloadIfUpdated()) return;\n\t}\n\tconst lastUrl = /^https?:/i.test(details.url || \"\") ? details.url : job.lastUrl || \"\";\n\tif (job.state === \"user\") {\n\t\t// The user fixed something (signed in, passed a check) and reloaded: resume, and allow the same jumps again.\n\t\tawait writeJob(details.tabId, { ...job, lastUrl, state: \"working\", waits: 0, steps: 0, tried: [] });\n\t\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n\t} else if (job.state !== \"working\") {\n\t\treturn;\n\t} else if (lastUrl && lastUrl !== job.lastUrl) {\n\t\tawait writeJob(details.tabId, { ...job, lastUrl });\n\t}\n\tawait evaluate(details.tabId, lastUrl);\n});\n\n// T144: name the file a job's page started (see \"open\") Recto/recto-<task>.pdf. Downloads made by this extension\n// and any download while no job waits for one are passed through untouched, without being looked at further.\nchrome.downloads.onDeterminingFilename.addListener((item, suggest) => {\n\tif (item.byExtensionId) {\n\t\t// Our own downloads get back the name they were started with (T182); other extensions' pass untouched.\n\t\tconst filename = item.byExtensionId === chrome.runtime.id ? ownNames.get(item.url) || ownNames.get(R.stripFragment(item.url)) : \"\";\n\t\townNames.delete(item.url);\n\t\townNames.delete(R.stripFragment(item.url));\n\t\tif (filename) suggest({ filename, conflictAction: \"overwrite\" });\n\t\telse suggest();\n\t\treturn;\n\t}\n\treadJobs().then(async jobs => {\n\t\tconst tabId = R.claimDownload(jobs, item);\n\t\tif (!tabId) return suggest();\n\t\tconst job = jobs[tabId];\n\t\tawait writeJob(Number(tabId), { ...job, state: \"downloading\", downloadId: item.id, pdfByName: /\\.pdf$/i.test(item.filename || \"\") });\n\t\tsuggest({ filename: R.pdfNameFor(job), conflictAction: \"overwrite\" });\n\t\tawait badge(Number(tabId), \"\u2026\", \"Recto: saving the PDF\");\n\t}).catch(() => suggest());\n\treturn true;\n});\n\nchrome.downloads.onChanged.addListener(async delta => {\n\tif (!delta.state || ![\"complete\", \"interrupted\"].includes(delta.state.current)) return;\n\tconst jobs = await readJobs();\n\t// The metadata file is an internal hand-off: once written, drop it from the browser's download list\n\t// (erase removes the list entry only; Recto moves the file to the Recycle Bin after importing).\n\tconst metaEntry = Object.entries(jobs).find(([, job]) => job.metaDownloadId === delta.id);\n\tif (metaEntry) {\n\t\tif (delta.state.current === \"complete\") await chrome.downloads.erase({ id: delta.id }).catch(() => {});\n\t\t// A save task (T197) is over once its record is written.\n\t\tif (metaEntry[1].kind === \"save\" && metaEntry[1].state === \"recorded\") await writeJob(metaEntry[0], null);\n\t\treturn;\n\t}\n\tconst entry = Object.entries(jobs).find(([, job]) => job.downloadId === delta.id);\n\tif (!entry) return;\n\tconst tabId = Number(entry[0]);\n\tconst job = entry[1];\n\tconst [item] = await chrome.downloads.search({ id: delta.id });\n\t// A file the site itself named *.pdf counts even when served as application/octet-stream (T144).\n\tconst isPdf = delta.state.current === \"complete\" && item && (/pdf/i.test(item.mime || \"\") || !!job.pdfByName);\n\tif (job.kind === \"save\") return settleSaveDownload(entry[0], job, item, isPdf, delta);\n\tif (isPdf) {\n\t\tawait writeJob(tabId, null);\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tawait handToUser(tabId, { ...job, state: \"working\" }, job.accessHint ? \"access\" : \"not-pdf\");\n});\n\nchrome.tabs.onRemoved.addListener(tabId => { void tabClosed(tabId); });\n\nasync function tabClosed(tabId) {\n\tconst job = (await readJobs())[tabId];\n\tawait writeJob(tabId, null);\n\tif (!job || job.kind !== \"save\") return;\n\t// T197: a save task's background tab was closed. A PDF already on its way keeps going (the download does\n\t// not need the tab); otherwise the task ends here and its record still goes to Recto.\n\tif (job.state === \"downloading\" && job.downloadId != null) await writeJob(R.saveJobKey(job.token), { ...job, background: false });\n\telse await finishSave(null, job, \"none\", job.reason || \"timeout\");\n}\n\n// ===== T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab =====\n// Clicking the icon grants activeTab for that one tab only: its page is read once, here, and never navigated or\n// closed. When the PDF needs a jump, a wait or the page's own click, that happens in a new background tab (only on\n// the sites in host_permissions, since activeTab does not reach other tabs), closed once the PDF is saved. The\n// PDF lands as Downloads/Recto/recto-save-<token>.pdf; the record recto-save-<token>.json is written last, also\n// when no PDF could be had (pdf \"none\"), and Recto takes its appearance as \"this save is done\".\nconst SAVE_BUSY_MS = 5 * 60 * 1000;\nconst savingTabs = new Set();\n\nconst SAVE_TITLES = {\n\tworking: \"Recto: saving this paper\u2026\",\n\tsaved: \"Recto: saved. Switch back to Obsidian to see it.\",\n\trefuse: \"Recto: open a paper page or its PDF, then click this button again.\",\n\tfailed: \"Recto: could not write the hand-off file. Click this button again to retry.\",\n\tbackground: \"Recto: this page needs you (sign-in, verification or a block). After fixing it, go back to the paper page and click the Recto button again.\",\n};\n\nconst SAVE_NONE_HINTS = {\n\tchallenge: \"The site asks for a sign-in or a check: finish it (a tab was left open for it), then click the Recto button again on the paper page.\",\n\taccess: \"No access to the PDF with the current sign-in: sign in through your institution, then click the Recto button again.\",\n\t\"no-pdf\": \"No PDF link found on this page: open the PDF itself and click the Recto button again, or save it into Downloads/Recto.\",\n\t\"not-pdf\": \"The site returned a web page instead of a PDF: open the PDF itself and click the Recto button again.\",\n\t\"page-blocked\": \"This site is outside the extension's permissions: open the PDF itself and click the Recto button again.\",\n\ttimeout: \"Gave up waiting: click the Recto button again to retry.\",\n};\n\nfunction saveNoneTitle(reason) {\n\treturn `Recto: saved the paper's details without the PDF; it waits in Recto's list. ${SAVE_NONE_HINTS[reason] || SAVE_NONE_HINTS[\"no-pdf\"]}`;\n}\n\nchrome.action.onClicked.addListener(tab => { void saveCurrentPage(tab); });\n\nasync function saveCurrentPage(tab) {\n\tif (!tab || typeof tab.id !== \"number\" || savingTabs.has(tab.id)) return;\n\tsavingTabs.add(tab.id);\n\ttry {\n\t\tconst jobs = await readJobs();\n\t\t// A tab Recto itself opened, or a save's background tab still at work, is already being fetched.\n\t\tif (jobs[tab.id]) return;\n\t\tif (R.saveInProgress(jobs, tab.id, Date.now(), SAVE_BUSY_MS)) return badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tconst pageUrl = String(tab.url || \"\");\n\t\tif (!/^https?:\\/\\//i.test(pageUrl)) return badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\tconst token = R.saveToken(crypto.getRandomValues(new Uint8Array(6)));\n\t\tconst key = R.saveJobKey(token);\n\t\tlet job = { kind: \"save\", token, pageUrl, userTabId: tab.id, state: \"starting\", startedAt: Date.now() };\n\t\tawait writeJob(key, job);\n\t\tawait badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tlet info = null;\n\t\ttry {\n\t\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: R.collectPageInfo });\n\t\t\tinfo = (result && result.result) || null;\n\t\t} catch { info = null; }\n\t\tconst plan = R.planSave(pageUrl, info, chrome.runtime.getManifest().host_permissions || []);\n\t\tjob = { ...job, meta: info ? R.buildPageMetadata(info) : null, accessHint: info ? R.noAccess(info) : false, failReason: plan.failReason || \"\" };\n\t\tif (plan.mode === \"refuse\") {\n\t\t\tawait writeJob(key, null);\n\t\t\treturn badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\t}\n\t\tif (plan.mode === \"none\") return finishSave(key, job, \"none\", plan.reason);\n\t\tif (plan.mode === \"download\") {\n\t\t\t// The PDF address is known: download it straight away, no new tab.\n\t\t\tawait writeJob(key, { ...job, state: \"downloading\" });\n\t\t\ttry {\n\t\t\t\tconst downloadId = await downloadAs(plan.url, R.saveDownloadName(token));\n\t\t\t\tawait writeJob(key, { ...job, state: \"downloading\", downloadId });\n\t\t\t} catch {\n\t\t\t\tawait finishSave(key, job, \"none\", job.failReason || \"not-pdf\");\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\t\t// plan.mode === \"background\": the existing job machinery runs in a tab of its own, behind the user's tab.\n\t\t// It starts on about:blank so the task is stored under its tab id before the paper page begins loading.\n\t\tconst background = await chrome.tabs.create({ url: \"about:blank\", active: false, windowId: tab.windowId, index: tab.index + 1 });\n\t\tawait writeJob(key, null);\n\t\tawait writeJob(background.id, { ...job, state: \"working\", background: true, waits: 0,\n\t\t\tsteps: plan.navigated ? 1 : 0, tried: plan.navigated ? [plan.url] : [] });\n\t\tawait chrome.tabs.update(background.id, { url: plan.url });\n\t} finally {\n\t\tsavingTabs.delete(tab.id);\n\t}\n}\n\n// The PDF of a save task finished downloading (or failed).\nasync function settleSaveDownload(key, job, item, isPdf, delta) {\n\tif (isPdf) {\n\t\tawait finishSave(key, job, \"saved\", \"\");\n\t\tif (job.background) await chrome.tabs.remove(Number(key)).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tconst reason = job.failReason || (job.accessHint ? \"access\" : \"not-pdf\");\n\tif (job.background) return handToUser(Number(key), { ...job, state: \"working\" }, reason);\n\treturn finishSave(key, job, \"none\", reason);\n}\n\n// A save task's background tab stopped on something only the user can handle: the record is written now\n// (pdf \"none\"), the tab stays open for the user marked \"!\" and is not resumed later (README: click again).\nasync function saveNeedsUser(tabId, job, reason) {\n\tawait finishSave(tabId, job, \"none\", reason);\n\tif (reason === \"page-blocked\") {\n\t\t// Nothing to do in that tab: the site is outside the extension's permissions.\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\treturn;\n\t}\n\tawait badge(tabId, \"!\", SAVE_TITLES.background);\n}\n\n// Write recto-save-<token>.json \u2014 always the last file of a save task \u2014 and show the result on the user's tab.\nasync function finishSave(key, job, pdf, reason) {\n\tconst recordKey = R.saveJobKey(job.token);\n\tif (key !== null && key !== undefined && String(key) !== recordKey) await writeJob(key, null);\n\tconst record = R.buildSaveRecord({ pageUrl: job.pageUrl, savedAt: new Date().toISOString(), pdf, reason, meta: job.meta });\n\tconst done = { kind: \"save\", token: job.token, userTabId: job.userTabId, pageUrl: job.pageUrl, state: \"recorded\", startedAt: job.startedAt };\n\tawait writeJob(recordKey, done);\n\ttry {\n\t\tconst metaDownloadId = await downloadAs(`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(record))}`, R.saveMetadataName(job.token));\n\t\tawait writeJob(recordKey, { ...done, metaDownloadId });\n\t} catch {\n\t\tawait writeJob(recordKey, null);\n\t\tawait badge(job.userTabId, \"!\", SAVE_TITLES.failed);\n\t\treturn;\n\t}\n\tif (record.pdf === \"saved\") await badge(job.userTabId, \"\u2713\", SAVE_TITLES.saved);\n\telse await badge(job.userTabId, \"!\", saveNoneTitle(record.reason));\n}\n\n// T125: Recto looks for the PDFs in the usual Downloads/Desktop places. When this browser saves somewhere else\n// (D:\\Downloads, OneDrive\u2026), Recto never sees them. A minute after a PDF is saved, check whether Recto has taken\n// it (it removes the file once it is in the library). If it is still there, open inbox.html once, which asks the\n// browser to pass the folder to Obsidian (obsidian://recto-intake?inbox=\u2026). Recto only accepts the folder after\n// finding this fetch's own task file in it. Session storage only: forgotten when the browser closes.\nconst INBOX_CHECK_ALARM = \"recto-inbox-check\";\nconst INBOX_CHECK_DELAY_MIN = 1;\n\nasync function scheduleInboxCheck(downloadId, folder) {\n\tif (!folder) return;\n\tconst { inboxKnown, inboxChecks = [] } = await chrome.storage.session.get([\"inboxKnown\", \"inboxChecks\"]);\n\tif (R.sameFolder(inboxKnown, folder)) return;\n\tawait chrome.storage.session.set({ inboxChecks: [...inboxChecks, { id: downloadId, folder }].slice(-10) });\n\tawait chrome.alarms.create(INBOX_CHECK_ALARM, { delayInMinutes: INBOX_CHECK_DELAY_MIN });\n}\n\nchrome.alarms.onAlarm.addListener(async alarm => {\n\tif (alarm.name !== INBOX_CHECK_ALARM) return;\n\tconst { inboxChecks = [] } = await chrome.storage.session.get(\"inboxChecks\");\n\tawait chrome.storage.session.set({ inboxChecks: [] });\n\tif (!inboxChecks.length) return;\n\t// search() starts the browser's file-existence check; the second search reads its result.\n\tconst ids = inboxChecks.map(check => check.id);\n\tfor (const id of ids) await chrome.downloads.search({ id }).catch(() => []);\n\tawait sleep(2000);\n\tlet taken = \"\";\n\tlet left = \"\";\n\tfor (const check of inboxChecks) {\n\t\tconst [item] = await chrome.downloads.search({ id: check.id }).catch(() => []);\n\t\tif (!item) continue;\n\t\tif (item.exists === false) taken = check.folder;\n\t\telse left = check.folder;\n\t}\n\tif (taken && !left) {\n\t\t// Recto already watches this folder: nothing to report.\n\t\tawait chrome.storage.session.set({ inboxKnown: taken });\n\t\treturn;\n\t}\n\tif (!left) return;\n\tawait chrome.storage.session.set({ inboxKnown: left });\n\tawait chrome.tabs.create({ url: chrome.runtime.getURL(`inbox.html#${encodeURIComponent(left)}`), active: true });\n});\n",
@@ -15075,13 +15223,13 @@ const RECTO_COMPANIONS = {
 		"icons/icon-32.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAkklEQVR42mM4EGDDMJCYYTg5QOZAgI02EZiP2g5gPxBgs/FAgM1/IvGPAwE2hbgcEHMgwGYVEbgPajFIz2ISLEfGfugOkCHRgGSovh9IYlcJ4MdIahejO0CbRAc0QPUhixGKrlAktatGHTDqgFEHjDpg1AGjDhh1wKgDRh0w6Bww4I3SAW+WD4qOyZDsmg3t3jEASKUGxMzM2JMAAAAASUVORK5CYII=" },
 		"icons/icon-48.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAyUlEQVR42u3ZIQ4CMRCF4TpOwClwuE1G4HBkDJfgBEgOgltXh0POBZA4TsAlICS7yZglLYXdlPzimYqZ+ZqqTjCVUHMCAAAARm3YmMr2gyymBrwGuJjKoyAnU5nnAFamcjSVmJG2uzFfZ2Yqt8Lh+5xTAZvCRntXa/el4fs0KYBY2OTqarXu/G4qy+5JpWb95nJGAcSB85z42gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqAAwyedu9d/r1S84/mLFxJKPPTEAAL/PExMHGKxqQpPCAAAAAElFTkSuQmCC" },
 		"inbox.html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Recto</title>\n<link rel=\"icon\" type=\"image/png\" href=\"icons/icon-32.png\">\n<style>\n\t/* Same tokens as the Recto panel (styles.css .recto-ui): brand red, 4/8/12/16 gaps, 6/10/14 radii, Lucide icons. */\n\t:root {\n\t\t--rc-brand: #c0503c;\n\t\t--rc-brand-contrast: #ffffff;\n\t\t--rc-bg: #f6f5f2;\n\t\t--rc-surface: #ffffff;\n\t\t--rc-surface-2: #f1f0ec;\n\t\t--rc-border: #e3e1db;\n\t\t--rc-text: #1f1e1c;\n\t\t--rc-muted: #6b6860;\n\t\t--rc-success: #2f7d4f;\n\t\t--rc-gap-1: 4px;\n\t\t--rc-gap-2: 8px;\n\t\t--rc-gap-3: 12px;\n\t\t--rc-gap-4: 16px;\n\t\t--rc-radius-s: 6px;\n\t\t--rc-radius-m: 10px;\n\t\t--rc-radius-l: 14px;\n\t\t--rc-font-ui: \"Inter\", \"Segoe UI\", system-ui, -apple-system, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n\t\t--rc-font-mono: ui-monospace, \"Cascadia Mono\", Consolas, monospace;\n\t\tcolor-scheme: light dark;\n\t}\n\t@media (prefers-color-scheme: dark) {\n\t\t:root {\n\t\t\t--rc-brand: #e08a77;\n\t\t\t--rc-brand-contrast: #202020;\n\t\t\t--rc-bg: #1c1c1c;\n\t\t\t--rc-surface: #262626;\n\t\t\t--rc-surface-2: #2f2f2f;\n\t\t\t--rc-border: #3a3a3a;\n\t\t\t--rc-text: #e6e4df;\n\t\t\t--rc-muted: #a19d94;\n\t\t\t--rc-success: #6cc18e;\n\t\t}\n\t}\n\t* { box-sizing: border-box; }\n\tbody { margin: 0; min-height: 100vh; background: var(--rc-bg); color: var(--rc-text); font: 14px/1.6 var(--rc-font-ui); -webkit-font-smoothing: antialiased; }\n\tmain { max-width: 520px; margin: 0 auto; padding: 12vh var(--rc-gap-4) var(--rc-gap-4); }\n\t.card { background: var(--rc-surface); border: 1px solid var(--rc-border); border-radius: var(--rc-radius-l); padding: 28px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05); }\n\t.brand { display: inline-flex; align-items: center; gap: var(--rc-gap-2); font-weight: 650; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 20px; }\n\t.brand svg { width: 18px; height: 18px; color: var(--rc-brand); }\n\th1 { font-size: 18px; font-weight: 650; line-height: 1.4; margin: 0 0 var(--rc-gap-2); }\n\tp { margin: 0; }\n\t.lead { color: var(--rc-muted); margin-bottom: var(--rc-gap-3); }\n\t.path { display: flex; align-items: center; gap: var(--rc-gap-2); padding: 10px var(--rc-gap-3); margin-bottom: 20px; background: var(--rc-surface-2); border-radius: var(--rc-radius-m); font: 13px/1.5 var(--rc-font-mono); word-break: break-all; }\n\t.icon { flex: 0 0 auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n\t.path .icon { color: var(--rc-muted); }\n\tol { list-style: none; counter-reset: step; margin: 0 0 20px; padding: 0; display: grid; gap: var(--rc-gap-3); }\n\tli { counter-increment: step; display: grid; grid-template-columns: 22px 1fr; gap: var(--rc-gap-3); align-items: start; }\n\tli::before { content: counter(step); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--rc-brand); background: color-mix(in srgb, var(--rc-brand) 12%, transparent); }\n\tli b { font-weight: 600; }\n\t.actions { display: flex; flex-wrap: wrap; gap: var(--rc-gap-2); }\n\tbutton { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 500; padding: 7px 14px; border-radius: var(--rc-radius-s); border: 1px solid var(--rc-border); background: var(--rc-surface); color: var(--rc-text); cursor: pointer; transition: background-color 0.15s, border-color 0.15s, filter 0.15s; }\n\tbutton:hover { background: var(--rc-surface-2); }\n\tbutton:focus-visible { outline: 2px solid var(--rc-brand); outline-offset: 2px; }\n\tbutton:disabled { opacity: 0.5; cursor: default; filter: none; }\n\tbutton.primary { background: var(--rc-brand); border-color: var(--rc-brand); color: var(--rc-brand-contrast); }\n\tbutton.primary:hover { background: var(--rc-brand); filter: brightness(1.06); }\n\tbutton.is-done .icon { color: var(--rc-success); }\n\t.status { min-height: 1.6em; margin-top: var(--rc-gap-3); font-size: 13px; color: var(--rc-muted); }\n\t.manual { margin-top: 20px; padding-top: var(--rc-gap-4); border-top: 1px solid var(--rc-border); font-size: 13px; color: var(--rc-muted); }\n\t@media (prefers-reduced-motion: reduce) { button { transition: none; } }\n</style>\n</head>\n<body>\n<main>\n\t<div class=\"card\">\n\t\t<div class=\"brand\">\n\t\t\t<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"12.5\" y=\"16.7\" width=\"33.3\" height=\"66.6\" rx=\"5\" fill=\"currentColor\"/><rect x=\"54.2\" y=\"16.7\" width=\"33.3\" height=\"66.6\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/></svg>\n\t\t\t<span>Recto</span>\n\t\t</div>\n\t\t<h1 id=\"title\"></h1>\n\t\t<p class=\"lead\" id=\"lead\"></p>\n\t\t<div class=\"path\">\n\t\t\t<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg>\n\t\t\t<span id=\"folder\"></span>\n\t\t</div>\n\t\t<ol>\n\t\t\t<li><span id=\"step1\"></span></li>\n\t\t\t<li><span id=\"step2\"></span></li>\n\t\t\t<li><span id=\"step3\"></span></li>\n\t\t</ol>\n\t\t<div class=\"actions\">\n\t\t\t<button id=\"open\" class=\"primary\" type=\"button\">\n\t\t\t\t<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg>\n\t\t\t\t<span id=\"openLabel\"></span>\n\t\t\t</button>\n\t\t\t<button id=\"copy\" type=\"button\">\n\t\t\t\t<svg class=\"icon\" id=\"copyIcon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>\n\t\t\t\t<span id=\"copyLabel\"></span>\n\t\t\t</button>\n\t\t</div>\n\t\t<p class=\"status\" id=\"status\" role=\"status\"></p>\n\t\t<p class=\"manual\" id=\"manual\"></p>\n\t</div>\n</main>\n<script src=\"resolver.js\"></script>\n<script src=\"inbox.js\"></script>\n</body>\n</html>\n",
-		"inbox.js": "// T125: shown when Recto has not picked up a saved PDF within a minute, which usually means this browser saves\n// downloads outside the Downloads/Desktop folders Recto looks in. Passes the folder to Obsidian through\n// obsidian://recto-intake?inbox=\u2026; Recto accepts it only after finding a file of the current fetch there.\n// Nothing happens until the user clicks: the browser's own \"Open Obsidian?\" prompt should follow a click they made.\n(function () {\n\t\"use strict\";\n\tconst folder = decodeURIComponent(location.hash.slice(1));\n\tconst zh = /^zh\\b/i.test(navigator.language || \"\");\n\tconst text = zh ? {\n\t\ttitle: \"\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\",\n\t\tlead: \"\u8fd9\u4e2a\u6d4f\u89c8\u5668\u628a\u8bba\u6587 PDF \u5b58\u5728\u4e86\u4e0b\u9762\u7684\u6587\u4ef6\u5939\uff0cRecto \u8fd8\u6ca1\u5728\u8fd9\u91cc\u6536\u5230\u6587\u4ef6\uff1a\",\n\t\tstep1: \"\u70b9\u4e0b\u65b9\u7684 <b>\u4ea4\u7ed9 Obsidian</b>\u3002\",\n\t\tstep2: \"\u6d4f\u89c8\u5668\u4f1a\u8be2\u95ee\u662f\u5426\u6253\u5f00 Obsidian\uff1a\u52fe\u9009 <b>\u59cb\u7ec8\u5141\u8bb8</b>\uff0c\u518d\u70b9 <b>\u6253\u5f00</b>\u3002\",\n\t\tstep3: \"Recto \u6838\u5bf9\u8fd9\u91cc\u786e\u5b9e\u6709\u672c\u6b21\u53d6\u4ef6\u7684\u6587\u4ef6\u540e\uff0c\u4f1a\u8bb0\u4f4f\u8fd9\u4e2a\u4f4d\u7f6e\u5e76\u81ea\u52a8\u6536\u4ef6\u3002\u4e4b\u540e\u4e0d\u4f1a\u518d\u51fa\u73b0\u672c\u9875\u3002\",\n\t\topen: \"\u4ea4\u7ed9 Obsidian\",\n\t\tcopy: \"\u590d\u5236\u8def\u5f84\",\n\t\tcopied: \"\u5df2\u590d\u5236\",\n\t\tsent: \"\u5df2\u4ea4\u7ed9 Obsidian\uff0c\u8bf7\u56de\u5230 Obsidian \u67e5\u770b\u63d0\u793a\u3002\u6ca1\u6709\u5f39\u51fa\u786e\u8ba4\u65f6\uff0c\u53ef\u4ee5\u518d\u70b9\u4e00\u6b21\u3002\",\n\t\tmanual: \"\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1aRecto \u8bbe\u7f6e \u2192 \u6dfb\u52a0\u8bba\u6587 \u2192 PDF \u4e2d\u8f6c\u6587\u4ef6\u5939\uff0c\u9009\u62e9\u4e0a\u9762\u8fd9\u4e2a\u6587\u4ef6\u5939\u3002\",\n\t} : {\n\t\ttitle: \"Help Recto find your downloads\",\n\t\tlead: \"This browser saved the paper PDF in the folder below, and Recto has not picked it up there yet:\",\n\t\tstep1: \"Click <b>Send to Obsidian</b> below.\",\n\t\tstep2: \"Your browser asks whether to open Obsidian: tick <b>Always allow</b>, then click <b>Open</b>.\",\n\t\tstep3: \"Once Recto finds a file from this fetch there, it remembers the folder and picks up PDFs automatically. You will not see this page again.\",\n\t\topen: \"Send to Obsidian\",\n\t\tcopy: \"Copy path\",\n\t\tcopied: \"Copied\",\n\t\tsent: \"Sent to Obsidian. Check Obsidian for a confirmation. If no prompt appeared, click again.\",\n\t\tmanual: \"Or set it yourself: Recto settings \u2192 Add papers \u2192 PDF transfer folder, and choose the folder above.\",\n\t};\n\tconst $ = id => document.getElementById(id);\n\tdocument.documentElement.lang = zh ? \"zh-CN\" : \"en\";\n\tdocument.title = `Recto \u00b7 ${text.title}`;\n\t$(\"title\").textContent = text.title;\n\t$(\"lead\").textContent = text.lead;\n\t$(\"folder\").textContent = folder;\n\t// Step texts are fixed strings from this file (only <b> markup), never page or URL input.\n\tfor (const key of [\"step1\", \"step2\", \"step3\"]) $(key).innerHTML = text[key];\n\t$(\"openLabel\").textContent = text.open;\n\t$(\"copyLabel\").textContent = text.copy;\n\t$(\"manual\").textContent = text.manual;\n\tconst url = self.RectoResolver.inboxReportUrl(folder);\n\t$(\"open\").addEventListener(\"click\", () => {\n\t\tlocation.href = url;\n\t\t$(\"status\").textContent = text.sent;\n\t});\n\t$(\"copy\").addEventListener(\"click\", async () => {\n\t\ttry {\n\t\t\tawait navigator.clipboard.writeText(folder);\n\t\t\t$(\"copyLabel\").textContent = text.copied;\n\t\t\t$(\"copy\").classList.add(\"is-done\");\n\t\t\t$(\"copyIcon\").innerHTML = '<path d=\"M20 6 9 17l-5-5\"/>';\n\t\t} catch { /* clipboard unavailable: the path stays visible on the page */ }\n\t});\n\tif (!folder) $(\"open\").disabled = true;\n})();\n",
+		"inbox.js": "// T125: shown when Recto has not picked up a saved PDF within a minute, which usually means this browser saves\n// downloads outside the Downloads/Desktop folders Recto looks in. Passes the folder to Obsidian through\n// obsidian://recto-intake?inbox=\u2026; Recto accepts it only after finding a file of the current fetch there.\n// Nothing happens until the user clicks: the browser's own \"Open Obsidian?\" prompt should follow a click they made.\n(function () {\n\t\"use strict\";\n\tconst folder = decodeURIComponent(location.hash.slice(1));\n\tconst zh = /^zh\\b/i.test(navigator.language || \"\");\n\tconst text = zh ? {\n\t\ttitle: \"\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\",\n\t\tlead: \"\u8fd9\u4e2a\u6d4f\u89c8\u5668\u628a\u8bba\u6587 PDF \u5b58\u5728\u4e86\u4e0b\u9762\u7684\u6587\u4ef6\u5939\uff0cRecto \u8fd8\u6ca1\u5728\u8fd9\u91cc\u6536\u5230\u6587\u4ef6\uff1a\",\n\t\tstep1: \"\u70b9\u4e0b\u65b9\u7684 <b>\u4ea4\u7ed9 Obsidian</b>\u3002\",\n\t\tstep2: \"\u6d4f\u89c8\u5668\u4f1a\u8be2\u95ee\u662f\u5426\u6253\u5f00 Obsidian\uff1a\u52fe\u9009 <b>\u59cb\u7ec8\u5141\u8bb8</b>\uff0c\u518d\u70b9 <b>\u6253\u5f00</b>\u3002\",\n\t\tstep3: \"Recto \u6838\u5bf9\u8fd9\u91cc\u786e\u5b9e\u6709\u672c\u6b21\u53d6\u4ef6\u7684\u6587\u4ef6\u540e\uff0c\u4f1a\u8bb0\u4f4f\u8fd9\u4e2a\u4f4d\u7f6e\u5e76\u81ea\u52a8\u6536\u4ef6\u3002\u4e4b\u540e\u4e0d\u4f1a\u518d\u51fa\u73b0\u672c\u9875\u3002\",\n\t\topen: \"\u4ea4\u7ed9 Obsidian\",\n\t\tcopy: \"\u590d\u5236\u8def\u5f84\",\n\t\tcopied: \"\u5df2\u590d\u5236\",\n\t\tsent: \"\u5df2\u4ea4\u7ed9 Obsidian\uff0c\u8bf7\u56de\u5230 Obsidian \u67e5\u770b\u63d0\u793a\u3002\u6ca1\u6709\u5f39\u51fa\u786e\u8ba4\u65f6\uff0c\u53ef\u4ee5\u518d\u70b9\u4e00\u6b21\u3002\",\n\t\tmanual: \"\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1aRecto \u8bbe\u7f6e \u2192 \u8bba\u6587\u5e93 \u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192 PDF \u4e2d\u8f6c\u6587\u4ef6\u5939\uff0c\u9009\u62e9\u4e0a\u9762\u8fd9\u4e2a\u6587\u4ef6\u5939\u3002\",\n\t} : {\n\t\ttitle: \"Help Recto find your downloads\",\n\t\tlead: \"This browser saved the paper PDF in the folder below, and Recto has not picked it up there yet:\",\n\t\tstep1: \"Click <b>Send to Obsidian</b> below.\",\n\t\tstep2: \"Your browser asks whether to open Obsidian: tick <b>Always allow</b>, then click <b>Open</b>.\",\n\t\tstep3: \"Once Recto finds a file from this fetch there, it remembers the folder and picks up PDFs automatically. You will not see this page again.\",\n\t\topen: \"Send to Obsidian\",\n\t\tcopy: \"Copy path\",\n\t\tcopied: \"Copied\",\n\t\tsent: \"Sent to Obsidian. Check Obsidian for a confirmation. If no prompt appeared, click again.\",\n\t\tmanual: \"Or set it yourself: Recto settings \u2192 Library \u2192 expand Browser downloads \u2192 PDF transfer folder, and choose the folder above.\",\n\t};\n\tconst $ = id => document.getElementById(id);\n\tdocument.documentElement.lang = zh ? \"zh-CN\" : \"en\";\n\tdocument.title = `Recto \u00b7 ${text.title}`;\n\t$(\"title\").textContent = text.title;\n\t$(\"lead\").textContent = text.lead;\n\t$(\"folder\").textContent = folder;\n\t// Step texts are fixed strings from this file (only <b> markup), never page or URL input.\n\tfor (const key of [\"step1\", \"step2\", \"step3\"]) $(key).innerHTML = text[key];\n\t$(\"openLabel\").textContent = text.open;\n\t$(\"copyLabel\").textContent = text.copy;\n\t$(\"manual\").textContent = text.manual;\n\tconst url = self.RectoResolver.inboxReportUrl(folder);\n\t$(\"open\").addEventListener(\"click\", () => {\n\t\tlocation.href = url;\n\t\t$(\"status\").textContent = text.sent;\n\t});\n\t$(\"copy\").addEventListener(\"click\", async () => {\n\t\ttry {\n\t\t\tawait navigator.clipboard.writeText(folder);\n\t\t\t$(\"copyLabel\").textContent = text.copied;\n\t\t\t$(\"copy\").classList.add(\"is-done\");\n\t\t\t$(\"copyIcon\").innerHTML = '<path d=\"M20 6 9 17l-5-5\"/>';\n\t\t} catch { /* clipboard unavailable: the path stays visible on the page */ }\n\t});\n\tif (!folder) $(\"open\").disabled = true;\n})();\n",
 		"manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Recto Paper Fetcher\",\n  \"version\": \"0.1.12\",\n  \"description\": \"Saves the PDF of papers that Recto opens in your browser (links marked #recto-intake only), or of the page you click its button on, using your own sign-in. Ignores all other tabs.\",\n  \"minimum_chrome_version\": \"116\",\n  \"permissions\": [\"activeTab\", \"downloads\", \"webNavigation\", \"scripting\", \"storage\", \"alarms\"],\n  \"host_permissions\": [\n    \"https://doi.org/*\",\n    \"https://dx.doi.org/*\",\n    \"https://ieeexplore.ieee.org/*\",\n    \"https://www.sciencedirect.com/*\",\n    \"https://linkinghub.elsevier.com/*\",\n    \"https://pdf.sciencedirectassets.com/*\",\n    \"https://www.cell.com/*\",\n    \"https://cell.com/*\",\n    \"https://www.science.org/*\",\n    \"https://www.pnas.org/*\",\n    \"https://pubs.acs.org/*\",\n    \"https://pubs.rsc.org/*\",\n    \"https://academic.oup.com/*\",\n    \"https://journals.sagepub.com/*\",\n    \"https://www.cambridge.org/*\",\n    \"https://journals.aps.org/*\",\n    \"https://*.onlinelibrary.wiley.com/*\",\n    \"https://onlinelibrary.wiley.com/*\",\n    \"https://link.springer.com/*\",\n    \"https://www.tandfonline.com/*\",\n    \"https://www.mdpi.com/*\",\n    \"https://iopscience.iop.org/*\",\n    \"https://www.frontiersin.org/*\",\n    \"https://www.nature.com/*\",\n    \"https://dl.acm.org/*\",\n    \"https://pubs.aip.org/*\",\n    \"https://arxiv.org/*\",\n    \"https://www.chndoi.org/*\",\n    \"https://chndoi.org/*\",\n    \"https://*.cnki.net/*\"\n  ],\n  \"background\": { \"service_worker\": \"background.js\" },\n  \"icons\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\", \"48\": \"icons/icon-48.png\", \"128\": \"icons/icon-128.png\" },\n  \"action\": { \"default_title\": \"Save to Recto\", \"default_icon\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\" } }\n}\n",
-		"README.md": "# Recto \u8bba\u6587\u53d6\u4ef6\uff08\u6d4f\u89c8\u5668\u6269\u5c55\uff09\n\n\u914d\u5408 Recto\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u7684\u5f85\u8865\u961f\u5217\u4f7f\u7528\uff1a\u5728 Recto \u91cc\u70b9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d\uff0c\u8fd9\u4e2a\u6269\u5c55\u4f1a\u5728\u4f60\u81ea\u5df1\u7684\u6d4f\u89c8\u5668\u91cc\uff0c\u7528\u4f60\u5df2\u6709\u7684\u767b\u5f55\uff08\u5b66\u6821\u3001\u5355\u4f4d\u6216\u4e2a\u4eba\u8ba2\u9605\uff09\uff0c\u628a\u8bba\u6587 PDF \u5b58\u5230 `\u4e0b\u8f7d\u76ee\u5f55/Recto/`\uff0cRecto \u968f\u540e\u4ece\u8fd9\u4e2a\u4e2d\u8f6c\u6587\u4ef6\u5939\u628a\u5b83\u52a0\u5165\u8bba\u6587\u5e93\u3002\n\n## \u5b89\u88c5\uff08Edge / Chrome\uff09\n\n1. \u6253\u5f00 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\uff0c\u6253\u5f00\u300c\u5f00\u53d1\u4eba\u5458\u6a21\u5f0f\u300d\u3002\n2. \u70b9\u300c\u52a0\u8f7d\u89e3\u538b\u7f29\u7684\u6269\u5c55\u300d\uff0c\u9009\u4e2d\u8fd9\u4e2a\u6587\u4ef6\u5939 `recto-browser-extension`\u3002\n3. \u5728 Recto \u8bbe\u7f6e \u2192\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u2192\u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d\u91cc\u9009\u8fd9\u4e2a\u6d4f\u89c8\u5668\uff08\u9ed8\u8ba4\u662f\u7cfb\u7edf\u9ed8\u8ba4\u6d4f\u89c8\u5668\uff09\u3002\n4. \u901a\u5e38\u4e0d\u7528\u518d\u8bbe\u7f6e\uff1a\u53d6\u4ef6\u65f6 Recto \u4f1a\u5728\u300c\u4e0b\u8f7d\u300d\u6216\u300c\u684c\u9762\u300d\u6587\u4ef6\u5939\u91cc\u81ea\u52a8\u8bc6\u522b `Recto` \u4e2d\u8f6c\u6587\u4ef6\u5939\u3002\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u5728\u522b\u5904\uff08\u5982 `D:Downloads`\u3001OneDrive\uff09\u65f6\uff0c\u6269\u5c55\u4f1a\u5728 PDF \u5b58\u597d\u7ea6\u4e00\u5206\u949f\u3001Recto \u4ecd\u672a\u6536\u8d70\u65f6\u6253\u5f00\u4e00\u9875\u300c\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u300d\uff0c\u70b9\u300c\u4ea4\u7ed9 Obsidian\u300d\u5e76\u5728\u6d4f\u89c8\u5668\u7684\u786e\u8ba4\u91cc\u5141\u8bb8\u6253\u5f00 Obsidian \u5373\u53ef\uff0c\u6bcf\u6b21\u6253\u5f00\u6d4f\u89c8\u5668\u6700\u591a\u51fa\u73b0\u4e00\u6b21\u3002\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1a\u5728\u6d4f\u89c8\u5668\u6253\u5f00 `edge://settings/downloads`\uff08Chrome \u4e3a `chrome://settings/downloads`\uff09\u67e5\u770b\u4e0b\u8f7d\u4f4d\u7f6e\uff0c\u518d\u5230 Recto \u8bbe\u7f6e \u2192\u300c\u6dfb\u52a0\u8bba\u6587\u300d\u2192\u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d\u91cc\u9009\u62e9\u8fd9\u4e2a\u4e0b\u8f7d\u4f4d\u7f6e\uff08\u4e0d\u7528\u81ea\u5df1\u5efa `Recto` \u6587\u4ef6\u5939\uff09\u3002\n\n## \u5b58\u5f53\u524d\u9875\uff08\u5de5\u5177\u680f\u6309\u94ae\u300cSave to Recto\u300d\uff09\n\n\u5728\u4efb\u610f\u8bba\u6587\u9875\uff08\u51fa\u7248\u793e\u6587\u7ae0\u9875\u3001arXiv\u3001\u6216\u6d4f\u89c8\u5668\u76f4\u63a5\u6253\u5f00\u7684 PDF\uff09\u70b9\u6269\u5c55\u7684\u5de5\u5177\u680f\u56fe\u6807\uff0c\u5c31\u628a\u8fd9\u4e00\u7bc7\u5b58\u7ed9 Recto\uff0c\u4e0d\u7528\u5148\u5728 Recto \u91cc\u6dfb\u52a0\u3002\n\n- \u70b9\u51fb\u65f6\u56fe\u6807\u663e\u793a\u300c\u2026\u300d\uff1b\u5b58\u597d\u663e\u793a\u7eff\u8272\u300c\u2713\u300d\uff0c\u9f20\u6807\u60ac\u505c\u63d0\u793a\u300c\u5df2\u5b58\uff0c\u5207\u56de Obsidian \u5373\u53ef\u770b\u5230\u300d\u3002\u540c\u4e00\u6807\u7b7e\u9875\u6b63\u5728\u5b58\u65f6\u518d\u70b9\u4e0d\u4f1a\u91cd\u590d\u5f00\u4efb\u52a1\u3002\n- \u5f53\u524d\u9875\u672c\u8eab\u662f PDF\uff08\u5730\u5740\u50cf PDF\uff0c\u6216\u9875\u9762\u662f\u6d4f\u89c8\u5668\u7684 PDF \u67e5\u770b\u5668\uff09\u5c31\u76f4\u63a5\u4e0b\u8f7d\u8fd9\u4e2a\u5730\u5740\uff1b\u6587\u7ae0\u9875\u4e0a\u80fd\u76f4\u63a5\u627e\u5230 PDF \u94fe\u63a5\uff08`citation_pdf_url` \u6216\u51fa\u7248\u5546\u89c4\u5219\uff09\u4e5f\u76f4\u63a5\u4e0b\u8f7d\uff0c\u4e0d\u5f00\u65b0\u9875\u3002\n- \u9700\u8981\u8df3\u8f6c\u3001\u7b49\u5f85\u81ea\u52a8\u68c0\u67e5\u6216\u7531\u9875\u9762\u81ea\u5df1\u70b9\u300cPDF\u4e0b\u8f7d\u300d\u65f6\uff08IEEE\u3001ScienceDirect\u3001\u77e5\u7f51\u7b49\uff09\uff0c\u6269\u5c55\u5728**\u65b0\u5f00\u7684\u540e\u53f0\u6807\u7b7e\u9875**\u91cc\u505a\uff0c\u4e0d\u62a2\u7126\u70b9\uff0c\u5b58\u597d\u540e\u5173\u6389\u8fd9\u4e2a\u540e\u53f0\u9875\u3002\u4f60\u81ea\u5df1\u7684\u6807\u7b7e\u9875\u53ea\u88ab\u8bfb\u4e00\u6b21\uff0c**\u4e0d\u4f1a\u88ab\u8df3\u8d70\u3001\u5237\u65b0\u6216\u5173\u95ed**\u3002\u540e\u53f0\u9875\u53ea\u80fd\u5f00\u5728\u4e0b\u9762\u300c\u6743\u9650\u300d\u5217\u51fa\u7684\u7f51\u7ad9\u4e0a\uff1b\u5176\u4ed6\u7f51\u7ad9\u4e0a\u9700\u8981\u8df3\u8f6c\u65f6\u6309\u300c\u62ff\u4e0d\u5230 PDF\u300d\u5904\u7406\u3002\n- \u6587\u4ef6\uff1aPDF \u5b58\u4e3a `\u4e0b\u8f7d\u76ee\u5f55/Recto/recto-save-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u968f\u540e\uff08\u603b\u662f\u6700\u540e\u4e00\u4e2a\uff09\u5199 `recto-save-<\u4efb\u52a1\u53f7>.json`\uff0cRecto \u770b\u5230\u8fd9\u4efd json \u5c31\u5f53\u8fd9\u4e00\u7bc7\u5df2\u5b58\u5b8c\u3002\u4efb\u52a1\u53f7\u6bcf\u6b21\u70b9\u51fb\u968f\u673a\u751f\u6210\uff0812 \u4f4d\u5341\u516d\u8fdb\u5236\uff09\u3002json \u5185\u5bb9\uff1a\u9875\u9762\u5730\u5740\u3001\u5b58\u7684\u65f6\u95f4\u3001\u662f\u5426\u62ff\u5230 PDF\uff08`pdf`: `saved` / `none`\uff09\u53ca\u539f\u56e0\uff0c\u4ee5\u53ca\u9875\u9762\u4e0a\u6807\u51c6\u6807\u7b7e\u91cc\u7684\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u3001\u6458\u8981\u3001\u5173\u952e\u8bcd\uff08\u6ca1\u6709\u5c31\u7559\u7a7a\uff09\u3002json \u7528 data: URL \u5199\u51fa\uff0c\u5199\u5b8c\u4ece\u6d4f\u89c8\u5668\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- **\u8bfb\u4ec0\u4e48**\uff1a\u53ea\u5728\u4f60\u70b9\u6309\u94ae\u7684\u90a3\u4e00\u523b\u8bfb\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\u7684\u5730\u5740\u3001\u6807\u9898\u3001\u6b63\u6587\u5f00\u5934\u3001\u94fe\u63a5\u548c `citation_*` / Dublin Core \u6807\u7b7e\uff08`activeTab` \u6388\u6743\uff0c\u4ec5\u9650\u8fd9\u4e00\u9875\uff09\u3002\u5176\u4ed6\u6807\u7b7e\u9875\u4ecd\u4e00\u6982\u4e0d\u8bfb\uff1b\u4e0d\u8bfb cookie\uff0c\u4e0d\u8054\u7f51\u4e0a\u62a5\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u3002\n- **\u62ff\u4e0d\u5230 PDF \u65f6**\uff08\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u3001\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u3001\u9875\u9762\u4e0a\u627e\u4e0d\u5230 PDF\u3001\u4e0b\u56de\u6765\u7684\u4e0d\u662f PDF\uff09\uff1a\u6269\u5c55\u4e0d\u5904\u7406\u9a8c\u8bc1\u7801\u3001\u4e0d\u66ff\u4f60\u767b\u5f55\uff0c\u7167\u6837\u5199\u4e00\u4efd `pdf` \u4e3a `none` \u7684 json\uff0cRecto \u4f1a\u628a\u8fd9\u4e00\u7bc7\u653e\u8fdb\u5f85\u8865\uff1b\u56fe\u6807\u663e\u793a\u300c!\u300d\uff0c\u60ac\u505c\u53ef\u770b\u539f\u56e0\u3002\u5982\u679c\u540e\u53f0\u6807\u7b7e\u9875\u505c\u5728\u8981\u4f60\u5904\u7406\u7684\u9875\u9762\uff08\u767b\u5f55\u3001\u9a8c\u8bc1\uff09\uff0c\u8fd9\u4e2a\u6807\u7b7e\u9875\u4f1a\u7559\u7740\u3001\u6807\u300c!\u300d\u3002\u5904\u7406\u597d\u4e4b\u540e\uff0c\u56de\u5230\u8bba\u6587\u9875\uff08\u6216\u5c31\u5728\u90a3\u4e2a\u6807\u7b7e\u9875\u7684\u8bba\u6587\u9875\u4e0a\uff09**\u518d\u70b9\u4e00\u6b21\u6309\u94ae**\u5373\u53ef\u5b58 PDF\uff1b\u6269\u5c55\u4e0d\u4f1a\u5728\u90a3\u4e2a\u540e\u53f0\u9875\u91cc\u81ea\u52a8\u7eed\u5b58\uff08json \u5df2\u7ecf\u5199\u8fc7\uff0c\u4fdd\u6301\u7b80\u5355\uff09\u3002\n- Recto \u6253\u5f00\u7684\u53d6\u4ef6\u6807\u7b7e\u9875\u4e0a\u70b9\u6309\u94ae\u4e0d\u4f1a\u91cd\u590d\u5b58\uff0c\u5b83\u672c\u6765\u5c31\u5728\u53d6\u4ef6\u3002\n\n## \u5b83\u505a\u4ec0\u4e48\uff0c\u4e0d\u505a\u4ec0\u4e48\n\n- **\u53ea\u5904\u7406 Recto \u6253\u5f00\u7684\u6807\u7b7e\u9875**\uff08\u5de5\u5177\u680f\u6309\u94ae\u300c\u5b58\u5f53\u524d\u9875\u300d\u9664\u5916\uff0c\u89c1\u4e0a\uff09\uff1a\u7f51\u5740\u672b\u5c3e\u5e26 `#recto-intake=<\u4efb\u52a1\u53f7>` \u7684\u6807\u7b7e\u9875\u624d\u4f1a\u88ab\u5904\u7406\uff0c\u5176\u4ed6\u6d4f\u89c8\u4e00\u6982\u4e0d\u8bfb\u53d6\u3001\u4e0d\u8bb0\u5f55\u3002\n- \u5728\u51fa\u7248\u5546\u9875\u9762\u4e0a\u627e\u5230 PDF \u94fe\u63a5\uff08citation_pdf_url\uff0c\u6216 IEEE\u3001ScienceDirect\u3001Wiley\u3001Taylor & Francis \u7684\u56fa\u5b9a\u89c4\u5219\uff09\uff0c\u4e0b\u8f7d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u4e0b\u8f7d\u5b8c\u5173\u95ed\u6807\u7b7e\u9875\u3002\n- \u4e2d\u6587 DOI\uff08\u77e5\u7f51\u3001\u4e07\u65b9\u7b49\uff09\u5148\u843d\u5230 chndoi.org \u7684\u300c\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\u300d\uff0c\u6269\u5c55\u81ea\u52a8\u9009\u5883\u5185\u94fe\u63a5\u63a5\u7740\u8d70\u3002\u77e5\u7f51\u53ea\u7ed9\u4ece\u5b83\u81ea\u5df1\u9875\u9762\u70b9\u51fa\u7684\u4e0b\u8f7d\uff0c\u6240\u4ee5\u5728\u77e5\u7f51\u8be6\u60c5\u9875\u4e0a\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cPDF\u4e0b\u8f7d\u300d\uff08\u4e0d\u9009 CAJ\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684\u8fd9\u4e2a PDF \u4e0b\u8f7d\u6539\u540d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\u3002\u6ca1\u767b\u5f55\u65f6\u77e5\u7f51\u4f1a\u8f6c\u5230\u767b\u5f55\u9875\uff0c\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff1b\u767b\u5f55\u540e\u77e5\u7f51\u901a\u5e38\u4f1a\u81ea\u52a8\u63a5\u7740\u4e0b\u8f7d\uff0c\u6ca1\u6709\u7684\u8bdd\u56de\u5230\u8be6\u60c5\u9875\u5237\u65b0\u5373\u53ef\u3002\u53ea\u6709\u5728\u67d0\u4e2a\u53d6\u4ef6\u4efb\u52a1\u6b63\u7b49\u7740\u5b83\u7684\u6587\u4ef6\u65f6\uff0c\u6269\u5c55\u624d\u4f1a\u770b\u6d4f\u89c8\u5668\u65b0\u5f00\u59cb\u7684\u4e0b\u8f7d\uff0c\u800c\u4e14\u53ea\u8ba4\u540c\u4e00\u7f51\u7ad9\u7684 PDF\uff0c\u5176\u4f59\u4e0b\u8f7d\u539f\u6837\u653e\u8fc7\u3002\n- \u9047\u5230\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u7801\u3001\u300cUnusual Traffic\u300d\u6216\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u65f6\uff0c**\u4ec0\u4e48\u90fd\u4e0d\u505a**\uff1a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff0c\u5de5\u5177\u680f\u56fe\u6807\u663e\u793a\u300c!\u300d\u3002\u5904\u7406\u597d\u540e\u5237\u65b0\u9875\u9762\uff0c\u6269\u5c55\u4f1a\u63a5\u7740\u4e0b\u8f7d\u3002\n- \u9875\u9762\u4e0a\u6709\u6807\u51c6\u7684\u6458\u8981\u3001\u5173\u952e\u8bcd\u3001\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u6807\u7b7e\uff08`citation_abstract`\u3001`citation_keywords`\u3001`citation_title`\u3001`citation_doi`\u3001`citation_author`\u3001Dublin Core\uff1bIEEE \u4ece\u9875\u9762\u5185\u5d4c\u6570\u636e\u8bfb DOI\uff09\u65f6\uff0c\u53e6\u5b58\u4e00\u4efd `recto-<\u4efb\u52a1\u53f7>.json`\u3002\u53ea\u6709\u8bba\u6587\u9875\u94fe\u63a5\u3001Recto \u8bfb\u4e0d\u5230 DOI \u7684\u5f85\u8865\u8bba\u6587\uff0c\u9760\u8fd9\u4efd\u6587\u4ef6\u8ba4\u51fa\u662f\u54ea\u7bc7\u3002\u8fd9\u4efd\u6587\u4ef6\u7528 data: URL \u5199\u51fa\uff08\u4e0d\u53d1\u7f51\u7edc\u8bf7\u6c42\uff09\uff0c\u5199\u5b8c\u4f1a\u4ece\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- Recto \u786e\u8ba4 PDF \u5df2\u9010\u5b57\u8282\u5b8c\u6574\u590d\u5236\u8fdb\u8bba\u6587\u5e93\u540e\uff0c\u4f1a\u76f4\u63a5\u5220\u9664\u8fd9\u4e24\u4e2a\u6587\u4ef6\uff08\u8bba\u6587\u5e93\u91cc\u6709\u540c\u6837\u7684\u4e00\u4efd\uff09\uff0c\u7a7a\u7684 `Recto` \u6587\u4ef6\u5939\u968f\u4e4b\u5220\u9664\u3002\u6838\u9a8c\u6ca1\u901a\u8fc7\u3001\u6216\u5bf9\u4e0d\u4e0a\u4efb\u4f55\u4efb\u52a1\u7684\u6587\u4ef6\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\uff0c\u7531\u4f60\u5728 Recto \u91cc\u9009\u62e9\u300c\u4e22\u5f03\u300d\uff0c\u53ea\u79fb\u5230\u56de\u6536\u7ad9\u3002\n- **\u5347\u7ea7\u540e\u8981\u624b\u52a8\u91cd\u65b0\u52a0\u8f7d\u4e00\u6b21**\uff1aEdge \u4f1a\u7f13\u5b58\u6269\u5c55\u7684\u540e\u53f0\u811a\u672c\uff0c\u6269\u5c55\u81ea\u5df1\u8c03\u7528\u91cd\u65b0\u52a0\u8f7d\u65f6\u53ea\u6362\u6389 `manifest.json`\uff0c\u4ee3\u7801\u4ecd\u662f\u65e7\u7684\uff082026-11-29 \u5b9e\u6d4b\uff1a\u6743\u9650\u5df2\u66f4\u65b0\uff0c`Service Worker/ScriptCache` \u91cc\u4ecd\u662f 0.1.7 \u7684\u811a\u672c\uff09\u3002\u6240\u4ee5 Recto \u66f4\u65b0\u6269\u5c55\u540e\uff0c\u8bf7\u5230 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\u5bf9 Recto Paper Fetcher \u70b9\u4e00\u6b21\u300c\u91cd\u65b0\u52a0\u8f7d\u300d\u3002\u6269\u5c55\u63a5\u5230\u53d6\u4ef6\u6807\u7b7e\u9875\u65f6\u4ecd\u4f1a\u6bd4\u5bf9\u78c1\u76d8\u7248\u672c\u5e76\u5c1d\u8bd5\u81ea\u91cd\u8f7d\uff0c\u4f46\u4e0d\u80fd\u4ee3\u66ff\u8fd9\u4e00\u6b65\u3002\n- macOS\uff1a\u652f\u6301 Chrome \u4e0e Edge\uff1bSafari \u7684\u6269\u5c55\u683c\u5f0f\u4e0d\u540c\uff0c\u6682\u4e0d\u652f\u6301\u3002\n- \u4e0d\u5bfc\u51fa cookie \u6216\u5bc6\u7801\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u6216\u4efb\u4f55\u5176\u4ed6\u670d\u52a1\u5668\uff0c\u4e0d\u4f2a\u88c5\u6d4f\u89c8\u5668\u8eab\u4efd\uff0c\u4e0d\u7834\u89e3\u9a8c\u8bc1\u7801\u3002\n- \u4e0b\u8f7d\u56de\u6765\u7684\u4e0d\u662f PDF\uff08\u6bd4\u5982\u767b\u5f55\u9875\uff09\u65f6\uff0c\u4f1a\u5220\u9664\u8fd9\u4e2a\u6587\u4ef6\uff0c\u5e76\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3002\n- \u53ea\u628a\u4e00\u6837\u4e1c\u897f\u4ea4\u7ed9 Recto\uff1aPDF \u5b9e\u9645\u5b58\u653e\u7684\u6587\u4ef6\u5939\u8def\u5f84\uff0c\u7ecf `obsidian://recto-intake?inbox=\u2026` \u94fe\u63a5\u4f20\u7ed9 Obsidian\uff0c\u5e76\u4e14\u53ea\u5728 Recto \u4e00\u5206\u949f\u5185\u6ca1\u6536\u8d70\u6587\u4ef6\u65f6\u624d\u4f20\u3002Recto \u8981\u5728\u8fd9\u4e2a\u6587\u4ef6\u5939\u91cc\u770b\u5230\u672c\u6b21\u53d6\u4ef6\u7684\u4efb\u52a1\u53f7\u6587\u4ef6\u624d\u4f1a\u91c7\u7528\u5b83\u3002\n\n## \u6743\u9650\n\n- `activeTab`\uff1a\u53ea\u5728\u4f60\u70b9\u5de5\u5177\u680f\u6309\u94ae\u65f6\uff0c\u4e34\u65f6\u8bfb\u53d6\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\uff09\u3002\u8fd9\u9879\u6388\u6743\u4e0d\u4f1a\u5ef6\u4f38\u5230\u5176\u4ed6\u6807\u7b7e\u9875\uff0c\u4e5f\u4e0d\u4f1a\u4ea7\u751f\u5b89\u88c5\u63d0\u793a\u3002\n- `downloads`\uff1a\u4fdd\u5b58 PDF\uff1b\u7ed9\u53d6\u4ef6\u9875\u9762\u81ea\u5df1\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\uff08\u77e5\u7f51\uff09\u6539\u540d\u3002\n- `webNavigation`\uff1a\u8bc6\u522b\u54ea\u4e9b\u6807\u7b7e\u9875\u662f Recto \u6253\u5f00\u7684\uff08\u5e26 `#recto-intake` \u6807\u8bb0\uff09\u3002\n- `scripting` \u4e0e\u4e0b\u5217\u7f51\u7ad9\u7684\u8bbf\u95ee\u6743\u9650\uff1a\u5728\u8fd9\u4e9b\u9875\u9762\u4e0a\u67e5\u627e PDF \u94fe\u63a5\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\u7684\u540e\u53f0\u6807\u7b7e\u9875\u4e5f\u53ea\u80fd\u5f00\u5728\u8fd9\u4e9b\u7f51\u7ad9\u4e0a\uff09\u3002doi.org\u3001IEEE Xplore\u3001ScienceDirect\uff08\u542b\u5b83\u7684 PDF \u6587\u4ef6\u7ad9 pdf.sciencedirectassets.com\uff09\u3001Wiley\u3001Springer\u3001Taylor & Francis\u3001MDPI\u3001IOP\u3001Frontiers\u3001Nature\u3001ACM\u3001AIP\u3001arXiv\u3001chndoi.org\uff08\u4e2d\u6587 DOI \u89e3\u6790\uff09\u3001\u77e5\u7f51\uff08cnki.net\uff09\u3002\n- `storage`\uff1a\u5728\u6d4f\u89c8\u5668\u4f1a\u8bdd\u5185\u8bb0\u4f4f\u8fdb\u884c\u4e2d\u7684\u4efb\u52a1\u548c\u5df2\u786e\u8ba4\u7684\u4e0b\u8f7d\u6587\u4ef6\u5939\uff0c\u6d4f\u89c8\u5668\u5173\u95ed\u5373\u6e05\u7a7a\u3002\n- `alarms`\uff1aPDF \u5b58\u597d\u4e00\u5206\u949f\u540e\u68c0\u67e5 Recto \u662f\u5426\u5df2\u6536\u8d70\uff08\u6269\u5c55\u540e\u53f0\u4e0d\u80fd\u957f\u65f6\u95f4\u7b49\u5f85\uff09\u3002\n\n\u901a\u8fc7 WebVPN \u4e00\u7c7b\u6539\u5199\u57df\u540d\u7684\u65b9\u5f0f\u8bbf\u95ee\u51fa\u7248\u5546\u65f6\uff0c\u9875\u9762\u4e0d\u5728\u4e0a\u8ff0\u7f51\u7ad9\u4e4b\u5185\uff0c\u6269\u5c55\u4e0d\u4f1a\u5904\u7406\uff1b\u8fd9\u65f6\u8bf7\u5728\u9875\u9762\u4e0a\u624b\u52a8\u4e0b\u8f7d PDF\uff0c\u5b58\u8fdb `\u4e0b\u8f7d\u76ee\u5f55/Recto`\u3002\n",
+		"README.md": "# Recto \u8bba\u6587\u53d6\u4ef6\uff08\u6d4f\u89c8\u5668\u6269\u5c55\uff09\n\n\u914d\u5408 Recto \u8bba\u6587\u5e93\u91cc\u7684\u300c\u5f85\u8865 PDF\u300d\u4f7f\u7528\uff1a\u5728 Recto \u91cc\u70b9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d\uff0c\u8fd9\u4e2a\u6269\u5c55\u4f1a\u5728\u4f60\u81ea\u5df1\u7684\u6d4f\u89c8\u5668\u91cc\uff0c\u7528\u4f60\u5df2\u6709\u7684\u767b\u5f55\uff08\u5b66\u6821\u3001\u5355\u4f4d\u6216\u4e2a\u4eba\u8ba2\u9605\uff09\uff0c\u628a\u8bba\u6587 PDF \u5b58\u5230 `\u4e0b\u8f7d\u76ee\u5f55/Recto/`\uff0cRecto \u968f\u540e\u4ece\u8fd9\u4e2a\u4e2d\u8f6c\u6587\u4ef6\u5939\u628a\u5b83\u52a0\u5165\u8bba\u6587\u5e93\u3002\n\n## \u5b89\u88c5\uff08Edge / Chrome\uff09\n\n1. \u6253\u5f00 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\uff0c\u6253\u5f00\u300c\u5f00\u53d1\u4eba\u5458\u6a21\u5f0f\u300d\u3002\n2. \u70b9\u300c\u52a0\u8f7d\u89e3\u538b\u7f29\u7684\u6269\u5c55\u300d\uff0c\u9009\u4e2d\u8fd9\u4e2a\u6587\u4ef6\u5939 `recto-browser-extension`\u3002\n3. \u5728 Recto \u8bbe\u7f6e \u2192\u300c\u8bba\u6587\u5e93\u300d\u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192\u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d\u91cc\u9009\u8fd9\u4e2a\u6d4f\u89c8\u5668\uff08\u9ed8\u8ba4\u662f\u7cfb\u7edf\u9ed8\u8ba4\u6d4f\u89c8\u5668\uff09\u3002\n4. \u901a\u5e38\u4e0d\u7528\u518d\u8bbe\u7f6e\uff1a\u53d6\u4ef6\u65f6 Recto \u4f1a\u5728\u300c\u4e0b\u8f7d\u300d\u6216\u300c\u684c\u9762\u300d\u6587\u4ef6\u5939\u91cc\u81ea\u52a8\u8bc6\u522b `Recto` \u4e2d\u8f6c\u6587\u4ef6\u5939\u3002\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u5728\u522b\u5904\uff08\u5982 `D:\\Downloads`\u3001OneDrive\uff09\u65f6\uff0c\u6269\u5c55\u4f1a\u5728 PDF \u5b58\u597d\u7ea6\u4e00\u5206\u949f\u3001Recto \u4ecd\u672a\u6536\u8d70\u65f6\u6253\u5f00\u4e00\u9875\u300c\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u300d\uff0c\u70b9\u300c\u4ea4\u7ed9 Obsidian\u300d\u5e76\u5728\u6d4f\u89c8\u5668\u7684\u786e\u8ba4\u91cc\u5141\u8bb8\u6253\u5f00 Obsidian \u5373\u53ef\uff0c\u6bcf\u6b21\u6253\u5f00\u6d4f\u89c8\u5668\u6700\u591a\u51fa\u73b0\u4e00\u6b21\u3002\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1a\u5728\u6d4f\u89c8\u5668\u6253\u5f00 `edge://settings/downloads`\uff08Chrome \u4e3a `chrome://settings/downloads`\uff09\u67e5\u770b\u4e0b\u8f7d\u4f4d\u7f6e\uff0c\u518d\u5230 Recto \u8bbe\u7f6e \u2192\u300c\u8bba\u6587\u5e93\u300d\u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192\u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d\u91cc\u9009\u62e9\u8fd9\u4e2a\u4e0b\u8f7d\u4f4d\u7f6e\uff08\u4e0d\u7528\u81ea\u5df1\u5efa `Recto` \u6587\u4ef6\u5939\uff09\u3002\n\n## \u5b58\u5f53\u524d\u9875\uff08\u5de5\u5177\u680f\u6309\u94ae\u300cSave to Recto\u300d\uff09\n\n\u5728\u4efb\u610f\u8bba\u6587\u9875\uff08\u51fa\u7248\u793e\u6587\u7ae0\u9875\u3001arXiv\u3001\u6216\u6d4f\u89c8\u5668\u76f4\u63a5\u6253\u5f00\u7684 PDF\uff09\u70b9\u6269\u5c55\u7684\u5de5\u5177\u680f\u56fe\u6807\uff0c\u5c31\u628a\u8fd9\u4e00\u7bc7\u5b58\u7ed9 Recto\uff0c\u4e0d\u7528\u5148\u5728 Recto \u91cc\u6dfb\u52a0\u3002\n\n- \u70b9\u51fb\u65f6\u56fe\u6807\u663e\u793a\u300c\u2026\u300d\uff1b\u5b58\u597d\u663e\u793a\u7eff\u8272\u300c\u2713\u300d\uff0c\u9f20\u6807\u60ac\u505c\u63d0\u793a\u300c\u5df2\u5b58\uff0c\u5207\u56de Obsidian \u5373\u53ef\u770b\u5230\u300d\u3002\u540c\u4e00\u6807\u7b7e\u9875\u6b63\u5728\u5b58\u65f6\u518d\u70b9\u4e0d\u4f1a\u91cd\u590d\u5f00\u4efb\u52a1\u3002\n- \u5f53\u524d\u9875\u672c\u8eab\u662f PDF\uff08\u5730\u5740\u50cf PDF\uff0c\u6216\u9875\u9762\u662f\u6d4f\u89c8\u5668\u7684 PDF \u67e5\u770b\u5668\uff09\u5c31\u76f4\u63a5\u4e0b\u8f7d\u8fd9\u4e2a\u5730\u5740\uff1b\u6587\u7ae0\u9875\u4e0a\u80fd\u76f4\u63a5\u627e\u5230 PDF \u94fe\u63a5\uff08`citation_pdf_url` \u6216\u51fa\u7248\u5546\u89c4\u5219\uff09\u4e5f\u76f4\u63a5\u4e0b\u8f7d\uff0c\u4e0d\u5f00\u65b0\u9875\u3002\n- \u9700\u8981\u8df3\u8f6c\u3001\u7b49\u5f85\u81ea\u52a8\u68c0\u67e5\u6216\u7531\u9875\u9762\u81ea\u5df1\u70b9\u300cPDF\u4e0b\u8f7d\u300d\u65f6\uff08IEEE\u3001ScienceDirect\u3001\u77e5\u7f51\u7b49\uff09\uff0c\u6269\u5c55\u5728**\u65b0\u5f00\u7684\u540e\u53f0\u6807\u7b7e\u9875**\u91cc\u505a\uff0c\u4e0d\u62a2\u7126\u70b9\uff0c\u5b58\u597d\u540e\u5173\u6389\u8fd9\u4e2a\u540e\u53f0\u9875\u3002\u4f60\u81ea\u5df1\u7684\u6807\u7b7e\u9875\u53ea\u88ab\u8bfb\u4e00\u6b21\uff0c**\u4e0d\u4f1a\u88ab\u8df3\u8d70\u3001\u5237\u65b0\u6216\u5173\u95ed**\u3002\u540e\u53f0\u9875\u53ea\u80fd\u5f00\u5728\u4e0b\u9762\u300c\u6743\u9650\u300d\u5217\u51fa\u7684\u7f51\u7ad9\u4e0a\uff1b\u5176\u4ed6\u7f51\u7ad9\u4e0a\u9700\u8981\u8df3\u8f6c\u65f6\u6309\u300c\u62ff\u4e0d\u5230 PDF\u300d\u5904\u7406\u3002\n- \u6587\u4ef6\uff1aPDF \u5b58\u4e3a `\u4e0b\u8f7d\u76ee\u5f55/Recto/recto-save-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u968f\u540e\uff08\u603b\u662f\u6700\u540e\u4e00\u4e2a\uff09\u5199 `recto-save-<\u4efb\u52a1\u53f7>.json`\uff0cRecto \u770b\u5230\u8fd9\u4efd json \u5c31\u5f53\u8fd9\u4e00\u7bc7\u5df2\u5b58\u5b8c\u3002\u4efb\u52a1\u53f7\u6bcf\u6b21\u70b9\u51fb\u968f\u673a\u751f\u6210\uff0812 \u4f4d\u5341\u516d\u8fdb\u5236\uff09\u3002json \u5185\u5bb9\uff1a\u9875\u9762\u5730\u5740\u3001\u5b58\u7684\u65f6\u95f4\u3001\u662f\u5426\u62ff\u5230 PDF\uff08`pdf`: `saved` / `none`\uff09\u53ca\u539f\u56e0\uff0c\u4ee5\u53ca\u9875\u9762\u4e0a\u6807\u51c6\u6807\u7b7e\u91cc\u7684\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u3001\u6458\u8981\u3001\u5173\u952e\u8bcd\uff08\u6ca1\u6709\u5c31\u7559\u7a7a\uff09\u3002json \u7528 data: URL \u5199\u51fa\uff0c\u5199\u5b8c\u4ece\u6d4f\u89c8\u5668\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- **\u8bfb\u4ec0\u4e48**\uff1a\u53ea\u5728\u4f60\u70b9\u6309\u94ae\u7684\u90a3\u4e00\u523b\u8bfb\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\u7684\u5730\u5740\u3001\u6807\u9898\u3001\u6b63\u6587\u5f00\u5934\u3001\u94fe\u63a5\u548c `citation_*` / Dublin Core \u6807\u7b7e\uff08`activeTab` \u6388\u6743\uff0c\u4ec5\u9650\u8fd9\u4e00\u9875\uff09\u3002\u5176\u4ed6\u6807\u7b7e\u9875\u4ecd\u4e00\u6982\u4e0d\u8bfb\uff1b\u4e0d\u8bfb cookie\uff0c\u4e0d\u8054\u7f51\u4e0a\u62a5\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u3002\n- **\u62ff\u4e0d\u5230 PDF \u65f6**\uff08\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u3001\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u3001\u9875\u9762\u4e0a\u627e\u4e0d\u5230 PDF\u3001\u4e0b\u56de\u6765\u7684\u4e0d\u662f PDF\uff09\uff1a\u6269\u5c55\u4e0d\u5904\u7406\u9a8c\u8bc1\u7801\u3001\u4e0d\u66ff\u4f60\u767b\u5f55\uff0c\u7167\u6837\u5199\u4e00\u4efd `pdf` \u4e3a `none` \u7684 json\uff0cRecto \u4f1a\u628a\u8fd9\u4e00\u7bc7\u653e\u8fdb\u5f85\u8865\uff1b\u56fe\u6807\u663e\u793a\u300c!\u300d\uff0c\u60ac\u505c\u53ef\u770b\u539f\u56e0\u3002\u5982\u679c\u540e\u53f0\u6807\u7b7e\u9875\u505c\u5728\u8981\u4f60\u5904\u7406\u7684\u9875\u9762\uff08\u767b\u5f55\u3001\u9a8c\u8bc1\uff09\uff0c\u8fd9\u4e2a\u6807\u7b7e\u9875\u4f1a\u7559\u7740\u3001\u6807\u300c!\u300d\u3002\u5904\u7406\u597d\u4e4b\u540e\uff0c\u56de\u5230\u8bba\u6587\u9875\uff08\u6216\u5c31\u5728\u90a3\u4e2a\u6807\u7b7e\u9875\u7684\u8bba\u6587\u9875\u4e0a\uff09**\u518d\u70b9\u4e00\u6b21\u6309\u94ae**\u5373\u53ef\u5b58 PDF\uff1b\u6269\u5c55\u4e0d\u4f1a\u5728\u90a3\u4e2a\u540e\u53f0\u9875\u91cc\u81ea\u52a8\u7eed\u5b58\uff08json \u5df2\u7ecf\u5199\u8fc7\uff0c\u4fdd\u6301\u7b80\u5355\uff09\u3002\n- Recto \u6253\u5f00\u7684\u53d6\u4ef6\u6807\u7b7e\u9875\u4e0a\u70b9\u6309\u94ae\u4e0d\u4f1a\u91cd\u590d\u5b58\uff0c\u5b83\u672c\u6765\u5c31\u5728\u53d6\u4ef6\u3002\n\n## \u5b83\u505a\u4ec0\u4e48\uff0c\u4e0d\u505a\u4ec0\u4e48\n\n- **\u53ea\u5904\u7406 Recto \u6253\u5f00\u7684\u6807\u7b7e\u9875**\uff08\u5de5\u5177\u680f\u6309\u94ae\u300c\u5b58\u5f53\u524d\u9875\u300d\u9664\u5916\uff0c\u89c1\u4e0a\uff09\uff1a\u7f51\u5740\u672b\u5c3e\u5e26 `#recto-intake=<\u4efb\u52a1\u53f7>` \u7684\u6807\u7b7e\u9875\u624d\u4f1a\u88ab\u5904\u7406\uff0c\u5176\u4ed6\u6d4f\u89c8\u4e00\u6982\u4e0d\u8bfb\u53d6\u3001\u4e0d\u8bb0\u5f55\u3002\n- \u5728\u51fa\u7248\u5546\u9875\u9762\u4e0a\u627e\u5230 PDF \u94fe\u63a5\uff08citation_pdf_url\uff0c\u6216 IEEE\u3001ScienceDirect\u3001Wiley\u3001Taylor & Francis \u7684\u56fa\u5b9a\u89c4\u5219\uff09\uff0c\u4e0b\u8f7d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u4e0b\u8f7d\u5b8c\u5173\u95ed\u6807\u7b7e\u9875\u3002\n- \u4e2d\u6587 DOI\uff08\u77e5\u7f51\u3001\u4e07\u65b9\u7b49\uff09\u5148\u843d\u5230 chndoi.org \u7684\u300c\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\u300d\uff0c\u6269\u5c55\u81ea\u52a8\u9009\u5883\u5185\u94fe\u63a5\u63a5\u7740\u8d70\u3002\u77e5\u7f51\u53ea\u7ed9\u4ece\u5b83\u81ea\u5df1\u9875\u9762\u70b9\u51fa\u7684\u4e0b\u8f7d\uff0c\u6240\u4ee5\u5728\u77e5\u7f51\u8be6\u60c5\u9875\u4e0a\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cPDF\u4e0b\u8f7d\u300d\uff08\u4e0d\u9009 CAJ\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684\u8fd9\u4e2a PDF \u4e0b\u8f7d\u6539\u540d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\u3002\u6ca1\u767b\u5f55\u65f6\u77e5\u7f51\u4f1a\u8f6c\u5230\u767b\u5f55\u9875\uff0c\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff1b\u767b\u5f55\u540e\u77e5\u7f51\u901a\u5e38\u4f1a\u81ea\u52a8\u63a5\u7740\u4e0b\u8f7d\uff0c\u6ca1\u6709\u7684\u8bdd\u56de\u5230\u8be6\u60c5\u9875\u5237\u65b0\u5373\u53ef\u3002\u53ea\u6709\u5728\u67d0\u4e2a\u53d6\u4ef6\u4efb\u52a1\u6b63\u7b49\u7740\u5b83\u7684\u6587\u4ef6\u65f6\uff0c\u6269\u5c55\u624d\u4f1a\u770b\u6d4f\u89c8\u5668\u65b0\u5f00\u59cb\u7684\u4e0b\u8f7d\uff0c\u800c\u4e14\u53ea\u8ba4\u540c\u4e00\u7f51\u7ad9\u7684 PDF\uff0c\u5176\u4f59\u4e0b\u8f7d\u539f\u6837\u653e\u8fc7\u3002\n- \u9047\u5230\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u7801\u3001\u300cUnusual Traffic\u300d\u6216\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u65f6\uff0c**\u4ec0\u4e48\u90fd\u4e0d\u505a**\uff1a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff0c\u5de5\u5177\u680f\u56fe\u6807\u663e\u793a\u300c!\u300d\u3002\u5904\u7406\u597d\u540e\u5237\u65b0\u9875\u9762\uff0c\u6269\u5c55\u4f1a\u63a5\u7740\u4e0b\u8f7d\u3002\n- \u9875\u9762\u4e0a\u6709\u6807\u51c6\u7684\u6458\u8981\u3001\u5173\u952e\u8bcd\u3001\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u6807\u7b7e\uff08`citation_abstract`\u3001`citation_keywords`\u3001`citation_title`\u3001`citation_doi`\u3001`citation_author`\u3001Dublin Core\uff1bIEEE \u4ece\u9875\u9762\u5185\u5d4c\u6570\u636e\u8bfb DOI\uff09\u65f6\uff0c\u53e6\u5b58\u4e00\u4efd `recto-<\u4efb\u52a1\u53f7>.json`\u3002\u53ea\u6709\u8bba\u6587\u9875\u94fe\u63a5\u3001Recto \u8bfb\u4e0d\u5230 DOI \u7684\u5f85\u8865\u8bba\u6587\uff0c\u9760\u8fd9\u4efd\u6587\u4ef6\u8ba4\u51fa\u662f\u54ea\u7bc7\u3002\u8fd9\u4efd\u6587\u4ef6\u7528 data: URL \u5199\u51fa\uff08\u4e0d\u53d1\u7f51\u7edc\u8bf7\u6c42\uff09\uff0c\u5199\u5b8c\u4f1a\u4ece\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- Recto \u786e\u8ba4 PDF \u5df2\u9010\u5b57\u8282\u5b8c\u6574\u590d\u5236\u8fdb\u8bba\u6587\u5e93\u540e\uff0c\u4f1a\u76f4\u63a5\u5220\u9664\u8fd9\u4e24\u4e2a\u6587\u4ef6\uff08\u8bba\u6587\u5e93\u91cc\u6709\u540c\u6837\u7684\u4e00\u4efd\uff09\uff0c\u7a7a\u7684 `Recto` \u6587\u4ef6\u5939\u968f\u4e4b\u5220\u9664\u3002\u6838\u9a8c\u6ca1\u901a\u8fc7\u3001\u6216\u5bf9\u4e0d\u4e0a\u4efb\u4f55\u4efb\u52a1\u7684\u6587\u4ef6\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\uff0c\u7531\u4f60\u5728 Recto \u91cc\u9009\u62e9\u300c\u4e22\u5f03\u300d\uff0c\u53ea\u79fb\u5230\u56de\u6536\u7ad9\u3002\n- **\u5347\u7ea7\u540e\u8981\u624b\u52a8\u91cd\u65b0\u52a0\u8f7d\u4e00\u6b21**\uff1aEdge \u4f1a\u7f13\u5b58\u6269\u5c55\u7684\u540e\u53f0\u811a\u672c\uff0c\u6269\u5c55\u81ea\u5df1\u8c03\u7528\u91cd\u65b0\u52a0\u8f7d\u65f6\u53ea\u6362\u6389 `manifest.json`\uff0c\u4ee3\u7801\u4ecd\u662f\u65e7\u7684\uff082026-11-29 \u5b9e\u6d4b\uff1a\u6743\u9650\u5df2\u66f4\u65b0\uff0c`Service Worker/ScriptCache` \u91cc\u4ecd\u662f 0.1.7 \u7684\u811a\u672c\uff09\u3002\u6240\u4ee5 Recto \u66f4\u65b0\u6269\u5c55\u540e\uff0c\u8bf7\u5230 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\u5bf9 Recto Paper Fetcher \u70b9\u4e00\u6b21\u300c\u91cd\u65b0\u52a0\u8f7d\u300d\u3002\u6269\u5c55\u63a5\u5230\u53d6\u4ef6\u6807\u7b7e\u9875\u65f6\u4ecd\u4f1a\u6bd4\u5bf9\u78c1\u76d8\u7248\u672c\u5e76\u5c1d\u8bd5\u81ea\u91cd\u8f7d\uff0c\u4f46\u4e0d\u80fd\u4ee3\u66ff\u8fd9\u4e00\u6b65\u3002\n- macOS\uff1a\u652f\u6301 Chrome \u4e0e Edge\uff1bSafari \u7684\u6269\u5c55\u683c\u5f0f\u4e0d\u540c\uff0c\u6682\u4e0d\u652f\u6301\u3002\n- \u4e0d\u5bfc\u51fa cookie \u6216\u5bc6\u7801\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u6216\u4efb\u4f55\u5176\u4ed6\u670d\u52a1\u5668\uff0c\u4e0d\u4f2a\u88c5\u6d4f\u89c8\u5668\u8eab\u4efd\uff0c\u4e0d\u7834\u89e3\u9a8c\u8bc1\u7801\u3002\n- \u4e0b\u8f7d\u56de\u6765\u7684\u4e0d\u662f PDF\uff08\u6bd4\u5982\u767b\u5f55\u9875\uff09\u65f6\uff0c\u4f1a\u5220\u9664\u8fd9\u4e2a\u6587\u4ef6\uff0c\u5e76\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3002\n- \u53ea\u628a\u4e00\u6837\u4e1c\u897f\u4ea4\u7ed9 Recto\uff1aPDF \u5b9e\u9645\u5b58\u653e\u7684\u6587\u4ef6\u5939\u8def\u5f84\uff0c\u7ecf `obsidian://recto-intake?inbox=\u2026` \u94fe\u63a5\u4f20\u7ed9 Obsidian\uff0c\u5e76\u4e14\u53ea\u5728 Recto \u4e00\u5206\u949f\u5185\u6ca1\u6536\u8d70\u6587\u4ef6\u65f6\u624d\u4f20\u3002Recto \u8981\u5728\u8fd9\u4e2a\u6587\u4ef6\u5939\u91cc\u770b\u5230\u672c\u6b21\u53d6\u4ef6\u7684\u4efb\u52a1\u53f7\u6587\u4ef6\u624d\u4f1a\u91c7\u7528\u5b83\u3002\n\n## \u6743\u9650\n\n- `activeTab`\uff1a\u53ea\u5728\u4f60\u70b9\u5de5\u5177\u680f\u6309\u94ae\u65f6\uff0c\u4e34\u65f6\u8bfb\u53d6\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\uff09\u3002\u8fd9\u9879\u6388\u6743\u4e0d\u4f1a\u5ef6\u4f38\u5230\u5176\u4ed6\u6807\u7b7e\u9875\uff0c\u4e5f\u4e0d\u4f1a\u4ea7\u751f\u5b89\u88c5\u63d0\u793a\u3002\n- `downloads`\uff1a\u4fdd\u5b58 PDF\uff1b\u7ed9\u53d6\u4ef6\u9875\u9762\u81ea\u5df1\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\uff08\u77e5\u7f51\uff09\u6539\u540d\u3002\n- `webNavigation`\uff1a\u8bc6\u522b\u54ea\u4e9b\u6807\u7b7e\u9875\u662f Recto \u6253\u5f00\u7684\uff08\u5e26 `#recto-intake` \u6807\u8bb0\uff09\u3002\n- `scripting` \u4e0e\u4e0b\u5217\u7f51\u7ad9\u7684\u8bbf\u95ee\u6743\u9650\uff1a\u5728\u8fd9\u4e9b\u9875\u9762\u4e0a\u67e5\u627e PDF \u94fe\u63a5\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\u7684\u540e\u53f0\u6807\u7b7e\u9875\u4e5f\u53ea\u80fd\u5f00\u5728\u8fd9\u4e9b\u7f51\u7ad9\u4e0a\uff09\u3002doi.org\u3001IEEE Xplore\u3001ScienceDirect\uff08\u542b\u5b83\u7684 PDF \u6587\u4ef6\u7ad9 pdf.sciencedirectassets.com\uff09\u3001Wiley\u3001Springer\u3001Taylor & Francis\u3001MDPI\u3001IOP\u3001Frontiers\u3001Nature\u3001ACM\u3001AIP\u3001arXiv\u3001chndoi.org\uff08\u4e2d\u6587 DOI \u89e3\u6790\uff09\u3001\u77e5\u7f51\uff08cnki.net\uff09\u3002\n- `storage`\uff1a\u5728\u6d4f\u89c8\u5668\u4f1a\u8bdd\u5185\u8bb0\u4f4f\u8fdb\u884c\u4e2d\u7684\u4efb\u52a1\u548c\u5df2\u786e\u8ba4\u7684\u4e0b\u8f7d\u6587\u4ef6\u5939\uff0c\u6d4f\u89c8\u5668\u5173\u95ed\u5373\u6e05\u7a7a\u3002\n- `alarms`\uff1aPDF \u5b58\u597d\u4e00\u5206\u949f\u540e\u68c0\u67e5 Recto \u662f\u5426\u5df2\u6536\u8d70\uff08\u6269\u5c55\u540e\u53f0\u4e0d\u80fd\u957f\u65f6\u95f4\u7b49\u5f85\uff09\u3002\n\n\u901a\u8fc7 WebVPN \u4e00\u7c7b\u6539\u5199\u57df\u540d\u7684\u65b9\u5f0f\u8bbf\u95ee\u51fa\u7248\u5546\u65f6\uff0c\u9875\u9762\u4e0d\u5728\u4e0a\u8ff0\u7f51\u7ad9\u4e4b\u5185\uff0c\u6269\u5c55\u4e0d\u4f1a\u5904\u7406\uff1b\u8fd9\u65f6\u8bf7\u5728\u9875\u9762\u4e0a\u624b\u52a8\u4e0b\u8f7d PDF\uff0c\u5b58\u8fdb `\u4e0b\u8f7d\u76ee\u5f55/Recto`\u3002\n",
 		"resolver.js": "// Recto Paper Fetcher \u2014 pure decision core (T100-R). No chrome.* calls here, so Node tests can load it.\n// Given a snapshot of the current page, decide the next step: download a PDF, navigate to the PDF\n// page, wait for an automatic check to finish, or hand the tab to the user. Never solves CAPTCHAs,\n// never fakes the browser identity: anything interactive is left to the person using the browser.\n(function (root, factory) {\n\tconst api = factory();\n\tif (typeof module === \"object\" && module.exports) module.exports = api;\n\telse root.RectoResolver = api;\n})(typeof self !== \"undefined\" ? self : this, function () {\n\t\"use strict\";\n\n\tconst TOKEN_PATTERN = /#(?:.*&)?recto-intake=([a-f0-9]{8,32})(?:&|$)/i;\n\t// Interstitials that clear by themselves in a real browser (seen in T100-R spike: Wiley ~7 s).\n\tconst AUTO_CHECK = [/^just a moment/i, /^\u8bf7\u7a0d\u5019/, /checking your browser/i, /^attention required/i, /\u6b63\u5728\u8fdb\u884c\u5b89\u5168\u9a8c\u8bc1/];\n\t// Anything that needs a human, or a hard block. The tab is left to the user.\n\tconst USER_CHECK = [/are you a robot/i, /verify you are (a )?human/i, /complete the captcha/i, /captcha challenge/i,\n\t\t/unusual traffic detected/i, /error 418/i, /request unsuccessful/i, /access denied/i, /\u4eba\u673a\u9a8c\u8bc1/];\n\tconst NO_ACCESS = [/purchase (this )?(article|pdf)/i, /get access/i, /institutional (sign in|login|access)/i,\n\t\t/sign in to (view|access|download)/i, /buy (this )?article/i, /subscribe to/i];\n\n\tfunction tokenFromUrl(url) {\n\t\tconst match = String(url || \"\").match(TOKEN_PATTERN);\n\t\treturn match ? match[1].toLowerCase() : \"\";\n\t}\n\n\t// T182: the same address with the task mark put back (the site's own fragment, if any, is replaced).\n\tfunction withIntakeMark(url, token) {\n\t\treturn `${String(url || \"\").split(\"#\")[0]}#recto-intake=${String(token).toLowerCase()}`;\n\t}\n\n\t// T199: chrome.downloads strips fragments on DownloadItem.url, so keep downloadAs / ownNames fragment-free.\n\tfunction stripFragment(url) {\n\t\tconst value = String(url || \"\");\n\t\treturn /^https?:\\/\\//i.test(value) ? value.split(\"#\")[0] : value;\n\t}\n\n\tfunction downloadName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction metadataName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// T125: the folder a finished download really landed in (DownloadItem.filename is an absolute path).\n\tfunction folderOf(filename) {\n\t\tconst value = String(filename || \"\");\n\t\tconst cut = Math.max(value.lastIndexOf(\"/\"), value.lastIndexOf(\"\\\\\"));\n\t\treturn cut > 0 ? value.slice(0, cut) : \"\";\n\t}\n\n\tfunction sameFolder(a, b) {\n\t\tconst key = value => String(value || \"\").replace(/\\\\/g, \"/\").replace(/\\/+$/, \"\").toLowerCase();\n\t\treturn !!a && !!b && key(a) === key(b);\n\t}\n\n\t// The page that asks the browser to hand the folder to Obsidian (obsidian://recto-intake?inbox=\u2026).\n\tfunction inboxReportUrl(folder) {\n\t\treturn `obsidian://recto-intake?inbox=${encodeURIComponent(String(folder || \"\"))}`;\n\t}\n\n\t// Abstract and author keywords from standard meta tags only (citation_* / Dublin Core). og:description and\n\t// generic \"description\"/\"keywords\" tags are skipped: they are often truncated or site-wide. Recto cleans\n\t// and validates again on its side; this is a best-effort hint, never required.\n\tfunction buildPageMetadata(info) {\n\t\tconst abstract = String(info && info.metaAbstract || \"\").replace(/\\s+/g, \" \").trim().slice(0, 20000);\n\t\tconst seen = new Set();\n\t\tconst keywords = [];\n\t\tfor (const raw of Array.isArray(info && info.metaKeywords) ? info.metaKeywords : []) {\n\t\t\tfor (const part of String(raw || \"\").split(/[;,]/)) {\n\t\t\t\tconst name = part.replace(/\\s+/g, \" \").trim();\n\t\t\t\tif (name.length < 2 || name.length > 120 || seen.has(name.toLowerCase())) continue;\n\t\t\t\tseen.add(name.toLowerCase());\n\t\t\t\tkeywords.push(name);\n\t\t\t\tif (keywords.length >= 40) break;\n\t\t\t}\n\t\t}\n\t\t// T128: the paper's identity from the same standard tags (plus IEEE's embedded \"doi\" field), so Recto can\n\t\t// take papers it only had a page link for. Recto looks the DOI up itself and still checks the PDF text.\n\t\tconst title = String(info && info.metaTitle || \"\").replace(/\\s+/g, \" \").trim().slice(0, 500);\n\t\tconst doi = (String(info && info.metaDoi || \"\").match(/10\\.\\d{4,9}\\/[^\\s\"<>]+/) || [\"\"])[0].replace(/[.,;]+$/, \"\").slice(0, 200);\n\t\tconst authors = [];\n\t\tfor (const raw of Array.isArray(info && info.metaAuthors) ? info.metaAuthors : []) {\n\t\t\tconst name = String(raw || \"\").replace(/\\s+/g, \" \").trim();\n\t\t\tif (name.length >= 2 && name.length <= 120 && !authors.includes(name)) authors.push(name);\n\t\t\tif (authors.length >= 50) break;\n\t\t}\n\t\tif (abstract.length < 80 && !keywords.length && !title && !doi) return null;\n\t\treturn { version: 1, abstract: abstract.length >= 80 ? abstract : \"\", keywords, title, doi, authors };\n\t}\n\n\t// Pages along one job (IEEE: article page, then the stamp page) each add what they have; the first value wins,\n\t// except that a longer keyword list replaces a shorter one.\n\tfunction mergePageMetadata(previous, next) {\n\t\tif (!next) return previous || null;\n\t\tif (!previous) return next;\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tabstract: previous.abstract || next.abstract || \"\",\n\t\t\tkeywords: (next.keywords || []).length > (previous.keywords || []).length ? next.keywords : previous.keywords || [],\n\t\t\ttitle: previous.title || next.title || \"\",\n\t\t\tdoi: previous.doi || next.doi || \"\",\n\t\t\tauthors: (previous.authors || []).length ? previous.authors : next.authors || [],\n\t\t};\n\t}\n\n\tfunction absolute(href, base) {\n\t\tconst value = String(href || \"\").trim();\n\t\t// new URL(\"\", base) returns the page itself \u2014 an empty link must stay empty.\n\t\tif (!value) return \"\";\n\t\ttry { return new URL(value.replace(/&amp;/g, \"&\"), base).href; } catch { return \"\"; }\n\t}\n\n\tfunction hostOf(url) {\n\t\ttry { return new URL(url).hostname.toLowerCase(); } catch { return \"\"; }\n\t}\n\n\tfunction pathOf(url) {\n\t\ttry { return new URL(url).pathname; } catch { return \"\"; }\n\t}\n\n\tfunction detectChallenge(info) {\n\t\tconst title = String(info && info.title || \"\").trim();\n\t\tconst text = String(info && info.text || \"\").slice(0, 3000);\n\t\tif (USER_CHECK.some(pattern => pattern.test(title) || pattern.test(text))) return \"user\";\n\t\tif (AUTO_CHECK.some(pattern => pattern.test(title) || pattern.test(text.trim()))) return \"auto\";\n\t\treturn \"\";\n\t}\n\n\tfunction looksLikePdfUrl(url) {\n\t\tconst path = pathOf(url).toLowerCase();\n\t\treturn path.endsWith(\".pdf\") || /\\/stamppdf\\/getpdf\\.jsp/i.test(path) || /\\/pdfdirect\\//.test(path);\n\t}\n\n\tfunction doiFromPath(path) {\n\t\tconst match = String(path || \"\").match(/\\/doi\\/(?:abs\\/|full\\/|epdf\\/|pdf\\/|pdfdirect\\/|reader\\/)?(10\\.\\d{4,9}\\/[^?#]+)/i);\n\t\treturn match ? decodeURIComponent(match[1]) : \"\";\n\t}\n\n\tfunction noAccess(info) {\n\t\tconst text = String(info && info.text || \"\").slice(0, 4000);\n\t\treturn NO_ACCESS.some(pattern => pattern.test(text));\n\t}\n\n\tfunction pdfLinkFrom(info) {\n\t\tconst links = Array.isArray(info && info.links) ? info.links : [];\n\t\tconst scored = links.map(link => {\n\t\t\tconst href = absolute(link && link.href, info.url);\n\t\t\tconst text = String(link && link.text || \"\");\n\t\t\tlet score = 0;\n\t\t\tif (!href || /^javascript:/i.test(href)) return null;\n\t\t\tif (/\\.pdf(\\?|$)/i.test(href)) score += 2;\n\t\t\tif (/\\/(pdf|pdfft|pdfdirect)\\b/i.test(href)) score += 2;\n\t\t\tif (/\\b(download )?pdf\\b/i.test(text)) score += 2;\n\t\t\tif (/supplement|appendix|esm|figure|slides/i.test(href + \" \" + text)) score -= 4;\n\t\t\treturn score >= 3 ? { href, score } : null;\n\t\t}).filter(Boolean).sort((a, b) => b.score - a.score);\n\t\treturn scored.length ? scored[0].href : \"\";\n\t}\n\n\t// T144: Chinese DOIs (CNKI, Wanfang\u2026) resolve through chndoi.org's \"\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\", which only lists\n\t// links (\u5883\u5916 / \u5883\u5185) without choosing. Take the domestic one: the overseas CNKI mirror answered 404 for a\n\t// paper the domestic link served (checked 2026-11-23).\n\tfunction chinaDoiTarget(info) {\n\t\tconst base = String(info && info.url || \"\");\n\t\tconst links = (Array.isArray(info && info.links) ? info.links : [])\n\t\t\t.map(link => absolute(link && link.href, base))\n\t\t\t.filter(href => /^https?:\\/\\//i.test(href) && !/(^|\\.)chndoi\\.org$/.test(hostOf(href)));\n\t\treturn links.find(href => !/oversea/i.test(hostOf(href))) || links[0] || \"\";\n\t}\n\n\t// T144: CNKI. bar.cnki.net only serves the file to a request coming from a CNKI page (without the page as\n\t// Referer it answers \"\u6765\u6e90\u5e94\u7528\u4e0d\u6b63\u786e\"), so the extension cannot download the link itself: the page follows it,\n\t// as a click would (\"open\"), and the file it starts is claimed by claimDownload. Signing in stays with the user.\n\tfunction resolveCnki(info, host, path, url) {\n\t\tif (host === \"login.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tif (/^\\/verify\\//i.test(path)) return { action: \"user\", reason: \"challenge\" };\n\t\tif (host === \"bar.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tconst link = (Array.isArray(info.links) ? info.links : []).find(item => {\n\t\t\tconst href = absolute(item && item.href, url);\n\t\t\treturn /(^|\\.)cnki\\.net$/.test(hostOf(href)) && /\\/download\\//i.test(pathOf(href))\n\t\t\t\t&& /PDF\\s*\u4e0b\u8f7d|download\\s*pdf/i.test(String(item && item.text || \"\")) && !/caj/i.test(String(item && item.text || \"\"));\n\t\t});\n\t\tif (link) return { action: \"open\", url: absolute(link.href, url) };\n\t\tif (/\\/(kcms2?|KCMS)\\b/i.test(path)) return { action: \"user\", reason: \"no-pdf\" };\n\t\treturn null;\n\t}\n\n\t// T144: a download the browser started by itself (a page following a link, see \"open\") belongs to the job that\n\t// opened that link. Only PDFs, only jobs waiting for one; when the URL is not an exact match, only a single\n\t// waiting job on the same site may claim it. Returns the job's tab id, or \"\".\n\tfunction claimDownload(jobs, item) {\n\t\tif (!item || !(/pdf/i.test(item.mime || \"\") || /\\.pdf$/i.test(item.filename || \"\"))) return \"\";\n\t\tconst waiting = Object.entries(jobs || {}).filter(([, job]) => job && job.claimUrl && !job.downloadId && (job.state === \"working\" || job.state === \"user\"));\n\t\tconst exact = waiting.find(([, job]) => job.claimUrl === item.url || job.claimUrl === item.finalUrl);\n\t\tif (exact) return exact[0];\n\t\tconst site = value => hostOf(value).split(\".\").slice(-2).join(\".\");\n\t\tconst same = waiting.filter(([, job]) => site(job.claimUrl) && [item.url, item.finalUrl, item.referrer].some(value => site(value) === site(job.claimUrl)));\n\t\treturn same.length === 1 ? same[0][0] : \"\";\n\t}\n\n\t// T144: the extension folder on disk holds another version than the running code (Recto wrote a newer copy).\n\tfunction diskCopyChanged(running, onDisk) {\n\t\treturn !!onDisk && String(onDisk) !== String(running || \"\");\n\t}\n\n\t// Injected into the page: follow the link in this tab, as clicking it would (the page stays the referrer).\n\tfunction followLink(url) {\n\t\tlocation.assign(url);\n\t}\n\n\t// info: { url, title, text, metaPdf, links: [{ href, text }], frames: [src] }\n\tfunction resolvePdfAction(info) {\n\t\tconst url = String(info && info.url || \"\");\n\t\tconst host = hostOf(url);\n\t\tconst path = pathOf(url);\n\t\tconst challenge = detectChallenge(info);\n\t\tif (challenge === \"user\") return { action: \"user\", reason: \"challenge\" };\n\t\tif (challenge === \"auto\") return { action: \"wait\", reason: \"challenge\" };\n\t\t// T182-R: ScienceDirect's file host first runs a browser check (\"main.pdf?ref=craft_challenge\" \u2192 /craft/\u2026) that\n\t\t// forwards to the plain main.pdf by itself; downloading the check address only saves its web page (2026-11-29).\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(url))) return { action: \"wait\", reason: \"challenge\" };\n\t\tif (isPdfPage(url, info)) return { action: \"download\", url: stripFragment(url) };\n\n\t\tif (host === \"ieeexplore.ieee.org\") {\n\t\t\tconst doc = path.match(/^\\/document\\/(\\d+)/);\n\t\t\tif (doc) return { action: \"navigate\", url: `https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=${doc[1]}` };\n\t\t\tif (/^\\/stamp\\/stamp\\.jsp/.test(path)) {\n\t\t\t\tconst frame = (info.frames || []).map(src => absolute(src, url)).find(src => /getpdf\\.jsp|\\.pdf(\\?|$)/i.test(src));\n\t\t\t\tif (frame) return { action: \"download\", url: frame };\n\t\t\t\treturn { action: \"user\", reason: \"access\" };\n\t\t\t}\n\t\t}\n\n\t\tif (/(^|\\.)sciencedirect\\.com$/.test(host) && /\\/science\\/article\\//.test(path)) {\n\t\t\t// T182: \u2026/pdfft answers with a web page that sends the browser on to the signed file on\n\t\t\t// pdf.sciencedirectassets.com (downloading it directly saved \"pdfft.htm\", 2026-11-29). Open it in the tab,\n\t\t\t// wait while it forwards, then the .pdf address is downloaded by the generic rule above.\n\t\t\tif (/\\/pdfft\\b/.test(path)) return { action: \"wait\", reason: \"challenge\" };\n\t\t\tconst meta = absolute(info.metaPdf, url);\n\t\t\tconst link = meta || (info.links || []).map(item => absolute(item && item.href, url)).find(href => /\\/pdfft\\b/.test(href));\n\t\t\tif (link) return /\\/pdfft\\b/.test(pathOf(link)) ? { action: \"navigate\", url: link } : { action: \"download\", url: link };\n\t\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)onlinelibrary\\.wiley\\.com$/.test(host)) {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/pdfdirect\\//.test(path)) return { action: \"download\", url: `https://${host}/doi/pdfdirect/${doi}?download=true` };\n\t\t}\n\n\t\tif (host === \"www.tandfonline.com\") {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/doi\\/pdf\\//.test(path)) return { action: \"download\", url: `https://www.tandfonline.com/doi/pdf/${doi}?download=true` };\n\t\t}\n\n\t\tif (/(^|\\.)chndoi\\.org$/.test(host)) {\n\t\t\tconst target = chinaDoiTarget(info);\n\t\t\treturn target ? { action: \"navigate\", url: target } : { action: \"user\", reason: \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)cnki\\.net$/.test(host)) {\n\t\t\tconst cnki = resolveCnki(info, host, path, url);\n\t\t\tif (cnki) return cnki;\n\t\t}\n\n\t\tconst meta = absolute(info && info.metaPdf, url);\n\t\tif (meta) return { action: \"download\", url: meta };\n\t\tconst link = pdfLinkFrom(info || {});\n\t\tif (link) return { action: \"download\", url: link };\n\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t}\n\n\t// T199: when executeScript fails (site outside host_permissions, or the browser's PDF viewer refuses\n\t// scripts), a tab whose address is already a PDF can still be downloaded via chrome.downloads (which\n\t// needs no host permission); ScienceDirect's craft check URL still waits. Other pages stay page-blocked.\n\tfunction resolveBlockedPageAction(url) {\n\t\tconst clean = stripFragment(url);\n\t\tif (!/^https?:\\/\\//i.test(clean)) return { action: \"user\", reason: \"page-blocked\" };\n\t\tconst host = hostOf(clean);\n\t\tconst path = pathOf(clean);\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(clean))) {\n\t\t\treturn { action: \"wait\", reason: \"challenge\" };\n\t\t}\n\t\tif (isPdfPage(clean, null)) return { action: \"download\", url: clean };\n\t\treturn { action: \"user\", reason: \"page-blocked\" };\n\t}\n\n\t// A tagged navigation in a tab already working on the same task is the site re-navigating by itself\n\t// (IEEE adds or drops a trailing slash and keeps the fragment). Keep the counters, or the job restarts\n\t// forever; only a different task starts fresh.\n\tfunction shouldStartJob(existing, token) {\n\t\treturn !existing || existing.token !== token;\n\t}\n\n\t// Being sent back from the PDF page twice means no access (IEEE: stamp.jsp returns to the article page).\n\t// One bounce is tolerated: IEEE sometimes bounces once just to start a session (;jsessionid=\u2026) and the\n\t// second try works. Then hand the tab to the user instead of bouncing until the step limit.\n\t// Signing in and reloading starts over.\n\tfunction planNavigate(job, url, info, maxSteps) {\n\t\tconst tried = Array.isArray(job && job.tried) ? job.tried : [];\n\t\tif (tried.filter(item => item === url).length >= 2) return { handTo: \"access\" };\n\t\tconst steps = Number(job && job.steps) || 0;\n\t\tif (steps >= maxSteps) return { handTo: \"no-pdf\" };\n\t\treturn { job: { ...job, steps: steps + 1, tried: [...tried, url] } };\n\t}\n\n\t// T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab. Each click is its own task with a\n\t// 12-hex-digit token; the PDF and the record use their own names, so Recto tells them apart from its own fetches.\n\tconst SAVE_REASONS = [\"challenge\", \"access\", \"no-pdf\", \"not-pdf\", \"page-blocked\", \"timeout\"];\n\tconst SAVE_PREFIX = \"save:\";\n\n\t// bytes: 6 random bytes (crypto.getRandomValues in the extension).\n\tfunction saveToken(bytes) {\n\t\treturn Array.prototype.slice.call(bytes || [], 0, 6).map(byte => (Number(byte) & 255).toString(16).padStart(2, \"0\")).join(\"\").padEnd(12, \"0\");\n\t}\n\n\tfunction saveDownloadName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction saveMetadataName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// Session-storage key of a save task that has no background tab (direct download, or record being written).\n\tfunction saveJobKey(token) {\n\t\treturn `${SAVE_PREFIX}${String(token).toLowerCase()}`;\n\t}\n\n\tfunction pdfNameFor(job) {\n\t\treturn job && job.kind === \"save\" ? saveDownloadName(job.token) : downloadName(job && job.token);\n\t}\n\n\t// The tab shows a PDF itself: the browser's PDF viewer (document.contentType), or a PDF address with no page text.\n\t// info is null when the page could not be read (some PDF viewers refuse scripts): then the address decides.\n\tfunction isPdfPage(url, info) {\n\t\tif (!/^https?:\\/\\//i.test(String(url || \"\"))) return false;\n\t\tif (info && /pdf/i.test(String(info.contentType || \"\"))) return true;\n\t\tconst pdfAddress = looksLikePdfUrl(url) || (hostOf(url) === \"arxiv.org\" && /^\\/pdf\\//i.test(pathOf(url)));\n\t\treturn pdfAddress && !(info && info.text);\n\t}\n\n\t// Whether the manifest's host permissions cover this address. A tab the extension opens itself gets no activeTab\n\t// grant (that covers only the tab the user clicked), so only these sites can be worked on in a background tab.\n\tfunction hostAllowed(url, patterns) {\n\t\tlet parsed;\n\t\ttry { parsed = new URL(String(url || \"\")); } catch { return false; }\n\t\tif (parsed.protocol !== \"https:\") return false;\n\t\tconst host = parsed.hostname.toLowerCase();\n\t\treturn (Array.isArray(patterns) ? patterns : []).some(pattern => {\n\t\t\tconst match = String(pattern || \"\").match(/^https:\\/\\/([^/]+)\\/\\*$/i);\n\t\t\tif (!match) return false;\n\t\t\tconst want = match[1].toLowerCase();\n\t\t\tif (want.startsWith(\"*.\")) return host === want.slice(2) || host.endsWith(want.slice(1));\n\t\t\treturn host === want;\n\t\t});\n\t}\n\n\t// What one click does with the page it was made on (never navigates the user's own tab):\n\t//   download   \u2014 the page is a PDF, or links one directly: download that address\n\t//   background \u2014 the PDF needs a jump, a wait or the page's own click: do it in a new background tab\n\t//   none       \u2014 no PDF to be had from here: write the record with pdf \"none\" and this reason\n\t//   refuse     \u2014 not a web page (new tab, settings, file://): nothing is saved\n\tfunction planSave(pageUrl, info, patterns) {\n\t\tconst url = String(pageUrl || \"\");\n\t\tif (!/^https?:\\/\\//i.test(url)) return { mode: \"refuse\" };\n\t\tif (isPdfPage(url, info)) return { mode: \"download\", url };\n\t\t// Unreadable page that does not look like a PDF (a viewer that refuses scripts): try the address itself;\n\t\t// the download is checked and thrown away when it is not a PDF.\n\t\tif (!info) return { mode: \"download\", url, failReason: \"page-blocked\" };\n\t\tconst decision = resolvePdfAction(info);\n\t\tif (decision.action === \"download\") return { mode: \"download\", url: decision.url };\n\t\tif (decision.action === \"user\") return { mode: \"none\", reason: SAVE_REASONS.includes(decision.reason) ? decision.reason : \"no-pdf\" };\n\t\tconst target = decision.action === \"navigate\" ? decision.url : url;\n\t\tif (!hostAllowed(target, patterns)) return { mode: \"none\", reason: decision.action === \"wait\" ? \"challenge\" : \"page-blocked\" };\n\t\treturn { mode: \"background\", url: target, navigated: decision.action === \"navigate\" };\n\t}\n\n\t// The record Recto reads as \"this save is finished\". Flat; identity fields as in buildPageMetadata.\n\tfunction buildSaveRecord(input) {\n\t\tconst value = input || {};\n\t\tconst meta = value.meta || {};\n\t\tconst saved = value.pdf === \"saved\";\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tkind: \"save\",\n\t\t\tpage_url: String(value.pageUrl || \"\"),\n\t\t\tsaved_at: String(value.savedAt || \"\"),\n\t\t\tpdf: saved ? \"saved\" : \"none\",\n\t\t\treason: saved ? \"\" : SAVE_REASONS.includes(value.reason) ? value.reason : \"no-pdf\",\n\t\t\ttitle: String(meta.title || \"\"),\n\t\t\tdoi: String(meta.doi || \"\"),\n\t\t\tauthors: Array.isArray(meta.authors) ? meta.authors.slice() : [],\n\t\t\tabstract: String(meta.abstract || \"\"),\n\t\t\tkeywords: Array.isArray(meta.keywords) ? meta.keywords.slice() : [],\n\t\t};\n\t}\n\n\t// A save started from this tab is still running (a second click must not start another one).\n\tfunction saveInProgress(jobs, tabId, now, maxAgeMs) {\n\t\treturn Object.values(jobs || {}).some(job => job && job.kind === \"save\" && job.userTabId === tabId\n\t\t\t&& [\"starting\", \"working\", \"downloading\"].includes(job.state) && Number(now) - Number(job.startedAt || 0) < Number(maxAgeMs));\n\t}\n\n\t// Injected into the page with chrome.scripting.executeScript; must stay self-contained.\n\tfunction collectPageInfo() {\n\t\tconst pick = selector => Array.prototype.slice.call(document.querySelectorAll(selector));\n\t\tconst meta = document.querySelector('meta[name=\"citation_pdf_url\"]');\n\t\tconst content = selector => { const el = document.querySelector(selector); return el ? el.getAttribute(\"content\") || \"\" : \"\"; };\n\t\treturn {\n\t\t\tmetaAbstract: content('meta[name=\"citation_abstract\"]') || content('meta[name=\"dc.description\"]') || content('meta[name=\"DC.Description\"]') || content('meta[name=\"DC.description\"]'),\n\t\t\tmetaKeywords: pick('meta[name=\"citation_keywords\"], meta[name=\"dc.subject\"], meta[name=\"DC.Subject\"], meta[name=\"DC.subject\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\tmetaTitle: content('meta[name=\"citation_title\"]') || content('meta[name=\"dc.title\"]') || content('meta[name=\"DC.title\"]') || content('meta[name=\"DC.Title\"]'),\n\t\t\t// IEEE Xplore has no citation_doi tag; its page data carries \"doi\":\"10.\u2026\" in an inline script.\n\t\t\tmetaDoi: content('meta[name=\"citation_doi\"]') || content('meta[name=\"prism.doi\"]') || content('meta[name=\"dc.identifier\"]') || content('meta[name=\"DC.identifier\"]')\n\t\t\t\t|| ((pick(\"script:not([src])\").map(el => el.textContent || \"\").join(\"\\n\").slice(0, 600000).match(/\"doi\"\\s*:\\s*\"(10\\.\\d{4,9}\\/[^\"\\s]+)\"/i) || [])[1] || \"\"),\n\t\t\tmetaAuthors: pick('meta[name=\"citation_author\"], meta[name=\"dc.creator\"], meta[name=\"DC.creator\"], meta[name=\"DC.Creator\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\turl: location.href,\n\t\t\t// T197: \"application/pdf\" when the tab shows the browser's PDF viewer.\n\t\t\tcontentType: document.contentType || \"\",\n\t\t\ttitle: document.title || \"\",\n\t\t\ttext: document.body ? document.body.innerText.slice(0, 4000) : \"\",\n\t\t\tmetaPdf: meta ? meta.getAttribute(\"content\") || \"\" : \"\",\n\t\t\tlinks: pick(\"a[href]\").slice(0, 600).map(a => ({ href: a.href, text: (a.innerText || a.title || a.getAttribute(\"aria-label\") || \"\").trim().slice(0, 80) })),\n\t\t\tframes: pick(\"iframe[src], embed[src], object[data]\").map(el => el.src || el.data || \"\").filter(Boolean),\n\t\t};\n\t}\n\n\treturn { tokenFromUrl, withIntakeMark, stripFragment, downloadName, metadataName, folderOf, sameFolder, inboxReportUrl, buildPageMetadata, mergePageMetadata, detectChallenge, resolvePdfAction, resolveBlockedPageAction, collectPageInfo, looksLikePdfUrl,\n\t\tshouldStartJob, planNavigate, noAccess, claimDownload, followLink, diskCopyChanged,\n\t\tSAVE_REASONS, saveToken, saveDownloadName, saveMetadataName, saveJobKey, pdfNameFor, isPdfPage, hostAllowed, planSave, buildSaveRecord, saveInProgress };\n});\n",
 	},
 };
-const RECTO_INTAKE_SKILL_VERSION = 9;
+const RECTO_INTAKE_SKILL_VERSION = 11;
 // ===== END RECTO COMPANIONS =====
 
 const PAPER_INTAKE_AGENT_FOLDER = "_recto-intake";
@@ -15473,12 +15621,14 @@ function buildPaperIntakeProgress(input = {}) {
 	};
 }
 
-// T104：示例论文选公开、稳定、人人熟悉的一篇；已在库里时结果为 duplicate，同样能演示链路。
+// T104：示例论文选公开、稳定、人人熟悉的一篇；T248：第 0 章也用了同一篇，若库里已有则换用备用示例论文，
+// 让 AI 助手演示也能完整走一遍从零入库并体验清理。
 const PAPER_INTAKE_GUIDE_EXAMPLE = "arXiv:1706.03762";
+const PAPER_INTAKE_GUIDE_ALT_EXAMPLE = "arXiv:1512.03385";
 
 function buildPaperIntakeAgentGuide(input = {}) {
 	return rectoUiText(input.extensionPath ? "paperIntake.agentGuide" : "paperIntake.agentGuideNoExtension", {
-		skill: input.skillPath || "", extension: input.extensionPath || "", intake: input.intakePath || "", example: PAPER_INTAKE_GUIDE_EXAMPLE,
+		skill: input.skillPath || "", extension: input.extensionPath || "", intake: input.intakePath || "", example: input.example || PAPER_INTAKE_GUIDE_EXAMPLE,
 	});
 }
 
@@ -29132,6 +29282,7 @@ class RectoPlugin extends obsidian.Plugin {
 				processed++;
 			}
 			await this.writePaperIntakeAgentContext();
+			if (processed > 0) this.notePaperIntakeAgentConnected();
 			return { processed };
 		} finally {
 			this.paperIntakeAgentRunning = false;
@@ -29788,12 +29939,54 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	// 「复制设置引导」：一段填好路径的话，用户粘给任意 AI 助手即可装好 skill、听一遍用法、跑一次示例。
+	// T248：如果库里已有第 0 章用的 Attention Is All You Need，则换用第二篇经典公开论文，让 AI 演示也能真走一遍新入库。
 	buildPaperIntakeAgentGuideText() {
 		const skill = this.getPaperIntakeSkillFolder();
 		const extension = this.getPaperIntakeExtensionFolder();
 		const intake = this.getPaperIntakeAgentFolderPath();
 		if (!skill || !intake) return "";
-		return buildPaperIntakeAgentGuide({ skillPath: skill, extensionPath: extension, intakePath: intake });
+		const hasPrimary = !!findPaperIntakeDuplicate(this.folderMap, { arxivId: "1706.03762", title: "Attention Is All You Need" }, null);
+		const example = hasPrimary ? PAPER_INTAKE_GUIDE_ALT_EXAMPLE : PAPER_INTAKE_GUIDE_EXAMPLE;
+		return buildPaperIntakeAgentGuide({ skillPath: skill, extensionPath: extension, intakePath: intake, example });
+	}
+
+	// T248：外部 AI 助手完成请求时的轻量闭环反馈。末章卡片还亮着就当场切到「已连上」态；首次接通且没在末章时弹一次成功提示。
+	notePaperIntakeAgentConnected() {
+		const tour = this.activeHubTour;
+		const inAgentTour = !!(tour && tour.active && tour.agentScene && tour.steps[tour.index] && tour.steps[tour.index].chapter === "agent");
+		if (inAgentTour && typeof tour.agentScene.markConnected === "function") tour.agentScene.markConnected();
+		if (typeof this.getOnboardingState !== "function") return;
+		if (this.getOnboardingState().agentConnected === true) return;
+		void this.updateOnboardingState({ agentConnected: true }).catch(() => {});
+		if (!inAgentTour && !this.isUnloading) showRectoNotice(rectoUiText("paperIntake.agentConnectedNotice"), { tone: "success" });
+	}
+
+	// 设置「论文库 → 连接你的 Agent」的开关：打开时交接文件夹与 context.json 随之就绪，并很快扫一次请求。
+	async setPaperIntakeAgentEnabled(value) {
+		const next = value === true;
+		if (this.settings.paperIntakeAgentEnabled === next) return;
+		this.settings.paperIntakeAgentEnabled = next;
+		await this.save();
+		if (next && typeof this.writePaperIntakeAgentContext === "function") {
+			await this.writePaperIntakeAgentContext().catch(() => false);
+			if (typeof this.schedulePaperIntakeAgentRun === "function") this.schedulePaperIntakeAgentRun(500);
+		}
+	}
+
+	// 「开启并复制引导」（T244 起设置那一行与导览末章共用）：复制即表示要用，先确认配套件能写出，再打开开关（或刷新 context.json），最后写进剪贴板。
+	// 返回 { ok, error, text }：error 是给用户看的一句话；剪贴板写不进时 ok 为 false 且带 text，调用方可以原样展示。
+	async copyPaperIntakeAgentGuide() {
+		if (!this.getPaperIntakeAgentFolderPath()) return { ok: false, error: rectoUiText("settings.paperIntakeAgentGuideUnavailable") };
+		const text = this.buildPaperIntakeAgentGuideText();
+		if (!text) return { ok: false, error: rectoUiText("settings.paperIntakeCompanionFailed", { path: this.getRectoCompanionPath("recto-paper-intake") }) };
+		if (!this.isPaperIntakeAgentEnabled()) await this.setPaperIntakeAgentEnabled(true);
+		else if (typeof this.writePaperIntakeAgentContext === "function") await this.writePaperIntakeAgentContext().catch(() => false);
+		try {
+			await navigator.clipboard.writeText(text);
+			return { ok: true, text };
+		} catch {
+			return { ok: false, error: "", text };
+		}
 	}
 
 	// T101：Zotero 本地 API 写入。只连 127.0.0.1:23119，不经过代理；测试可注入 this.zoteroIntakeHttp。
@@ -30813,12 +31006,22 @@ class RectoPlugin extends obsidian.Plugin {
 			await new Promise(resolve => setTimeout(resolve, 100));
 		}
 		if (this.isUnloading || !view.containerEl.isConnected) return false;
+		// 替换旧导览时不提前放出暂存的阅读邀请，顺延到新导览结束再发。
+		const carryInvite = this.pendingRectoReadingInvite;
+		this.pendingRectoReadingInvite = null;
 		if (this.activeHubTour) this.activeHubTour.end();
+		this.pendingRectoReadingInvite = carryInvite;
 		const tour = new RectoHubTour(this, view, {
 			steps: Array.isArray(options.steps) ? options.steps : HUB_TOUR_STEPS,
 			opening: { replay: options.replay === true },
 			convert: options.convert || null,
-			onEnd: () => { if (this.activeHubTour === tour) this.activeHubTour = null; },
+			onEnd: () => {
+				if (this.activeHubTour === tour) this.activeHubTour = null;
+				// T244：导览开着时转好的第一篇，邀请等导览收掉再发（见 noteRectoPaperReady）。
+				const pending = this.pendingRectoReadingInvite;
+				this.pendingRectoReadingInvite = null;
+				if (pending) this.noteRectoPaperReady(pending);
+			},
 		});
 		this.activeHubTour = tour;
 		tour.start();
@@ -30848,7 +31051,8 @@ class RectoPlugin extends obsidian.Plugin {
 			await this.updateOnboardingState({ completed: true });
 			return false;
 		}
-		const steps = planRectoTourSteps({ flow, replay });
+		// T244：首次引导与完整回放最后都接「交给你的 AI 助手」。
+		const steps = planRectoTourSteps({ flow, replay, handoff: true });
 		if (!replay && !steps.some(step => step.chapter === "start")) await this.updateOnboardingState({ completed: true });
 		return await this.startRectoHubTour({ steps, replay });
 	}
@@ -30907,10 +31111,13 @@ class RectoPlugin extends obsidian.Plugin {
 		if (!resolveRectoReadingTourTrigger(this.getOnboardingState(), "ready")) return;
 		if (this.rectoReadingInvite && this.rectoReadingInvite.active) return;
 		const recordId = task.recordId;
-		void this.updateOnboardingState({ readingInvited: true }).catch(error => console.warn("Recto: failed to save onboarding progress", getSanitizedErrorMessage(error)));
-		// 「开始转换了」那张卡还亮着（用户没点「知道了」）：邀请就是它说的「转好会提醒你」，先收掉它。
+		// 「开始转换了」那张卡还亮着（用户没点「知道了」）：邀请就是它说的「转好会提醒你」，先收掉这一章。
+		// T244：首次引导里后面还排着「交给你的 AI 助手」——finishChapter 接到末章；导览仍开着（末章或别的论文库导览）
+		// 就把邀请记下，等导览收掉时（startRectoHubTour 的 onEnd）再发，不叠在导览卡片上；这时也不记 readingInvited。
 		const tour = this.activeHubTour;
-		if (tour && tour.active && tour.isAwaitingConversion()) tour.end();
+		if (tour && tour.active && tour.isAwaitingConversion()) tour.finishChapter();
+		if (tour && tour.active && tour.home === "hub") { this.pendingRectoReadingInvite = task; return; }
+		void this.updateOnboardingState({ readingInvited: true }).catch(error => console.warn("Recto: failed to save onboarding progress", getSanitizedErrorMessage(error)));
 		const info = this.folderMap?.[recordId] || {};
 		const invite = this.rectoReadingInvite = new RectoReadingInvite(this, {
 			title: stripHubTitleMarkup(info.zoteroTitle) || info.stem || task.name || "",
@@ -30963,6 +31170,8 @@ class RectoPlugin extends obsidian.Plugin {
 			for (let i = 0; i < 20 && !this.isUnloading && !view.containerEl.querySelector(".recto-reader-action"); i++) await pause(100);
 			await pause(400);
 			if (this.isUnloading || !view.containerEl.isConnected) return false;
+			// 已经开始阅读导览，此前在论文库导览里暂存的阅读邀请不再补发。
+			this.pendingRectoReadingInvite = null;
 			if (this.activeHubTour) this.activeHubTour.end();
 			const doc = view.containerEl.ownerDocument;
 			const targets = {
@@ -39966,8 +40175,11 @@ function createRectoHubViewClass(api) {
 				this.setActivePane("list", { focus: true });
 			});
 			// 右栏悬浮抽屉（中宽档）：点左栏或工具栏非详情按钮区域时自动收回；点列表行保留抽屉方便连续扫摘要/速记。
+			// T242：导览图层（.recto-tour）里的点击不算「点外面」——导览点「下一步」时正替用户把抽屉打开，
+			// 这一下冒泡到这里会把刚打开的抽屉又收回去，亮区就落在抽屉滑出前的位置（论文库外的笔记上 / 窗口最右一条缝）。
+			// 不能靠 closest：导览在同一下点击里就重画了卡片，被点的按钮已脱离 DOM，只能看派发那一刻的 composedPath。
 			this.registerDomEvent(document, "click", (event) => {
-				if (this.activePane !== "detail") return;
+				if (this.activePane !== "detail" || isRectoTourClick(event)) return;
 				const inside = event.target && event.target.closest
 					? event.target.closest(".recto-hub-detail, .recto-hub-detail-toggle, [data-hub-open-detail], .recto-hub-pane-jump, .recto-hub-row, .menu, .recto-hub-action-menu-host, .recto-hub-flag-menu")
 					: null;
@@ -39988,7 +40200,7 @@ function createRectoHubViewClass(api) {
 			});
 			// 分类抽屉：点抽屉与开关以外的任何地方就关掉。宽档下 navOpen 无 CSS 对应，翻它没有副作用。
 			this.registerDomEvent(document, "click", (event) => {
-				if (!this.navOpen || this.navHeld) return;
+				if (!this.navOpen || this.navHeld || isRectoTourClick(event)) return;
 				const inside = event.target && event.target.closest
 					? event.target.closest(".recto-hub-nav, .recto-hub-nav-toggle, .menu")
 					: null;
@@ -43189,6 +43401,10 @@ const HUB_TOUR_STEPS = Object.freeze([
 	Object.freeze({ id: "layout", chapter: "hub", target: "hub", padding: 0 }),
 	Object.freeze({ id: "nav", chapter: "hub", target: "nav" }),
 	Object.freeze({ id: "list", chapter: "hub", target: "list" }),
+	// T247：工具栏「添加」——以后怎么加论文。第 0 章走示例论文的已经看过点开、打字、加入那一幕，进论文库一章时
+	// 把带 skipAfterSample 的这步连同进度点一起拿掉（RectoTourOpening.enterHubChapter）；
+	// 选 Zotero、拖 PDF、或直接从论文库一章开始的人在这里第一次见到它。按钮不在（requires）就跳过。
+	Object.freeze({ id: "add", chapter: "hub", target: "add", requires: "add", skipAfterSample: true }),
 	Object.freeze({ id: "context", chapter: "hub", target: "list", waitFor: "contextmenu" }),
 	// T150：右栏一步 + 「换个摆法」——卡片里两张示意图，点一下真把论文库挪进左侧边栏或挪回主区。
 	Object.freeze({ id: "detail", chapter: "hub", target: "detail" }),
@@ -43221,9 +43437,53 @@ function resolveHubTourActions({ index, total, phase, waitFor = "", finishKey = 
 	return { back: index > 0, skip: false, primary: finishing ? (finishKey || "tour.done") : (nextKey || "tour.next"), primaryAction: finishing ? "end" : "next" };
 }
 
+// T242：这一下点击是不是点在导览图层上（纯函数，挂 __test）。看派发那一刻的 composedPath：导览常在同一下点击里重画卡片，
+// 冒泡到 document 时被点的按钮已脱离 DOM，closest 找不到祖先。论文库的「点外面就收起」靠它放过导览的点击。
+function isRectoTourClick(event) {
+	const path = event && typeof event.composedPath === "function" ? event.composedPath() : [];
+	return path.some(el => !!(el && el.classList && el.classList.contains("recto-tour")));
+}
+
 // 论文库此刻在哪：左右侧边栏都算「侧边栏」，其余（主区、独立窗口）算「主区」。
 function resolveHubPlacement(rootKind) {
 	return rootKind === "left" || rootKind === "right" ? "sidebar" : "main";
+}
+
+// T242：论文库此刻是几栏（纯函数，挂 __test）。两个断点与 styles.css 里 recto-hub 容器的断点同步：
+// > 960 三栏（wide）；561–960 两栏，固定左栏（dockNav，详情从右边滑出）或固定详情（dockDetail，分类收进 ☰）；≤ 560 单栏（single）。
+const RECTO_TOUR_HUB_WIDE = 960;
+const RECTO_TOUR_HUB_NARROW = 560;
+function resolveRectoHubTourColumns(width, mediumDock = "nav") {
+	const w = Number(width) || 0;
+	if (w > RECTO_TOUR_HUB_WIDE) return "wide";
+	if (w > RECTO_TOUR_HUB_NARROW) return mediumDock === "detail" ? "dockDetail" : "dockNav";
+	return "single";
+}
+
+// 不是三栏时，哪几步换一套说法（「论文库分三栏」「左栏 / 右栏」在两栏、单栏里说不通）。没列出的沿用原文案。
+const RECTO_TOUR_COLUMN_COPY = Object.freeze({
+	layout: Object.freeze({ dockNav: "layout.dockNav", dockDetail: "layout.dockDetail", single: "layout.single" }),
+	nav: Object.freeze({ dockDetail: "nav.popover", single: "nav.popover" }),
+	list: Object.freeze({ single: "list.single" }),
+	detail: Object.freeze({ single: "detail.single" }),
+});
+function resolveRectoTourCopyKey(stepId, phase, columns) {
+	if (phase !== "intro") return `${stepId}.${phase}`;
+	const variants = RECTO_TOUR_COLUMN_COPY[stepId];
+	return (variants && variants[columns]) || stepId;
+}
+
+// 腾地方（纯函数，挂 __test）：论文库开在主区却不够三栏时，导览期间临时收起哪几个 Obsidian 侧边栏。
+// 只收「收了就够三栏」的最少那一组：一侧就够，收够用的里面最窄的那侧（尽量留住用户原样）；两侧都收也不够三栏就一个不收——
+// 那样只是白白打乱用户的布局，两栏、单栏的说法与临时展开已经能把导览走完。sides: [{ name, open, width }]。
+function planRectoTourSidebarRoom(hubWidth, sides, wide = RECTO_TOUR_HUB_WIDE) {
+	const need = wide + 1 - (Number(hubWidth) || 0);
+	if (need <= 0) return [];
+	const open = (sides || []).filter(side => side && side.open && side.width > 0).sort((a, b) => a.width - b.width);
+	const single = open.find(side => side.width >= need);
+	if (single) return [single.name];
+	const total = open.reduce((sum, side) => sum + side.width, 0);
+	return open.length > 1 && total >= need ? open.map(side => side.name) : [];
 }
 
 function easeRectoTour(t) {
@@ -43388,6 +43648,8 @@ class RectoHubTour {
 		this.targets = options.targets || null;
 		this.home = options.home || "hub";
 		this.readingScene = options.reading ? new RectoTourReadingScene(this, options.reading) : null;
+		// 末章「交给你的 AI 助手」（T244）：只在首次引导与完整回放的步骤里排在最后。
+		this.agentScene = this.steps.some(step => step.chapter === "agent") ? new RectoTourAgentScene(this) : null;
 	}
 
 	get active() { return !!this.hostEl; }
@@ -43455,14 +43717,24 @@ class RectoHubTour {
 			observer.observe(this.view.containerEl);
 			this.cleanups.push(() => observer.disconnect());
 		}
-		this.goTo(0);
+		// T242：右栏抽屉、分类弹出卡靠 transform 滑进来，ResizeObserver 看不见：滑完再对准一次亮区。
+		this.listen(doc, "transitionend", event => {
+			const el = event.target;
+			if (el && el.matches && el.matches(".recto-hub-detail, .recto-hub-nav") && this.view.containerEl.contains(el)) this.retarget();
+		}, true);
+		// 侧边栏收起若带动画，等它排完再开场，第一步就按三栏量；没收就直接开场。
+		if (this.makeTourRoom()) {
+			this.drawHole(null);
+			this.win.setTimeout(() => { if (this.hostEl && this.index < 0) this.goTo(0); }, 280);
+		} else this.goTo(0);
 	}
 
 	end() {
 		if (!this.hostEl) return;
 		this.run++;
 		this.clearStage();
-		this.restoreTourDetailPane();
+		this.syncTourPanes(null);
+		this.restoreTourRoom();
 		this.markOpening(false);
 		for (const cleanup of this.cleanups.splice(0)) cleanup();
 		if (this.holeFrame) this.win.cancelAnimationFrame(this.holeFrame);
@@ -43474,32 +43746,101 @@ class RectoHubTour {
 		if (this.onEnd) this.onEnd();
 	}
 
-	// T208：中宽两栏与宽屏收起右栏时，导览走到右栏/转换步骤前自动临时展开右栏，离开后再收回。
-	syncTourDetailPane(step) {
-		const needDetail = !!(step && (step.target === "detail" || step.target === "convert" || step.requires === "convert"));
-		if (needDetail) {
-			if (this.view && this.view.detailCollapsed && typeof this.view.setDetailCollapsed === "function") {
-				this.tourOpenedDetailCollapsed = true;
-				this.view.setDetailCollapsed(false);
-			}
-			if (this.view && this.view.activePane !== "detail" && typeof this.view.setActivePane === "function") {
-				this.tourOpenedDetailPane = true;
-				this.view.setActivePane("detail");
-			}
-			return;
-		}
-		this.restoreTourDetailPane();
+	// ── 布局适配（T208 起，T242 扩到每一栏）──
+	// 论文库此刻几栏：按论文库自己的宽度与中宽档固定哪一侧算，和 styles.css 的容器断点同一把尺子。
+	hubColumns() {
+		const root = this.view && (this.view.rootEl || this.view.containerEl);
+		if (!root || !root.isConnected) return "wide";
+		return resolveRectoHubTourColumns(root.getBoundingClientRect().width, this.view.mediumDock);
 	}
 
-	restoreTourDetailPane() {
-		if (this.tourOpenedDetailPane && this.view && typeof this.view.setActivePane === "function") {
-			this.view.setActivePane("list");
+	// 这一步要演的那一栏此刻没露出来，就临时把它露出来，离开这一步再收回；只收回导览自己打开的，用户原本开着的不动。
+	//   右栏：宽屏收起了就展开；中宽是滑出抽屉、单栏是另一屏，都靠 activePane。
+	//   左栏：宽屏 / 中宽固定左栏时收起了就展开；中宽固定详情、单栏时它是 ☰ 里的弹出卡，打开并按住（不随悬停离开收回）。
+	//   「论文库分三栏」一步：只展开收起的常驻栏，不弹抽屉（抽屉会盖住中栏，三块分区框叠在一起）。
+	// 传 null 就是全部收回。返回这次有没有动过：动了，栏是滑进来的，滑完由 transitionend 再对准一次亮区。
+	syncTourPanes(step) {
+		const view = this.view;
+		if (!view || this.home !== "hub" || typeof view.setActivePane !== "function") return false;
+		const flags = this.tourPanes || (this.tourPanes = {});
+		const columns = this.hubColumns();
+		const target = step ? step.target : "";
+		const showsLayout = !!(step && step.id === "layout");
+		const wantDetailPane = !!(step && (target === "detail" || target === "convert" || step.requires === "convert"));
+		const wantDetailColumn = wantDetailPane || (showsLayout && columns === "wide");
+		const wantNavColumn = target === "nav" || (showsLayout && (columns === "wide" || columns === "dockNav"));
+		const wantNavPopover = target === "nav" && (columns === "dockDetail" || columns === "single");
+		let changed = false;
+		const ensure = (key, want, open, close) => {
+			if (want && !flags[key]) { if (open()) { flags[key] = true; changed = true; } }
+			else if (!want && flags[key]) { flags[key] = false; close(); changed = true; }
+		};
+		ensure("detailColumn", wantDetailColumn,
+			() => { if (!view.detailCollapsed) return false; view.setDetailCollapsed(false); return true; },
+			() => view.setDetailCollapsed(true));
+		ensure("detailPane", wantDetailPane,
+			() => { if (view.activePane === "detail" && !view.paneSoft) return false; view.setActivePane("detail"); return true; },
+			() => view.setActivePane("list"));
+		ensure("navColumn", wantNavColumn,
+			() => { if (!view.navCollapsed || typeof view.setNavCollapsed !== "function") return false; view.setNavCollapsed(false); return true; },
+			() => view.setNavCollapsed(true));
+		ensure("navPopover", wantNavPopover,
+			() => {
+				if (view.navOpen || typeof view.setNavOpen !== "function") return false;
+				view.setNavOpen(true);
+				if (typeof view.holdNavOpen === "function") view.holdNavOpen();
+				return true;
+			},
+			() => view.setNavOpen(false));
+		// 单栏里列表与详情是两屏：要演列表时详情那屏开着（用户进导览前自己点开的），先回到列表。
+		if ((target === "list" || target === "hub") && columns === "single" && view.activePane === "detail" && !flags.detailPane) {
+			view.setActivePane("list");
+			changed = true;
 		}
-		this.tourOpenedDetailPane = false;
-		if (this.tourOpenedDetailCollapsed && this.view && typeof this.view.setDetailCollapsed === "function") {
-			this.view.setDetailCollapsed(true);
+		return changed;
+	}
+
+	// 腾地方（T242）：论文库开在主区却不够三栏（左侧边栏拖得很宽、窗口不大），导览开场时临时收起够用的那一侧 Obsidian 侧边栏，
+	// 结束时还原。只在这一趟带「论文库」一章时做；论文库开在侧边栏或独立窗口里不动（收了自己所在的那侧就看不见了）。
+	makeTourRoom() {
+		this.roomSplits = [];
+		if (this.home !== "hub" || !this.steps.some(step => (step.chapter || "hub") === "hub")) return false;
+		const workspace = this.plugin.app && this.plugin.app.workspace;
+		const leaf = this.view && this.view.leaf;
+		if (!workspace || !leaf || typeof leaf.getRoot !== "function" || leaf.getRoot() !== workspace.rootSplit) return false;
+		const root = this.view.rootEl || this.view.containerEl;
+		const sides = ["leftSplit", "rightSplit"].map(name => {
+			const split = workspace[name];
+			const open = !!(split && !split.collapsed && split.containerEl && typeof split.collapse === "function" && typeof split.expand === "function");
+			return { name, open, width: open ? split.containerEl.getBoundingClientRect().width : 0 };
+		});
+		const plan = planRectoTourSidebarRoom(root.getBoundingClientRect().width, sides);
+		for (const name of plan) workspace[name].collapse();
+		this.roomSplits = plan;
+		return plan.length > 0;
+	}
+
+	// 还原导览收起的侧边栏：用户中途自己打开了（或「换个摆法」挪进左侧边栏时已撑开）就不再动。
+	restoreTourRoom() {
+		const workspace = this.plugin.app && this.plugin.app.workspace;
+		for (const name of (this.roomSplits || []).splice(0)) {
+			const split = workspace && workspace[name];
+			if (split && split.collapsed && typeof split.expand === "function") split.expand();
 		}
-		this.tourOpenedDetailCollapsed = false;
+	}
+
+	// 栏滑完了（或窗口变了档）：亮区从当前位置补间到目标的新位置，卡片与分区框跟上；目标没动就什么都不做。
+	retarget() {
+		if (!this.hostEl || this.suspended || this.moving) return;
+		const step = this.steps[this.index];
+		if (!step) return;
+		const target = this.resolveStepHole(step);
+		const now = this.holeTarget;
+		const same = (!target && !now) || (target && now && ["left", "top", "width", "height"].every(key => Math.abs(target[key] - now[key]) < 0.5));
+		if (same) return;
+		this.moveHole(target);
+		this.placeCard();
+		for (const zone of this.zones) zone.layout();
 	}
 
 	goTo(index) {
@@ -43507,13 +43848,14 @@ class RectoHubTour {
 		let step = this.steps[index];
 		// requires：这一步要演的东西此刻不在（选中的论文已转好，没有「转换本篇」），跳过它往后走。
 		// T208：判断 requires 之前先按步骤需要临时展开右栏，避免中宽两栏默认收起右栏时误判找不到「转换本篇」。
+		let panesMoved = false;
 		while (step && step.requires) {
-			this.syncTourDetailPane(step);
+			panesMoved = this.syncTourPanes(step) || panesMoved;
 			if (this.findTarget(step.requires)) break;
 			step = this.steps[++index];
 		}
 		if (!step) { this.end(); return; }
-		this.syncTourDetailPane(step);
+		panesMoved = this.syncTourPanes(step) || panesMoved;
 		this.index = index;
 		this.setPhase(step.tryFirst ? "try" : "intro");
 		const run = ++this.run;
@@ -43522,6 +43864,8 @@ class RectoHubTour {
 		this.markOpening(step.chapter === "start");
 		this.moveHole(this.resolveStepHole(step));
 		this.renderCard();
+		// 栏是滑进来的：transitionend 会再对准一次；兜底再按时对一次（主题改了过渡、窗口在后台时收不到 transitionend）。
+		if (panesMoved) this.later(() => this.retarget(), 240, run);
 		void this.playStep(step, run).catch(error => {
 			if (error === RECTO_TOUR_CANCELLED) return;
 			console.warn("Recto: hub tour step failed", getSanitizedErrorMessage(error));
@@ -43572,7 +43916,16 @@ class RectoHubTour {
 		if (step.chapter === "start") return this.opening;
 		if (step.chapter === "convert") return this.convertScene;
 		if (step.chapter === "reading") return this.readingScene;
+		if (step.chapter === "agent") return this.agentScene;
 		return null;
+	}
+
+	// T244：本章收尾。后面还排着「交给你的 AI 助手」就接着演，否则收掉导览。
+	// 「转换」一章的各个出口（知道了、取消、登录了却没接上、没真进队列）与「试试转换」的兜底都走这里。
+	finishChapter() {
+		const next = resolveRectoTourHandOffIndex(this.steps, this.index);
+		if (next >= 0) this.goTo(next);
+		else this.end();
 	}
 
 	// 论文库一章最后一步「试试转换」或「转换」一章正等着用户真的点下转换。
@@ -43587,7 +43940,9 @@ class RectoHubTour {
 		const keep = this.index + 1;
 		const scene = this.convertScene;
 		this.convertScene = new RectoTourConvertScene(this, { ...(scene ? scene.options : {}), ...options });
-		this.steps = [...this.steps.slice(0, keep), ...steps];
+		// T244：后面排着的「交给你的 AI 助手」留在最后，不被接上来的「转换」一章顶掉。
+		const tail = this.steps.slice(keep).filter(step => step.chapter === "agent");
+		this.steps = [...this.steps.slice(0, keep), ...steps, ...tail];
 		this.goTo(keep);
 	}
 
@@ -43618,7 +43973,19 @@ class RectoHubTour {
 		const el = this.findTarget(aim.target) || (this.focus && step.target ? this.findTarget(step.target) : null)
 			|| (step.fallback ? this.findTarget(step.fallback) : null);
 		if (!el) return null;
-		return padRectoTourRect(this.targetBox(aim.target, el), this.viewport(), aim.padding ?? RECTO_TOUR_HOLE_PADDING);
+		return padRectoTourRect(this.clipToHub(aim.target, this.targetBox(aim.target, el)), this.viewport(), aim.padding ?? RECTO_TOUR_HOLE_PADDING);
+	}
+
+	// T242：论文库里的目标只亮它露在论文库里的那一块。滑出抽屉刚打开时还在论文库右边外头（transform 起点），
+	// 不夹的话亮区会落到旁边的笔记上；夹完是空的就先整屏压暗，滑进来后 retarget 再对准。状态栏这类全局目标不夹。
+	clipToHub(name, rect) {
+		if (!rect || this.home !== "hub" || this.targets || RECTO_TOUR_GLOBAL_TARGETS.includes(name)) return rect;
+		const hub = this.view && this.view.containerEl ? this.view.containerEl.getBoundingClientRect() : null;
+		if (!hub || !(hub.width > 0)) return rect;
+		const left = Math.max(rect.left, hub.left), top = Math.max(rect.top, hub.top);
+		const right = Math.min(rect.left + rect.width, hub.right), bottom = Math.min(rect.top + rect.height, hub.bottom);
+		if (right - left < 1 || bottom - top < 1) return null;
+		return { left, top, width: right - left, height: bottom - top };
 	}
 
 	// 一个名字对应一组元素（论文页页头的一排按钮）时，亮区圈住整组。
@@ -43703,6 +44070,14 @@ class RectoHubTour {
 			this.goTo(this.index);
 			return;
 		}
+		// T242：拖窗口、拖侧边栏跨了档（三栏 ↔ 两栏 ↔ 单栏）：重新同步这一步要露的栏，卡片换成这一档的说法。
+		// 还在演示（intro）就整步重播：分区框、光标都按新的几栏重画（真机：侧边栏收起的动画比开场等的久，第一步按两栏画了框）；
+		// 试手 / 试完阶段不重播（用户正动手），只同步栏、换说法。
+		if ((step.chapter || "hub") === "hub" && this.cardColumns && this.hubColumns() !== this.cardColumns) {
+			if (this.phase === "intro") { this.goTo(this.index); return; }
+			this.syncTourPanes(step);
+			this.renderCard();
+		}
 		const target = this.resolveStepHole(step);
 		if (this.holeFrame) this.win.cancelAnimationFrame(this.holeFrame);
 		this.holeFrame = 0;
@@ -43768,7 +44143,8 @@ class RectoHubTour {
 	}
 
 	renderNoteCard(card, step) {
-		const textKey = this.phase === "intro" ? step.id : `${step.id}.${this.phase}`;
+		const columns = this.cardColumns = this.hubColumns();
+		const textKey = resolveRectoTourCopyKey(step.id, this.phase, columns);
 		this.renderCardHead(card);
 		card.createDiv({ cls: "recto-tour-title", text: rectoUiText(`tour.${textKey}.title`), attr: { id: "recto-tour-title" } });
 		card.createDiv({ cls: "recto-tour-body", text: rectoUiText(`tour.${textKey}.body`) });
@@ -43831,7 +44207,7 @@ class RectoHubTour {
 		if (target && target.closest && target.closest("input, textarea, [contenteditable='true']")) return;
 		// 第 0 章的前进与后退都是卡片上的真动作（记进度、开始添加），方向键不代劳，只认 Esc。
 		const step = this.steps[this.index];
-		if (step && ["start", "convert", "reading"].includes(step.chapter) && event.key !== "Escape") return;
+		if (step && ["start", "convert", "reading", "agent"].includes(step.chapter) && event.key !== "Escape") return;
 		event.preventDefault();
 		event.stopPropagation();
 		if (event.key === "Escape") this.end();
@@ -43856,6 +44232,17 @@ class RectoHubTour {
 		else if (step.id === "list") await this.playList(run);
 		else if (step.id === "context") await this.playContext(run);
 		else if (step.id === "detail") await this.playDetail(run);
+		else if (step.id === "add") await this.playAdd(run);
+	}
+
+	// T247：光标落到工具栏「添加」上、圈住它；不点开（点开、打字是第 0 章示例论文那一幕，这里只告诉以后去哪加）。
+	async playAdd(run) {
+		const button = this.findTarget("add");
+		if (!button) return;
+		const rect = button.getBoundingClientRect();
+		await this.moveCursor(rect.left + rect.width / 2, rect.top + rect.height / 2, run);
+		await this.wait(300, run);
+		await this.scribble(() => this.liveRect(this.findTarget("add")), run, 29);
 	}
 
 	// 右栏：光标先停在标题上，再落到主动作（转换或翻译；都没有就落到阅读按钮），圈住整组按钮。
@@ -43942,6 +44329,8 @@ class RectoHubTour {
 		if (!view || !view.containerEl || view === this.view) return;
 		this.markOpening(false);
 		this.view = view;
+		// 旧视图已经关了，它身上「导览临时打开过哪一栏」的记号作废；新视图在 goTo 里按这一步重新同步。
+		this.tourPanes = {};
 		if (this.resizeObserver) {
 			this.resizeObserver.disconnect();
 			this.resizeObserver.observe(view.containerEl);
@@ -44053,8 +44442,8 @@ class RectoHubTour {
 				if (run !== this.run || this.phase !== "try") return;
 				if (!event.target || !event.target.closest || !event.target.closest('[data-hub-process="convert"]')) return;
 				this.setPhase("done");
-				// 兜底：一秒半后插件还没接上（这篇其实转不了之类），就收掉导览，不留一层空遮罩。
-				this.later(() => { if (this.steps[this.index] === step) this.end(); }, 1500, run);
+				// 兜底：一秒半后插件还没接上（这篇其实转不了之类），就收掉这一章（后面排着「交给你的 AI 助手」就接着演），不留一层空遮罩。
+				this.later(() => { if (this.steps[this.index] === step) this.finishChapter(); }, 1500, run);
 			};
 			detail.addEventListener("click", onClick, true);
 			this.stepCleanups.push(() => detail.removeEventListener("click", onClick, true));
@@ -44350,12 +44739,13 @@ const RECTO_TOUR_FEATURES = Object.freeze([
 
 // 这一趟导览带哪几步（纯函数，挂 __test）。flow 是 describeOnboardingFlow 的结果：还欠欢迎屏就带上欢迎屏，
 // 库里还没论文就带上「论文从哪来」与「放进来」；回放两样都带。「论文库」一章永远接在后面。
-function planRectoTourSteps({ flow = null, replay = false } = {}) {
+// handoff（T244）：最后再接「交给你的 AI 助手」一章——首次引导与完整回放带，单独的论文库导览不带。
+function planRectoTourSteps({ flow = null, replay = false, handoff = false } = {}) {
 	const pending = flow && Array.isArray(flow.steps) ? flow.steps : [];
 	const start = [];
 	if (replay || pending.includes("welcome")) start.push(RECTO_TOUR_START_STEPS.welcome);
 	if (replay || pending.includes("zotero") || pending.includes("papers")) start.push(RECTO_TOUR_START_STEPS.source, RECTO_TOUR_START_STEPS.adding);
-	return [...start, ...HUB_TOUR_STEPS];
+	return [...start, ...HUB_TOUR_STEPS, ...(handoff ? [RECTO_TOUR_AGENT_STEP] : [])];
 }
 
 // Zotero 卡上的「N 篇 · M 个分类」：和一键导入读同一份元数据，篇数按父条目去重，分类把每一级前缀都算上。
@@ -44750,6 +45140,9 @@ class RectoTourOpening {
 			catch (error) { console.warn("Recto: failed to finish onboarding", getSanitizedErrorMessage(error)); }
 		}
 		if (!tour.active) return;
+		// T247：示例论文那一幕已经演过点开「添加」、打字、加入，论文库一章不再讲「添加」，进度点也不留它的位置。
+		const adding = this.adding;
+		if (adding && adding.kind === "sample" && adding.submitted) tour.steps = tour.steps.filter(step => !step.skipAfterSample);
 		const first = tour.steps.findIndex(step => (step.chapter || "hub") === "hub");
 		if (first < 0) tour.end();
 		else tour.goTo(first);
@@ -44987,6 +45380,7 @@ class RectoTourOpening {
 // 「PDF 转换免费」），点「去注册」才开浏览器；第一次转换真进了队列，亮区移到状态栏的任务进度上说一句
 // 「进度看右下角，转好会提醒你」，用户点「知道了」就收掉，不用盯着等。
 // 两条路进来：论文库一章最后一步「试试转换」里用户真点了按钮（continueWith 接上），或者以后第一次自己点转换。
+// 这一章的出口都走 tour.finishChapter（T244）：首次引导里后面还排着「交给你的 AI 助手」就接着演，否则收掉。
 
 const RECTO_TOUR_CONVERT_STEPS = Object.freeze({
 	signin: Object.freeze({ id: "signin", chapter: "convert", target: "convert", card: "signin" }),
@@ -45030,7 +45424,7 @@ class RectoTourConvertScene {
 		const foot = card.createDiv({ cls: "recto-tour-foot" });
 		tour.renderDots(foot);
 		const cancel = foot.createEl("button", { text: rectoUiText("dialog.cancel"), attr: { type: "button" } });
-		cancel.addEventListener("click", () => tour.end());
+		cancel.addEventListener("click", () => tour.finishChapter());
 		const go = foot.createEl("button", { cls: "mod-cta", text: rectoUiText("tour.signin.go"), attr: { type: "button" } });
 		go.addEventListener("click", () => void this.goSignUp());
 	}
@@ -45051,7 +45445,7 @@ class RectoTourConvertScene {
 		const foot = card.createDiv({ cls: "recto-tour-foot" });
 		tour.renderDots(foot);
 		const ok = foot.createEl("button", { cls: "mod-cta", text: rectoUiText("tour.progress.ok"), attr: { type: "button" } });
-		ok.addEventListener("click", () => tour.end());
+		ok.addEventListener("click", () => tour.finishChapter());
 	}
 
 	// 去注册：沿用 T151 那条路（浏览器直接落注册页、账号面板接住回跳）；面板开着时导览自己收起，
@@ -45070,7 +45464,7 @@ class RectoTourConvertScene {
 				await tour.wait(500, run);
 				if (typeof this.plugin.hasBackendAccountSession === "function" && this.plugin.hasBackendAccountSession()) {
 					await tour.wait(2000, run);
-					tour.end();
+					tour.finishChapter();
 					return;
 				}
 			}
@@ -45090,14 +45484,14 @@ class RectoTourConvertScene {
 			if (next === "preparing") await tour.wait(300, run);
 		}
 		// 取消了、或两分钟都没进队列（上传卡住之类，错误由原有提示说）：收掉，不说「开始了」。
-		if (next !== "started") { tour.end(); return; }
+		if (next !== "started") { tour.finishChapter(); return; }
 		this.state = "started";
 		tour.renderCard();
 	}
 
 	async next(step) {
 		if (step.card === "signin") await this.goSignUp();
-		else this.tour.end();
+		else this.tour.finishChapter();
 	}
 }
 // ── T177 导览「阅读」一章：第一篇转好时右下角发邀请，进论文页走三步 ─────────────────────
@@ -45300,6 +45694,368 @@ class RectoReadingInvite {
 		this.hostEl.remove();
 		this.hostEl = null;
 		if (typeof this.options.onClose === "function") this.options.onClose();
+	}
+}
+// T249：末章只演示合成数据。复制才启用文件交接，和设置共用同一个动作。
+// T250：末章分两页——先一页「接下来交给你的 AI 助手」开场动画，点「看看它能做什么」再进三幕效果展示。
+const RECTO_TOUR_AGENT_STEP = Object.freeze({ id: "agent", chapter: "agent", target: "", card: "agent", cardAt: "center" });
+const RECTO_TOUR_AGENT_SCENES = ["intake", "sort", "translate"];
+const RECTO_TOUR_AGENT_PAPERS = ["Attention Is All You Need", "BERT", "Vision Transformer"];
+// 开场动画一轮的时长；三篇论文每隔 STAGGER 出发，各飞 FLIGHT 落进右边的论文库。
+const RECTO_TOUR_AGENT_LOOP_MS = 3600;
+const RECTO_TOUR_AGENT_FLIGHT_MS = 1200;
+const RECTO_TOUR_AGENT_STAGGER_MS = 600;
+
+// 本章收尾后往哪走（纯函数，挂 __test）：后面排着「交给你的 AI 助手」就是它的位置，否则 -1（收掉导览）。
+function resolveRectoTourHandOffIndex(steps, index) {
+	for (let i = index + 1; i < (steps || []).length; i++) {
+		if (steps[i] && steps[i].chapter === "agent") return i;
+	}
+	return -1;
+}
+
+// 带一处朱批下划线的一句话：文案里用 *…* 标出要划的那段。
+function renderRectoTourInkLine(tour, el, text) {
+	const [before, marked, after] = String(text).split("*");
+	el.createSpan({ text: before });
+	const phrase = el.createSpan({ cls: "recto-tour-hero-words", text: marked });
+	const ink = tour.svg("svg", { class: "recto-tour-underline", viewBox: "0 0 120 8", preserveAspectRatio: "none", "aria-hidden": "true" });
+	ink.appendChild(tour.svg("path", { d: buildRectoTourUnderlinePath(120, 7), pathLength: "1" }));
+	phrase.appendChild(ink);
+	if (after) el.createSpan({ text: after });
+}
+
+class RectoTourAgentScene {
+	constructor(tour) {
+		this.tour = tour;
+		this.plugin = tour.plugin;
+		// "intro" = 开场一页；"demo" = 效果展示与复制。
+		this.page = "intro";
+		// 复制结果：null = 还没点；{ ok: true } = 已复制；{ ok: false, error, text } = 没复制成，卡上说原因并保留原文供手动复制。
+		this.copy = null;
+		this.busy = false;
+		// 只按本次导览中收到的交接请求反馈，不从剪贴板或历史状态推断。
+		this.connected = false;
+		this.example = "intake";
+	}
+
+	renderCard(card) {
+		const tour = this.tour;
+		// 已收到请求就直接停在展示页的结果态，开场那页不再出现。
+		const page = this.connected || this.copy ? "demo" : this.page;
+		card.dataset.page = page;
+		const head = tour.renderCardHead(card);
+		const brand = head.querySelector(".recto-tour-count");
+		brand.empty();
+		brand.addClass("recto-brand");
+		brand.createSpan({ cls: "recto-brand-mark" }).innerHTML = RECTO_MARK_MARKUP;
+		brand.createSpan({ text: RECTO_BRAND_NAME });
+		if (page === "intro") {
+			this.renderIntro(card);
+			return;
+		}
+		brand.id = "recto-tour-title";
+		brand.createSpan({ cls: "recto-tour-agent-partner", text: "× " + rectoUiText("tour.agent.title") });
+		if (!this.copy && !this.connected) this.renderExamples(card);
+		else this.renderStatus(card);
+		this.renderDemoFoot(card);
+	}
+
+	renderIntro(card) {
+		const tour = this.tour;
+		const title = card.createDiv({ cls: "recto-tour-title recto-tour-hero-title recto-tour-agent-intro-title", attr: { id: "recto-tour-title" } });
+		renderRectoTourInkLine(tour, title, rectoUiText("tour.agent.intro.title"));
+		card.appendChild(this.introSketch());
+		card.createDiv({ cls: "recto-tour-body", text: rectoUiText("tour.agent.intro.body") });
+		const foot = card.createDiv({ cls: "recto-tour-foot recto-tour-agent-foot" });
+		const actions = foot.createDiv({ cls: "recto-tour-agent-actions" });
+		const go = actions.createEl("button", { cls: "mod-cta", text: rectoUiText("tour.agent.intro.next"), attr: { type: "button" } });
+		// 键盘按下的（detail 为 0）才把焦点交给第一个标签；鼠标点的不留焦点框。
+		go.addEventListener("click", event => this.showDemo(event.detail === 0));
+	}
+
+	// 开场线稿 240×84：左边对话气泡在「打字」，三篇论文沿虚线飞进右边的论文库，库里一行行亮起。
+	introSketch() {
+		const tour = this.tour;
+		const svg = tour.svg("svg", { class: "recto-tour-sketch recto-tour-agent-sketch", viewBox: "0 0 240 84", "aria-hidden": "true" });
+		const add = (parent, tag, attrs) => parent.appendChild(tour.svg(tag, attrs));
+		add(svg, "path", { class: "is-frame", d: "M18 16h52a10 10 0 0 1 10 10v20a10 10 0 0 1-10 10H34l-10 9v-9h-6a10 10 0 0 1-10-10V26a10 10 0 0 1 10-10Z" });
+		for (const cx of [32, 44, 56]) add(svg, "circle", { class: "is-typing", cx, cy: 36, r: 2.6 });
+		add(svg, "path", { class: "is-dash", d: "M88 38C110 18 138 18 160 38" });
+		for (let i = 0; i < 3; i++) {
+			const paper = add(svg, "g", { class: "is-paper" });
+			add(paper, "rect", { class: "is-frame", x: 84, y: 30, width: 12, height: 15, rx: 1.5 });
+			add(paper, "rect", { class: "is-mark", x: 86.5, y: 33.5, width: 5, height: 1.6, rx: 0.8 });
+			add(paper, "rect", { class: "is-line", x: 86.5, y: 37.5, width: 7, height: 1.2, rx: 0.6 });
+			add(paper, "rect", { class: "is-line", x: 86.5, y: 40.5, width: 6, height: 1.2, rx: 0.6 });
+		}
+		add(svg, "rect", { class: "is-frame", x: 168, y: 12, width: 64, height: 58, rx: 6 });
+		add(svg, "rect", { class: "is-mark", x: 176, y: 20, width: 14, height: 3, rx: 1.5 });
+		[30, 42, 54].forEach(y => {
+			const row = add(svg, "g", { class: "is-shelf" });
+			add(row, "rect", { class: "is-pane", x: 174, y: y - 1, width: 52, height: 10, rx: 2 });
+			add(row, "rect", { class: "is-line", x: 178, y: y + 3, width: 30, height: 1.8, rx: 0.9 });
+			add(row, "path", { class: "is-ink is-tick", d: "M214 " + (y + 4) + "l2.2 2.2 4-4.4", pathLength: "1" });
+		});
+		return svg;
+	}
+
+	showDemo(keyboard = false) {
+		if (this.page === "demo") return;
+		this.page = "demo";
+		const tour = this.tour;
+		if (!tour.hostEl || tour.steps[tour.index]?.chapter !== "agent") return;
+		tour.renderCard();
+		if (keyboard) tour.cardEl?.querySelector('.recto-tour-agent-nav [aria-pressed="true"]')?.focus();
+		this.play();
+	}
+
+	renderDemoFoot(card) {
+		const done = this.connected || this.copy?.ok;
+		const foot = card.createDiv({ cls: "recto-tour-foot recto-tour-agent-foot" });
+		const actions = foot.createDiv({ cls: "recto-tour-agent-actions" });
+		if (!this.connected) {
+			// 还没复制：「稍后再复制」直接打开设置里复制的那一行，让人记住以后去哪找。
+			const secondary = actions.createEl("button", {
+				text: rectoUiText(done ? "tour.agent.copyAgain" : this.copy?.text ? "tour.done" : "tour.agent.later"), attr: { type: "button" },
+			});
+			secondary.addEventListener("click", () => done ? void this.copyGuide() : this.copy?.text ? this.tour.end() : this.openSettings());
+			secondary.disabled = this.busy;
+		}
+		const label = this.plugin.settings.paperIntakeAgentEnabled ? "settings.paperIntakeAgentGuideCopy" : "settings.enableAndCopy";
+		const primary = actions.createEl("button", { cls: "mod-cta", text: rectoUiText(done ? "tour.done" : label), attr: { type: "button" } });
+		primary.addEventListener("click", () => void this.next());
+		primary.disabled = this.busy;
+	}
+
+	renderExamples(card) {
+		const nav = card.createDiv({ cls: "recto-tour-agent-nav", attr: { role: "group", "aria-label": rectoUiText("tour.agent.title") } });
+		const stage = card.createDiv({ cls: "recto-tour-agent-stage", attr: { "aria-live": "polite", "aria-atomic": "true" } });
+		// 共用网格的两行，按最长的请求和最高的结果撑开，切换时鼠标下的按钮不位移。
+		const examples = RECTO_TOUR_AGENT_SCENES.map(key => {
+			const button = nav.createEl("button", {
+				text: rectoUiText("tour.agent." + key), attr: { type: "button" },
+			});
+			const example = stage.createDiv({ cls: "recto-tour-agent-example" });
+			this.renderExample(example, key);
+			button.addEventListener("click", () => {
+				this.example = key;
+				select();
+				this.play();
+			});
+			return { key, button, example };
+		});
+		const select = () => {
+			for (const { key, button, example } of examples) {
+				button.setAttribute("aria-pressed", String(this.example === key));
+				example.setAttribute("aria-hidden", String(this.example !== key));
+			}
+		};
+		select();
+	}
+
+	renderExample(stage, scene) {
+		const key = "tour.agent." + scene;
+		const prompt = stage.createDiv({ cls: "recto-tour-title recto-tour-agent-prompt" });
+		renderRectoTourInkLine(this.tour, prompt, rectoUiText(key + ".prompt"));
+		const pane = stage.createDiv({ cls: "recto-tour-agent-pane" });
+		const heading = pane.createDiv({ cls: "recto-tour-agent-heading" });
+		const reading = scene === "translate";
+		setChromeIcon(heading.createSpan({ cls: "rc-icon" }), reading ? "book-open" : "folder-open");
+		heading.createEl("strong", { text: rectoUiText(key + ".heading") });
+
+		if (reading) {
+			// 整篇译好后在库里逐句对照：左原文右译文，同一句两边一起高亮。
+			const done = heading.createSpan({ cls: "recto-tour-agent-done" });
+			setChromeIcon(done.createSpan({ cls: "rc-icon" }), "check");
+			done.createSpan({ text: rectoUiText("tour.agent.translate.done") });
+			const page = pane.createDiv({ cls: "recto-tour-agent-page" });
+			for (const [locale, cls] of [["en", "is-source"], ["zh-CN", "is-target"]]) {
+				const column = page.createDiv({ cls: "recto-tour-agent-column " + cls, attr: { lang: locale === "en" ? "en" : "zh-CN" } });
+				column.createDiv({ cls: "recto-tour-agent-section", text: translateRectoUi(locale, "tour.agent.section") });
+				for (const n of [1, 2]) {
+					// 西文句间留一个普通空格；不用 margin，高亮逐行复制底色时会把 margin 复制到每一行行首。
+					if (n === 2 && locale === "en") column.appendText(" ");
+					column.createSpan({ cls: "recto-tour-agent-sentence" + (n === 2 ? " is-pair" : ""), text: translateRectoUi(locale, "tour.agent.sample" + n) });
+				}
+			}
+			return;
+		}
+		const grouped = scene === "sort";
+		RECTO_TOUR_AGENT_PAPERS.forEach((paper, i) => {
+			const row = pane.createDiv({ cls: "recto-tour-agent-row" + (grouped ? " is-folder" : "") });
+			if (grouped) setChromeIcon(row.createSpan({ cls: "rc-icon" }), "folder");
+			else row.createSpan({ cls: "recto-tour-agent-index", text: "0" + (i + 1) });
+			const text = row.createDiv({ cls: "recto-tour-agent-entry" });
+			text.createEl("strong", { text: grouped ? rectoUiText("tour.agent.folder" + (i + 1)) : paper });
+			text.createSpan({ text: grouped ? paper : rectoUiText("tour.agent.meta" + (i + 1)) });
+			if (!grouped) setChromeIcon(row.createSpan({ cls: "rc-icon recto-tour-agent-check" }), "check");
+		});
+	}
+
+	renderStatus(card) {
+		const failed = this.copy && !this.copy.ok;
+		const strip = card.createDiv({
+			cls: "recto-tour-agent-strip " + (failed ? "is-error" : "is-success"),
+			attr: { role: failed ? "alert" : "status" },
+		});
+		setChromeIcon(strip.createSpan({ cls: "rc-icon recto-tour-agent-strip-icon" }), failed ? "triangle-alert" : "circle-check");
+		const copy = strip.createDiv({ cls: "recto-tour-agent-strip-copy" });
+		if (failed) {
+			copy.createEl("strong", { text: this.copy.error });
+			if (this.copy.text) {
+				const box = card.createEl("textarea", {
+					cls: "recto-tour-copy-box",
+					attr: { readonly: "readonly", rows: "4", "aria-label": rectoUiText("settings.paperIntakeAgentGuideCopy") },
+				});
+				box.value = this.copy.text;
+				box.addEventListener("focus", () => box.select());
+				box.addEventListener("click", () => box.select());
+				// 导览的全局键盘处理为可编辑的输入框让路，这里是只读框。
+				box.addEventListener("keydown", event => {
+					if (event.key !== "Escape") return;
+					event.preventDefault();
+					event.stopPropagation();
+					this.tour.end();
+				});
+			}
+		} else {
+			const state = this.connected ? "tour.agent.connected" : "tour.agent.copied";
+			copy.createEl("strong", { text: rectoUiText(state + "Title") });
+			copy.createSpan({ text: rectoUiText(state + "Desc") });
+		}
+	}
+
+	openSettings() {
+		this.tour.end();
+		const setting = this.plugin.app?.setting;
+		if (typeof setting?.open !== "function" || typeof setting.openTabById !== "function") {
+			showRectoNotice(rectoUiText("tour.agent.where"), { tone: "attention" });
+			return;
+		}
+		this.plugin.focusAgentSetting = true;
+		try {
+			this.plugin.openRectoSettings();
+		} catch {
+			this.plugin.focusAgentSetting = false;
+			showRectoNotice(rectoUiText("tour.agent.where"), { tone: "attention" });
+		}
+	}
+
+	markConnected() {
+		if (this.connected) return;
+		this.connected = true;
+		this.copy = null;
+		const card = this.tour.cardEl;
+		this.refreshStatus(card?.contains(card.ownerDocument.activeElement));
+	}
+
+	async copyGuide() {
+		if (this.busy) return;
+		this.busy = true;
+		const card = this.tour.cardEl;
+		const restoreFocus = card?.contains(card.ownerDocument.activeElement);
+		card?.querySelectorAll(".recto-tour-foot button").forEach(button => { button.disabled = true; });
+		let result;
+		try {
+			result = await this.plugin.copyPaperIntakeAgentGuide();
+		} catch (error) {
+			result = { ok: false, error: getUserFacingErrorMessage(error, rectoUiText("tour.agent.copyFailed")) };
+		}
+		this.busy = false;
+		const text = (result && result.text) || "";
+		const fallbackError = rectoUiText(text ? "tour.agent.copyManual" : "tour.agent.copyFailed");
+		if (!this.connected) this.copy = result && result.ok ? { ok: true } : { ok: false, error: (result && result.error) || fallbackError, text };
+		this.refreshStatus(restoreFocus);
+	}
+
+	refreshStatus(restoreFocus) {
+		const tour = this.tour;
+		if (!tour.hostEl || tour.steps[tour.index]?.chapter !== "agent") return;
+		tour.renderCard();
+		if (restoreFocus) tour.cardEl.querySelector(".recto-tour-copy-box, .mod-cta")?.focus();
+	}
+
+	play() {
+		const card = this.tour.cardEl;
+		if (!card) return;
+		if (card.dataset.page === "intro") this.playIntro(card);
+		else this.playExample(card);
+	}
+
+	playIntro(card) {
+		const tour = this.tour;
+		const title = card.querySelector(".recto-tour-agent-intro-title");
+		const sketch = card.querySelector(".recto-tour-agent-sketch");
+		if (!sketch) return;
+		if (tour.reducedMotion) {
+			title?.addClass("is-shown");
+			sketch.addClass("is-still");
+			return;
+		}
+		tour.later(() => title?.addClass("is-shown"), 120, tour.run);
+		const loop = { duration: RECTO_TOUR_AGENT_LOOP_MS, iterations: Infinity, delay: 520 };
+		const at = ms => ms / RECTO_TOUR_AGENT_LOOP_MS;
+		sketch.querySelectorAll(".is-typing").forEach((dot, i) => {
+			void tour.animate(dot, [{ opacity: 0.25 }, { opacity: 1 }, { opacity: 0.25 }],
+				{ duration: 1200, iterations: Infinity, delay: i * 200, easing: "ease-in-out" });
+		});
+		// 论文沿虚线弧线飞：起点在气泡右侧，经弧顶落进论文库。
+		sketch.querySelectorAll(".is-paper").forEach((paper, i) => {
+			const start = at(i * RECTO_TOUR_AGENT_STAGGER_MS), end = at(i * RECTO_TOUR_AGENT_STAGGER_MS + RECTO_TOUR_AGENT_FLIGHT_MS);
+			const mid = (start + end) / 2;
+			const still = { opacity: 0, transform: "translate(0px, 0px) scale(1)" };
+			void tour.animate(paper, [
+				{ ...still, offset: 0 },
+				{ ...still, offset: start },
+				{ opacity: 1, transform: "translate(8px, -6px) scale(1)", offset: start + 0.03 },
+				{ opacity: 1, transform: "translate(38px, -18px) scale(1)", offset: mid },
+				{ opacity: 1, transform: "translate(76px, 0px) scale(0.85)", offset: end - 0.03 },
+				{ opacity: 0, transform: "translate(84px, 4px) scale(0.7)", offset: end },
+				{ opacity: 0, transform: "translate(84px, 4px) scale(0.7)", offset: 1 },
+			], { ...loop, easing: "linear" });
+		});
+		// 每篇落地时库里亮起一行并打勾，一轮末尾一起淡出，重新开始。
+		sketch.querySelectorAll(".is-shelf").forEach((row, i) => {
+			const land = at(i * RECTO_TOUR_AGENT_STAGGER_MS + RECTO_TOUR_AGENT_FLIGHT_MS);
+			void tour.animate(row, [
+				{ opacity: 0, offset: 0 },
+				{ opacity: 0, offset: land - 0.01 },
+				{ opacity: 1, offset: land + 0.04 },
+				{ opacity: 1, offset: 0.9 },
+				{ opacity: 0, offset: 0.97 },
+				{ opacity: 0, offset: 1 },
+			], loop);
+			void tour.animate(row.querySelector(".is-tick"), [
+				{ strokeDashoffset: 1, offset: 0 },
+				{ strokeDashoffset: 1, offset: land + 0.02 },
+				{ strokeDashoffset: 0, offset: land + 0.1 },
+				{ strokeDashoffset: 0, offset: 1 },
+			], loop);
+		});
+	}
+
+	playExample(card) {
+		const example = card.querySelector('.recto-tour-agent-example[aria-hidden="false"]');
+		if (!example || this.tour.reducedMotion) return;
+		// 快速切换或点当前场景重播时，不叠加尚未播完的动画。
+		for (const animation of example.getAnimations({ subtree: true })) animation.cancel();
+		void this.tour.animate(example.querySelector(".recto-tour-underline path"),
+			[{ strokeDashoffset: 1 }, { strokeDashoffset: 0 }], { duration: 460, easing: "ease-out", fill: "backwards" });
+		example.querySelectorAll(".recto-tour-agent-row, .recto-tour-agent-column.is-target").forEach((row, i) => {
+			void this.tour.animate(row, [{ opacity: 0, transform: "translateY(var(--rc-gap-2))" }, { opacity: 1, transform: "none" }],
+				{ duration: 360, delay: 320 + i * 280, easing: "ease-out", fill: "backwards" });
+		});
+		// 对照：译文进场后，同一句在两栏一起亮起。
+		example.querySelectorAll(".recto-tour-agent-sentence.is-pair").forEach(sentence => {
+			void this.tour.animate(sentence, [{ backgroundColor: "transparent" }, { backgroundColor: "var(--rc-selected-strong)" }],
+				{ duration: 320, delay: 900, easing: "ease-out", fill: "backwards" });
+		});
+	}
+
+	async next() {
+		if (this.connected || (this.copy && this.copy.ok)) this.tour.end();
+		else await this.copyGuide();
 	}
 }
 function refreshRectoModalPreservingInteraction(modal, render) {
@@ -48075,34 +48831,10 @@ class StatusBarProgress {
 // Settings Tab
 // ═══════════════════════════════════════════════════════════════════
 
-
-// 两种折叠皮不要混用。目录级分区折起来也还是大标题，只在字后加一个小箭头
-// （createFoldableSettingsSection）；页底「高级设置」才用带夹心线和「展开/收起」
-// 的抽屉（createCollapsibleSettingsSection）。说明写进 body，收起时只留标题。
-function createFoldableSettingsSection(container, title, description) {
-	const details = container.createEl("details", { cls: "recto-settings-section recto-settings-fold" });
-	const summary = details.createEl("summary", { cls: "recto-settings-section-header" });
-	summary.createEl("h3", { text: title });
-	const body = details.createDiv({ cls: "recto-settings-section-body" });
-	if (description) body.createEl("p", { text: description, cls: "setting-item-description" });
-	return { details, summary, body };
-}
-
-function createCollapsibleSettingsSection(container, title, description) {
-	const details = container.createEl("details", { cls: "recto-settings-advanced" });
-	const summary = details.createEl("summary");
-	summary.createSpan({ text: title, cls: "recto-settings-advanced-title" });
-	if (description) summary.createSpan({ text: description, cls: "recto-settings-advanced-desc" });
-	const body = details.createDiv({ cls: "recto-settings-advanced-body" });
-	return { details, summary, body };
-}
-
 class RectoSettingTab extends obsidian.PluginSettingTab {
 	constructor(app, plugin) {
 		super(app, plugin);
 		this.plugin = plugin;
-		this.customModelEditors = new Set();
-		this.setupStatusItems = {};
 		this.busySettingButtons = new WeakSet();
 	}
 
@@ -48130,6 +48862,10 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		if (this.baseFolderChip) {
 			this.baseFolderChip.toggleClass("is-hidden", !locked);
 			this.baseFolderChipLabel.setText(this.plugin.settings.baseFolder || "");
+			const exists = this.plugin.app.vault.getAbstractFileByPath?.(this.plugin.settings.baseFolder);
+			this.baseFolderChip.disabled = !exists;
+			this.baseFolderChip.setAttr("aria-describedby", this.folderDescription.id);
+			this.folderDescription.setText(rectoUiText(exists ? "settings.libraryFolderReveal" : "settings.folderAfterImport"));
 		}
 		if (setting.settingEl && setting.settingEl.toggleClass) {
 			setting.settingEl.toggleClass("is-error", !!mismatch);
@@ -48159,172 +48895,175 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		}
 	}
 
-	// T82-D：token scope 必须挂在设置页根上。只挂 `.recto-settings` 的话，T82-C 定义在
-	// `.recto-ui` 里的色值/间距 token、字体栈与焦点环全都到不了这一屏。
+	// Obsidian turns aria-label into a hover popup even for large containers.
+	// Reference separate text so assistive technology still has a name.
+	labelText(text = "") {
+		const label = this.labels.createSpan({ text });
+		label.id = "recto-settings-label-" + this.labels.children.length;
+		return label;
+	}
+
+	labelControl(control, text) {
+		const label = this.labelText(text);
+		control.setAttr("aria-labelledby", label.id);
+		return label;
+	}
+
+	// One set of live controls. Switching sections must preserve edits,
+	// busy states and the targets of background Zotero notifications.
 	display() {
-		const { containerEl: c } = this;
+		const c = this.containerEl;
 		c.empty();
+		this.labels = c.createDiv();
+		this.labels.hidden = true;
 		c.addClass("recto-ui");
 		c.addClass("recto-settings");
 		this.plugin.applyInterfaceAccent?.(c.ownerDocument);
 		const s = this.plugin.settings;
-		const autoDetectedZoteroSource = this.autoFillDetectedZoteroSourceIfNeeded(s);
+		this.autoFillDetectedZoteroSourceIfNeeded(s);
 
 		const header = c.createDiv({ cls: "recto-settings-hero" });
 		const brand = header.createDiv({ cls: "recto-brand" });
 		brand.createSpan({ cls: "recto-brand-mark" }).innerHTML = RECTO_MARK_MARKUP;
 		brand.createSpan({ text: RECTO_BRAND_NAME });
-		// 状态点只留用户真正要盯的两件事：账号（含额度）与 Zotero。后端地址默认就是对的，
-		// 把它做成一个「待配置」的点只会让新用户以为自己漏了一步。
-		const status = header.createDiv({ cls: "recto-settings-status" });
-		this.setupStatusItems = {};
-		const lights = describeSetupStatusLights({
-			settings: s,
-			zotero: this.plugin.getZoteroSetupStatusSnapshot(),
-		});
-		this.addSetupStatus(status, lights.account);
-		this.addSetupStatus(status, lights.zotero);
-		this.addSetupStatus(status, lights.credits);
-		// 段落说明只写「名字说不出来的那半句」（T82-D-R）：开始使用的步骤号自己会数，
-		// 原来那句「三步配好」在认不出 Zotero 时还是错的，删掉比修准更省事。
-		this.renderQuickStart(
-			this.openFoldableSection(c, rectoUiText("settings.getStarted"), null, "quickStartOpen", true),
-			s,
-			autoDetectedZoteroSource
-		);
-		this.renderReaderTheme(this.openFoldableSection(c, rectoUiText("settings.readingExperience"), null, "readerOpen", true), s);
-		this.renderRibbonButtons(this.openFoldableSection(c, rectoUiText("settings.sidebarButtons"), null, "ribbonOpen", true), s);
-		// T104：「添加论文」排在「库外文件」前面：它是论文库的主入口之一，比库外转换常用。
-		this.renderPaperIntakeSettings(this.openFoldableSection(c, rectoUiText("settings.paperIntake"), null, "paperIntakeOpen", true), s);
-		// T86-D-B：库外 PDF 与翻译 Markdown 合成一节。不塞进高级设置——
-		// 那是 Hub 之外仅有的转换入口，和「侧边栏 / 后处理」不是一类东西。
-		// 排在侧边栏后面：先看到自己常用的入口，再用得到时才打开这一节。
-		// 默认同其它目录级大类一样展开，折不折由用户点标题决定。
-		const externalBody = this.openFoldableSection(
-			c,
-			rectoUiText("settings.externalFiles"),
-			null,
-			"externalFilesOpen",
-			true
-		);
-		this.renderExternalPdf(externalBody, s);
-		this.renderMarkdownTranslation(externalBody, s);
-		const advanced = createCollapsibleSettingsSection(
-			c,
-			rectoUiText("settings.advanced"),
-			null
-		);
-		this.bindCollapsibleState(advanced.details, "advancedOpen", false);
-		this.renderAdvancedSettings(advanced.body, s, autoDetectedZoteroSource);
-		this.renderSettingsFooter(c);
-	}
+		if (this.plugin.manifest?.version) brand.createSpan({ cls: "recto-settings-version", text: this.plugin.manifest?.version || "" });
+		// 右上角只留一个账号图标（用户 2026-12-12）：打开论文库有左侧功能区按钮与命令，不在这里重复。
+		this.renderAccountEntry(header, s);
 
-	openFoldableSection(container, title, description, key, defaultOpen) {
-		const section = createFoldableSettingsSection(container, title, description);
-		this.bindCollapsibleState(section.details, key, defaultOpen);
-		return section.body;
-	}
+		const bar = c.createDiv({ cls: "recto-settings-bar" });
+		const nav = bar.createDiv({ cls: "recto-settings-nav", attr: { role: "group" } });
+		this.labelControl(nav, rectoUiText("settings.sections"));
+		const pages = new Map();
+		const page = (key, icon) => {
+			const button = nav.createEl("button", { attr: { type: "button" } });
+			setChromeIcon(button.createSpan({ cls: "rc-icon" }), icon);
+			const title = rectoUiText("settings." + key);
+			button.createSpan({ text: title });
+		button.id = "recto-settings-nav-" + key;
+			const panel = c.createDiv({ cls: "recto-settings-page", attr: { "data-section": key, role: "region", "aria-labelledby": button.id } });
+			pages.set(key, { button, panel });
+			return panel;
+		};
+		const group = (panel, key, folded = false) => {
+			const title = rectoUiText("settings." + key);
+			const section = panel.createEl(folded ? "details" : "section", { cls: "recto-settings-group" });
+			const heading = section.createEl(folded ? "summary" : "h3", { text: title });
+			if (folded) setChromeIcon(heading.createSpan({ cls: "rc-icon" }), "chevron-right");
+			return section.createDiv({ cls: "recto-settings-rows" });
+		};
 
-	bindCollapsibleState(details, key, defaultOpen = false) {
-		if (!details) return;
-		if (this[key] === undefined) this[key] = !!defaultOpen;
-		details.open = !!this[key];
-		details.addEventListener("toggle", () => {
-			this[key] = !!details.open;
+		// 页序按使用先后（用户 2026-12-12 拍板）：论文库 → 阅读 → 翻译与转换 → 界面 → 反馈与更新。
+		// 论文库是落地页：新手引导提示条在这里（引导第一步就是放论文）。T251（用户 2026-12-13）：Agent 单独一组「连接你的 Agent」，
+		// 它能做的不止添加论文；浏览器取件不是 Agent，仍是独立的折叠卡，用得少、放在其后。两者共用交接文件夹。
+		const library = page("library", "library");
+		this.libraryHint = library.createDiv({ cls: "recto-settings-hint" });
+		this.libraryHintText = this.libraryHint.createSpan();
+		this.tourShortcut = this.libraryHint.createEl("button", { text: rectoUiText("settings.startGuide") });
+		this.tourShortcut.addEventListener("click", async () => {
+			this.app.setting?.close();
+			if (s.onboarding?.completed) return this.plugin.openOnboardingReplay();
+			try {
+				if (this.plugin.maybeOpenOnboarding?.()) return;
+				const started = await this.plugin.startRectoOnboardingTour();
+				if (!started) this.plugin.openOnboardingReplay();
+			} catch (error) {
+				showRectoNotice(getUserFacingErrorMessage(error), { tone: "error" });
+			}
 		});
-	}
+		this.renderLibrarySettings(group(library, "librarySource"), s);
+		this.renderAssistantSettings(group(library, "connectAgent"), s);
+		this.renderPaperIntakeSettings(group(library, "intakeTools", true), s);
+		this.renderPaperNamingSettings(group(library, "namingAndCitation"), s);
 
-	renderSettingsFooter(container) {
-		const footer = container.createDiv({ cls: "recto-settings-footer" });
-		const version = this.plugin.manifest && this.plugin.manifest.version
-			? String(this.plugin.manifest.version)
-			: "";
-		footer.createSpan({
-			text: version ? `Recto ${version}` : RECTO_BRAND_NAME,
-			cls: "recto-settings-footer-version",
-		});
-		const feedback = footer.createEl("button", {
-			text: rectoUiText("settings.feedback"),
-			cls: "recto-settings-quiet",
-		});
-		if (feedback.setAttr) feedback.setAttr("type", "button");
-		feedback.addEventListener("click", () => this.plugin.openHelpFeedbackModal());
-	}
+		// 论文问答（Recto 自带、用额度）放在阅读里——它在论文页页头与选字浮动条上用；名字与「Agent」（用户自己的）分开。
+		// 对照高亮只有两个开关，并进阅读工具。
+		const reading = page("reading", "book-open");
+		this.renderReaderTheme(group(reading, "typography"), s);
+		const readerTools = group(reading, "readerTools");
+		this.renderReaderTools(readerTools, s);
+		this.renderHighlights(readerTools, s);
+		this.renderQuestionSettings(group(reading, "questions"), s);
 
-	isSetupConfigured(key) {
-		const lights = describeSetupStatusLights({
-			settings: this.plugin.settings,
-			zotero: this.plugin.getZoteroSetupStatusSnapshot
-				? this.plugin.getZoteroSetupStatusSnapshot()
-				: {},
-		});
-		if (key === "credits") return lights.account.state === "ready" && lights.credits.state === "ready";
-		if (key === "account") return lights.account.state === "ready";
-		if (key === "zotero") {
-			// 「开始使用」里是否隐藏 Zotero 路径步骤：数据库与 storage 都可读才算配好。
-			const s = this.plugin.settings;
-			if (!s.sourceFolder) return false;
-			try { return isReadableZoteroSource(this.plugin.getZoteroStoragePath()) && isReadableDirectory(this.plugin.getZoteroStoragePath()); }
-			catch { return false; }
+		const processing = page("translateConvert", "languages");
+		const translation = group(processing, "translation");
+		this.renderBackendPreferences(translation, s);
+		this.renderSummarySettings(translation, s);
+		this.renderConversionSettings(group(processing, "conversionOptions", true), s);
+		const external = group(processing, "externalFiles", true);
+		this.renderExternalPdf(external, s);
+		this.renderMarkdownTranslation(external, s);
+
+		const appearance = page("interface", "palette");
+		this.renderInterfaceSettings(group(appearance, "appearance"), s);
+		this.renderRibbonButtons(group(appearance, "sidebarButtons"), s);
+
+		const help = page("help", "circle-help");
+		this.renderHelp(group(help, "guides"));
+		this.renderUpdates(group(help, "updates"), s);
+		this.refreshAllSetupStatus();
+		if (this.plugin.focusAgentSetting) this.activeSection = "library";
+		this.bindSettingsNavigation(nav, pages);
+		if (this.plugin.focusAgentSetting) {
+			this.plugin.focusAgentSetting = false;
+			// 独立窗口重开时宿主可能在同一帧内 display 两次。绘制时再取最新按钮。
+			const win = c.ownerDocument.defaultView;
+			win.requestAnimationFrame(() => {
+				const button = this.agentGuideButton;
+				if (!button.isConnected || this.activeSection !== "library") return;
+				const row = button.closest(".setting-item");
+				row.scrollIntoView({ block: "center" });
+				button.focus({ preventScroll: true });
+				row.addClass("is-agent-target");
+				win.setTimeout(() => row.removeClass("is-agent-target"), 3200);
+			});
 		}
-		return false;
 	}
 
-	setSetupStatusClass(item, state) {
-		const states = ["is-ready", "is-warning", "is-unknown", "is-missing"];
-		if (item.removeClass) {
-			for (const cls of states) item.removeClass(cls);
-		} else if (item.classList) {
-			for (const cls of states) item.classList.remove(cls);
-		} else if (item.classes) {
-			for (const cls of states) item.classes.delete(cls);
-		}
-		const cls = state === "ready" ? "is-ready"
-			: state === "warning" ? "is-warning"
-			: "is-unknown";
-		if (item.addClass) item.addClass(cls);
-		else if (item.classList) item.classList.add(cls);
-		else if (item.classes) item.classes.add(cls);
+	// 分页切换（用户 2026-12-12 去掉了设置内搜索）：只显示当前页，导航按钮标出所在页。
+	bindSettingsNavigation(nav, pages) {
+		const select = key => {
+			this.activeSection = key;
+			for (const [id, { button, panel }] of pages) {
+				button.setAttr("aria-pressed", String(id === key));
+				panel.hidden = id !== key;
+			}
+			if (key === "help") this.refreshReadingTour?.();
+			this.containerEl.scrollTop = 0;
+		};
+		for (const [key, { button }] of pages) button.addEventListener("click", () => select(key));
+		select(pages.has(this.activeSection) ? this.activeSection : "library");
 	}
 
-	setElementText(el, text) {
-		if (!el) return;
-		if (el.setText) el.setText(text);
-		else if ("textContent" in el) el.textContent = text;
-		else el.text = text;
-	}
-
-	addSetupStatus(container, light) {
-		const state = light && light.state ? light.state : "unknown";
-		const cls = state === "ready" ? "is-ready"
-			: state === "warning" ? "is-warning"
-			: "is-unknown";
-		const item = container.createSpan({ cls: `recto-setup-status ${cls}` });
-		const iconEl = item.createSpan({ cls: "rc-icon" });
-		setChromeIcon(iconEl, (light && light.icon) || "circle-dashed");
-		const textEl = item.createSpan({ text: (light && light.text) || "" });
-		const key = (light && light.key) || "unknown";
-		this.setupStatusItems[key] = { item, iconEl, textEl, key };
-	}
-
-	refreshSetupStatus(key) {
-		const status = this.setupStatusItems && this.setupStatusItems[key];
-		if (!status) return;
-		const lights = describeSetupStatusLights({
-			settings: this.plugin.settings,
-			zotero: this.plugin.getZoteroSetupStatusSnapshot
-				? this.plugin.getZoteroSetupStatusSnapshot()
-				: {},
-		});
-		const light = lights[key] || (key === "credits" ? lights.credits : null);
-		if (!light) return;
-		this.setSetupStatusClass(status.item, light.state);
-		setChromeIcon(status.iconEl, light.icon || "circle-dashed");
-		this.setElementText(status.textEl, light.text || "");
+	// 账号入口是一个图标按钮：名称（读屏）按状态说「账号与额度 · 可用 N 页」/「登录 / 注册」/「重新登录」，
+	// 不用 title / aria-label（设置页不弹气泡）。没登录或会话过期时图标右上角一个强调色小点提醒，不再是实底主按钮。
+	renderAccountEntry(header, s) {
+		const account = describeBackendAccountView(s);
+		const signedIn = account.loggedIn && !account.sessionExpired;
+		const button = header.createEl("button", { cls: `clickable-icon recto-settings-account${signedIn ? "" : " is-attention"}`, attr: { type: "button" } });
+		setChromeIcon(button.createSpan({ cls: "rc-icon" }), "circle-user-round");
+		const name = signedIn
+			? `${rectoUiText("settings.openAccount")} · ${account.creditsText}`
+			: rectoUiText(account.sessionExpired ? "settings.signInAgain" : "settings.signInOrRegister");
+		this.labelControl(button, name);
+		if (signedIn && !account.emailVerified) button.setAttr("aria-describedby", this.labelText(rectoUiText("settings.emailUnverified")).id);
+		button.addEventListener("click", () => this.plugin.openAccountModal({ onChange: () => this.display() }));
 	}
 
 	refreshAllSetupStatus() {
-		for (const key of Object.keys(this.setupStatusItems || {})) this.refreshSetupStatus(key);
+		if (!this.libraryHint || !this.renameSetting) return;
+		const zotero = this.plugin.getZoteroSetupStatusSnapshot();
+		const { settings } = this.plugin;
+		const status = describeSetupStatusLights({ settings, zotero }).zotero;
+		const missing = this.plugin.getBaseFolderMismatch();
+		const review = zotero.pathConfigured && status.state === "warning" && (zotero.connectionState === "permission" || this.hasZoteroSync());
+		const first = !zotero.importedCount;
+		const onboarding = !settings.onboarding?.completed;
+		this.libraryHint.hidden = !(missing || review || first || onboarding);
+		this.tourShortcut.hidden = !!missing || review || !(first || onboarding);
+		this.renameSetting.settingEl.hidden = first || !!missing;
+		this.libraryHint.toggleClass("is-warning", !!missing || review);
+		this.libraryHintText.setText(missing ? rectoUiText("settings.checkFolder") : review ? status.text : rectoUiText(first ? "settings.firstPaper" : "settings.continueGuide"));
+		this.zoteroStatus.setText(zotero.pathConfigured && this.hasZoteroSync() && zotero.connectionState !== "permission" ? status.text : "");
 	}
 
 	/**
@@ -48349,20 +49088,6 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			void el.offsetWidth; // 重启动画：不读一次布局，连着两次显示不会重播。
 			el.addClass("rc-settings-reveal");
 		}
-	}
-
-
-	// T59：账号、额度、套餐与订单整体搬进 RectoAccountModal，设置页只留一个入口与状态摘要。
-	renderAccountEntry(container, s, name = rectoUiText("settings.account")) {
-		const view = describeBackendAccountView(s);
-		// 说明只在登录后才有内容可写（邮箱与额度）；未登录时按钮上「登录 / 注册」四个字
-		// 已经把这一步说完了，再写一句「尚未登录」只是复述。
-		const setting = new obsidian.Setting(container).setName(name);
-		if (view.loggedIn) {
-			setting.setDesc(rectoUiText("settings.loggedIn", { email: view.email, verification: view.emailVerified ? "" : rectoUiText("settings.emailUnverified"), credits: view.creditsText }));
-		}
-		setting.addButton(b => b.setButtonText(rectoUiText(view.loggedIn ? "settings.openAccount" : "settings.signInOrRegister")).setCta()
-			.onClick(() => this.plugin.openAccountModal({ onChange: () => this.display() })));
 	}
 
 	async persistBackendPreferenceChange(mutator) {
@@ -48400,52 +49125,42 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				.onChange(async value => { s.markdownTranslationWriteAnchors = value; await this.plugin.save(); }));
 	}
 
-	// T100：添加论文。隐私说明放在第一行——这一节的两个设置都关乎「把什么发给谁、读哪里的文件」。
-	// T104：AI 助手入库、浏览器插件（安装说明按需展开）、取件浏览器、收件箱。入库后清理与 Unpaywall 联系邮箱固定，不给开关。
+	// T104：Agent（T243 前叫「AI 助手入库」，T251 前叫「AI 助手」）、浏览器插件（安装说明按需展开）、取件浏览器、收件箱。入库后清理与 Unpaywall 联系邮箱固定，不给开关。
 	// 查询去向的披露留在「添加论文」弹窗里（真正发出查询的地方），设置页不重复。
-	renderPaperIntakeSettings(container, s) {
+	renderAssistantSettings(container, s) {
 		const t = key => rectoUiText(key);
 
 		const agentSetting = new obsidian.Setting(container).setName(t("settings.paperIntakeAgent")).setDesc(t("settings.paperIntakeAgentDesc"));
 		bindRectoInlineFeedback(this, "paper-intake-agent", agentSetting.descEl);
-		const setAgentEnabled = async value => {
-			if (s.paperIntakeAgentEnabled === value) return;
-			s.paperIntakeAgentEnabled = value;
-			await this.plugin.save();
-			if (value && typeof this.plugin.writePaperIntakeAgentContext === "function") {
-				await this.plugin.writePaperIntakeAgentContext().catch(() => false);
-				this.plugin.schedulePaperIntakeAgentRun?.(500);
-			}
-		};
+		let copyGuide;
+		const guideLabel = () => t(s.paperIntakeAgentEnabled ? "settings.paperIntakeAgentGuideCopy" : "settings.enableAndCopy");
 		let agentToggle = null;
 		agentSetting.addToggle(toggle => {
 			agentToggle = toggle;
-			return toggle.setValue(s.paperIntakeAgentEnabled === true).onChange(setAgentEnabled);
+			return toggle.setValue(s.paperIntakeAgentEnabled === true).onChange(async value => {
+				await this.plugin.setPaperIntakeAgentEnabled(value);
+				copyGuide.setButtonText(guideLabel());
+			});
 		});
-		agentSetting.addButton(b => b.setButtonText(t("settings.paperIntakeAgentGuideCopy")).onClick(async () => {
-			setRectoInlineFeedback(this, "paper-intake-agent", "");
-			if (!this.plugin.getPaperIntakeAgentFolderPath()) {
-				setRectoInlineFeedback(this, "paper-intake-agent", t("settings.paperIntakeAgentGuideUnavailable"));
-				return;
-			}
-			// 复制引导即表示要用：顺手打开开关，交接文件夹和 context.json 随之就绪。
-			if (!s.paperIntakeAgentEnabled) {
-				await setAgentEnabled(true);
-				if (agentToggle) agentToggle.setValue(true);
-			}
-			const text = this.plugin.buildPaperIntakeAgentGuideText();
-			if (!text) {
-				setRectoInlineFeedback(this, "paper-intake-agent", rectoUiText("settings.paperIntakeCompanionFailed", { path: this.plugin.getRectoCompanionPath("recto-paper-intake") }));
-				return;
-			}
-			try {
-				await navigator.clipboard.writeText(text);
-				showRectoNotice(t("settings.paperIntakeAgentGuideCopied"), { tone: "success" });
-			} catch {
-				setRectoInlineFeedback(this, "paper-intake-agent", text);
-			}
-		}));
+		agentSetting.addButton(b => {
+			copyGuide = b;
+			this.agentGuideButton = b.buttonEl;
+			// 开启并复制引导：和导览末章「交给你的 AI 助手」同一个动作（plugin.copyPaperIntakeAgentGuide，T244）。
+			return b.setButtonText(guideLabel()).onClick(async () => {
+				setRectoInlineFeedback(this, "paper-intake-agent", "");
+				const result = await this.plugin.copyPaperIntakeAgentGuide();
+				copyGuide.setButtonText(guideLabel());
+				if (agentToggle) agentToggle.setValue(s.paperIntakeAgentEnabled === true);
+				if (result.ok) showRectoNotice(t("settings.paperIntakeAgentGuideCopied"), { tone: "success" });
+				// 剪贴板写不进时把引导原文放在这一行下面，用户自己选中复制。
+				else setRectoInlineFeedback(this, "paper-intake-agent", result.error || result.text || "");
+			});
+		});
 
+	}
+
+	renderPaperIntakeSettings(container, s) {
+		const t = key => rectoUiText(key);
 		const extensionSetting = new obsidian.Setting(container).setName(t("settings.paperIntakeExtension")).setDesc(t("settings.paperIntakeExtensionDesc"));
 		bindRectoInlineFeedback(this, "paper-intake-extension", extensionSetting.descEl);
 		const guide = extensionSetting.descEl.createDiv({ cls: "recto-settings-intake-guide is-collapsed" });
@@ -48455,7 +49170,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			const code = parent.createEl("code", { cls: "recto-settings-copyable", text: link });
 			code.setAttr("role", "button");
 			code.setAttr("tabindex", "0");
-			code.setAttr("aria-label", rectoUiText("settings.paperIntakeCopyLink", { link }));
+			this.labelControl(code, rectoUiText("settings.paperIntakeCopyLink", { link }));
 			const copy = async () => {
 				try {
 					await navigator.clipboard.writeText(link);
@@ -48479,7 +49194,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			const label = t("settings.paperIntakeExtensionOpen");
 			button.buttonEl.addClass("recto-zotero-icon-button");
 			button.buttonEl.addClass("clickable-icon");
-			button.buttonEl.setAttr("aria-label", label);
+			this.labelControl(button.buttonEl, label);
 			setChromeIcon(button.buttonEl.createSpan({ cls: "rc-icon" }), "folder-open");
 			button.onClick(() => openExtensionFolder());
 		});
@@ -48499,7 +49214,10 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			if (!opened && !copied) setRectoInlineFeedback(this, "paper-intake-extension", dir);
 		};
 		extensionSetting.addButton(b => b.setButtonText(t("settings.paperIntakeExtensionGuide")).onClick(() => {
-			guide.toggleClass("is-collapsed", !guide.hasClass("is-collapsed"));
+			const expand = guide.hasClass("is-collapsed");
+			guide.toggleClass("is-collapsed", !expand);
+			b.buttonEl.setAttr("aria-expanded", String(expand));
+			b.setButtonText(t(expand ? "settings.hideGuide" : "settings.paperIntakeExtensionGuide"));
 		}));
 
 		const browserSetting = new obsidian.Setting(container).setName(t("settings.paperIntakeBrowser")).setDesc(t("settings.paperIntakeBrowserDesc"));
@@ -48572,6 +49290,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		}
 		bindRectoInlineFeedback(this, "output", folderSetting.descEl);
 		const pathLine = folderSetting.descEl.createDiv({ cls: "recto-settings-path-line" });
+		pathLine.hidden = s.externalOutputMode === "ask";
 		pathLine.createSpan({ text: rectoUiText("settings.currentFolder") });
 		const folderValueEl = pathLine.createEl("code", {
 			cls: "recto-settings-path-value",
@@ -48600,7 +49319,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		folderSetting.addDropdown(d => {
 			for (const key of Object.keys(EXTERNAL_OUTPUT_MODES)) d.addOption(key, rectoUiText(`settings.externalMode.${key}`));
 			return d.setValue(EXTERNAL_OUTPUT_MODES[s.externalOutputMode] ? s.externalOutputMode : "fixed")
-				.onChange(async value => { s.externalOutputMode = value; await this.plugin.save(); });
+				.onChange(async value => { s.externalOutputMode = value; pathLine.hidden = value === "ask"; await this.plugin.save(); });
 		});
 		new obsidian.Setting(container).setName(rectoUiText("settings.keepPdf"))
 			.setDesc(rectoUiText("settings.keepPdfDesc"))
@@ -48620,6 +49339,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				if (!common.some(([id]) => id === current.translationTarget.id)) d.addOption(current.translationTarget.id, current.translationTarget.name);
 				d.addOption("custom", documentLanguageText("自定义…", "Custom…"));
 				d.setValue(current.translationTarget.id).onChange(async value => {
+					d.setDisabled(true);
 					try {
 						await this.plugin.ensureDocumentLanguageCapabilities();
 						let target = normalizeDocumentLanguage(value);
@@ -48629,19 +49349,19 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 						}
 						if (target) await this.persistBackendPreferenceChange(() => { s.documentLanguages = { ...s.documentLanguages, unifiedOutput: true, translationTarget: target, summaryLanguage: target.id, ocrLanguage: "auto" }; });
 					} catch (error) { setRectoInlineFeedback(this, "preferences", getUserFacingErrorMessage(error)); }
-					this.display();
+					finally {
+						const saved = migrateDocumentLanguages(s).translationTarget;
+						if (![...d.selectEl.options].some(option => option.value === saved.id)) d.addOption(saved.id, saved.name);
+						d.setValue(saved.id).setDisabled(false);
+					}
 				});
 			});
 		bindRectoInlineFeedback(this, "preferences", preferenceSetting.descEl);
 	}
 
-	renderQuickStart(container, s, autoDetectedZoteroSource = null) {
-		let step = 0;
-		const stepName = name => `${++step}. ${name}`;
-		this.renderAccountEntry(container, s, stepName(rectoUiText("settings.account")));
-
+	renderLibrarySettings(container, s) {
 		// 只说「必须在 Vault 内」——这条不写清楚，用户会粘一个绝对路径进来然后被静默拒绝。
-		this.baseFolderSetting = new obsidian.Setting(container).setName(stepName(rectoUiText("settings.libraryFolder")))
+		this.baseFolderSetting = new obsidian.Setting(container).setName(rectoUiText("settings.libraryFolder"))
 			.addText(t => {
 				this.baseFolderText = t;
 				t.setPlaceholder(rectoUiText("settings.libraryPlaceholder")).setValue(s.baseFolder);
@@ -48691,45 +49411,41 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		const chip = this.baseFolderSetting.controlEl.createEl("button", { cls: "recto-settings-folder-chip" });
 		setChromeIcon(chip.createSpan({ cls: "rc-icon" }), "folder");
 		this.baseFolderChipLabel = chip.createSpan();
-		chip.setAttribute("title", rectoUiText("settings.libraryFolderReveal"));
 		chip.addEventListener("click", () => {
 			const folder = this.plugin.app.vault.getAbstractFileByPath(this.plugin.settings.baseFolder);
-			if (!folder) return;
+			if (!folder) {
+				setRectoInlineFeedback(this, "library", rectoUiText("settings.folderAfterImport"));
+				return;
+			}
+			this.app.setting?.close();
 			void this.plugin.revealVaultItemInExplorer(folder).catch(() => {
 				showRectoNotice(rectoUiText("hub.context.failed"), { tone: "error" });
 			});
 		});
+		this.folderDescription = this.labelText();
 		this.baseFolderChip = chip;
 		this.refreshBaseFolderRow();
 		bindRectoInlineFeedback(this, "library", this.baseFolderSetting.descEl);
 		bindRectoInlineFeedback(this, "library-location", this.baseFolderSetting.descEl);
 
-		// 转换与翻译的入口只有一个：论文库（Hub）的详情栏。设置页只负责把论文导进来，
-		// 再把人送到那里去——两处各有一套选择弹窗，是 T82-D 之前最大的重复。
-		const optedIn = resolveZoteroLibraryImportOptIn({
-			optedIn: this.plugin.zoteroLibraryImportOptedIn === true,
-			folderMap: this.plugin.folderMap,
-		});
-		this.renderZoteroSourceSetting(container, s, autoDetectedZoteroSource, stepName(rectoUiText("settings.importLibrary")))
+		this.renderZoteroSourceSetting(container, s, rectoUiText("settings.importLibrary"))
 			.addButton(b => {
 				this.zoteroImportButton = b;
-				if (optedIn) {
-					b.setButtonText(rectoUiText("settings.checkNow"));
-					if (b.setDisabled) b.setDisabled(!this.plugin.hasNodeSqlite);
-					return b.onClick(() => this.runSettingButton(b, rectoUiText("settings.checkNow"), rectoUiText("settings.checking"), async () => {
-						if (this.plugin.getZoteroConnectionState?.() === "permission") return await this.recheckZoteroConnection();
-						await this.plugin.maybeRunZoteroAutoCheck({ force: true });
-						// 检查完当场把「待确认」那一行显/隐出来，不用等下次打开设置页。
+				b.buttonEl.addClass("recto-settings-import");
+				b.setDisabled(!this.plugin.hasNodeSqlite);
+				b.onClick(() => {
+					// A successful first import switches this same button to sync.
+					const sync = this.hasZoteroSync();
+					const label = rectoUiText(sync ? "settings.checkNow" : "settings.importNow");
+					const pending = rectoUiText(sync ? "settings.checking" : "settings.importing");
+					return this.runSettingButton(b, label, pending, async () => {
+						if (this.plugin.getZoteroConnectionState?.() === "permission") return this.recheckZoteroConnection();
+						if (sync) await this.plugin.maybeRunZoteroAutoCheck({ force: true });
+						else await this.plugin.importZoteroLibrary({ hostEl: this.containerEl });
 						this.refreshZoteroPendingRow();
 						this.refreshAllSetupStatus();
-					}));
-				}
-				const importLabel = rectoUiText(this.plugin.hasNodeSqlite ? "settings.importNow" : "settings.runtimeUnsupported");
-				b.setButtonText(importLabel);
-				if (b.setDisabled) b.setDisabled(!this.plugin.hasNodeSqlite);
-				return b.onClick(() => this.runSettingButton(b, importLabel, rectoUiText("settings.importing"), () =>
-					this.plugin.getZoteroConnectionState?.() === "permission" ? this.recheckZoteroConnection()
-						: this.plugin.importZoteroLibrary({ hostEl: this.containerEl })));
+					});
+				});
 			});
 		this.refreshZoteroSourceDescription();
 		// 这一行**常显但按需隐藏**，不再条件渲染：点「立即同步」发现新的待确认项时它要能当场
@@ -48737,34 +49453,66 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		// 页首（T84 真机实测过），所以这里与库外 PDF 输出目录那一行同一个口径——定点更新，
 		// 一次 display() 都不调。出现时走一条极短的淡入，避免凭空跳一行出来。
 		this.zoteroPendingSetting = new obsidian.Setting(container).setName(rectoUiText("settings.pendingChanges"))
-			.addButton(b => b.setButtonText(rectoUiText("settings.resolvePending")).setCta()
+			.addButton(b => b.setButtonText(rectoUiText("settings.resolvePending"))
 				.onClick(() => this.runSettingButton(b, rectoUiText("settings.resolvePending"), rectoUiText("settings.processing"), async () => {
 					await this.plugin.resolveZoteroPendingConfirmations(this.containerEl);
 					this.refreshZoteroPendingRow();
 					this.refreshAllSetupStatus();
 				})));
 		this.refreshZoteroPendingRow({ animate: false });
+	}
 
-		// 这一句留着：转换入口只在 Hub，不说清楚用户会在设置页里找按钮。
-		// 「打开论文库」也占步骤号（T86-D-B）；「待确认」不给号——它是异常态提示，不是步骤。
-		new obsidian.Setting(container).setName(stepName(rectoUiText("settings.openLibrary")))
-			.setDesc(rectoUiText("settings.libraryActionsDesc"))
-			.addButton(b => b.setButtonText(rectoUiText("settings.open")).setCta().onClick(() => { void this.plugin.activateRectoHub(); }))
-			// T152：再看一次引导 = 从导览第 0 章「开始」演起（回放，不写进度）。同样先关设置窗口。
+	readingTourRecord() {
+		const plugin = this.plugin;
+		// A broken library location must not prevent the user opening settings to repair it.
+		let base;
+		try { base = validateVaultRelativeFolder(plugin.settings.baseFolder); }
+		catch { return null; }
+		const path = plugin.app.workspace?.getActiveFile?.()?.path;
+		const current = path?.startsWith(base + "/") && plugin.findRecordIdForVaultPath(path);
+		if (current && plugin.hasConvertedOutput(current)) return current;
+		const converted = plugin.convertedFolders || [];
+		return converted.find(id => plugin.hasConvertedOutput(id))
+			|| Object.keys(plugin.folderMap || {}).find(id => plugin.folderMap[id]?.conversionStatus === "converted" && plugin.hasConvertedOutput(id));
+	}
+
+	renderHelp(container) {
+		new obsidian.Setting(container).setName(rectoUiText("settings.getStarted"))
+			.setDesc(rectoUiText("settings.intro"))
 			.addButton(b => b.setButtonText(rectoUiText("settings.replayOnboarding")).onClick(() => {
 				if (this.app.setting && typeof this.app.setting.close === "function") this.app.setting.close();
 				this.plugin.openOnboardingReplay();
-			}))
-			// T151：引导走完很久的人也能再看一遍论文库导览；关设置窗口交给导览自己（它会把论文库开到前台）。
+			}));
+		new obsidian.Setting(container).setName(rectoUiText("settings.library"))
+			.setDesc(rectoUiText("settings.libraryActionsDesc"))
 			.addButton(b => b.setButtonText(rectoUiText("settings.replayTour")).onClick(() => {
 				// 先关设置窗口：导览画在论文库上，设置弹窗开着时它会自己收起、等弹窗关掉才出来。
 				if (this.app.setting && typeof this.app.setting.close === "function") this.app.setting.close();
 				void this.plugin.startRectoHubTour();
 			}));
-		this.renderBackendPreferences(container, s, stepName(documentLanguageText("输出语言", "Output language")));
+		const reading = new obsidian.Setting(container).setName(rectoUiText("tour.chapter.reading"));
+		reading.addButton(b => {
+			this.refreshReadingTour = () => {
+				const available = !!this.readingTourRecord();
+				reading.setDesc(rectoUiText(available ? "settings.readingGuideDesc" : "settings.readingGuideLocked"));
+				b.setDisabled(!available);
+			};
+			return b.setButtonText(rectoUiText("settings.readingGuide")).onClick(async () => {
+				const recordId = this.readingTourRecord();
+				if (!recordId) { this.refreshReadingTour(); return; }
+				this.app.setting?.close();
+				try {
+					await this.plugin.startRectoReadingTour({ recordId, replay: true });
+				} catch (error) {
+					showRectoNotice(getUserFacingErrorMessage(error), { tone: "error" });
+				}
+			});
+		});
+		new obsidian.Setting(container).setName(rectoUiText("settings.support"))
+			.addButton(b => b.setButtonText(rectoUiText("settings.feedback")).onClick(() => this.plugin.openHelpFeedbackModal()));
 	}
 
-	renderZoteroSourceSetting(container, s, autoDetectedZoteroSource, name) {
+	renderZoteroSourceSetting(container, s, name) {
 		const row = new obsidian.Setting(container).setName(name);
 		row.settingEl.addClass("recto-zotero-setting");
 		bindRectoInlineFeedback(this, "zotero", row.descEl);
@@ -48772,33 +49520,35 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		bindRectoInlineFeedback(this.plugin, "results", row.descEl);
 		bindRectoInlineFeedback(this.plugin, "sync", row.descEl);
 		this.zoteroSourceDescription = row.descEl.createDiv({ cls: "recto-zotero-source-description" });
+		this.zoteroStatus = row.descEl.createDiv({ cls: "recto-settings-sync" });
 		this.zoteroSourceWarning = row.descEl.createDiv({ cls: "recto-zotero-source-warning" });
 		this.zoteroPermissionGuide = row.settingEl.createDiv({ cls: "recto-zotero-permission-guide" });
 		this.zoteroPermissionGuide.hidden = true;
 		this.zoteroPermissionGuide.createDiv({ text: rectoUiText(process.platform === "darwin" ? "settings.zoteroPermissionMenuMac" : "settings.zoteroPermissionMenu") });
 		this.zoteroPermissionGuide.createDiv({ text: rectoUiText("settings.zoteroPermissionCheck") });
-		const editor = row.descEl.createDiv({ cls: "recto-zotero-source-editor" });
+		const editor = row.settingEl.createDiv({ cls: "recto-zotero-source-editor" });
 		editor.hidden = true;
 		const input = editor.createEl("input", { type: "text" });
 		input.value = s.sourceFolder || "";
 		input.placeholder = process.platform === "win32" ? "C:\\Users\\...\\Zotero\\storage" : "~/Zotero/storage";
-		input.setAttr("aria-label", rectoUiText("settings.zoteroSource"));
+		this.labelControl(input, rectoUiText("settings.zoteroSource"));
 		const save = editor.createEl("button", { text: rectoUiText("settings.zoteroSavePath") });
 		const browse = editor.createEl("button", { text: rectoUiText("settings.chooseFolder") });
 		editor.createSpan({ cls: "recto-zotero-source-help", text: rectoUiText("settings.zoteroFindHint") });
-		let folderButton;
+		const cancel = editor.createEl("button", { text: rectoUiText("dialog.cancel") });
 		const closeEditor = () => {
 			editor.hidden = true;
 			input.value = s.sourceFolder || "";
-			folderButton.buttonEl.setAttr("aria-expanded", "false");
-			folderButton.buttonEl.focus?.();
+			this.zoteroFolderButton.setAttr("aria-expanded", "false");
+			this.zoteroFolderButton.focus();
 		};
+		cancel.addEventListener("click", closeEditor);
 		let saving = false;
 		const commit = async value => {
 			if (saving) return;
 			saving = true;
 			setRectoInlineFeedback(this, "zotero", "");
-			save.disabled = browse.disabled = input.disabled = true;
+			cancel.disabled = save.disabled = browse.disabled = input.disabled = true;
 			try {
 				const updated = await this.updateSourceFolder(value, s);
 				input.toggleClass("is-rejected", updated === false);
@@ -48811,7 +49561,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				setRectoInlineFeedback(this, "zotero", getUserFacingErrorMessage(error, rectoUiText("settings.zoteroSaveFailed")));
 			} finally {
 				saving = false;
-				save.disabled = browse.disabled = input.disabled = false;
+				cancel.disabled = save.disabled = browse.disabled = input.disabled = false;
 			}
 		};
 		save.addEventListener("click", () => commit(input.value.trim()));
@@ -48831,9 +49581,14 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		const addIcon = (icon, label, action) => row.addButton(button => {
 			button.buttonEl.addClass("recto-zotero-icon-button");
 			button.buttonEl.addClass("clickable-icon");
-			button.buttonEl.setAttr("aria-label", label);
-			if (icon === "folder-open") button.buttonEl.setAttr("aria-expanded", "false");
+			this.labelControl(button.buttonEl, label);
 			setChromeIcon(button.buttonEl.createSpan({ cls: "rc-icon" }), icon);
+			if (icon === "folder-open") {
+				this.zoteroFolderButton = button.buttonEl;
+				button.buttonEl.addClass("recto-settings-directory");
+				this.zoteroFolderLabel = button.buttonEl.createSpan({ text: rectoUiText("settings.setDirectory") });
+				button.buttonEl.setAttr("aria-expanded", "false");
+			} else this.zoteroDetectButton = button.buttonEl;
 			button.onClick(() => action(button));
 		});
 		addIcon("refresh-cw", rectoUiText("settings.zoteroDetectAgain"), async button => {
@@ -48847,7 +49602,6 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			finally { button.setDisabled(false); button.buttonEl.setAttr("aria-busy", "false"); }
 		});
 		addIcon("folder-open", rectoUiText("settings.zoteroEditPath"), button => {
-			folderButton = button;
 			if (saving) return;
 			if (!editor.hidden) { closeEditor(); return; }
 			editor.hidden = false;
@@ -48864,13 +49618,17 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 	async recheckZoteroConnection() {
 		try {
 			await this.plugin.readZoteroMetadata();
-			showRectoNotice(rectoUiText(this.plugin.getZoteroConnectionState() === "connected" ? "import.localApiConnected" : "settings.zoteroCheckHint"), { tone: "success" });
+			showRectoNotice(rectoUiText(this.plugin.getZoteroConnectionState() === "connected" ? "import.localApiConnected" : "settings.zoteroDetected"), { tone: "success" });
 		} catch (error) {
 			showRectoNotice(getZoteroUserFacingErrorMessage(error), { tone: "attention" });
 		} finally {
 			this.refreshZoteroSourceDescription();
 			this.refreshAllSetupStatus();
 		}
+	}
+
+	hasZoteroSync() {
+		return resolveZoteroLibraryImportOptIn({ optedIn: this.plugin.zoteroLibraryImportOptedIn === true, folderMap: this.plugin.folderMap });
 	}
 
 	refreshZoteroSourceDescription() {
@@ -48880,7 +49638,13 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		desc.empty();
 		const permission = this.plugin.getZoteroConnectionState?.() === "permission";
 		if (this.zoteroPermissionGuide) this.zoteroPermissionGuide.hidden = !permission;
-		const optedIn = resolveZoteroLibraryImportOptIn({ optedIn: this.plugin.zoteroLibraryImportOptedIn === true, folderMap: this.plugin.folderMap });
+		this.zoteroDetectButton.hidden = permission;
+		const needsPath = !s.sourceFolder && !permission;
+		this.zoteroFolderLabel.hidden = !needsPath;
+		this.zoteroFolderButton.toggleClass("recto-zotero-icon-button", !needsPath);
+		this.zoteroFolderButton.toggleClass("clickable-icon", !needsPath);
+		if (this.zoteroImportButton) this.zoteroImportButton.buttonEl.hidden = needsPath;
+		const optedIn = this.hasZoteroSync();
 		if (this.zoteroImportButton && !this.busySettingButtons?.has(this.zoteroImportButton)) {
 			this.zoteroImportButton.setButtonText(rectoUiText(permission ? "settings.zoteroDetectAgain" : optedIn ? "settings.checkNow" : this.plugin.hasNodeSqlite ? "settings.importNow" : "settings.runtimeUnsupported"));
 		}
@@ -48892,8 +49656,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		let storage = "";
 		try { storage = this.plugin.getZoteroStoragePath(); } catch { /* Missing or stale source. */ }
 		const path = storage || s.sourceFolder || rectoUiText("settings.zoteroNoPath");
-		const location = desc.createSpan({ cls: "recto-zotero-source-path", text: rectoUiText("settings.zoteroLocation", { path }) });
-		location.setAttr("title", path);
+		desc.createSpan({ cls: "recto-zotero-source-path", text: rectoUiText("settings.zoteroLocation", { path }) });
 		desc.createSpan({ cls: "recto-zotero-source-purpose", text: rectoUiText(optedIn ? "settings.zoteroCheckHint" : "settings.zoteroImportHint") });
 		let warning = "";
 		if (this.plugin.hasNodeSqlite === false) warning = rectoUiText("import.runtimeUpgrade");
@@ -49055,7 +49818,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			text: rectoUiText("settings.readerExampleFirst"),
 		});
 		previewParagraph.createEl("a", { text: rectoUiText("settings.readerExampleLink") });
-		previewParagraph.createSpan({ text: "。" });
+		previewParagraph.createSpan({ text: documentLanguageText("。", ".") });
 		previewSizer.createEl("p", {
 			text: rectoUiText("settings.readerExampleSecond"),
 		});
@@ -49072,11 +49835,16 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 					s.readerTheme = value;
 					await this.plugin.save();
 					this.plugin.applyReaderTheme();
-					// 关掉主题后下面的排版项整体消失，只重画预览是不够的。
-					this.display();
+					this.refreshReaderPreview();
+					presets.empty();
+					this.renderReaderPresets(presets, s);
 				});
 			});
-		// 主题关掉时下面这些都是空谈——排版层根本没挂上去。沿用处理偏好那一段的渐进披露写法。
+		const presets = container.createDiv();
+		this.renderReaderPresets(presets, s);
+	}
+
+	renderReaderPresets(container, s) {
 		if (!isReaderThemeActive(s)) return;
 		this.renderReaderPresetSetting(container, rectoUiText("settings.textWidth"), "", READER_WIDTH_PRESETS, () => getReaderWidthPx(s), value => { s.readerWidthPx = value; });
 		this.renderReaderPresetSetting(container, rectoUiText("settings.lineHeight"), "", READER_LINE_HEIGHT_PRESETS, () => getReaderLineHeight(s), value => { s.readerLineHeight = value; });
@@ -49105,8 +49873,9 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			setting.addButton(button => {
 				buttons.push({ button, preset });
 				button.setButtonText(rectoUiText(`settings.readerPreset.${preset.label}`));
-				if (typeof button.setTooltip === "function") button.setTooltip(String(preset.value));
-				if (Math.abs(preset.value - current) < 0.001) button.setCta();
+				const selected = Math.abs(preset.value - current) < 0.001;
+				button.buttonEl.setAttr("aria-pressed", String(selected));
+				if (selected) button.setCta();
 				button.onClick(async () => {
 					applyValue(preset.value);
 					await this.plugin.save();
@@ -49114,7 +49883,8 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 					this.refreshReaderPreview();
 					for (const item of buttons) {
 						const el = item.button.buttonEl;
-						if (el && el.classList) el.classList.toggle("mod-cta", item.preset.value === preset.value);
+						el.toggleClass("mod-cta", item.preset.value === preset.value);
+						el.setAttr("aria-pressed", String(item.preset.value === preset.value));
 					}
 				});
 			});
@@ -49145,46 +49915,32 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				el.style.removeProperty("--rc-font-scale");
 			}
 		}
-		this.setElementText(this.readerPreviewNoteEl, describeReaderPreviewNote(s));
+		this.readerPreviewNoteEl?.setText(describeReaderPreviewNote(s));
 	}
 
 	renderRibbonButtons(container, s) {
 		s.ribbonButtons = { ...DEFAULT_SETTINGS.ribbonButtons, ...(s.ribbonButtons || {}) };
-		const setting = new obsidian.Setting(container).setName(rectoUiText("settings.showSidebarButtons"));
-		if (setting.settingEl && setting.settingEl.addClass) setting.settingEl.addClass("recto-reader-presets");
-		const chips = {
+		const labels = {
 			hub: rectoUiText("settings.ribbonHub"),
 			addPapers: rectoUiText("settings.ribbonAddPapers"),
 			dualPane: rectoUiText("settings.ribbonDualPane"),
 			pdfCompare: rectoUiText("settings.ribbonPdfCompare"),
 			externalPdf: rectoUiText("settings.ribbonExternalPdf"),
 		};
-		const buttons = [];
-		for (const btn of RIBBON_BUTTONS) {
-			setting.addButton(button => {
-				buttons.push({ button, key: btn.key });
-				button.setButtonText(chips[btn.key] || btn.name);
-				if (typeof button.setTooltip === "function") button.setTooltip(rectoUiText({ hub: "hub.viewTitle", addPapers: "paperIntake.open", dualPane: "command.toggleDualPane", pdfCompare: "command.togglePdfCompare", externalPdf: "command.convertExternalPdf" }[btn.key]));
-				if (s.ribbonButtons[btn.key]) button.setCta();
-				button.onClick(async () => {
-					s.ribbonButtons[btn.key] = !s.ribbonButtons[btn.key];
+		for (const { key, name } of RIBBON_BUTTONS) {
+			new obsidian.Setting(container).setName(labels[key] || name)
+				.setDesc(rectoUiText("settings.ribbonHint." + key))
+				.addToggle(toggle => toggle.setValue(!!s.ribbonButtons[key]).onChange(async value => {
+					s.ribbonButtons[key] = value;
 					await this.plugin.save();
 					this.plugin.registerRibbonButtons();
-					for (const item of buttons) {
-						const el = item.button.buttonEl;
-						const on = !!s.ribbonButtons[item.key];
-						if (el && el.classList) el.classList.toggle("mod-cta", on);
-						else if (el && typeof el.toggleClass === "function") el.toggleClass("mod-cta", on);
-					}
-				});
-			});
+				}));
 		}
 	}
 
 	// T124：论文命名。改命名方式只影响之后入库的论文；已有论文走「预览改名…」弹窗。
-	// 定点更新示例与模板行，不调 display()（会把高级设置重新折叠、滚动甩回页首）。
+	// 定点更新示例与模板行，不调 display()（避免滚动甩回页首）。
 	renderPaperNamingSettings(container, s) {
-		container.createEl("h4", { text: rectoUiText("settings.paperNaming") });
 		const naming = () => normalizePaperNamingSettings(s.paperNaming);
 		const sample = Object.values(this.plugin.folderMap || {}).find(info => info?.zoteroMetadata?.creators?.length && info.zoteroTitle)
 			|| { zoteroTitle: "Attention Is All You Need", zoteroMetadata: { fields: { date: "2017" },
@@ -49232,7 +49988,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				});
 			});
 		templateRow.settingEl?.toggleClass?.("is-hidden", naming().preset !== "custom");
-		new obsidian.Setting(container)
+		this.renameSetting = new obsidian.Setting(container)
 			.setName(rectoUiText("settings.paperNamingApply"))
 			.setDesc(rectoUiText("settings.paperNamingApplyDesc"))
 			.addButton(button => button.setButtonText(rectoUiText("settings.paperNamingApplyButton"))
@@ -49263,8 +50019,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			});
 	}
 
-	renderAdvancedSettings(container, s, autoDetectedZoteroSource = null) {
-		container.createEl("h4", { text: rectoUiText("settings.interface") });
+	renderInterfaceSettings(container, s) {
 		const languageRow = new obsidian.Setting(container)
 			.setName(rectoUiText("settings.uiLanguage"))
 			.setDesc(rectoUiText("settings.uiLanguageDesc"))
@@ -49274,7 +50029,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				dropdown.setValue(normalizeRectoUiPreference(s.uiLanguage));
 				dropdown.onChange(value => { void this.plugin.setUiLanguagePreference(value); });
 			});
-		if (languageRow.settingEl && languageRow.settingEl.addClass) languageRow.settingEl.addClass("recto-settings-language");
+		languageRow.settingEl.addClass("recto-settings-language");
 		// 界面外观（T146）：强调色与论文库底色是两个独立维度，保存失败都回滚并提示。
 		const addAppearanceDropdown = (key, fallback, values) => new obsidian.Setting(container)
 			.setName(rectoUiText(`settings.${key}`))
@@ -49299,21 +50054,18 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			});
 		addAppearanceDropdown("interfaceAccent", "red", RECTO_INTERFACE_ACCENTS);
 		addAppearanceDropdown("interfaceSurface", "theme", RECTO_INTERFACE_SURFACES);
+	}
 
-		this.renderPaperNamingSettings(container, s);
-
-		// T83-N-R：后处理只有这一个入口。它默认开着，绝大多数人不必看见；关掉是排错与效果对比用的，
-		// 所以放高级设置而不是「处理偏好」——但改了之后必须在上传确认弹窗里如实告知当前档位。
-		container.createEl("h4", { text: rectoUiText("settings.conversion") });
+	renderConversionSettings(container, s) {
 		new obsidian.Setting(container).setName(rectoUiText("settings.pdfCleanup"))
 			.setDesc(rectoUiText("settings.pdfCleanupDesc"))
 			.addToggle(t => t.setValue(s.enhancedPostprocess !== false)
 				.onChange(async value => { s.enhancedPostprocess = value; await this.plugin.save(); }));
+	}
 
-		container.createEl("h4", { text: rectoUiText("progress.translate") });
-		// 定点显示详略，避免重画设置页使开关失焦或高级设置重新折叠。
+	renderSummarySettings(container, s) {
 		let summaryDepthRow;
-		new obsidian.Setting(container).setName(rectoUiText("settings.autoSummary"))
+		const summary = new obsidian.Setting(container).setName(rectoUiText("settings.autoSummary"))
 			.setDesc(rectoUiText("settings.autoSummaryDesc"))
 			.addToggle(t => t.setValue(s.generateSummaryOnTranslate === true).onChange(async value => {
 				s.generateSummaryOnTranslate = value;
@@ -49327,8 +50079,9 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				dropdown.onChange(async value => { s.summaryDepth = value; await this.plugin.save(); });
 			});
 		summaryDepthRow.settingEl.hidden = s.generateSummaryOnTranslate !== true;
+	}
 
-		container.createEl("h4", { text: rectoUiText("settings.reading") });
+	renderReaderTools(container, s) {
 		new obsidian.Setting(container).setName(rectoUiText("settings.readerHeaderActions"))
 			.setDesc(rectoUiText("settings.readerHeaderActionsDesc"))
 			.addToggle(t => t.setValue(s.readerHeaderActions !== false).onChange(async value => {
@@ -49350,6 +50103,9 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				await this.plugin.save();
 				this.plugin.scheduleRectoHeadingNav?.();
 			}));
+	}
+
+	renderQuestionSettings(container, s) {
 		new obsidian.Setting(container).setName(rectoUiText("settings.paperChatEnabled"))
 			.setDesc(rectoUiText("settings.paperChatEnabledDesc"))
 			.addToggle(t => t.setValue(s.paperChatEnabled !== false).onChange(async value => {
@@ -49365,6 +50121,9 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				await this.plugin.save();
 				this.plugin.notifyRectoChatViews?.({ type: "scope-setting" });
 			}));
+	}
+
+	renderHighlights(container, s) {
 		new obsidian.Setting(container).setName(rectoUiText("settings.dualPaneHighlight"))
 			.setDesc(rectoUiText("settings.dualPaneHighlightDesc"))
 			.addToggle(t => t.setValue(s.dualPaneHighlight !== false).onChange(async value => {
@@ -49380,11 +50139,9 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				s.pdfCompareHighlight = value;
 				await this.plugin.save();
 			}));
+	}
 
-		// T84-E-A：自动更新的开关**只此一处**。通知栏上那颗「自动更新」按钮开的就是它，
-		// 关只能来这里——只有开、没有关是缺陷，不是精简。检查更新挂在同一行，
-		// 通知栏同一版本只提示一次，随手关掉的人得有条回头路。
-		container.createEl("h4", { text: rectoUiText("settings.updates") });
+	renderUpdates(container, s) {
 		bindRectoInlineFeedback(this.plugin, "update", container);
 		new obsidian.Setting(container).setName(rectoUiText("settings.autoUpdate"))
 			.setDesc(rectoUiText("settings.autoUpdateDesc"))
@@ -49397,14 +50154,13 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 						ignoredVersion: "",
 					});
 					await this.plugin.save();
-				}))
-			.addButton(b => b.setButtonText(rectoUiText("settings.checkUpdates")).onClick(async () => {
-				await this.plugin.checkRectoPluginUpdateFromSettings();
-			}));
+				}));
+		const label = rectoUiText("settings.checkUpdates");
+		new obsidian.Setting(container).setName(rectoUiText("settings.version", { version: this.plugin.manifest.version }))
+			.addButton(b => b.setButtonText(label).onClick(() =>
+				this.runSettingButton(b, label, rectoUiText("settings.checkingUpdates"), () => this.plugin.checkRectoPluginUpdateFromSettings())));
 	}
-
 }
-
 function sleep(ms, signal) {
 	return new Promise((resolve, reject) => {
 		if (signal && signal.aborted) {
@@ -49569,6 +50325,13 @@ if (process.env.NODE_ENV === "test") {
 		createRectoHubViewClass,
 		resolveHubTourActions,
 		resolveHubPlacement,
+		RECTO_TOUR_HUB_WIDE,
+		RECTO_TOUR_HUB_NARROW,
+		RECTO_TOUR_COLUMN_COPY,
+		resolveRectoHubTourColumns,
+		resolveRectoTourCopyKey,
+		planRectoTourSidebarRoom,
+		isRectoTourClick,
 		HUB_TOUR_STEPS,
 		HUB_TOUR_MENU_ITEMS,
 		RECTO_TOUR_DEBUG_MARKER,
@@ -49593,6 +50356,9 @@ if (process.env.NODE_ENV === "test") {
 		planRectoConvertSteps,
 		resolveRectoConvertProgress,
 		RectoTourConvertScene,
+		RECTO_TOUR_AGENT_STEP,
+		resolveRectoTourHandOffIndex,
+		RectoTourAgentScene,
 		RECTO_TOUR_SLOW_IMPORT_MS,
 		RECTO_TOUR_READING_STEPS,
 		planRectoReadingSteps,

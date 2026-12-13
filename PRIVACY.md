@@ -160,13 +160,13 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   **诊断日汇总**：诊断报告 30 天后删除；删除前，后端按天汇总成不含账号标识的总量（按操作、结果、错误码与插件版本的次数、耗时与页数）并长期保留。
 - The in-plugin feedback form stores only what the user actively submits: account, feedback category,
   message, any screenshots attached (PNG, JPG, GIF or WebP, up to 6), the plugin version and the
-  submission time. With *AI assistants* turned on, the user's own agent can also submit feedback
+  submission time. With *Agent* turned on (Library → Connect your agent), the user's own agent can also submit feedback
   through the `_recto-intake/` hand-off folder in the library; the plugin sends it with the user's
   account, containing only the message and screenshots the agent wrote. Feedback does **not**
   automatically attach PDFs, paper text, vault paths, client logs, passwords, payment credentials,
   or session tokens.
   插件内反馈表只保存用户主动提交的内容：登录账号、反馈类型、说明、所附截图（PNG、JPG、GIF 或 WebP，最多 6 张）、
-  插件版本与提交时间。开启「AI 助手」后，用户自己的 agent 也可以经论文库里的 `_recto-intake/` 交接文件夹提交反馈，
+  插件版本与提交时间。开启「Agent」（论文库 → 连接你的 Agent）后，用户自己的 agent 也可以经论文库里的 `_recto-intake/` 交接文件夹提交反馈，
   插件用用户的账号发出，内容同样只有 agent 写的说明与截图。反馈**不会自动附带** PDF、论文正文、Vault 路径、
   客户端日志、密码、支付凭据或会话 token。
 
