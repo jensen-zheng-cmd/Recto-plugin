@@ -7548,17 +7548,7 @@ async function applyObsidianFormulaFallbacks(sidecar, markdown, renderMath = obs
 			try { await finishRenderMath(); } catch { /* 样式刷失败不影响降级结论 */ }
 		}
 	}
-	if (output.structureRepair && output.structureRepair.report) {
-		const report = output.structureRepair.report;
-		report.anchoredBlocks = output.blocks.filter(block => block.normalized && block.normalized.projection === "anchored").length;
-		report.omittedBlocks = output.blocks.filter(block => block.normalized && block.normalized.projection === "omitted").length;
-		report.omissionReasons = {};
-		for (const block of output.blocks.filter(block => block.normalized && block.normalized.projection === "omitted")) {
-			const reason = block.normalized.projectionReason || "projection-omitted";
-			report.omissionReasons[reason] = (report.omissionReasons[reason] || 0) + 1;
-		}
-		output.capabilities.markdownProjection = report.omittedBlocks ? "partial" : "complete";
-	}
+	if (output.structureRepair?.report) updateRectoProjectionReport(output);
 	if (output.contentObjectification && output.contentObjectification.report) {
 		const preferred = {};
 		for (const block of output.blocks.filter(block => block.contentObject)) {
@@ -7617,12 +7607,49 @@ function applyObsidianTranslationFormulaFallbacks(sidecar, alignment, markdown, 
 	return { sidecar: outputSidecar, alignment: outputAlignment, markdown: outputMarkdown };
 }
 
+function updateRectoProjectionReport(sidecar) {
+	const report = sidecar.structureRepair.report;
+	report.anchoredBlocks = 0;
+	report.omittedBlocks = 0;
+	report.omissionReasons = {};
+	for (const { normalized } of sidecar.blocks) {
+		if (normalized?.projection === "anchored") report.anchoredBlocks++;
+		if (normalized?.projection !== "omitted") continue;
+		report.omittedBlocks++;
+		const reason = normalized.projectionReason || "projection-omitted";
+		report.omissionReasons[reason] = (report.omissionReasons[reason] || 0) + 1;
+	}
+	sidecar.capabilities.markdownProjection = report.omittedBlocks ? "partial" : "complete";
+}
+
+// T253：旧结果把空标题和空段落声明为有锚点，渲染器却没有可挂锚点的文字。
+// 只纠正缺锚且原始与规范化文本都为空的声明。保留块身份、原始证据和 Markdown，再完整验一次。
+function repairEmptyTextProjection(sidecar, projection) {
+	const missing = new Set(projection.issues.filter(issue => issue.startsWith("missing-anchor:")));
+	if (!missing.size) return sidecar;
+	let changed = false;
+	const blocks = sidecar.blocks.map(block => {
+		const { normalized, content, type } = block;
+		if (!["paragraph", "title"].includes(type) || normalized.projection !== "anchored"
+			|| typeof content?.text !== "string" || content.text.trim()
+			|| typeof normalized.text !== "string" || normalized.text.trim()
+			|| !missing.has(`missing-anchor:${String(block.ordinal).padStart(RECTO_ANCHOR_WIDTH, "0")}`)) return block;
+		changed = true;
+		return { ...block, normalized: { ...normalized, projection: "omitted", projectionReason: "empty-text" } };
+	});
+	if (!changed) return sidecar;
+	const repaired = { ...sidecar, blocks, capabilities: { ...sidecar.capabilities },
+		structureRepair: { ...sidecar.structureRepair, report: { ...sidecar.structureRepair.report } } };
+	updateRectoProjectionReport(repaired);
+	return repaired;
+}
+
 async function normalizeBackendSidecarBundle(result, writableResources, markdown) {
 	if (!result || !result.sidecar) return null;
 	const formulaPrepared = await applyObsidianFormulaFallbacks(result.sidecar, markdown);
-	const preparedSidecar = formulaPrepared.sidecar;
+	let preparedSidecar = formulaPrepared.sidecar;
 	const preparedMarkdown = formulaPrepared.markdown;
-	const validated = validateRectoSidecar(preparedSidecar);
+	let validated = validateRectoSidecar(preparedSidecar);
 	assertRectoPublicArtifactContract(preparedSidecar);
 	const evidence = result.evidenceSnapshot;
 	if (!evidence || typeof evidence !== "object" || !evidence.contentBase64) throw new Error("Sidecar 证据快照缺失");
@@ -7647,9 +7674,26 @@ async function normalizeBackendSidecarBundle(result, writableResources, markdown
 	let projection = null;
 	if (preparedSidecar.structureRepair) {
 		projection = resolveRectoMarkdownProjection(preparedMarkdown, preparedSidecar);
+		if (projection.status === "degraded") {
+			const repaired = repairEmptyTextProjection(preparedSidecar, projection);
+			if (repaired !== preparedSidecar) {
+				preparedSidecar = repaired;
+				validated = validateRectoSidecar(preparedSidecar);
+				projection = resolveRectoMarkdownProjection(preparedMarkdown, preparedSidecar);
+			}
+		}
 		if (projection.status !== "ready") {
 			const error = new Error(`后端 Markdown 投影无效: ${projection.issues.join(", ")}`);
 			error.code = "RECTO_PROJECTION_INVALID";
+			// 复用诊断步骤，只传首个校验失败的类别，不带序号、文档身份或原文。
+			error.rectoDiagnosticStep = ({
+				"frontmatter-binding-missing": "projection_binding_missing",
+				"frontmatter-sidecar-revision-mismatch": "projection_revision_mismatch",
+				"duplicate-anchor": "projection_duplicate_anchor",
+				"unknown-anchor": "projection_unknown_anchor",
+				"unexpected-anchor": "projection_unexpected_anchor",
+				"missing-anchor": "projection_missing_anchor",
+			})[projection.issues[0]?.split(":")[0]] || "projection_validation";
 			throw error;
 		}
 	}
