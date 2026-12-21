@@ -239,6 +239,13 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.intro": "从添加第一篇论文开始，熟悉转换与阅读流程。",
 		"settings.getStarted": "开始使用",
 		"settings.sidebarButtons": "左侧功能区按钮",
+		"settings.paperMarks": "论文标记",
+		"settings.paperFlagPicker": "启用的标记",
+		"settings.paperFlagTile": "{label}：{count} 篇论文",
+		"settings.paperFlagFixedTile": "{label}：固定第 1 个，{count} 篇论文",
+		"settings.paperFlagFull": "{label}：已点亮 3 个，先熄灭一个再点它",
+		"settings.hubNavReadingStatus": "左栏显示阅读状态",
+		"settings.hubNavReadingStatusDesc": "论文库左栏底部正在读、已读、未读那一行。关掉只是不显示，列表里的圆点和「标记为」菜单照常可用。",
 		"settings.externalFiles": "库外 PDF 与 Markdown",
 		"settings.feedback": "问题反馈",
 		"settings.pendingZotero": "当前有 {count} 项需要您选择：多 PDF 条目或 Zotero 里已删除的论文。自动同步不会删文件。",
@@ -273,7 +280,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.libraryInvalid": "论文库目录不可用，请检查设置",
 		"settings.chooseVaultFolder": "请选择当前仓库内的文件夹",
 		"settings.libraryMoved": "新论文保存到「{folder}」，已有论文仍在原处",
-		"settings.importLibrary": "Zotero 导入与同步",
+		"settings.importLibrary": "导入 Zotero 论文库",
 		"settings.autoSyncOn": "已开启自动同步：新的单 PDF 条目会静默入库；多 PDF 与已删除条目只记待确认，不自动删文件。点「立即同步」可立刻强制同步。",
 		"settings.autoSyncOff": "首次点「一键导入」并完成后才会开启自动同步。导入只在本地建文件夹与复制 PDF，不转换、不扣额度。",
 		"settings.checkNow": "立即同步",
@@ -301,11 +308,15 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"import.localApiChanged": "读取期间 Zotero 论文库发生变化，请稍后重新同步。",
 		"import.localApiSource": "打开的 Zotero 与当前所选目录不一致，请通过文件夹按钮核对 Zotero 数据目录。",
 		"import.localApiUnverified": "当前 Zotero 没有可用于核对数据目录的存储附件，请关闭 Zotero 后同步，或先在 Zotero 中保存一个附件。",
-		"settings.zoteroEditPath": "选择或填写 Zotero 库位置",
 		"settings.zoteroSavePath": "保存",
 		"settings.zoteroNoPath": "未设置，请选择数据目录",
-		"settings.zoteroLocation": "Zotero 库位置：{path}",
-		"settings.zoteroCheckHint": "自动同步已开启。多附件与删除操作需确认。",
+		"settings.zoteroLibraryLocation": "Zotero 库位置",
+		"settings.zoteroChangePath": "更改",
+		"settings.zoteroAutoDetect": "自动查找",
+		"settings.zoteroAutoSync": "Zotero 自动同步",
+		"settings.zoteroPausedHint": "已暂停：不再自动检查 Zotero，已导入的论文不受影响。需要时点「立即同步」。",
+		"settings.zoteroLastSynced": "上次同步：{time}",
+		"settings.zoteroCheckHint": "Zotero 里新增或改动的论文会自动导入；多附件和删除仍需确认。",
 		"settings.zoteroImportHint": "首次导入后自动同步。导入仅复制文件，不扣额度。",
 		"settings.zoteroChooseDetected": "请选择 Zotero 数据目录",
 		"settings.zoteroChooseDetectedDesc": "请核对 Zotero 中“显示数据目录”的位置，再选择要连接的论文库。",
@@ -408,6 +419,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"account.statusZoteroCheckFailed": "Zotero 同步未完成",
 		"account.statusZoteroSynced": "Zotero 已同步",
 		"account.statusZoteroSyncedAt": "Zotero 已同步 · {time}",
+		"account.statusZoteroPaused": "Zotero 自动同步已暂停",
 		"account.statusZoteroImport": "Zotero 待导入",
 		"account.statusCreditsUnknown": "额度未知",
 		"account.statusPagesUnknown": "翻译页未知",
@@ -699,6 +711,12 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.flag.reproduce": "待复现",
 		"hub.flag.cite": "写作引用",
 		"hub.flag.verify": "待核查",
+		"hub.flag.favorite": "喜欢",
+		"hub.flag.skimmed": "已略读",
+		"hub.flag.close-read": "值得精读",
+		"hub.flag.method": "方法可借鉴",
+		"hub.flag.baseline": "对比基线",
+		"hub.flag.survey": "综述入门",
 		"hub.flags.clear": "清除附加标记",
 		"tour.label": "论文库导览",
 		"tour.count": "{chapter} · {current} / {total}",
@@ -1835,6 +1853,13 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.intro": "Learn to add, convert and read your first paper.",
 		"settings.getStarted": "Get started",
 		"settings.sidebarButtons": "Left ribbon buttons",
+		"settings.paperMarks": "Paper marks",
+		"settings.paperFlagPicker": "Marks in use",
+		"settings.paperFlagTile": "{label}: {count} papers",
+		"settings.paperFlagFixedTile": "{label}: always mark 1, {count} papers",
+		"settings.paperFlagFull": "{label}: 3 marks are already on. Turn one off first.",
+		"settings.hubNavReadingStatus": "Show reading status in the sidebar",
+		"settings.hubNavReadingStatusDesc": "The reading / read / unread row at the bottom of the library sidebar. Turning it off only hides the row; list dots and the “Mark as” menu keep working.",
 		"settings.externalFiles": "PDFs and Markdown outside the library",
 		"settings.feedback": "Send feedback",
 		"settings.pendingZotero": "{count} Zotero changes need your choice: entries with multiple PDFs or papers deleted from Zotero. Automatic sync will not delete files.",
@@ -1869,7 +1894,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.libraryInvalid": "The library folder is unavailable. Check settings.",
 		"settings.chooseVaultFolder": "Choose a folder inside this vault.",
 		"settings.libraryMoved": "New papers will be saved in “{folder}”. Existing papers stay where they are.",
-		"settings.importLibrary": "Zotero import and sync",
+		"settings.importLibrary": "Import Zotero library",
 		"settings.autoSyncOn": "Automatic sync is on. New entries with one PDF are imported silently; entries with multiple PDFs and deleted entries await your choice. Files are never deleted automatically. Use “Sync now” to sync immediately.",
 		"settings.autoSyncOff": "Automatic sync starts after your first successful import. Import creates folders and copies PDFs locally; it does not convert papers or use credits.",
 		"settings.checkNow": "Sync now",
@@ -1897,11 +1922,15 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"import.localApiChanged": "The Zotero library changed during this read. Please sync again.",
 		"import.localApiSource": "The running Zotero uses a different data directory. Use the folder button to check the selected directory.",
 		"import.localApiUnverified": "Zotero has no stored attachment to verify its data directory. Close Zotero to sync, or save an attachment in Zotero first.",
-		"settings.zoteroEditPath": "Choose or enter the Zotero library location",
 		"settings.zoteroSavePath": "Save",
 		"settings.zoteroNoPath": "Choose a data folder",
-		"settings.zoteroLocation": "Zotero location: {path}",
-		"settings.zoteroCheckHint": "Automatic sync is on. Review multiple PDFs and removals manually.",
+		"settings.zoteroLibraryLocation": "Zotero library location",
+		"settings.zoteroChangePath": "Change",
+		"settings.zoteroAutoDetect": "Find automatically",
+		"settings.zoteroAutoSync": "Zotero auto-sync",
+		"settings.zoteroPausedHint": "Paused. Recto won't check Zotero on its own, and imported papers stay as they are. Use Sync now when you need it.",
+		"settings.zoteroLastSynced": "Last synced {time}",
+		"settings.zoteroCheckHint": "New and changed Zotero items are imported automatically. Multiple PDFs and removals still need your review.",
 		"settings.zoteroImportHint": "Importing copies files locally and enables auto-sync. No credits are used.",
 		"settings.zoteroChooseDetected": "Choose the Zotero data folder",
 		"settings.zoteroChooseDetectedDesc": "Compare these locations with Show Data Directory in Zotero, then choose the library to connect.",
@@ -2004,6 +2033,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"account.statusZoteroCheckFailed": "Zotero sync incomplete",
 		"account.statusZoteroSynced": "Zotero synced",
 		"account.statusZoteroSyncedAt": "Zotero synced · {time}",
+		"account.statusZoteroPaused": "Zotero auto-sync paused",
 		"account.statusZoteroImport": "Zotero needs import",
 		"account.statusCreditsUnknown": "Credits unknown",
 		"account.statusPagesUnknown": "Translation pages unknown",
@@ -2295,6 +2325,12 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"hub.flag.reproduce": "To reproduce",
 		"hub.flag.cite": "For citation",
 		"hub.flag.verify": "To verify",
+		"hub.flag.favorite": "Favorite",
+		"hub.flag.skimmed": "Skimmed",
+		"hub.flag.close-read": "Worth a close read",
+		"hub.flag.method": "Method to borrow",
+		"hub.flag.baseline": "Baseline to compare",
+		"hub.flag.survey": "Survey to start from",
 		"hub.flags.clear": "Clear additional marks",
 		"tour.label": "Library tour",
 		"tour.count": "{chapter} · {current} / {total}",
@@ -3702,6 +3738,9 @@ const CH_MARKDOWN_PREFIX = "ch-";
 const NOTE_FILE_PREFIX = "note-";
 const UNFILED_COLLECTION = "未分类条目";
 const PAPER_JSONL_FILE = "papers.jsonl";
+// T258：启动后先等这么久再挑空闲时段整库重建 papers.jsonl；空闲迟迟不来时最多再等 IDLE_TIMEOUT。
+const PAPER_JSONL_STARTUP_DELAY_MS = 5000;
+const PAPER_JSONL_STARTUP_IDLE_TIMEOUT_MS = 10000;
 const PAPER_LIBRARY_AGENTS_FILE = "AGENTS.md";
 const RECTO_LIBRARY_INTERNAL_DIR = "_recto";
 const RECTO_MANAGED_AGENT_GUIDE_FILE = `${RECTO_LIBRARY_INTERNAL_DIR}/AGENT-GUIDE.md`;
@@ -3969,6 +4008,9 @@ const DEFAULT_SETTINGS = {
 	// 不进设置页，在 Hub 翻译按钮与「阅读 ▾」下拉里改；见 normalizeRectoTranslationStyle。
 	translationStyle: "plain",
 	paperNoteStyle: "blank",
+	// T260：论文库左栏底部是否显示阅读状态那一行图标格（只管显示，阅读状态本身照常）。
+	// 标记槽位 paperFlagSlots 故意不放默认值：loadPluginData 靠「没存过」判断要不要按老数据迁移一次。
+	hubNavReadingStatus: true,
 	// T124：论文目录与文件命名。老用户保持「title」；新安装在 loadPluginData 里改成「作者 年份 - 题名」。
 	paperNaming: { preset: "title", template: "" },
 	// T129：Hub「复制参考文献」的默认格式；auto = 中文界面 GB/T 7714，其余 APA。
@@ -4106,6 +4148,28 @@ function normalizeReaderTheme(value) {
 	const key = String(value || "").trim();
 	const migrated = LEGACY_READER_THEME_KEYS[key] || key;
 	return READER_THEMES[migrated] ? migrated : DEFAULT_SETTINGS.readerTheme;
+}
+
+// 新安装按宿主明暗定一次阅读主题：亮底「LaTeX 学术」、暗底「暗色夜读」。只在新安装时定一次并存盘，
+// 之后宿主换明暗不跟着变（与 T154 论文库文件夹按界面语言起名同一思路）；判断不出按亮底。
+// 老用户与旧 data.json 缺键仍回退 DEFAULT_SETTINGS.readerTheme，不改。
+function detectRectoHostDarkMode(doc) {
+	const target = doc || globalThis.activeDocument || globalThis.document;
+	const classList = target && target.body && target.body.classList;
+	if (classList && typeof classList.contains === "function") {
+		if (classList.contains("theme-dark")) return true;
+		if (classList.contains("theme-light")) return false;
+	}
+	const view = target && target.defaultView;
+	try {
+		return !!(view && typeof view.matchMedia === "function" && view.matchMedia("(prefers-color-scheme: dark)").matches);
+	} catch (_) {
+		return false;
+	}
+}
+
+function resolveNewInstallReaderTheme(isDark) {
+	return isDark ? "night" : "latex";
 }
 
 // 「主题有没有在生效」在三处要用同一个判据：设置页要不要渲染排版项、预览框要不要挂阅读层、
@@ -5282,6 +5346,20 @@ function stripObsoleteLocalSettings(settings) {
 		for (const key of ["translateSelected", "singleFile"]) {
 			if (!Object.prototype.hasOwnProperty.call(settings.ribbonButtons, key)) continue;
 			delete settings.ribbonButtons[key];
+			changed = true;
+		}
+	}
+	return changed;
+}
+
+// T258：documentArtifacts 里每条译文记录曾带一份完整的段落对照（alignment），没有任何代码读它，
+// 却占 data.json 的大头、让每次保存与启动解析都变慢。论文库论文在 sidecar 里仍有这份；库外任务的这份就此放弃。
+function stripDocumentArtifactAlignments(settings) {
+	let changed = false;
+	for (const artifact of Object.values(settings && settings.documentArtifacts || {})) {
+		for (const record of Object.values(artifact && artifact.translations || {})) {
+			if (!record || typeof record !== "object" || !Object.prototype.hasOwnProperty.call(record, "alignment")) continue;
+			delete record.alignment;
 			changed = true;
 		}
 	}
@@ -9852,7 +9930,7 @@ function normalizeHubViewState(raw) {
 		// 若照旧恢复，列表会被一个看不见的条件筛短，所以一律回到「全部」。键仍保留，旧状态读写不报错。
 		conversion: HUB_VIEW_STATE_DEFAULT.conversion,
 		// T155：按附加标记筛选。左栏有对应行、面包屑有一条，看得见，所以跨会话记住；未知值回到不筛。
-		flag: HUB_PAPER_FLAGS.some(item => item.id === value.flag) ? value.flag : HUB_VIEW_STATE_DEFAULT.flag,
+		flag: isHubPaperFlagActive(value.flag) ? value.flag : HUB_VIEW_STATE_DEFAULT.flag,
 		sort,
 		descending: typeof value.descending === "boolean" ? value.descending : !!HUB_SORT_DEFAULT_DESC[sort],
 		collapsedPaths: Array.isArray(value.collapsedPaths)
@@ -9930,14 +10008,19 @@ function extractRectoTranslatedTitle(markdown) {
 }
 
 // 真有译文才填：en 与 ch 都在且路径不同。中文源正文也是 ch-*.md，相同则仍为 null。
-function resolveTranslatedTitleFromPaperFiles(vaultBasePath, chPath, sourcePath, originalTitle) {
+// T258：readTitle(chPath) 由调用方给出时，两份文件已由调用方确认存在，标题块走它的缓存读取。
+function resolveTranslatedTitleFromPaperFiles(vaultBasePath, chPath, sourcePath, originalTitle, readTitle = null) {
 	const ch = String(chPath || "").replace(/\\/g, "/");
 	const source = String(sourcePath || "").replace(/\\/g, "/");
 	if (!ch || !source || ch === source) return null;
-	const chAbs = nodePath.join(vaultBasePath, ch);
-	const sourceAbs = nodePath.join(vaultBasePath, source);
-	if (!fs.existsSync(chAbs) || !fs.existsSync(sourceAbs)) return null;
-	const title = extractRectoTranslatedTitle(readFilePrefixSync(chAbs));
+	let title;
+	if (typeof readTitle === "function") title = readTitle(ch);
+	else {
+		const chAbs = nodePath.join(vaultBasePath, ch);
+		const sourceAbs = nodePath.join(vaultBasePath, source);
+		if (!fs.existsSync(chAbs) || !fs.existsSync(sourceAbs)) return null;
+		title = extractRectoTranslatedTitle(readFilePrefixSync(chAbs));
+	}
 	if (!title) return null;
 	const original = stripHubTitleMarkup(originalTitle);
 	if (original && title === original) return null;
@@ -10083,6 +10166,19 @@ class RectoHubNotesStore {
 		this.changed = changed;
 		this.records = new Map();
 	}
+	hasRecord(recordId) {
+		return this.records.has(recordId);
+	}
+	// 尚无记录或上次读失败：下次列表刷新必须真读一次。
+	needsRead(recordId) {
+		const state = this.records.get(recordId);
+		return !state || state.error === "read";
+	}
+	// T258：已知磁盘上没有速记文件时，不读盘直接记一份已存内容；已有记录（含草稿）时不动。
+	prime(recordId, saved) {
+		if (this.records.has(recordId)) return;
+		this.records.set(recordId, { saved, draft: null, base: "", status: "idle", error: "", timer: null });
+	}
 	get(recordId, refresh = false) {
 		let state = this.records.get(recordId);
 		if (!state) {
@@ -10188,15 +10284,73 @@ class RectoHubNotesStore {
 	forget(recordId) { this.cancelTimer(recordId); this.records.delete(recordId); }
 }
 
-const HUB_PAPER_FLAGS = Object.freeze([
+// T260：附加标记改成「预设库 + 槽位」。第 1 格固定「重点文献」，后 3 格由用户在设置里从预设库挑（可空出不用）。
+// 标记按 id 存进 data.json 的 paperFlags；换掉某个槽位**不删**论文上的这个标记，只是不再显示，换回来就恢复——
+// 所以存盘归一按整个预设库（HUB_PAPER_FLAG_CATALOG），界面上的增删、筛选、计数只认当前启用的（getHubPaperFlags）。
+// 预设库只增不删、id 永不改名：删掉一个 id，存量论文上的这个标记会在下次归一时被丢掉。
+const HUB_PAPER_FLAG_CATALOG = Object.freeze([
 	{ id: "important", icon: "star" },
-	{ id: "reproduce", icon: "flask-conical" },
+	{ id: "favorite", icon: "heart" },
+	// 略读与精读一对：扫过一眼（眼睛）、值得戴上眼镜细读。
+	{ id: "skimmed", icon: "eye" },
+	{ id: "close-read", icon: "glasses" },
+	{ id: "method", icon: "lightbulb" },
+	{ id: "baseline", icon: "target" },
+	{ id: "survey", icon: "layers" },
 	{ id: "cite", icon: "quote" },
+	{ id: "reproduce", icon: "flask-conical" },
 	{ id: "verify", icon: "circle-help" },
-]);
+].map(item => Object.freeze(item)));
+const HUB_PAPER_FLAG_FIXED = "important";
+const HUB_PAPER_FLAG_SLOT_COUNT = 3;
+// 新装默认：大量扫读时最常用的三种——扫过一眼、值得回头精读、写作要引。
+const HUB_PAPER_FLAG_DEFAULT_SLOTS = Object.freeze(["skimmed", "close-read", "cite"]);
+// T155–T258 的固定四格；老用户真用过其中哪个，迁移时就留哪个（resolveInitialPaperFlagSlots）。
+const HUB_PAPER_FLAG_LEGACY_SLOTS = Object.freeze(["reproduce", "cite", "verify"]);
+const HUB_PAPER_FLAG_IDS = new Set(HUB_PAPER_FLAG_CATALOG.map(flag => flag.id));
+
+function normalizePaperFlagSlots(value, fallback = HUB_PAPER_FLAG_DEFAULT_SLOTS) {
+	if (!Array.isArray(value)) return [...fallback];
+	const seen = new Set([HUB_PAPER_FLAG_FIXED]);
+	const slots = [];
+	for (let index = 0; index < HUB_PAPER_FLAG_SLOT_COUNT; index++) {
+		const id = typeof value[index] === "string" ? value[index] : "";
+		const ok = HUB_PAPER_FLAG_IDS.has(id) && !seen.has(id);
+		if (ok) seen.add(id);
+		slots.push(ok ? id : "");
+	}
+	return slots;
+}
+
+// 没存过槽位时定一次（结果写回设置，之后不再推断）：老用户用过的旧标记保留在前，空位用新默认补齐。
+function resolveInitialPaperFlagSlots(store) {
+	const used = new Set();
+	for (const flags of Object.values(store && typeof store === "object" ? store : {})) {
+		for (const id of Array.isArray(flags) ? flags : []) used.add(id);
+	}
+	const kept = HUB_PAPER_FLAG_LEGACY_SLOTS.filter(id => used.has(id));
+	return normalizePaperFlagSlots([...kept, ...HUB_PAPER_FLAG_DEFAULT_SLOTS.filter(id => !kept.includes(id))]);
+}
+
+let hubActivePaperFlags = Object.freeze([]);
+function setHubPaperFlagSlots(slots) {
+	const ids = [HUB_PAPER_FLAG_FIXED, ...normalizePaperFlagSlots(slots).filter(Boolean)];
+	hubActivePaperFlags = Object.freeze(ids.map(id => HUB_PAPER_FLAG_CATALOG.find(flag => flag.id === id)));
+	return hubActivePaperFlags;
+}
+setHubPaperFlagSlots(HUB_PAPER_FLAG_DEFAULT_SLOTS);
+
+// 当前启用的标记（左栏、行内、右键、论文页「标记为」、导览都只读它）。
+function getHubPaperFlags() { return hubActivePaperFlags; }
+function isHubPaperFlagActive(id) { return hubActivePaperFlags.some(flag => flag.id === id); }
+// 一篇论文身上「看得见」的标记：只留启用中的，顺序跟槽位。
+function visibleHubPaperFlags(value) {
+	const owned = new Set(Array.isArray(value) ? value : []);
+	return hubActivePaperFlags.map(flag => flag.id).filter(id => owned.has(id));
+}
 
 function normalizeHubPaperFlags(value) {
-	return HUB_PAPER_FLAGS.map(flag => flag.id).filter(id => Array.isArray(value) && value.includes(id));
+	return HUB_PAPER_FLAG_CATALOG.map(flag => flag.id).filter(id => Array.isArray(value) && value.includes(id));
 }
 
 function normalizeHubPaperFlagStore(value) {
@@ -10598,7 +10752,7 @@ function hubEntryHasActivity(entry) {
 function filterHubEntries(entries, filters = {}) {
 	const status = HUB_STATUS_FILTERS.includes(filters.status) ? filters.status : "all";
 	const conversion = HUB_CONVERSION_FILTERS.includes(filters.conversion) ? filters.conversion : "all";
-	const flag = HUB_PAPER_FLAGS.some(item => item.id === filters.flag) ? filters.flag : "";
+	const flag = isHubPaperFlagActive(filters.flag) ? filters.flag : "";
 	return (entries || []).filter(entry => {
 		if (flag && !(entry.paperFlags || []).includes(flag)) return false;
 		if (status === "recent" && !hubEntryHasActivity(entry)) return false;
@@ -10705,11 +10859,11 @@ function summarizeHubEntries(entries) {
 	return summary;
 }
 
-// T155：左栏「标记」各行的计数，口径同 summarizeHubEntries（当前分类范围内）。
+// T155：左栏「标记」各格的计数，口径同 summarizeHubEntries（当前分类范围内）。T260：只数启用中的标记。
 function countHubPaperFlags(entries) {
-	const counts = Object.fromEntries(HUB_PAPER_FLAGS.map(flag => [flag.id, 0]));
+	const counts = Object.fromEntries(getHubPaperFlags().map(flag => [flag.id, 0]));
 	for (const entry of entries || []) {
-		for (const id of normalizeHubPaperFlags(entry.paperFlags)) counts[id]++;
+		for (const id of visibleHubPaperFlags(entry.paperFlags)) counts[id]++;
 	}
 	return counts;
 }
@@ -10931,7 +11085,7 @@ function describeHubFilterCrumbs(filters = {}) {
 		crumbs.push({ key: "status", label: HUB_STATUS_FILTER_LABELS[status] || READING_STATUS_LABELS[status] || status });
 	}
 	if (conversion !== "all") crumbs.push({ key: "conversion", label: HUB_CONVERSION_LABELS[conversion] || conversion });
-	if (HUB_PAPER_FLAGS.some(item => item.id === filters.flag)) crumbs.push({ key: "flag", label: rectoUiText(`hub.flag.${filters.flag}`) });
+	if (isHubPaperFlagActive(filters.flag)) crumbs.push({ key: "flag", label: rectoUiText(`hub.flag.${filters.flag}`) });
 	const collectionPath = String(filters.collectionPath || "");
 	if (collectionPath) crumbs.push({ key: "collection", label: splitZoteroCollectionPath(collectionPath).join(" / ") });
 	const query = String(filters.query || "").trim();
@@ -11455,7 +11609,7 @@ function buildPaperJsonlEntryFromState(recordId, info, stem, disk, isPrimaryConv
 		const originalTitle = cleanDisplayText(itemInfo.zoteroTitle || fm.title || stem);
 		const sourcePath = extractWikiLinkPath(fm.source) || disk.sourcePath;
 		const pdfPath = extractWikiLinkPath(fm.pdf)
-			|| findImportedPdfVaultPath(vaultBasePath, baseFolder, itemInfo, ctx.realRoot, disk.folderFiles);
+			|| findImportedPdfVaultPath(vaultBasePath, baseFolder, itemInfo, ctx.realRoot, disk.folderFiles, ctx.pdfVerdicts);
 		const chPath = extractWikiLinkPath(fm.ch) || disk.chPath;
 		const titleZh = willArtifactOverrideCh(sourcePath)
 			? null
@@ -11513,7 +11667,7 @@ function buildPaperJsonlEntryFromState(recordId, info, stem, disk, isPrimaryConv
 		const attachmentKey = cleanDisplayText(itemInfo.zoteroAttachmentKey || String(recordId).split("::")[0]);
 		const sourcePath = isConverted ? disk.sourcePath : "";
 		const chPath = isConverted ? disk.chPath : "";
-		const pdfPath = findImportedPdfVaultPath(vaultBasePath, baseFolder, itemInfo, ctx.realRoot, disk.folderFiles);
+		const pdfPath = findImportedPdfVaultPath(vaultBasePath, baseFolder, itemInfo, ctx.realRoot, disk.folderFiles, ctx.pdfVerdicts);
 		const titleZh = willArtifactOverrideCh(sourcePath)
 			? null
 			: resolveCachedTranslatedTitleFromPaperFiles(vaultBasePath, chPath, sourcePath, originalTitle, ctx.fileCache, disk);
@@ -16021,6 +16175,9 @@ function describeSetupStatusLights(input = {}) {
 		zoteroLight = { key: "zotero", state: "warning", text: rectoUiText("account.statusZoteroPermission"), icon: "circle-alert" };
 	} else if (pendingTotal > 0) {
 		zoteroLight = { key: "zotero", state: "warning", text: rectoUiText("account.statusZoteroPending", { count: pendingTotal }), icon: "circle-alert" };
+	} else if (zotero.autoSyncPaused === true && importedCount > 0 && checkStatus !== "degraded") {
+		// T259：用户自己关的，不是故障，不亮警告；但暂停期间手动同步失败了，照旧亮「同步未完成」。
+		zoteroLight = { key: "zotero", state: "unknown", text: rectoUiText("account.statusZoteroPaused"), icon: "circle-pause" };
 	} else if (checkStatus === "degraded") {
 		zoteroLight = { key: "zotero", state: "warning", text: rectoUiText("account.statusZoteroCheckFailed"), icon: "circle-alert" };
 	} else if (importedCount > 0 && checkStatus === "ok") {
@@ -16163,7 +16320,8 @@ function resolveImportedVaultPdfPath(vaultBasePath, vaultPath, realRoot = "") {
 	}
 }
 
-function findImportedPdfVaultPath(vaultBasePath, baseFolder, info, realRoot = "", folderFiles = null) {
+// verdicts（可选）：本轮已预先做过越界校验的候选路径 → 是否通过（T258 启动预取，只活一次构建）。
+function findImportedPdfVaultPath(vaultBasePath, baseFolder, info, realRoot = "", folderFiles = null, verdicts = null) {
 	if (!info || !info.stem) return "";
 	const paperFolder = getPaperFolderVaultPath(baseFolder, info.stem);
 	const defaultPdf = obsidian.normalizePath(`${paperFolder}/${info.stem}.pdf`);
@@ -16175,7 +16333,26 @@ function findImportedPdfVaultPath(vaultBasePath, baseFolder, info, realRoot = ""
 			const rel = normalized.substring(folderPrefix.length);
 			if (!rel.includes("/") && !folderFiles.has(rel.toLowerCase())) continue;
 		}
+		if (verdicts && verdicts.has(normalized)) {
+			if (verdicts.get(normalized)) return normalized;
+			continue;
+		}
 		if (resolveImportedVaultPdfPath(vaultBasePath, normalized, realRoot)) return normalized;
+	}
+	return "";
+}
+
+// T258：Hub 列表用的 PDF 定位。候选与 findImportedPdfVaultPath 相同，存在性只问 Obsidian 内存索引，
+// 不做 realpath——列表只用来显示与在 Obsidian 里打开；读 PDF 字节的路径一律另走 resolveImportedVaultPdfPath。
+function findIndexedPaperPdfPath(vaultBasePath, baseFolder, info, isIndexedFile) {
+	if (!info || !info.stem || typeof isIndexedFile !== "function") return "";
+	const paperFolder = getPaperFolderVaultPath(baseFolder, info.stem);
+	const defaultPdf = obsidian.normalizePath(`${paperFolder}/${info.stem}.pdf`);
+	for (const candidate of uniqueStrings([info.localPdfPath, defaultPdf])) {
+		const normalized = obsidian.normalizePath(candidate);
+		if (nodePath.extname(normalized).toLowerCase() !== ".pdf") continue;
+		if (!resolveVaultRelativeAbsolutePath(vaultBasePath, normalized)) continue;
+		if (isIndexedFile(normalized)) return normalized;
 	}
 	return "";
 }
@@ -17734,11 +17911,11 @@ function describeRectoReaderSwitchMenu(state = {}) {
 // 「标记为」菜单：阅读状态三选一，附加标记可多选。
 function describeRectoReaderMarkMenu(readingStatus, flags = []) {
 	const status = normalizeReadingStatus(readingStatus);
-	const owned = new Set(normalizeHubPaperFlags(flags));
+	const owned = new Set(visibleHubPaperFlags(flags));
 	return [
 		...READING_STATUS_SEQUENCE.map(id => ({ kind: "status", id, icon: READING_STATUS_ICONS[id], label: `hub.status.${id}`, checked: id === status })),
 		{ kind: "separator" },
-		...HUB_PAPER_FLAGS.map(flag => ({ kind: "flag", id: flag.id, icon: flag.icon, label: `hub.flag.${flag.id}`, checked: owned.has(flag.id) })),
+		...getHubPaperFlags().map(flag => ({ kind: "flag", id: flag.id, icon: flag.icon, label: `hub.flag.${flag.id}`, checked: owned.has(flag.id) })),
 	];
 }
 
@@ -21231,6 +21408,8 @@ class RectoPlugin extends obsidian.Plugin {
 		this.paperActivitySaveTimer = null;
 		this.zoteroImportProjectionPending = false;
 		this.zoteroLibraryImportOptedIn = false;
+		// T259：用户在设置页关掉「自动同步」后为真。只挡自动触发，「立即同步」与「一键导入」照旧。
+		this.zoteroAutoSyncPaused = false;
 		this.zoteroLastAutoCheckAt = 0;
 		this.zoteroLastSqliteMtimeMs = null;
 		this.zoteroAutoCheckStatus = "never";
@@ -21411,9 +21590,11 @@ class RectoPlugin extends obsidian.Plugin {
 			void this.restoreRectoCompareSessions().catch((error) => {
 				console.warn("Recto: restore compare sessions failed", getSanitizedErrorMessage(error));
 			});
+			// T258：常规启动的整库重建挪到启动平静后的空闲时段（schedulePaperJsonlStartupWrite）；
+			// 上次导入的投影没写完时仍立即补写。
 			const initializePaperIndexes = this.zoteroImportProjectionPending
 				? this.recoverZoteroImportProjections()
-				: this.writePaperJsonlIndex();
+				: this.schedulePaperJsonlStartupWrite();
 			void initializePaperIndexes.catch((error) => {
 				console.warn("Recto: initialize paper indexes failed", getSanitizedErrorMessage(error));
 			});
@@ -21549,6 +21730,7 @@ class RectoPlugin extends obsidian.Plugin {
 		for (const stop of rectoBrandConfettiRuns.values()) stop();
 		for (const session of rectoBrandConfettiSessions.values()) session.dispose();
 		if (this.hubNotesStore) this.hubNotesStore.flushAll();
+		void this.flushScheduledSave().catch(() => {});
 		if (this.activeHubTour) this.activeHubTour.end();
 		if (this.rectoReadingInvite) this.rectoReadingInvite.close();
 		this.isUnloading = true;
@@ -21568,6 +21750,8 @@ class RectoPlugin extends obsidian.Plugin {
 		this.disposeRectoChat();
 		this.clearReaderTheme();
 		if (this.paperJsonlRefreshTimer) clearTimeout(this.paperJsonlRefreshTimer);
+		if (this.paperJsonlStartupTimer) clearTimeout(this.paperJsonlStartupTimer);
+		this.paperJsonlStartupTimer = null;
 		this.invalidatePaperJsonlCache();
 		this.paperJsonlWatchersRegistered = false;
 		if (this.pendingBackendRecoveryTimer) clearTimeout(this.pendingBackendRecoveryTimer);
@@ -21646,6 +21830,7 @@ class RectoPlugin extends obsidian.Plugin {
 				migrated = true;
 			}
 			migrated = stripObsoleteLocalSettings(this.settings) || migrated;
+			migrated = stripDocumentArtifactAlignments(this.settings) || migrated;
 			this.convertedFolders = d.convertedFolders || [];
 			this.folderMap = d.folderMap || {}; // zoteroFolder → { stem, originalName }
 			this.readingStates = d.readingStates || {}; // zoteroItemKey → reading | read
@@ -21661,6 +21846,7 @@ class RectoPlugin extends obsidian.Plugin {
 			this.zoteroLibraryImportOptedIn = resolvedOptIn;
 			// 老用户已有论文对象但尚无显式标记：迁移为已开通，避免丢自动同步。
 			if (resolvedOptIn && d.zoteroLibraryImportOptedIn !== true) migrated = true;
+			this.zoteroAutoSyncPaused = d.zoteroAutoSyncPaused === true;
 			this.zoteroLastAutoCheckAt = Number(d.zoteroLastAutoCheckAt) || 0;
 			this.zoteroAutoCheckFingerprint = typeof d.zoteroAutoCheckFingerprint === "string" ? d.zoteroAutoCheckFingerprint : "";
 			const savedMtime = d.zoteroLastSqliteMtimeMs;
@@ -21689,6 +21875,8 @@ class RectoPlugin extends obsidian.Plugin {
 			this.settings.paperNaming = { preset: PAPER_NAMING_NEW_INSTALL_PRESET, template: "" };
 			// T154：论文库文件夹按界面语言起名（中文「Recto 论文库」、其余「Recto Library」），只在新安装时定一次。
 			this.settings.baseFolder = resolveNewInstallLibraryFolder(resolveRectoUiLocale(this.settings.uiLanguage, hostLanguage));
+			// 阅读主题按宿主明暗定一次：亮底 LaTeX 学术、暗底暗色夜读，见 resolveNewInstallReaderTheme。
+			this.settings.readerTheme = resolveNewInstallReaderTheme(detectRectoHostDarkMode());
 			migrated = true;
 		}
 		this.cloudProcessingConsentAccepted = !!(d && d.cloudProcessingConsentAccepted === true);
@@ -21698,12 +21886,24 @@ class RectoPlugin extends obsidian.Plugin {
 		this.shouldOpenOnboarding = onboardingLoad.shouldOpen;
 		migrated = onboardingLoad.migrated || migrated;
 		this.settings.pluginUpdate = normalizeRectoPluginUpdateState(this.settings.pluginUpdate);
+		// T260：标记槽位只定一次并写回——老用户真用过的旧标记（待复现 / 写作引用 / 待核查）保留，空位按新默认补；
+		// 之后一律以存下的为准，不再按数据推断（否则新用户标了「写作引用」，下次启动顺序会被重排）。
+		if (!Array.isArray(this.settings.paperFlagSlots)) {
+			this.settings.paperFlagSlots = resolveInitialPaperFlagSlots(this.paperFlags);
+			migrated = true;
+		} else this.settings.paperFlagSlots = normalizePaperFlagSlots(this.settings.paperFlagSlots);
+		setHubPaperFlagSlots(this.settings.paperFlagSlots);
 		if (migrated) await this.save();
 	}
 	// State changes that need rollback run inside the same queue as every data save.
 	// A later save must never persist a tentative task removal or reimport commit.
 	save(change) {
+		// T258：一次真保存会写出最新状态，等着的界面偏好保存随之作废。
+		if (this.deferredSaveTimer) { clearTimeout(this.deferredSaveTimer); this.deferredSaveTimer = null; }
+		// 不带回滚的保存排在队里还没开始时，后来的同类请求并进它——它开始时写的就是最新状态。
+		if (!change && this.stateSaveQueuedPlain) return this.stateSaveQueuedPlain;
 		const pending = (this.stateSavePromise || Promise.resolve()).then(async () => {
+			if (!change && this.stateSaveQueuedPlain === pending) this.stateSaveQueuedPlain = null;
 			let rollback;
 			try {
 				if (change) rollback = change();
@@ -21714,7 +21914,23 @@ class RectoPlugin extends obsidian.Plugin {
 			}
 		});
 		this.stateSavePromise = pending.catch(() => {});
+		if (!change) this.stateSaveQueuedPlain = pending;
 		return pending;
+	}
+
+	// T258：只为界面偏好（筛选、排序、折叠）落盘时不必赶在这一帧——合并成一次稍后的保存，
+	// 免得每次点分类都在点击之后、下一帧绘制之前把整份 data.json 序列化一遍。卸载时补写。
+	scheduleSave(delayMs = 1000) {
+		if (this.deferredSaveTimer) clearTimeout(this.deferredSaveTimer);
+		this.deferredSaveTimer = setTimeout(() => {
+			this.deferredSaveTimer = null;
+			void this.save().catch(error => console.warn("Recto: deferred save failed", getSanitizedErrorMessage(error)));
+		}, delayMs);
+	}
+
+	// 有推迟的保存就现在写（卸载时用）；没有就什么也不做。
+	flushScheduledSave() {
+		return this.deferredSaveTimer ? this.save() : Promise.resolve();
 	}
 
 	async saveStateData() {
@@ -21732,6 +21948,7 @@ class RectoPlugin extends obsidian.Plugin {
 			rectoCollections: this.rectoCollections || normalizeRectoCollectionStore(null),
 			zoteroImportProjectionPending: this.zoteroImportProjectionPending === true,
 			zoteroLibraryImportOptedIn: this.zoteroLibraryImportOptedIn === true,
+			zoteroAutoSyncPaused: this.zoteroAutoSyncPaused === true,
 			zoteroLastAutoCheckAt: Number(this.zoteroLastAutoCheckAt) || 0,
 			zoteroAutoCheckFingerprint: String(this.zoteroAutoCheckFingerprint || ""),
 			zoteroLastSqliteMtimeMs: this.zoteroLastSqliteMtimeMs == null
@@ -26707,14 +26924,13 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	// T155：一次读文件同时拿 frontmatter 与一句话简述（Hub 搜索与详情栏都用），不为简述再读一遍。
+	// T258：按内存索引里的修改时间缓存（readHubVaultFileCached），索引里没有的摘要不读盘。
 	readSummaryMeta(summaryPath) {
-		try {
-			const abs = nodePath.join(this.app.vault.adapter.basePath, summaryPath);
+		const value = this.readHubVaultFileCached("summary", summaryPath, abs => {
 			const text = fs.readFileSync(abs, "utf-8");
 			return { meta: parseSimpleFrontmatter(text), brief: extractSummaryBrief(text) || "" };
-		} catch {
-			return { meta: {}, brief: "" };
-		}
+		});
+		return value || { meta: {}, brief: "" };
 	}
 
 	getSummaryPathForStem(stem) {
@@ -26748,7 +26964,9 @@ class RectoPlugin extends obsidian.Plugin {
 		if (!this.paperJsonlCache) return;
 		if (options && options.stem) {
 			this.paperJsonlCache.dirtyStems.add(options.stem);
+			this.paperJsonlCache.dirtyAt.set(options.stem, ++this.paperJsonlCache.clock);
 			this.paperJsonlCache.diskByStem.delete(options.stem);
+			this.discardPaperJsonlPdfVerdicts(this.paperJsonlCache);
 			this.paperJsonlCache.sortedEntries = null;
 			if (options.roots) this.paperJsonlCache.rootsDirty = true;
 			return;
@@ -26775,6 +26993,11 @@ class RectoPlugin extends obsidian.Plugin {
 			sortedEntries: null,
 			citationKeys: null,
 			citationRefs: null,
+			// T258：clock 给「这一篇何时被标脏 / 磁盘信息何时探过」排先后，预取探过的磁盘信息比标脏晚才可复用；
+			// pdfVerdicts 是预取算好的 PDF 越界校验，只给紧接着的那一次构建用。
+			clock: 0,
+			dirtyAt: new Map(),
+			pdfVerdicts: null,
 		};
 		this.paperJsonlCache = next;
 		return next;
@@ -26858,11 +27081,18 @@ class RectoPlugin extends obsidian.Plugin {
 			&& prev.sourceFormatBaselinesRef === next.sourceFormatBaselinesRef;
 	}
 
+	// T258：库里任何文件有变动，预取的 PDF 校验整批作废；verdictEpoch 让还在进行的预取收尾时也认得出来。
+	discardPaperJsonlPdfVerdicts(cache) {
+		cache.pdfVerdicts = null;
+		cache.verdictEpoch = (cache.verdictEpoch || 0) + 1;
+	}
+
 	markPaperJsonlPathDirty(filePath, eventType = "modify") {
 		const cache = this.paperJsonlCache;
 		if (!cache) return;
 		const normalized = obsidian.normalizePath(String(filePath || ""));
 		if (!normalized) return;
+		this.discardPaperJsonlPdfVerdicts(cache);
 		let base = "";
 		try { base = this.getValidatedBaseFolder(); } catch { return; }
 		const basePrefix = toVaultFolderPrefix(base);
@@ -26917,6 +27147,73 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 	}
 
+	// 论文库根下的论文目录集合变了（新增 / 删掉一整篇）：重扫一次，增减的 stem 标脏。
+	refreshPaperJsonlRoots(cache, options) {
+		if (!cache.rootsDirty && cache.diskStems) return;
+		const rootFlags = resolvePaperJsonlRootFlags(options.vaultBasePath, options.baseFolder);
+		const nextDiskStems = collectPaperLibraryDiskStems(options.vaultBasePath, options.baseFolder, rootFlags);
+		const prevDiskStems = cache.diskStems || new Set();
+		const markDirty = stem => {
+			cache.dirtyStems.add(stem);
+			cache.dirtyAt.set(stem, ++cache.clock);
+			cache.diskByStem.delete(stem);
+		};
+		for (const stem of nextDiskStems) if (!prevDiskStems.has(stem)) markDirty(stem);
+		for (const stem of prevDiskStems) if (!nextDiskStems.has(stem)) markDirty(stem);
+		cache.rootFlags = rootFlags;
+		cache.diskStems = nextDiskStems;
+		cache.rootsDirty = false;
+	}
+
+	// T258：整库构建最贵的是逐篇查盘（读目录、读摘要与译文标题块、PDF 的 realpath 越界校验）。
+	// 先分成 8 ms 一片在让出主线程的间隙里做完，紧接着的同步构建就只剩内存计算。
+	// 预取只填带校验的缓存：文件内容缓存每次用前仍按 stat 核对；磁盘信息比标脏晚才复用；
+	// PDF 校验只给紧接着的一次构建，期间有任何一篇被标脏就整批作废。
+	async prefetchPaperJsonlCache() {
+		if (!this.paperJsonlWatchersRegistered) return;
+		const options = this.getPaperJsonlBuildOptions();
+		const cache = this.ensurePaperJsonlCache(options);
+		this.refreshPaperJsonlRoots(cache, options);
+		const infosByStem = new Map();
+		for (const info of Object.values(options.folderMap || {})) {
+			if (!info || !info.stem || info.zoteroSyncState === "orphaned") continue;
+			if (!infosByStem.has(info.stem)) infosByStem.set(info.stem, []);
+			infosByStem.get(info.stem).push(info);
+		}
+		const stems = new Set([...cache.diskStems, ...infosByStem.keys()]);
+		const verdicts = new Map();
+		const epoch = cache.verdictEpoch || 0;
+		const now = () => (typeof performance !== "undefined" ? performance.now() : Date.now());
+		let sliceStart = now();
+		for (const stem of stems) {
+			if (this.isUnloading || this.paperJsonlCache !== cache) return;
+			let disk = cache.diskByStem.get(stem);
+			if (!disk || !(disk.probedAt > (cache.dirtyAt.get(stem) || 0))) {
+				disk = probePaperStemDisk(options.vaultBasePath, options.baseFolder, stem, cache.rootFlags);
+				disk.probedAt = ++cache.clock;
+				cache.diskByStem.set(stem, disk);
+			}
+			if (disk.absPath) readCachedPaperSummary(disk.absPath, cache.fileCache);
+			if (disk.chPath) readCachedPaperTranslatedTitle(nodePath.join(options.vaultBasePath, disk.chPath), cache.fileCache);
+			for (const info of infosByStem.get(stem) || []) {
+				const paperFolder = getPaperFolderVaultPath(options.baseFolder, info.stem);
+				for (const candidate of uniqueStrings([info.localPdfPath, obsidian.normalizePath(`${paperFolder}/${info.stem}.pdf`)])) {
+					const normalized = obsidian.normalizePath(candidate);
+					if (verdicts.has(normalized)) continue;
+					const prefix = `${paperFolder}/`;
+					if (disk.folderFiles && normalized.startsWith(prefix) && !normalized.substring(prefix.length).includes("/")
+						&& !disk.folderFiles.has(normalized.substring(prefix.length).toLowerCase())) continue;
+					verdicts.set(normalized, !!resolveImportedVaultPdfPath(options.vaultBasePath, normalized, cache.realRoot));
+				}
+			}
+			if (now() - sliceStart > 8) {
+				await new Promise(resolve => setTimeout(resolve, 0));
+				sliceStart = now();
+			}
+		}
+		if (this.paperJsonlCache === cache && (cache.verdictEpoch || 0) === epoch) cache.pdfVerdicts = verdicts;
+	}
+
 	getPaperJsonlEntries() {
 		const options = this.getPaperJsonlBuildOptions();
 		const cache = this.ensurePaperJsonlCache(options);
@@ -26932,28 +27229,12 @@ class RectoPlugin extends obsidian.Plugin {
 				fileCache: cache.fileCache,
 			});
 		}
-		if (cache.rootsDirty || !cache.diskStems) {
-			const rootFlags = resolvePaperJsonlRootFlags(options.vaultBasePath, options.baseFolder);
-			const nextDiskStems = collectPaperLibraryDiskStems(options.vaultBasePath, options.baseFolder, rootFlags);
-			const prevDiskStems = cache.diskStems || new Set();
-			for (const stem of nextDiskStems) {
-				if (!prevDiskStems.has(stem)) {
-					cache.dirtyStems.add(stem);
-					cache.diskByStem.delete(stem);
-				}
-			}
-			for (const stem of prevDiskStems) {
-				if (!nextDiskStems.has(stem)) {
-					cache.dirtyStems.add(stem);
-					cache.diskByStem.delete(stem);
-				}
-			}
-			cache.rootFlags = rootFlags;
-			cache.diskStems = nextDiskStems;
-			cache.rootsDirty = false;
-		}
+		this.refreshPaperJsonlRoots(cache, options);
 		const dirtyStems = cache.dirtyStems;
-		for (const stem of dirtyStems) cache.diskByStem.delete(stem);
+		for (const stem of dirtyStems) {
+			const disk = cache.diskByStem.get(stem);
+			if (!disk || !(disk.probedAt > (cache.dirtyAt.get(stem) || 0))) cache.diskByStem.delete(stem);
+		}
 		const recordsByStem = resolvePaperJsonlPrimaryRecordsByStem(options.folderMap);
 		const convertedSet = new Set(options.convertedFolders);
 		const sharedMeta = {
@@ -26968,11 +27249,14 @@ class RectoPlugin extends obsidian.Plugin {
 			rootFlags: cache.rootFlags,
 			fileCache: cache.fileCache,
 			diskByStem: cache.diskByStem,
+			pdfVerdicts: cache.pdfVerdicts,
 		};
+		cache.pdfVerdicts = null;
 		const getDisk = stem => {
 			let disk = cache.diskByStem.get(stem);
 			if (!disk) {
 				disk = probePaperStemDisk(options.vaultBasePath, options.baseFolder, stem, cache.rootFlags);
+				disk.probedAt = ++cache.clock;
 				cache.diskByStem.set(stem, disk);
 			}
 			return disk;
@@ -27105,6 +27389,26 @@ class RectoPlugin extends obsidian.Plugin {
 		// T139：公开事件 library-changed，带新增 / 移除 / 改动字段；只在内容真的变了时发。
 		if (previous !== content) emitRectoLibraryChanged(this.app.workspace, previous, entries, path);
 		return path;
+	}
+
+	// T258：启动时整库重建 papers.jsonl 要逐篇查盘（800 篇约 0.35 秒，不插电时数倍），不和 Obsidian 启动、
+	// Hub 首屏抢主线程：等启动平静后再挑空闲时段做。期间的改动照常走防抖刷新，先到的那次会顺带建好缓存。
+	schedulePaperJsonlStartupWrite() {
+		return new Promise((resolve, reject) => {
+			const run = () => {
+				if (this.isUnloading) return resolve(null);
+				this.prefetchPaperJsonlCache()
+					.catch(error => console.warn("Recto: prefetch papers.jsonl failed", getSanitizedErrorMessage(error)))
+					.then(() => this.isUnloading ? null : this.writePaperJsonlIndex())
+					.then(resolve, reject);
+			};
+			this.paperJsonlStartupTimer = setTimeout(() => {
+				this.paperJsonlStartupTimer = null;
+				if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+					window.requestIdleCallback(run, { timeout: PAPER_JSONL_STARTUP_IDLE_TIMEOUT_MS });
+				} else run();
+			}, PAPER_JSONL_STARTUP_DELAY_MS);
+		});
 	}
 
 	async recoverZoteroImportProjections() {
@@ -28061,6 +28365,7 @@ class RectoPlugin extends obsidian.Plugin {
 			pendingOrphaned: Math.max(0, Number(this.zoteroPendingOrphaned) || 0),
 			checkStatus: String(this.zoteroAutoCheckStatus || "never"),
 			lastCheckAt: Number(this.zoteroLastAutoCheckAt) || 0,
+			autoSyncPaused: this.zoteroAutoSyncPaused === true,
 		};
 	}
 
@@ -30752,6 +31057,9 @@ class RectoPlugin extends obsidian.Plugin {
 	// T82-D-S：启动延迟 / 打开 Hub / 设置页「立即同步」共用。自动路径静默降级，不弹错。
 	// T83-A：未点过「一键导入」不开静默导入；路径探测与冷却判定仍可走，但这里直接跳过整轮。
 	async maybeRunZoteroAutoCheck(options = {}) {
+		// T259：设置页关了自动同步，所有自动入口（启动、打开 Hub、切回窗口、Hub 定时、补查）都停在这里；
+		// 「立即同步」带 force，照常跑。
+		if (!options.force && this.zoteroAutoSyncPaused === true) return { skipped: true, reason: "paused" };
 		// T196：切回窗口、Hub 定时、打开 Hub 可能同时到来；自动触发的只留一个在途，「立即同步」不受限。
 		if (!options.force && this.zoteroAutoCheckInFlight) return { skipped: true, reason: "in-flight" };
 		const run = this.withOperationContext("maybeRunZoteroAutoCheck", operation => this.maybeRunZoteroAutoCheckScoped({ ...options, operation }));
@@ -30782,6 +31090,7 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	triggerZoteroAutoProbe(kind, now = Date.now()) {
+		if (this.zoteroAutoSyncPaused === true) return false;
 		const gate = shouldTriggerZoteroAutoProbe({
 			kind, now,
 			unloading: !!this.isUnloading,
@@ -30794,6 +31103,29 @@ class RectoPlugin extends obsidian.Plugin {
 		void this.maybeRunZoteroAutoCheck().catch((error) => {
 			console.warn("Recto: zotero auto-check failed", getSanitizedErrorMessage(error));
 		});
+		return true;
+	}
+
+	// T259：设置页「自动同步」开关。关掉只停自动检查，已导入的论文、待确认项、「立即同步」都不受影响；
+	// 重新打开时立刻按版本号探一次，把暂停期间 Zotero 里的变化补上。
+	async setZoteroAutoSyncEnabled(enabled) {
+		const paused = enabled !== true;
+		if ((this.zoteroAutoSyncPaused === true) === paused) return false;
+		// 走带回滚的保存：写盘失败就退回原状态，界面与内存不会停在「提示没保存、其实已生效」。
+		await this.save(() => {
+			const previous = this.zoteroAutoSyncPaused === true;
+			this.zoteroAutoSyncPaused = paused;
+			return () => { this.zoteroAutoSyncPaused = previous; };
+		});
+		if (paused && this.zoteroAutoCheckFollowUpTimer) {
+			clearTimeout(this.zoteroAutoCheckFollowUpTimer);
+			this.zoteroAutoCheckFollowUpTimer = null;
+		}
+		if (!paused) {
+			void this.maybeRunZoteroAutoCheck().catch((error) => {
+				console.warn("Recto: zotero auto-check failed", getSanitizedErrorMessage(error));
+			});
+		}
 		return true;
 	}
 
@@ -30850,6 +31182,8 @@ class RectoPlugin extends obsidian.Plugin {
 				probe = { state: "closed" };
 			}
 		}
+		// T259：探针要等网络；这期间用户关了自动同步，就别再往下跑。
+		if (!force && this.zoteroAutoSyncPaused === true) return { skipped: true, reason: "paused" };
 		const decision = decideZoteroAutoCheckRun({
 			probe,
 			syncedFingerprint: this.zoteroAutoCheckFingerprint,
@@ -30903,6 +31237,8 @@ class RectoPlugin extends obsidian.Plugin {
 				metadata,
 			});
 			this.throwIfUnloaded(operation);
+			// T259：扫描 storage 可能要几秒；扫完发现已暂停，就在改任何论文对象之前收手（不记状态、不记指纹）。
+			if (!force && this.zoteroAutoSyncPaused === true) return { skipped: true, reason: "paused" };
 			const classification = classifyZoteroAutoImportCandidates(plan, this.folderMap);
 			const syncPlan = this.buildZoteroSyncPlan(metadata);
 			this.applyZoteroSyncPlanSilently(syncPlan);
@@ -31174,6 +31510,7 @@ class RectoPlugin extends obsidian.Plugin {
 	getZoteroIndexEntries(recordIds = null) {
 		const base = this.getValidatedBaseFolder();
 		const out = [];
+		const isIndexedFile = path => this.app.vault.getAbstractFileByPath(path) instanceof obsidian.TFile;
 		const records = recordIds === null ? Object.entries(this.folderMap || {})
 			: [...new Set(recordIds)].map(id => [id, this.folderMap?.[id]]);
 		for (const [folder, info] of records) {
@@ -31185,7 +31522,8 @@ class RectoPlugin extends obsidian.Plugin {
 			const vaultBasePath = this.app && this.app.vault && this.app.vault.adapter
 				? this.app.vault.adapter.basePath
 				: "";
-			const pdfPath = vaultBasePath ? findImportedPdfVaultPath(vaultBasePath, base, info) : "";
+			// T258：列表只看内存索引里有没有这份 PDF；读 PDF 内容的路径（转换、哈希、上传）各自仍做 realpath 越界校验。
+			const pdfPath = vaultBasePath ? findIndexedPaperPdfPath(vaultBasePath, base, info, isIndexedFile) : "";
 			const summary = summaryPath ? this.readSummaryMeta(summaryPath) : { meta: {}, brief: "" };
 			const fm = summary.meta;
 			// T106：分类以 Recto 自有字段为准，没有时用 Zotero 原型（套改名规则）。
@@ -31232,9 +31570,19 @@ class RectoPlugin extends obsidian.Plugin {
 		return out;
 	}
 
+	// T258：只要知道哪些论文共用这个阅读状态键——直接扫 folderMap，不为此整库读盘建索引。
+	getRecordIdsForReadingKeys(keys) {
+		const wanted = keys instanceof Set ? keys : new Set(keys || []);
+		const ids = [];
+		for (const [recordId, info] of Object.entries(this.folderMap || {})) {
+			if (!info || !info.stem || info.zoteroSyncState === "orphaned") continue;
+			if (wanted.has(this.getReadingStateKey(info, recordId))) ids.push(recordId);
+		}
+		return ids;
+	}
+
 	async cycleReadingStatusByKey(readingKey) {
-		const entries = this.getZoteroIndexEntries();
-		if (!entries.some(entry => entry.readingKey === readingKey)) {
+		if (!readingKey || !this.getRecordIdsForReadingKeys([readingKey]).length) {
 			showRectoNotice(rectoUiText("hub.recordMissing"), { tone: "attention" });
 			return null;
 		}
@@ -31684,6 +32032,8 @@ class RectoPlugin extends obsidian.Plugin {
 		for (const view of this.getOpenHubViews()) {
 			if (options.paperNotes && typeof view.refreshPaperNoteActions === "function") view.refreshPaperNoteActions();
 			else if (options.paperFlags && typeof view.refreshPaperFlags === "function") view.refreshPaperFlags(options.paperFlags);
+			// T258：只动了几篇（拖入分类、改阅读状态）时只重算这几篇，保住滚动位置与详情栏。
+			else if (options.records && typeof view.refreshRecords === "function") view.refreshRecords(options.records);
 			else if (typeof view.reload === "function") view.reload();
 		}
 		// T161：阅读状态、标记、新写出的译文或笔记都会改变阅读页页头按钮。
@@ -31727,14 +32077,62 @@ class RectoPlugin extends obsidian.Plugin {
 		return this.hubNotesStore;
 	}
 
+	// T258：Hub 列表每篇都要看的小文件（摘要、译文标题块、旧版 sidecar 的质量、速记）按 Obsidian 内存索引里的
+	// 修改时间与大小缓存，索引里没有的文件直接当不存在——全量重载不再逐篇走同步文件系统。
+	// 内存索引缺 stat（测试桩）时不缓存，照旧每次读。读失败不缓存，返回 undefined。
+	readHubVaultFileCached(kind, vaultPath, load) {
+		const vault = this.app && this.app.vault;
+		const file = vaultPath && vault ? vault.getAbstractFileByPath(vaultPath) : null;
+		const key = `${kind}\n${vaultPath}`;
+		if (!this.hubFileCache) this.hubFileCache = new Map();
+		if (!(file instanceof obsidian.TFile)) { this.hubFileCache.delete(key); return undefined; }
+		const stat = file.stat;
+		const stamp = stat && Number.isFinite(stat.mtime) && Number.isFinite(stat.size) ? `${stat.mtime}:${stat.size}` : "";
+		const hit = stamp ? this.hubFileCache.get(key) : null;
+		if (hit && hit.stamp === stamp) return hit.value;
+		let value;
+		try { value = load(nodePath.join(vault.adapter.basePath, vaultPath)); }
+		catch { this.hubFileCache.delete(key); return undefined; }
+		if (stamp) this.hubFileCache.set(key, { stamp, value });
+		return value;
+	}
+
+	// T258：列表用的速记。文件的修改时间与大小没变就不重读；索引里根本没有速记文件时，
+	// 只给尚无记录的论文记一份空速记，不去碰磁盘（之后文件出现、戳变了自然会读）。
+	getHubNoteForListing(recordId) {
+		const store = this.getHubNotesStore();
+		if (!this.hubNoteStamps) this.hubNoteStamps = new Map();
+		let stamp = "?";
+		try {
+			const info = this.folderMap && this.folderMap[recordId];
+			const folderPath = getPaperFolderVaultPath(this.getValidatedBaseFolder(), info.stem);
+			const vault = this.app.vault;
+			const file = vault.getAbstractFileByPath(`${folderPath}/recto/${HUB_NOTES_FILE}`);
+			if (file instanceof obsidian.TFile) stamp = file.stat && Number.isFinite(file.stat.mtime) ? `${file.stat.mtime}:${file.stat.size}` : "?";
+			else if (!file && vault.getAbstractFileByPath(folderPath)) stamp = "none";
+		} catch { stamp = "?"; }
+		const known = this.hubNoteStamps.has(recordId);
+		const previous = this.hubNoteStamps.get(recordId);
+		let refresh;
+		if (stamp === "none") {
+			if (!store.hasRecord(recordId)) { store.prime(recordId, parseHubNotesFile(null, recordId)); refresh = false; }
+			else refresh = store.needsRead(recordId) || (known && previous !== "none");
+		} else refresh = stamp === "?" || previous !== stamp || store.needsRead(recordId);
+		const value = store.get(recordId, refresh);
+		this.hubNoteStamps.set(recordId, stamp);
+		return value.notes;
+	}
+
 	getHubEntries(recordIds = null) {
 		const base = this.getValidatedBaseFolder();
 		const vault = this.app.vault;
-		if (recordIds === null || !this.hubTranslationQualityCache) this.hubTranslationQualityCache = new Map();
 		const vaultBasePath = vault && vault.adapter && vault.adapter.basePath || "";
+		const targetLanguageId = migrateDocumentLanguages(this.settings).translationTarget.id;
+		const zhHans = normalizeDocumentLanguage("zh-Hans");
+		const readTitle = chPath => this.readHubVaultFileCached("title", chPath,
+			abs => extractRectoTranslatedTitle(readFilePrefixSync(abs))) || "";
 		return buildHubEntries(this.getZoteroIndexEntries(recordIds).map(entry => {
 			const folderPath = getPaperFolderVaultPath(base, entry.stem);
-			if (recordIds !== null) this.hubTranslationQualityCache.delete(folderPath);
 			const folder = vault.getAbstractFileByPath(folderPath);
 			let translationPath = obsidian.normalizePath(`${folderPath}/${getChineseMarkdownFileName(entry.stem)}`);
 			const sourceFile = folder ? this.findOriginalMarkdownInPaperFolder(folder) : null;
@@ -31753,22 +32151,23 @@ class RectoPlugin extends obsidian.Plugin {
 			const translations = Object.values(artifact?.translations || {})
 				.filter(record => vault.getAbstractFileByPath(record.path)).sort((a, b) => a.targetLanguage.id.localeCompare(b.targetLanguage.id));
 			if (sourceFile && /^en-/.test(sourceFile.name) && vault.getAbstractFileByPath(translationPath) && !translations.some(record => record.targetLanguage.id === "zh-Hans")) {
-				translations.push({ path: translationPath, targetLanguage: normalizeDocumentLanguage("zh-Hans"), quality: this.readHubTranslationQuality(folderPath) });
+				translations.push({ path: translationPath, targetLanguage: zhHans, quality: this.readHubTranslationQuality(folderPath) });
 				translations.sort((a, b) => a.targetLanguage.id.localeCompare(b.targetLanguage.id));
 			}
-			const selected = translations.find(record => record.targetLanguage.id === migrateDocumentLanguages(this.settings).translationTarget.id);
+			const selected = translations.find(record => record.targetLanguage.id === targetLanguageId);
 			translationPath = selected?.path || "";
 			const chineseFile = vault.getAbstractFileByPath(translationPath);
 			// 中文源正文也是 ch-*.md；有没有译文看的是 en 与 ch 是否是两份不同的文件。
 			const hasTranslation = !!(chineseFile && sourceFile && sourcePath !== translationPath);
+			// 两份文件都已在内存索引里确认存在，标题块按修改时间缓存读取。
 			const titleZh = hasTranslation
-				? resolveTranslatedTitleFromPaperFiles(vaultBasePath, translationPath, sourcePath, entry.title)
+				? resolveTranslatedTitleFromPaperFiles(vaultBasePath, translationPath, sourcePath, entry.title, readTitle)
 				: null;
 			return {
 				...entry,
 				translations,
 				sourceLanguage,
-				notes: this.getHubNotesStore().get(entry.recordId, true).notes,
+				notes: this.getHubNoteForListing(entry.recordId),
 				// T155：称呼只给搜索用（与「复制引用」同源，但不退回题名——题名本来就在搜索范围里）。
 				citeLabel: getPaperCitationLabel(this.folderMap?.[entry.recordId] || {}, entry.stem, this.settings?.paperNaming),
 				title: titleZh || entry.title,
@@ -31782,17 +32181,12 @@ class RectoPlugin extends obsidian.Plugin {
 		}));
 	}
 
+	// T258：旧版 sidecar 可达数 MB，整份解析只为取质量摘要；按文件修改时间缓存，不再随全量重载清空。
 	readHubTranslationQuality(folderPath) {
 		const sidecarPath = obsidian.normalizePath(`${folderPath}/recto/sidecar-v1.json`);
-		if (!this.hubTranslationQualityCache) this.hubTranslationQualityCache = new Map();
-		if (this.hubTranslationQualityCache.has(sidecarPath)) return this.hubTranslationQualityCache.get(sidecarPath);
-		let quality = null;
-		try {
-			const abs = nodePath.join(this.app.vault.adapter.basePath, sidecarPath);
-			quality = extractHubTranslationQuality(JSON.parse(fs.readFileSync(abs, "utf8")));
-		} catch { quality = null; }
-		this.hubTranslationQualityCache.set(sidecarPath, quality);
-		return quality;
+		const quality = this.readHubVaultFileCached("quality", sidecarPath,
+			abs => extractHubTranslationQuality(JSON.parse(fs.readFileSync(abs, "utf8"))));
+		return quality === undefined ? null : quality;
 	}
 
 	resolveHubTargetPath(entry, action) {
@@ -32014,8 +32408,25 @@ class RectoPlugin extends obsidian.Plugin {
 		leaf.view.revealInFolder(file);
 	}
 
+	// T260：设置页改标记槽位或「左栏显示阅读状态」。先存盘、失败整体回滚；存好才换启用中的标记，
+	// 再让每个开着的论文库清掉已经看不见的筛选并重画（applyNavPreferences），论文页「标记为」菜单下次打开即是新的。
+	// 换下去的标记不从论文上删（paperFlags 原样不动），换回来就恢复。
+	async setHubNavPreferences(patch = {}) {
+		const settings = this.settings;
+		const previous = { paperFlagSlots: settings.paperFlagSlots, hubNavReadingStatus: settings.hubNavReadingStatus };
+		if (Object.prototype.hasOwnProperty.call(patch, "paperFlagSlots")) settings.paperFlagSlots = normalizePaperFlagSlots(patch.paperFlagSlots);
+		if (Object.prototype.hasOwnProperty.call(patch, "hubNavReadingStatus")) settings.hubNavReadingStatus = patch.hubNavReadingStatus !== false;
+		try { await this.save(); } catch (error) {
+			Object.assign(settings, previous);
+			throw error;
+		}
+		setHubPaperFlagSlots(settings.paperFlagSlots);
+		for (const view of this.getOpenHubViews()) if (typeof view.applyNavPreferences === "function") view.applyNavPreferences();
+		this.scheduleRectoReaderActions?.();
+	}
+
 	async setHubPaperFlags(entries, flag, enabled) {
-		if (flag !== "clear" && !HUB_PAPER_FLAGS.some(item => item.id === flag)) throw new Error("invalid-paper-flag");
+		if (flag !== "clear" && !isHubPaperFlagActive(flag)) throw new Error("invalid-paper-flag");
 		const ids = [...new Set(entries.map(entry => entry.recordId))];
 		if (ids.some(id => !this.folderMap?.[id]?.stem || this.folderMap[id].zoteroSyncState === "orphaned")) throw new Error("record-missing");
 		if (!this.paperFlags) this.paperFlags = {};
@@ -32023,7 +32434,8 @@ class RectoPlugin extends obsidian.Plugin {
 		const applied = new Map();
 		for (const id of ids) {
 			const flags = normalizeHubPaperFlags(this.paperFlags[id]);
-			const next = flag === "clear" ? [] : normalizeHubPaperFlags(enabled ? [...flags, flag] : flags.filter(item => item !== flag));
+			// T260：「清除」只清看得见的（启用中的）；停用槽位里的标记留着，换回来照旧显示。
+			const next = flag === "clear" ? flags.filter(item => !isHubPaperFlagActive(item)) : normalizeHubPaperFlags(enabled ? [...flags, flag] : flags.filter(item => item !== flag));
 			if (next.length) this.paperFlags[id] = next; else delete this.paperFlags[id];
 			applied.set(id, this.paperFlags[id]);
 		}
@@ -32055,7 +32467,8 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	// 保存失败时把这次改动原样退回，与阅读状态、标记的写法一致。
-	async commitRectoCollectionChange(mutate) {
+	// T258：options.recordIds 给出时只有这几篇的分类变了（空数组＝只动了分类列表），Hub 只重算它们；不给时全量重载。
+	async commitRectoCollectionChange(mutate, options = {}) {
 		const snapshot = { folderMap: this.folderMap, store: this.rectoCollections };
 		this.folderMap = { ...this.folderMap };
 		this.rectoCollections = normalizeRectoCollectionStore(this.rectoCollections);
@@ -32068,7 +32481,7 @@ class RectoPlugin extends obsidian.Plugin {
 		try { await this.writePaperJsonlIndex(); } catch (error) {
 			console.warn("Recto: papers.jsonl refresh failed", getSanitizedErrorMessage(error));
 		}
-		this.refreshHubViews();
+		this.refreshHubViews(Array.isArray(options.recordIds) ? { records: options.recordIds } : {});
 		return result;
 	}
 
@@ -32093,7 +32506,7 @@ class RectoPlugin extends obsidian.Plugin {
 				this.rectoCollections.paths = normalizeRectoCollectionParts([...this.rectoCollections.paths, source]);
 			}
 			return { changed: undo.size, undo };
-		});
+		}, { recordIds: ids });
 	}
 
 	async restorePaperCollections(undo) {
@@ -32108,7 +32521,7 @@ class RectoPlugin extends obsidian.Plugin {
 				changed++;
 			}
 			return { changed };
-		});
+		}, { recordIds: [...undo.keys()] });
 	}
 
 	async resetPaperCollectionsToZotero(recordIds) {
@@ -32128,7 +32541,7 @@ class RectoPlugin extends obsidian.Plugin {
 		return await this.commitRectoCollectionChange(() => {
 			this.rectoCollections.paths = normalizeRectoCollectionParts([...this.rectoCollections.paths, parts]);
 			return parts;
-		});
+		}, { recordIds: [] });
 	}
 
 	// 重命名与移动分类是同一件事：把路径前缀 from 换成 to。
@@ -32176,8 +32589,11 @@ class RectoPlugin extends obsidian.Plugin {
 
 	async setHubReadingStatus(entries, status) {
 		if (!["unread", "reading", "read"].includes(status)) return;
-		const valid = new Map(this.getZoteroIndexEntries().map(entry => [entry.recordId, entry]));
-		const keys = new Set(entries.map(entry => valid.get(entry.recordId)?.readingKey).filter(Boolean));
+		// T258：校验与取键都走 folderMap（O(1)），不再为此整库读盘。
+		const keys = new Set(entries.map(entry => {
+			const info = this.folderMap?.[entry.recordId];
+			return info && info.stem && info.zoteroSyncState !== "orphaned" ? this.getReadingStateKey(info, entry.recordId) : "";
+		}).filter(Boolean));
 		if (!keys.size) throw new Error("record-missing");
 		const previous = new Map([...keys].map(key => [key, { state: this.readingStates?.[key], touched: this.readingTouchedAt?.[key] }]));
 		for (const key of keys) this.setReadingStatus(key, status);
@@ -32192,8 +32608,8 @@ class RectoPlugin extends obsidian.Plugin {
 			}
 			throw error;
 		}
+		this.refreshHubViews({ records: this.getRecordIdsForReadingKeys(keys) });
 		await this.writePaperJsonlIndex();
-		this.refreshHubViews();
 	}
 
 	// Hub 的打开动作复用既有对照阅读入口：先把文件打到非 Hub 的分栏，再走原有 toggle。
@@ -33541,12 +33957,15 @@ class RectoPlugin extends obsidian.Plugin {
 				await this.writeBackendSidecarText(subFolder, `${JSON.stringify(merged, null, 2)}\n`, operation);
 			}
 			this.throwIfUnloaded(operation);
+			// T258：设置里只留登记信息，段落对照只进 sidecar（stripDocumentArtifactAlignments）。
+			const settingsRecord = { ...record };
+			delete settingsRecord.alignment;
 			const previous = this.settings.documentArtifacts || {};
 			const priorSource = previous[task.sourcePath];
 			const sourceRecord = priorSource?.documentId === record.documentId && priorSource?.sourceRevisionId === task.sourceRevisionId ? priorSource : {};
 			this.settings.documentArtifacts = { ...previous, [task.sourcePath]: { ...sourceRecord, documentId: record.documentId,
 				sourceRevisionId: task.sourceRevisionId, sourceContentHash: task.sourceContentHash, sourceLanguage: task.languageContract.source, sourceLanguageEvidence: task.languageContract.sourceEvidence,
-				translations: { ...(sourceRecord.translations || {}), [`${task.sourceRevisionId}:${task.languageContract.target.id}`]: record } } };
+				translations: { ...(sourceRecord.translations || {}), [`${task.sourceRevisionId}:${task.languageContract.target.id}`]: settingsRecord } } };
 			try { await this.save(); } catch (error) { this.settings.documentArtifacts = previous; throw error; }
 		} else if (!markdownTask) {
 			if (!task.protectExistingTranslation || JSON.stringify(localSidecar) !== JSON.stringify(prepared.sidecar)) {
@@ -40783,6 +41202,36 @@ function createRectoHubViewClass(api) {
 			this.renderQueue();
 		}
 
+		// T258：只有这几篇的数据变了（分类、阅读状态）。只重算它们并换进 entries，分类树按内存数据重建，
+		// 列表保住滚动与详情；记录不在当前 entries 里（新出现）或读不出来时退回全量 reload。
+		refreshRecords(recordIds) {
+			const ids = new Set(recordIds || []);
+			if (this.loadError) return this.reload();
+			if (!ids.size) {
+				// 只动了分类列表（新建分类）：论文数据没变，按内存数据重建分类树即可。
+				this.tree = buildZoteroCollectionTree(this.entries, this.plugin.rectoCollections?.paths);
+				this.renderNav();
+				return;
+			}
+			let fresh;
+			try { fresh = this.plugin.getHubEntries([...ids]); }
+			catch { return this.reload(); }
+			const byId = new Map(fresh.map(entry => [entry.recordId, entry]));
+			const known = new Set(this.entries.map(entry => entry.recordId));
+			if ([...byId.keys()].some(id => !known.has(id))) return this.reload();
+			this.closeFlagMenu();
+			this.closeContextMenu();
+			this.publicRecordCache = null;
+			this.entries = this.entries.flatMap(entry => !ids.has(entry.recordId) ? [entry] : (byId.has(entry.recordId) ? [byId.get(entry.recordId)] : []));
+			this.tree = buildZoteroCollectionTree(this.entries, this.plugin.rectoCollections?.paths);
+			if (this.filters.collectionPath && !findZoteroCollectionTreeNode(this.tree, this.filters.collectionPath)) {
+				this.filters.collectionPath = "";
+			}
+			this.renderNav();
+			const touchesDetail = ids.has(this.selectedRecordId) || [...this.selectedIds].some(id => ids.has(id));
+			this.applyFilters({ quiet: true, preserveScroll: true, preserveDetail: !touchesDetail });
+		}
+
 		refreshUiLanguage() {
 			const listScrollTop = this.listEl ? this.listEl.scrollTop : 0;
 			const detailScrollTop = this.detailEl ? this.detailEl.scrollTop : 0;
@@ -40864,7 +41313,9 @@ function createRectoHubViewClass(api) {
 			if (next === this.persistedViewState) return;
 			this.persistedViewState = next;
 			this.plugin.settings.hubViewState = JSON.parse(next);
-			void this.plugin.save();
+			// T258：界面偏好不赶这一帧落盘（scheduleSave 合并成一次稍后的保存）。
+			if (typeof this.plugin.scheduleSave === "function") this.plugin.scheduleSave();
+			else void this.plugin.save();
 		}
 
 		// 已选条目（按当前可见顺序），批量面板与批量操作都以它为准。
@@ -41244,49 +41695,29 @@ function createRectoHubViewClass(api) {
 			// **「最近」也是这一维**（T86-C）：正在读/已读/未读是手动标的，「最近」是插件自己记的
 			// ——打开过、转换过、导进来过。四项互斥、各带计数，点击语义与其余三项完全一样。
 			// 「最近」排在最前、带时钟图标、下面一条分隔线（T86-C 第四轮，用户拍板）。
-			// **它和下面四行不是一种东西**：那四行是可以和分类叠加的筛选，它是一个独立分类模式
+			// **它和阅读状态格、标记格不是一种东西**：那些是可以和分类叠加的筛选（T260 起在左栏底部），它是一个独立分类模式
 			// ——进它就清掉分类与转换筛选，点任何分类又会退出它。图标与分隔线就是在点破这件事，
 			// 让人在点之前就有预感，而不是点完发现列表行为不一样。
 			// T120：原「全部论文」行删掉——它只清阅读状态、不退出分类，名字与效果对不上。
 			// 阅读状态改成再点一次取消；看全库由分类树的根「我的文库」负责。
 			const quick = [
-				{ label: rectoUiText("hub.recent"), count: summary.recent, status: "recent", icon: "clock", separate: true,
+				{ label: rectoUiText("hub.recent"), count: summary.recent, status: "recent", icon: "clock",
 					title: rectoUiText("hub.recentHint") },
 				{ label: rectoUiText("hub.reading"), count: summary.reading, status: "reading", icon: READING_STATUS_ICONS.reading },
 				{ label: rectoUiText("hub.read"), count: summary.read, status: "read", icon: READING_STATUS_ICONS.read },
 				{ label: rectoUiText("hub.unread"), count: summary.unread, status: "unread", icon: READING_STATUS_ICONS.unread },
 			];
-			// T155（用户拍板）：阅读状态与附加标记各压成一行图标格，顶部从 8 行缩到 3 行；名称在悬停提示与
-			// 读屏标签里。「最近」仍是整行——它是独立分类模式，压成小格就看不出它和邻居不是一种东西。
-			let statusChips = null;
-			for (const item of quick) {
-				if (!item.separate) {
-					if (!statusChips) statusChips = this.navEl.createDiv({ cls: "recto-hub-nav-chips" });
-					const chip = this.createNavChip(statusChips, item.label, item.count, item.icon, `recto-hub-status-icon is-${item.status}`);
-					chip.dataset.hubStatus = item.status;
-					chip.toggleClass("is-active", !this.pendingMode && this.filters.status === item.status);
-					continue;
-				}
-				const row = this.navEl.createDiv({ cls: "recto-hub-nav-row" });
-				row.dataset.hubStatus = item.status;
-				this.markAsButton(row);
-				row.toggleClass("is-active", !this.pendingMode && this.filters.status === item.status);
-				row.toggleClass("is-standalone", !!item.separate);
-				if (item.title) row.setAttribute("title", item.title);
-				setChromeIcon(row.createSpan({ cls: "recto-hub-nav-icon", attr: { "aria-hidden": "true" } }), item.icon);
-				row.createSpan({ cls: "recto-hub-nav-name", text: item.label });
-				row.createSpan({ cls: "recto-hub-nav-count", text: String(item.count) });
-			}
-			// T155：附加标记（重点文献 / 待复现 / 写作引用 / 待核查）也是「我和这篇论文的关系」，同一点法
-			// （再点一次取消），与分类、阅读状态是 AND。四格常驻：数到 0 的变淡但照样能点——按用到与否
-			// 增减格子，换分类时整列会跳，也像是功能缺了几个（用户真机反馈）。
-			const flagCounts = countHubPaperFlags(scoped);
-			const flagChips = this.navEl.createDiv({ cls: "recto-hub-nav-chips" });
-			for (const flag of HUB_PAPER_FLAGS) {
-				const chip = this.createNavChip(flagChips, rectoUiText(`hub.flag.${flag.id}`), flagCounts[flag.id], flag.icon);
-				chip.dataset.hubFlag = flag.id;
-				chip.toggleClass("is-active", !this.pendingMode && this.filters.flag === flag.id);
-			}
+			// T155：阅读状态与附加标记各压成一行图标格；「最近」仍是整行——它是独立分类模式，压成小格就看不出它和邻居不是一种东西。
+			// T260：两行图标格挪到左栏底部（renderNavFilters）。
+			const recent = quick[0];
+			const row = this.navEl.createDiv({ cls: "recto-hub-nav-row is-standalone" });
+			row.dataset.hubStatus = recent.status;
+			this.markAsButton(row);
+			row.toggleClass("is-active", !this.pendingMode && this.filters.status === recent.status);
+			row.setAttribute("title", recent.title);
+			setChromeIcon(row.createSpan({ cls: "recto-hub-nav-icon", attr: { "aria-hidden": "true" } }), recent.icon);
+			row.createSpan({ cls: "recto-hub-nav-name", text: recent.label });
+			row.createSpan({ cls: "recto-hub-nav-count", text: String(recent.count) });
 			// T105-R：待补 PDF 不进左栏（它不是阅读状态筛选），入口是列表第一行的特殊条目。
 			if (this.pendingMode && !this.getPaperIntakePendingCount()) {
 				this.pendingMode = false;
@@ -41302,7 +41733,41 @@ function createRectoHubViewClass(api) {
 			library.createSpan({ cls: "recto-hub-nav-name", text: rectoUiText("hub.myLibrary") });
 			library.createSpan({ cls: "recto-hub-nav-count", text: String(this.entries.length) });
 			this.renderNavTree(this.tree, 0);
+			this.renderNavFilters(quick.slice(1), scoped);
 			this.syncNavState();
+		}
+
+		// T260：阅读状态与附加标记两行图标格放在左栏底部（照 Zotero 左栏底部的标签筛选）。它们筛的是上面选中的分类
+		// （与分类 AND，计数也按当前分类算），所以读起来是「先选范围、再往下细筛」；CSS 把这块钉在底部，分类树再长也一直看得见。
+		// 阅读状态行可在设置里隐藏（只是左栏不显示，阅读状态本身照常）；标记格只画启用中的（第 1 格固定重点文献，后 3 格由设置选）。
+		// 标记格常驻：数到 0 的变淡但照样能点——按用到与否增减格子，换分类时整块会跳，也像功能缺了几个（T155 用户真机反馈）。
+		renderNavFilters(statusItems, scoped) {
+			const footer = this.navEl.createDiv({ cls: "recto-hub-nav-filters" });
+			if (this.plugin.settings?.hubNavReadingStatus !== false) {
+				const statusChips = footer.createDiv({ cls: "recto-hub-nav-chips" });
+				for (const item of statusItems) {
+					const chip = this.createNavChip(statusChips, item.label, item.count, item.icon, `recto-hub-status-icon is-${item.status}`);
+					chip.dataset.hubStatus = item.status;
+					chip.toggleClass("is-active", !this.pendingMode && this.filters.status === item.status);
+				}
+			}
+			const flagCounts = countHubPaperFlags(scoped);
+			const flagChips = footer.createDiv({ cls: "recto-hub-nav-chips" });
+			for (const flag of getHubPaperFlags()) {
+				const chip = this.createNavChip(flagChips, rectoUiText(`hub.flag.${flag.id}`), flagCounts[flag.id], flag.icon);
+				chip.dataset.hubFlag = flag.id;
+				chip.toggleClass("is-active", !this.pendingMode && this.filters.flag === flag.id);
+			}
+		}
+
+		// T260：标记槽位或阅读状态行开关变了（plugin.setHubNavPreferences）。看不见的筛选不能留着暗中生效：
+		// 按已停用的标记筛选、或隐藏了阅读状态行却还按阅读状态筛，一律清掉；applyFilters 重画列表，行内标记随之换成启用中的。
+		applyNavPreferences() {
+			this.closeFlagMenu();
+			if (this.filters.flag && !isHubPaperFlagActive(this.filters.flag)) this.filters.flag = "";
+			if (this.plugin.settings?.hubNavReadingStatus === false && READING_STATUS_SEQUENCE.includes(this.filters.status)) this.filters.status = "all";
+			this.renderNav();
+			this.applyFilters({ preserveDetail: true, preserveScroll: true, quiet: true });
 		}
 
 		// Patch the existing nodes so rapid toggles keep focus, scroll and CSS transitions.
@@ -41570,7 +42035,7 @@ function createRectoHubViewClass(api) {
 		}
 
 		syncRowPaperFlags(el, entry) {
-			const flags = normalizeHubPaperFlags(entry.paperFlags);
+			const flags = visibleHubPaperFlags(entry.paperFlags);
 			let marks = el.querySelector(".recto-hub-paper-flags");
 			if (!marks) {
 				marks = el.createSpan({ cls: "recto-hub-paper-flags" });
@@ -41588,7 +42053,7 @@ function createRectoHubViewClass(api) {
 				if (!flags.includes(button.dataset.paperFlag)) button.remove();
 			}
 			let previous = null;
-			for (const flag of HUB_PAPER_FLAGS.filter(item => flags.includes(item.id))) {
+			for (const flag of getHubPaperFlags().filter(item => flags.includes(item.id))) {
 				let icon = marks.querySelector(`[data-paper-flag="${flag.id}"]`);
 				if (!icon) {
 					const label = rectoUiText("hub.flags.remove", { label: rectoUiText(`hub.flag.${flag.id}`) });
@@ -41695,7 +42160,9 @@ function createRectoHubViewClass(api) {
 				attr: { contenteditable: "plaintext-only", role: "textbox", "aria-label": rectoUiText("hub.quickNote"), "aria-multiline": "true", "data-placeholder": rectoUiText("hub.notePlaceholder") } });
 			input.spellcheck = false;
 			const status = section.createDiv({ cls: "recto-hub-note-status", attr: { "aria-live": "polite" } });
-			const editor = { recordId: entry.recordId, input, status, editing: false, composing: false, base: value.notes };
+			// T258：shown 记着输入框里现在显示的文字。refreshHubNote 拿它比较，不读 innerText——
+			// innerText 要先排版，刚重建详情栏时会把整页样式与布局同步算一遍（点分类、筛选时的主要耗时）。
+			const editor = { recordId: entry.recordId, input, status, editing: false, composing: false, base: value.notes, shown: value.notes };
 			this.noteEditor = editor;
 			const update = () => {
 				if (this.noteEditor !== editor) return;
@@ -41703,6 +42170,7 @@ function createRectoHubViewClass(api) {
 				input.dataset.empty = String(!text.trim());
 				store.update(entry.recordId, text, editor.composing, editor.base);
 				editor.base = text;
+				editor.shown = text;
 			};
 			input.addEventListener("focus", () => {
 				for (const other of this.plugin.getOpenHubViews()) {
@@ -41744,11 +42212,13 @@ function createRectoHubViewClass(api) {
 			const editor = this.noteEditor;
 			if (!editor || editor.recordId !== recordId) return;
 			if (!editor.editing) {
-				if (editor.input.innerText !== value.notes) editor.input.setText(value.notes);
+				if (editor.shown !== value.notes) { editor.input.setText(value.notes); editor.shown = value.notes; }
 				editor.base = value.notes;
 			}
 			editor.input.dataset.empty = String(!value.notes.trim());
-			editor.input.setAttribute("contenteditable", value.error === "read" ? "false" : "plaintext-only");
+			// T258：值没变不重设——改 contenteditable 会让浏览器当场重算样式。
+			const editable = value.error === "read" ? "false" : "plaintext-only";
+			if (editor.input.getAttribute("contenteditable") !== editable) editor.input.setAttribute("contenteditable", editable);
 			// Keep a displayed retry button alive through blur/flush so its first click can complete.
 			if (value.status === "error" && editor.status.dataset.error === value.error && editor.status.hasChildNodes()) return;
 			editor.status.dataset.error = value.error;
@@ -42505,10 +42975,10 @@ function createRectoHubViewClass(api) {
 			this.closeFlagMenu(); this.closeContextMenu(); this.closeReadMenu();
 			const entry = this.entries.find(item => item.recordId === recordId);
 			if (!entry) return;
-			const flags = normalizeHubPaperFlags(this.plugin.paperFlags?.[recordId]), doc = anchor.ownerDocument, win = doc.defaultView;
+			const flags = visibleHubPaperFlags(this.plugin.paperFlags?.[recordId]), doc = anchor.ownerDocument, win = doc.defaultView;
 			const menu = doc.body.createDiv({ cls: "recto-ui recto-hub-flag-menu", attr: { role: "dialog", "aria-label": rectoUiText("hub.flags.add"), tabindex: "-1" } });
 			const enabled = [];
-			for (const flag of HUB_PAPER_FLAGS) {
+			for (const flag of getHubPaperFlags()) {
 				const present = flags.includes(flag.id), name = rectoUiText(`hub.flag.${flag.id}`);
 				const label = present ? rectoUiText("hub.flags.present", { label: name }) : name;
 				const button = menu.createEl("button", { cls: "recto-hub-paper-flag", attr: { type: "button", "aria-label": label, title: label, "data-paper-flag": flag.id } });
@@ -42641,8 +43111,8 @@ function createRectoHubViewClass(api) {
 			add(menu, rectoUiText(process.platform === "darwin" ? "hub.context.revealFinder" : "hub.context.revealSystem"), "folder-open", "reveal:system", entries.length !== 1 || !folders.paths.length);
 			menu.addSeparator();
 			submenu(rectoUiText("hub.context.mark"), "circle-check", child => {
-				for (const flag of HUB_PAPER_FLAGS) {
-					const count = entries.filter(entry => normalizeHubPaperFlags(entry.paperFlags).includes(flag.id)).length;
+				for (const flag of getHubPaperFlags()) {
+					const count = entries.filter(entry => visibleHubPaperFlags(entry.paperFlags).includes(flag.id)).length;
 					const checked = count === entries.length;
 					const label = rectoUiText(`hub.flag.${flag.id}`);
 					child.addItem(item => item.setTitle(count && !checked ? rectoUiText("hub.context.available", { label, count, total: entries.length }) : label)
@@ -42657,7 +43127,7 @@ function createRectoHubViewClass(api) {
 						.onClick(() => this.runContextAction(ids, `status:${status}`)));
 				}
 				child.addSeparator();
-				add(child, rectoUiText("hub.flags.clear"), "", "flag:clear", !entries.some(entry => normalizeHubPaperFlags(entry.paperFlags).length));
+				add(child, rectoUiText("hub.flags.clear"), "", "flag:clear", !entries.some(entry => visibleHubPaperFlags(entry.paperFlags).length));
 			});
 			menu.addSeparator();
 			this.addCollectionMenuItems(menu, entries);
@@ -42786,7 +43256,10 @@ function createRectoHubViewClass(api) {
 			if (!id || !event.dataTransfer) return;
 			const ids = this.selectedIds.has(id) ? [...this.selectedIds] : [id];
 			this.dragIds = ids;
-			const entries = ids.map(recordId => this.entries.find(entry => entry.recordId === recordId)).filter(Boolean);
+			if (this.navEl) this.navEl.addClass("is-drag-active");
+			const wanted = new Set(ids);
+			const byId = new Map(this.entries.filter(entry => wanted.has(entry.recordId)).map(entry => [entry.recordId, entry]));
+			const entries = ids.map(recordId => byId.get(recordId)).filter(Boolean);
 			if (this.plugin.startHubFileDrag(event, resolveHubDragPaths(entries, this.plugin.settings.hubReadAction).paths)) return;
 			event.dataTransfer.effectAllowed = "copyMove";
 			event.dataTransfer.setData("text/plain", this.plugin.getHubPaperDragText(entries) || rectoUiText("collections.dragCount", { count: ids.length }));
@@ -42804,7 +43277,18 @@ function createRectoHubViewClass(api) {
 
 		endPaperDrag() {
 			this.dragIds = null;
+			this.navDropRow = null;
+			this.navEl.removeClass("is-drag-active");
 			for (const row of this.navEl.querySelectorAll(".is-drop-target")) row.removeClass("is-drop-target");
+		}
+
+		// T258：只在目标行变化时换高亮（dragover 每秒触发几十次，同一行上不再反复扫左栏）。
+		setNavDropRow(row) {
+			this.navEl.addClass("is-drag-active");
+			if (this.navDropRow === row && row.hasClass("is-drop-target")) return;
+			for (const other of this.navEl.querySelectorAll(".is-drop-target")) if (other !== row) other.removeClass("is-drop-target");
+			row.addClass("is-drop-target");
+			this.navDropRow = row;
 		}
 
 		getDropRow(event) {
@@ -42827,19 +43311,22 @@ function createRectoHubViewClass(api) {
 				// T107：从系统拖进来的 PDF 放到某个分类上（未分类条目＝不放进任何分类）。
 				event.stopPropagation();
 				if (event.dataTransfer) event.dataTransfer.dropEffect = "copy";
-				for (const other of this.navEl.querySelectorAll(".is-drop-target")) if (other !== row) other.removeClass("is-drop-target");
-				row.addClass("is-drop-target");
+				this.setNavDropRow(row);
 				return;
 			}
 			const mode = this.dropMode(event, row.dataset.hubCollection);
 			if (event.dataTransfer) event.dataTransfer.dropEffect = mode === "add" ? "copy" : "move";
-			for (const other of this.navEl.querySelectorAll(".is-drop-target")) if (other !== row) other.removeClass("is-drop-target");
-			row.addClass("is-drop-target");
+			this.setNavDropRow(row);
 		}
 
 		handleNavDragLeave(event) {
 			const row = this.getDropRow(event);
-			if (row && !(event.relatedTarget && row.contains(event.relatedTarget))) row.removeClass("is-drop-target");
+			if (row && !(event.relatedTarget && row.contains(event.relatedTarget))) {
+				row.removeClass("is-drop-target");
+				if (this.navDropRow === row) this.navDropRow = null;
+			}
+			// 系统文件拖出左栏（没有 dragend 回到 Hub）：恢复行的过渡。
+			if (!this.dragIds && !(event.relatedTarget && this.navEl.contains(event.relatedTarget))) this.navEl.removeClass("is-drag-active");
 		}
 
 		handleNavDrop(event) {
@@ -42949,6 +43436,8 @@ function createRectoHubViewClass(api) {
 			} else {
 				before = this.navEl.querySelector("[data-hub-collection=\"" + UNFILED_COLLECTION + "\"]");
 				before = before ? before.closest(".recto-hub-nav-branch") : null;
+				// T260：左栏底部是筛选格，新建的顶层分类要插在它前面。
+				if (!before) before = this.navEl.querySelector(":scope > .recto-hub-nav-filters");
 			}
 			const row = container.createDiv({ cls: `recto-hub-nav-row recto-hub-nav-editing ${depth ? "is-nested" : "is-root"}` });
 			if (before) container.insertBefore(row, before);
@@ -42997,7 +43486,9 @@ function createRectoHubViewClass(api) {
 			this.collapsedPaths = new Set(collapsed.map(mapKey));
 			if (selected) this.filters.collectionPath = mapKey(selected);
 			this.persistViewState();
-			this.reload();
+			// T258：relocateRectoCollection 收尾已整库重载过一次，这里只按新路径重画左栏与列表。
+			this.renderNav();
+			this.applyFilters({ quiet: true });
 			this.revealCollection(to);
 		}
 
@@ -43006,7 +43497,9 @@ function createRectoHubViewClass(api) {
 				await this.plugin.deleteRectoCollection(parts);
 				if (isRectoCollectionWithin(hubCollectionPathToParts(this.filters.collectionPath), parts)) {
 					this.filters.collectionPath = "";
-					this.reload();
+					// T258：deleteRectoCollection 收尾已整库重载过一次。
+					this.renderNav();
+					this.applyFilters({ quiet: true });
 				}
 			} catch (error) {
 				showRectoNotice(getUserFacingErrorMessage(error, rectoUiText("collections.failed")), { tone: "error" });
@@ -44738,7 +45231,7 @@ class RectoHubTour {
 	}
 
 	markSubmenuItems() {
-		const items = HUB_PAPER_FLAGS.map(flag => ({ id: flag.id, key: `hub.flag.${flag.id}`, icon: flag.icon }));
+		const items = getHubPaperFlags().map(flag => ({ id: flag.id, key: `hub.flag.${flag.id}`, icon: flag.icon }));
 		items.push({ separator: true });
 		for (const status of ["unread", "reading", "read"]) items.push({ id: status, key: `hub.${status}`, icon: "" });
 		return items;
@@ -49317,6 +49810,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 
 		const appearance = page("interface", "palette");
 		this.renderInterfaceSettings(group(appearance, "appearance"), s);
+		this.renderPaperMarkSettings(group(appearance, "paperMarks"), s);
 		this.renderRibbonButtons(group(appearance, "sidebarButtons"), s);
 
 		const help = page("help", "circle-help");
@@ -49385,7 +49879,12 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		this.renameSetting.settingEl.hidden = first || !!missing;
 		this.libraryHint.toggleClass("is-warning", !!missing || review);
 		this.libraryHintText.setText(missing ? rectoUiText("settings.checkFolder") : review ? status.text : rectoUiText(first ? "settings.firstPaper" : "settings.continueGuide"));
-		this.zoteroStatus.setText(zotero.pathConfigured && this.hasZoteroSync() && zotero.connectionState !== "permission" ? status.text : "");
+		// T259：暂停时行内说明已经写了「已暂停」，状态行只留上次同步时间。
+		// 上次同步失败（degraded）时状态灯已经回到「同步未完成」，这里照它说，不报「上次同步：刚刚」。
+		const pausedOk = zotero.autoSyncPaused && zotero.checkStatus === "ok";
+		const lastSynced = pausedOk ? formatZoteroSyncRelativeTime(zotero.lastCheckAt) : "";
+		const statusText = zotero.autoSyncPaused && status.state !== "warning" ? (lastSynced ? rectoUiText("settings.zoteroLastSynced", { time: lastSynced }) : "") : status.text;
+		this.zoteroStatus.setText(zotero.pathConfigured && this.hasZoteroSync() && zotero.connectionState !== "permission" ? statusText : "");
 	}
 
 	/**
@@ -49511,7 +50010,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				else if (part) item.createSpan({ text: part });
 			}
 		}
-		// 打开扩展文件夹：与「导入 Zotero 论文库」那一行同款的文件夹图标按钮，常驻在右侧。
+		// 打开扩展文件夹：常驻右侧的纯图标文件夹按钮（类名 recto-zotero-icon-button 是历史沿用的共用样式）。
 		extensionSetting.addButton(button => {
 			const label = t("settings.paperIntakeExtensionOpen");
 			button.buttonEl.addClass("recto-zotero-icon-button");
@@ -49750,25 +50249,10 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		bindRectoInlineFeedback(this, "library", this.baseFolderSetting.descEl);
 		bindRectoInlineFeedback(this, "library-location", this.baseFolderSetting.descEl);
 
-		this.renderZoteroSourceSetting(container, s, rectoUiText("settings.importLibrary"))
-			.addButton(b => {
-				this.zoteroImportButton = b;
-				b.buttonEl.addClass("recto-settings-import");
-				b.setDisabled(!this.plugin.hasNodeSqlite);
-				b.onClick(() => {
-					// A successful first import switches this same button to sync.
-					const sync = this.hasZoteroSync();
-					const label = rectoUiText(sync ? "settings.checkNow" : "settings.importNow");
-					const pending = rectoUiText(sync ? "settings.checking" : "settings.importing");
-					return this.runSettingButton(b, label, pending, async () => {
-						if (this.plugin.getZoteroConnectionState?.() === "permission") return this.recheckZoteroConnection();
-						if (sync) await this.plugin.maybeRunZoteroAutoCheck({ force: true });
-						else await this.plugin.importZoteroLibrary({ hostEl: this.containerEl });
-						this.refreshZoteroPendingRow();
-						this.refreshAllSetupStatus();
-					});
-				});
-			});
+		// T259：Zotero 拆成两行——「Zotero 库位置」只管路径，「Zotero 自动同步」管开关、立即同步与状态。
+		// 合在一行时（T88-Q）位置的「重新检测」图标与「立即同步」都是转圈箭头，看着像同一件事。
+		this.renderZoteroSourceSetting(container, s);
+		this.renderZoteroSyncSetting(container);
 		this.refreshZoteroSourceDescription();
 		// 这一行**常显但按需隐藏**，不再条件渲染：点「立即同步」发现新的待确认项时它要能当场
 		// 出现，而条件渲染的行只有整页重绘才长得出来。重绘（display()）会把滚动位置与焦点甩回
@@ -49834,20 +50318,17 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			.addButton(b => b.setButtonText(rectoUiText("settings.feedback")).onClick(() => this.plugin.openHelpFeedbackModal()));
 	}
 
-	renderZoteroSourceSetting(container, s, name) {
-		const row = new obsidian.Setting(container).setName(name);
+	// 「Zotero 库位置」：显示路径，按钮展开编辑框（填写 / 选择文件夹 / 自动查找）。
+	renderZoteroSourceSetting(container, s) {
+		const row = new obsidian.Setting(container).setName(rectoUiText("settings.zoteroLibraryLocation"));
 		row.settingEl.addClass("recto-zotero-setting");
+		row.settingEl.addClass("recto-zotero-location");
 		bindRectoInlineFeedback(this, "zotero", row.descEl);
 		bindRectoInlineFeedback(this.plugin, "zotero", row.descEl);
+		// 「results」不只 Zotero 在写（删除论文、修复 PDF 也写），挂在常显的位置行，没配 Zotero 时也看得见。
 		bindRectoInlineFeedback(this.plugin, "results", row.descEl);
-		bindRectoInlineFeedback(this.plugin, "sync", row.descEl);
 		this.zoteroSourceDescription = row.descEl.createDiv({ cls: "recto-zotero-source-description" });
-		this.zoteroStatus = row.descEl.createDiv({ cls: "recto-settings-sync" });
 		this.zoteroSourceWarning = row.descEl.createDiv({ cls: "recto-zotero-source-warning" });
-		this.zoteroPermissionGuide = row.settingEl.createDiv({ cls: "recto-zotero-permission-guide" });
-		this.zoteroPermissionGuide.hidden = true;
-		this.zoteroPermissionGuide.createDiv({ text: rectoUiText(process.platform === "darwin" ? "settings.zoteroPermissionMenuMac" : "settings.zoteroPermissionMenu") });
-		this.zoteroPermissionGuide.createDiv({ text: rectoUiText("settings.zoteroPermissionCheck") });
 		const editor = row.settingEl.createDiv({ cls: "recto-zotero-source-editor" });
 		editor.hidden = true;
 		const input = editor.createEl("input", { type: "text" });
@@ -49856,8 +50337,13 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		this.labelControl(input, rectoUiText("settings.zoteroSource"));
 		const save = editor.createEl("button", { text: rectoUiText("settings.zoteroSavePath") });
 		const browse = editor.createEl("button", { text: rectoUiText("settings.chooseFolder") });
+		// 原来行上那个转圈图标（「重新检测」）收进编辑框：它找的是位置，不是同步。
+		const detect = editor.createEl("button", { text: rectoUiText("settings.zoteroAutoDetect") });
+		this.zoteroDetectButton = detect;
 		editor.createSpan({ cls: "recto-zotero-source-help", text: rectoUiText("settings.zoteroFindHint") });
 		const cancel = editor.createEl("button", { text: rectoUiText("dialog.cancel") });
+		const controls = [cancel, save, browse, detect, input];
+		const setBusy = busy => { for (const el of controls) el.disabled = busy; detect.setAttr("aria-busy", busy ? "true" : "false"); };
 		const closeEditor = () => {
 			editor.hidden = true;
 			input.value = s.sourceFolder || "";
@@ -49870,7 +50356,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 			if (saving) return;
 			saving = true;
 			setRectoInlineFeedback(this, "zotero", "");
-			cancel.disabled = save.disabled = browse.disabled = input.disabled = true;
+			setBusy(true);
 			try {
 				const updated = await this.updateSourceFolder(value, s);
 				input.toggleClass("is-rejected", updated === false);
@@ -49883,7 +50369,7 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				setRectoInlineFeedback(this, "zotero", getUserFacingErrorMessage(error, rectoUiText("settings.zoteroSaveFailed")));
 			} finally {
 				saving = false;
-				cancel.disabled = save.disabled = browse.disabled = input.disabled = false;
+				setBusy(false);
 			}
 		};
 		save.addEventListener("click", () => commit(input.value.trim()));
@@ -49900,40 +50386,91 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				if (folder) await commit(folder);
 			} finally { browse.disabled = false; }
 		});
-		const addIcon = (icon, label, action) => row.addButton(button => {
-			button.buttonEl.addClass("recto-zotero-icon-button");
-			button.buttonEl.addClass("clickable-icon");
-			this.labelControl(button.buttonEl, label);
-			setChromeIcon(button.buttonEl.createSpan({ cls: "rc-icon" }), icon);
-			if (icon === "folder-open") {
-				this.zoteroFolderButton = button.buttonEl;
-				button.buttonEl.addClass("recto-settings-directory");
-				this.zoteroFolderLabel = button.buttonEl.createSpan({ text: rectoUiText("settings.setDirectory") });
-				button.buttonEl.setAttr("aria-expanded", "false");
-			} else this.zoteroDetectButton = button.buttonEl;
-			button.onClick(() => action(button));
-		});
-		addIcon("refresh-cw", rectoUiText("settings.zoteroDetectAgain"), async button => {
-			if (button.buttonEl.disabled) return;
-			button.setDisabled(true);
-			button.buttonEl.setAttr("aria-busy", "true");
+		detect.addEventListener("click", async () => {
+			if (saving || detect.disabled) return;
+			saving = true;
+			setRectoInlineFeedback(this, "zotero", "");
+			setBusy(true);
 			try {
-				if (this.plugin.getZoteroConnectionState?.() === "permission") await this.recheckZoteroConnection();
-				else await this.redetectZoteroSource(s);
+				if (await this.redetectZoteroSource(s)) closeEditor();
+			} finally {
+				saving = false;
+				setBusy(false);
 			}
-			finally { button.setDisabled(false); button.buttonEl.setAttr("aria-busy", "false"); }
 		});
-		addIcon("folder-open", rectoUiText("settings.zoteroEditPath"), button => {
-			if (saving) return;
-			if (!editor.hidden) { closeEditor(); return; }
-			editor.hidden = false;
-			input.value = s.sourceFolder || "";
-			input.toggleClass("is-rejected", false);
-			button.buttonEl.setAttr("aria-expanded", "true");
-			input.focus?.();
-			input.select?.();
+		row.addButton(button => {
+			this.zoteroFolderButton = button.buttonEl;
+			button.buttonEl.addClass("recto-settings-directory");
+			setChromeIcon(button.buttonEl.createSpan({ cls: "rc-icon" }), "folder-open");
+			this.zoteroFolderLabel = button.buttonEl.createSpan({ text: rectoUiText("settings.setDirectory") });
+			button.buttonEl.setAttr("aria-expanded", "false");
+			button.onClick(() => {
+				if (saving) return;
+				if (!editor.hidden) { closeEditor(); return; }
+				editor.hidden = false;
+				input.value = s.sourceFolder || "";
+				input.toggleClass("is-rejected", false);
+				button.buttonEl.setAttr("aria-expanded", "true");
+				input.focus?.();
+				input.select?.();
+			});
 		});
-		this.refreshZoteroSourceDescription();
+		return row;
+	}
+
+	// 「Zotero 自动同步」：没导入过时是「导入 Zotero 论文库」+「一键导入」；导入过以后是开关 +「立即同步」。
+	renderZoteroSyncSetting(container) {
+		const row = new obsidian.Setting(container);
+		this.zoteroSyncSetting = row;
+		row.settingEl.addClass("recto-zotero-setting");
+		row.settingEl.addClass("recto-zotero-sync");
+		bindRectoInlineFeedback(this.plugin, "sync", row.descEl);
+		this.zoteroSyncDescription = row.descEl.createDiv({ cls: "recto-zotero-source-description" });
+		this.zoteroStatus = row.descEl.createDiv({ cls: "recto-settings-sync" });
+		this.zoteroSyncWarning = row.descEl.createDiv({ cls: "recto-zotero-source-warning" });
+		this.zoteroPermissionGuide = row.settingEl.createDiv({ cls: "recto-zotero-permission-guide" });
+		this.zoteroPermissionGuide.hidden = true;
+		this.zoteroPermissionGuide.createDiv({ text: rectoUiText(process.platform === "darwin" ? "settings.zoteroPermissionMenuMac" : "settings.zoteroPermissionMenu") });
+		this.zoteroPermissionGuide.createDiv({ text: rectoUiText("settings.zoteroPermissionCheck") });
+		this.zoteroSyncName = this.hasZoteroSync() ? "settings.zoteroAutoSync" : "settings.importLibrary";
+		row.setName(rectoUiText(this.zoteroSyncName));
+		// 开关在前、按钮在后，与同页「Agent」一行同一个顺序。
+		row.addToggle(toggle => {
+			this.zoteroAutoSyncToggle = toggle;
+			toggle.toggleEl?.addClass?.("recto-zotero-sync-toggle");
+			if (toggle.toggleEl) this.labelControl(toggle.toggleEl, rectoUiText("settings.zoteroAutoSync"));
+			// 与刷新时同一个口径（没导入过时不算暂停）。Obsidian 的 setValue 会触发 onChange，
+			// 刷新里改值时用 syncingZoteroToggle 挡住，免得「打开设置页」就替用户改了开关并写盘。
+			toggle.setValue(!(this.hasZoteroSync() && this.plugin.zoteroAutoSyncPaused === true));
+			toggle.onChange(async value => {
+				if (this.syncingZoteroToggle) return;
+				try {
+					await this.plugin.setZoteroAutoSyncEnabled(value === true);
+				} catch (error) {
+					setRectoInlineFeedback(this.plugin, "sync", getUserFacingErrorMessage(error, rectoUiText("notice.settingsSaveFailed")));
+				}
+				this.refreshZoteroSourceDescription();
+				this.refreshAllSetupStatus();
+			});
+		});
+		row.addButton(b => {
+			this.zoteroImportButton = b;
+			b.buttonEl.addClass("recto-settings-import");
+			b.setDisabled(!this.plugin.hasNodeSqlite);
+			b.onClick(() => {
+				// A successful first import switches this same button to sync.
+				const sync = this.hasZoteroSync();
+				const label = rectoUiText(sync ? "settings.checkNow" : "settings.importNow");
+				const pending = rectoUiText(sync ? "settings.checking" : "settings.importing");
+				return this.runSettingButton(b, label, pending, async () => {
+					if (this.plugin.getZoteroConnectionState?.() === "permission") return this.recheckZoteroConnection();
+					if (sync) await this.plugin.maybeRunZoteroAutoCheck({ force: true });
+					else await this.plugin.importZoteroLibrary({ hostEl: this.containerEl });
+					this.refreshZoteroPendingRow();
+					this.refreshAllSetupStatus();
+				});
+			});
+		});
 		return row;
 	}
 
@@ -49953,40 +50490,54 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		return resolveZoteroLibraryImportOptIn({ optedIn: this.plugin.zoteroLibraryImportOptedIn === true, folderMap: this.plugin.folderMap });
 	}
 
+	// 两行一起刷新（名字沿用旧的：路径、同步、授权状态任何一个变了都调它）。
 	refreshZoteroSourceDescription() {
 		if (!this.zoteroSourceDescription) return;
 		const s = this.plugin.settings;
+		const permission = this.plugin.getZoteroConnectionState?.() === "permission";
+		const needsPath = !s.sourceFolder && !permission;
+		const optedIn = this.hasZoteroSync();
+		const paused = optedIn && this.plugin.zoteroAutoSyncPaused === true;
+
+		// 「Zotero 库位置」
 		const desc = this.zoteroSourceDescription;
 		desc.empty();
-		const permission = this.plugin.getZoteroConnectionState?.() === "permission";
-		if (this.zoteroPermissionGuide) this.zoteroPermissionGuide.hidden = !permission;
-		this.zoteroDetectButton.hidden = permission;
-		const needsPath = !s.sourceFolder && !permission;
-		this.zoteroFolderLabel.hidden = !needsPath;
-		this.zoteroFolderButton.toggleClass("recto-zotero-icon-button", !needsPath);
-		this.zoteroFolderButton.toggleClass("clickable-icon", !needsPath);
-		if (this.zoteroImportButton) this.zoteroImportButton.buttonEl.hidden = needsPath;
-		const optedIn = this.hasZoteroSync();
-		if (this.zoteroImportButton && !this.busySettingButtons?.has(this.zoteroImportButton)) {
-			this.zoteroImportButton.setButtonText(rectoUiText(permission ? "settings.zoteroDetectAgain" : optedIn ? "settings.checkNow" : this.plugin.hasNodeSqlite ? "settings.importNow" : "settings.runtimeUnsupported"));
-		}
-		if (permission) {
-			desc.createSpan({ text: rectoUiText("settings.zoteroPermission") });
-			this.zoteroSourceWarning.hidden = true;
-			return;
-		}
 		let storage = "";
 		try { storage = this.plugin.getZoteroStoragePath(); } catch { /* Missing or stale source. */ }
-		const path = storage || s.sourceFolder || rectoUiText("settings.zoteroNoPath");
-		desc.createSpan({ cls: "recto-zotero-source-path", text: rectoUiText("settings.zoteroLocation", { path }) });
-		desc.createSpan({ cls: "recto-zotero-source-purpose", text: rectoUiText(optedIn ? "settings.zoteroCheckHint" : "settings.zoteroImportHint") });
+		desc.createSpan({ cls: "recto-zotero-source-path", text: storage || s.sourceFolder || rectoUiText("settings.zoteroNoPath") });
+		this.zoteroFolderLabel?.setText(rectoUiText(needsPath ? "settings.setDirectory" : "settings.zoteroChangePath"));
 		let warning = "";
-		if (this.plugin.hasNodeSqlite === false) warning = rectoUiText("import.runtimeUpgrade");
-		else if (s.sourceFolder && !isReadableZoteroSource(storage)) warning = rectoUiText("settings.zoteroInvalidSource");
+		if (s.sourceFolder && !isReadableZoteroSource(storage)) warning = rectoUiText("settings.zoteroInvalidSource");
 		else if (s.sourceFolder && !isReadableDirectory(storage)) warning = rectoUiText("settings.zoteroStorageMissing");
 		this.zoteroSourceWarning.empty();
 		this.zoteroSourceWarning.hidden = !warning;
 		if (warning) this.zoteroSourceWarning.createSpan({ text: warning });
+
+		// 「Zotero 自动同步」/「导入 Zotero 论文库」：还没有位置时整行收起，先把位置配好。
+		const sync = this.zoteroSyncSetting;
+		if (!sync) return;
+		sync.settingEl.toggleClass("rc-hidden", needsPath);
+		const name = optedIn ? "settings.zoteroAutoSync" : "settings.importLibrary";
+		if (name !== this.zoteroSyncName) { this.zoteroSyncName = name; sync.setName(rectoUiText(name)); }
+		if (this.zoteroPermissionGuide) this.zoteroPermissionGuide.hidden = !permission;
+		if (this.zoteroImportButton && !this.busySettingButtons?.has(this.zoteroImportButton)) {
+			this.zoteroImportButton.setButtonText(rectoUiText(permission ? "settings.zoteroDetectAgain" : optedIn ? "settings.checkNow" : this.plugin.hasNodeSqlite ? "settings.importNow" : "settings.runtimeUnsupported"));
+		}
+		const toggle = this.zoteroAutoSyncToggle;
+		if (toggle) {
+			if (toggle.toggleEl) toggle.toggleEl.hidden = !optedIn;
+			if (toggle.getValue?.() !== !paused) {
+				this.syncingZoteroToggle = true;
+				try { toggle.setValue(!paused); } finally { this.syncingZoteroToggle = false; }
+			}
+		}
+		const text = this.zoteroSyncDescription;
+		text.empty();
+		text.createSpan({ cls: "recto-zotero-source-purpose", text: rectoUiText(permission ? "settings.zoteroPermission" : !optedIn ? "settings.zoteroImportHint" : paused ? "settings.zoteroPausedHint" : "settings.zoteroCheckHint") });
+		const runtime = this.plugin.hasNodeSqlite === false ? rectoUiText("import.runtimeUpgrade") : "";
+		this.zoteroSyncWarning.empty();
+		this.zoteroSyncWarning.hidden = !runtime;
+		if (runtime) this.zoteroSyncWarning.createSpan({ text: runtime });
 	}
 
 	getDetectedZoteroSourceCandidate() {
@@ -50378,6 +50929,63 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		addAppearanceDropdown("interfaceSurface", "theme", RECTO_INTERFACE_SURFACES);
 	}
 
+	// T260：论文标记。一排只有图标的小方块，点亮的就是启用的：星标固定第 1 个，其余最多点亮 3 个，按点亮顺序编号 2、3、4；
+	// 再点一下熄灭，后面的往前补。名称与「多少篇论文带这个标记」放在悬停提示（aria-label，宿主统一的提示气泡）——
+	// 设置页本来不弹气泡，只图标的方块是例外（用户 2026-12-21 定，settings-render 门里同样只放行它）。
+	// 熄灭的标记不从论文上删，再点亮就恢复。
+	renderPaperMarkSettings(container, s) {
+		const row = new obsidian.Setting(container).setName(rectoUiText("settings.paperFlagPicker"));
+		row.settingEl.addClass("recto-mark-picker-row");
+		const grid = row.controlEl.createDiv({ cls: "recto-mark-picker", attr: { role: "group" } });
+		if (row.nameEl?.id !== undefined) { row.nameEl.id ||= "recto-mark-picker-name"; grid.setAttribute("aria-labelledby", row.nameEl.id); }
+		const countFlag = id => Object.values(this.plugin.paperFlags || {}).filter(flags => Array.isArray(flags) && flags.includes(id)).length;
+		const tiles = HUB_PAPER_FLAG_CATALOG.map(flag => {
+			const tile = grid.createEl("button", { cls: "recto-mark-tile", attr: { type: "button", "data-paper-flag": flag.id, "data-tooltip-position": "top" } });
+			const order = tile.createSpan({ cls: "recto-mark-tile-order", attr: { "aria-hidden": "true" } });
+			setChromeIcon(tile.createSpan({ cls: "recto-mark-tile-icon", attr: { "aria-hidden": "true" } }), flag.icon);
+			tile.addEventListener("click", () => { void toggle(flag.id, tile); });
+			return { id: flag.id, tile, order };
+		});
+		let saving = false;
+		const chosen = () => normalizePaperFlagSlots(s.paperFlagSlots).filter(Boolean);
+		const sync = () => {
+			const on = [HUB_PAPER_FLAG_FIXED, ...chosen()];
+			const full = on.length > HUB_PAPER_FLAG_SLOT_COUNT;
+			for (const { id, tile, order } of tiles) {
+				const index = on.indexOf(id), fixed = id === HUB_PAPER_FLAG_FIXED, lit = index >= 0;
+				const label = rectoUiText(`hub.flag.${id}`), count = countFlag(id);
+				tile.toggleClass("is-on", lit);
+				tile.toggleClass("is-fixed", fixed);
+				order.setText(lit ? String(index + 1) : "");
+				tile.setAttribute("aria-pressed", String(lit));
+				tile.setAttribute("aria-disabled", String(fixed || (!lit && full) || saving));
+				tile.setAttribute("aria-label", fixed ? rectoUiText("settings.paperFlagFixedTile", { label, count })
+					: !lit && full ? rectoUiText("settings.paperFlagFull", { label, count })
+					: rectoUiText("settings.paperFlagTile", { label, count }));
+			}
+		};
+		const toggle = async (id, tile) => {
+			if (saving || tile.getAttribute("aria-disabled") === "true") return;
+			const list = chosen();
+			const next = list.includes(id) ? list.filter(item => item !== id) : [...list, id];
+			saving = true; sync();
+			try { await this.plugin.setHubNavPreferences({ paperFlagSlots: next }); }
+			catch { showRectoNotice(rectoUiText("queue.saveFailed"), { tone: "error" }); }
+			finally { saving = false; sync(); }
+		};
+		sync();
+		new obsidian.Setting(container)
+			.setName(rectoUiText("settings.hubNavReadingStatus"))
+			.setDesc(rectoUiText("settings.hubNavReadingStatusDesc"))
+			.addToggle(toggle => toggle.setValue(s.hubNavReadingStatus !== false).onChange(async value => {
+				try { await this.plugin.setHubNavPreferences({ hubNavReadingStatus: value }); }
+				catch {
+					showRectoNotice(rectoUiText("queue.saveFailed"), { tone: "error" });
+					toggle.setValue(s.hubNavReadingStatus !== false);
+				}
+			}));
+	}
+
 	renderConversionSettings(container, s) {
 		new obsidian.Setting(container).setName(rectoUiText("settings.pdfCleanup"))
 			.setDesc(rectoUiText("settings.pdfCleanupDesc"))
@@ -50737,6 +51345,13 @@ if (process.env.NODE_ENV === "test") {
 		normalizeHubEntry,
 		normalizeHubPaperFlags,
 		normalizeHubPaperFlagStore,
+		HUB_PAPER_FLAG_CATALOG,
+		normalizePaperFlagSlots,
+		resolveInitialPaperFlagSlots,
+		setHubPaperFlagSlots,
+		getHubPaperFlags,
+		visibleHubPaperFlags,
+		isHubPaperFlagActive,
 		normalizeHubTranslationQuality,
 		normalizeHubViewState,
 		normalizeHubPaneWidths,
@@ -50805,6 +51420,7 @@ if (process.env.NODE_ENV === "test") {
 		resolveImportedVaultPdfPath,
 		resolveVaultRelativeAbsolutePath,
 		findImportedPdfVaultPath,
+		findIndexedPaperPdfPath,
 		getZoteroMetadataVenue,
 		getBackendPreferencesPayload,
 		getBackendSelectedPlan,
@@ -50901,6 +51517,7 @@ if (process.env.NODE_ENV === "test") {
 		RECTO_API_UNLOAD_EVENT,
 		shouldRejectBackendMockResult,
 		stripObsoleteLocalSettings,
+		stripDocumentArtifactAlignments,
 		assertRectoPublicArtifactContract,
 		validateRectoSidecar,
 		// T84-S 翻译任意 Markdown 的纯核。**只此一份**——合成器要在 Obsidian 运行时里跑，
