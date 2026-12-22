@@ -1633,7 +1633,7 @@ details.recto-settings-group > .recto-settings-rows {
 
 .recto-settings .recto-mark-picker .recto-mark-tile[aria-disabled="true"] {
 	cursor: default;
-	/* 宿主给 aria-disabled 按钮压了 0.7 透明度；固定的星标是「亮着」不是「不可用」 */
+	/* 宿主给 aria-disabled 按钮压了 0.7 透明度；保存那一瞬全体都是 disabled，亮着的不该跟着暗一下 */
 	opacity: 1;
 }
 
@@ -3145,7 +3145,7 @@ details.recto-settings-group > .recto-settings-rows {
 	--rc-nav-surface: var(--background-secondary);
 	--rc-nav-folder-color: color-mix(in srgb, var(--color-blue, var(--text-muted)) 55%, var(--text-muted));
 	flex: 0 0 clamp(180px, 17%, 260px);
-	/* T260：纵向 flex 只为让底部筛选格 margin-top: auto 落到底；子项一律不收缩，滚动照旧 */
+	/* T260 起纵向 flex（T262 筛选格回到顶部后保留，排版不变）；子项一律不收缩，滚动照旧 */
 	display: flex;
 	flex-direction: column;
 	padding: var(--rc-gap-2);
@@ -3243,17 +3243,32 @@ details.recto-settings-group > .recto-settings-rows {
 	display: none;
 }
 
-/* T260：阅读状态与标记两行图标格挪到左栏底部（照 Zotero 底部的标签筛选：先选上面的分类，再往下细筛）。
-   分类树短时 margin-top: auto 把它推到底，树长时 sticky 钉在可视区底边；左右与下方用负外边距铺满到栏边，
-   底色继承左栏（主题、coss、中性灰、弹出卡片各档自动对上），上沿一条分隔线。 */
-.recto-hub-nav-filters {
+/* T262（用户拍板）：左栏的固定块 = 图标格 + 「最近」 + 「我的文库」，只有分类树滚动。
+   左右与上方用负外边距铺满到栏边，滚上来的分类行被它盖住；底色继承左栏（主题、coss、中性灰、弹出卡片
+   各档自动对上）。下沿线只在滚动后显出来（is-scrolled）：平时「我的文库」与它的分类是一棵树，不隔开。 */
+.recto-hub-nav-pinned {
 	position: sticky;
-	bottom: calc(var(--rc-gap-2) * -1);
+	top: calc(var(--rc-gap-2) * -1);
 	z-index: 1;
-	margin: auto calc(var(--rc-gap-2) * -1) calc(var(--rc-gap-2) * -1);
-	padding: var(--rc-gap-2);
-	border-top: var(--rc-row-border);
+	margin: calc(var(--rc-gap-2) * -1) calc(var(--rc-gap-2) * -1) 0;
+	padding: var(--rc-gap-2) var(--rc-gap-2) 2px;
 	background: inherit;
+}
+
+.recto-hub-nav.is-scrolled .recto-hub-nav-pinned::after {
+	content: "";
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	border-bottom: var(--rc-row-border);
+}
+
+/* 阅读状态与标记两行图标格，下沿一条通栏分隔线。 */
+.recto-hub-nav-filters {
+	margin: 0 calc(var(--rc-gap-2) * -1) var(--rc-gap-1);
+	padding: 0 var(--rc-gap-2) var(--rc-gap-2);
+	border-bottom: var(--rc-row-border);
 }
 
 /* T155：阅读状态（3 格）与附加标记（4 格）各压成一行图标格。格内只有图标与计数，名称在悬停提示里；
@@ -3867,13 +3882,13 @@ details.recto-settings-group > .recto-settings-rows {
 	box-shadow: none;
 	background: transparent;
 	cursor: pointer;
+	transition: background-color 120ms ease-out, opacity 120ms ease-out;
 }
 
 .recto-ui button.recto-hub-flag-add {
 	width: 22px;
 	color: var(--text-muted);
 	opacity: 0;
-	transition: background-color 120ms ease-out;
 }
 
 .recto-hub-flag-add svg {
@@ -3889,9 +3904,23 @@ details.recto-settings-group > .recto-settings-rows {
 	opacity: 1;
 }
 
-.recto-hub-paper-flags[aria-busy="true"] button {
-	cursor: progress;
+/* T263：忙碌底色等 400ms 才上。存盘通常一瞬间就完，立刻铺上再撤掉就是一次闪烁；真慢了才需要告诉人在等。 */
+.recto-ui .recto-hub-paper-flags[aria-busy="true"] button {
 	background: var(--background-modifier-hover);
+	transition: background-color 120ms ease-out 400ms, opacity 120ms ease-out;
+}
+
+/* 就地加减标记：图标边展开边浮现，后面的图标和加号被平滑推开，而不是瞬间跳一格。 */
+.recto-ui button.recto-hub-paper-flag.is-entering {
+	animation: recto-hub-flag-in 180ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.recto-ui button.recto-hub-paper-flag.is-leaving {
+	animation: recto-hub-flag-in 150ms ease-in reverse both;
+}
+
+@keyframes recto-hub-flag-in {
+	from { width: 0; margin-right: -2px; opacity: 0; transform: scale(0.5); }
 }
 
 .recto-ui button.recto-hub-paper-flag:hover,
@@ -3929,6 +3958,14 @@ details.recto-settings-group > .recto-settings-rows {
 	cursor: default;
 }
 
+.recto-ui.recto-hub-flag-menu.is-leaving {
+	animation: recto-hub-flags-leave 100ms ease-in both;
+}
+
+@keyframes recto-hub-flags-leave {
+	to { opacity: 0; transform: translateY(-4px); }
+}
+
 @keyframes recto-hub-flags-enter {
 	from { opacity: 0; transform: translateY(-4px); }
 	to { opacity: 1; transform: translateY(0); }
@@ -3936,7 +3973,8 @@ details.recto-settings-group > .recto-settings-rows {
 
 @media (prefers-reduced-motion: reduce) {
 	.recto-hub-flag-menu { animation: none; }
-	.recto-ui button.recto-hub-flag-add { transition: none; }
+	.recto-ui button:is(.recto-hub-flag-add, .recto-hub-paper-flag) { transition: none; }
+	.recto-ui button.recto-hub-paper-flag:is(.is-entering, .is-leaving) { animation: none; }
 }
 
 .recto-hub-paper-flag svg {
@@ -3945,23 +3983,27 @@ details.recto-settings-group > .recto-settings-rows {
 	stroke-width: 2;
 }
 
-.recto-hub-paper-flag[data-paper-flag="important"] {
-	color: color-mix(in srgb, var(--color-yellow) 82%, var(--text-normal));
-}
+/* T263：每个标记一个颜色，行内、加号浮层、左栏格、设置方块共用这一处；预设库新增标记时在这里补一行（hub-view 门会查）。
+   偏亮的几色往正文色压一点，浅色主题下才看得清。 */
+.recto-ui :is([data-paper-flag="important"], [data-hub-flag="important"]) { --rc-flag-color: color-mix(in srgb, var(--color-yellow) 82%, var(--text-normal)); }
+.recto-ui :is([data-paper-flag="favorite"], [data-hub-flag="favorite"]) { --rc-flag-color: var(--color-pink); }
+.recto-ui :is([data-paper-flag="skimmed"], [data-hub-flag="skimmed"]) { --rc-flag-color: color-mix(in srgb, var(--color-cyan) 82%, var(--text-normal)); }
+.recto-ui :is([data-paper-flag="close-read"], [data-hub-flag="close-read"]) { --rc-flag-color: color-mix(in srgb, var(--color-green) 82%, var(--text-normal)); }
+.recto-ui :is([data-paper-flag="method"], [data-hub-flag="method"]) { --rc-flag-color: color-mix(in srgb, color-mix(in srgb, var(--color-yellow) 50%, var(--color-green)) 82%, var(--text-normal)); }
+.recto-ui :is([data-paper-flag="baseline"], [data-hub-flag="baseline"]) { --rc-flag-color: var(--color-red); }
+.recto-ui :is([data-paper-flag="survey"], [data-hub-flag="survey"]) { --rc-flag-color: color-mix(in srgb, var(--color-orange) 50%, var(--text-muted)); }
+.recto-ui :is([data-paper-flag="cite"], [data-hub-flag="cite"]) { --rc-flag-color: var(--color-purple); }
+.recto-ui :is([data-paper-flag="reproduce"], [data-hub-flag="reproduce"]) { --rc-flag-color: var(--color-blue); }
+.recto-ui :is([data-paper-flag="verify"], [data-hub-flag="verify"]) { --rc-flag-color: color-mix(in srgb, var(--color-orange) 90%, var(--text-normal)); }
 
-.recto-hub-paper-flag[data-paper-flag="reproduce"] {
-	color: var(--color-blue);
-}
-
-.recto-hub-paper-flag[data-paper-flag="cite"] {
-	color: var(--color-purple);
-}
-
-.recto-hub-paper-flag[data-paper-flag="verify"] {
-	color: color-mix(in srgb, var(--color-orange) 90%, var(--text-normal));
+.recto-ui button.recto-hub-paper-flag,
+.recto-hub-nav-chip[data-hub-flag] .recto-hub-nav-chip-icon,
+.recto-mark-tile.is-on .recto-mark-tile-icon {
+	color: var(--rc-flag-color);
 }
 
 .recto-hub-paper-flag[data-paper-flag="important"] svg,
+.recto-hub-paper-flag[data-paper-flag="favorite"] svg,
 .recto-hub-paper-flag[data-paper-flag="cite"] svg {
 	fill: currentColor;
 }

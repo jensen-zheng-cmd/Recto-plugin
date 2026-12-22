@@ -241,11 +241,11 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.sidebarButtons": "左侧功能区按钮",
 		"settings.paperMarks": "论文标记",
 		"settings.paperFlagPicker": "启用的标记",
+		"settings.paperFlagPickerDesc": "最多 4 个。全部关掉后，论文库里不再显示标记；论文上已有的标记会保留。",
 		"settings.paperFlagTile": "{label}：{count} 篇论文",
-		"settings.paperFlagFixedTile": "{label}：固定第 1 个，{count} 篇论文",
-		"settings.paperFlagFull": "{label}：已点亮 3 个，先熄灭一个再点它",
+		"settings.paperFlagFull": "{label}：已点亮 4 个，先熄灭一个再点它",
 		"settings.hubNavReadingStatus": "左栏显示阅读状态",
-		"settings.hubNavReadingStatusDesc": "论文库左栏底部正在读、已读、未读那一行。关掉只是不显示，列表里的圆点和「标记为」菜单照常可用。",
+		"settings.hubNavReadingStatusDesc": "论文库左栏顶部正在读、已读、未读那一行。关掉只是不显示，列表里的圆点和「标记为」菜单照常可用。",
 		"settings.externalFiles": "库外 PDF 与 Markdown",
 		"settings.feedback": "问题反馈",
 		"settings.pendingZotero": "当前有 {count} 项需要您选择：多 PDF 条目或 Zotero 里已删除的论文。自动同步不会删文件。",
@@ -753,7 +753,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"tour.detail.single.title": "详情与操作",
 		"tour.detail.single.body": "这里显示选中那篇的作者、来源和速记。没转换的论文点「转换本篇」；转换好以后，从同一个位置打开正文、译文或 PDF。点「返回列表」回到论文列表。",
 		"tour.context.title": "右键：常用操作都在这里",
-		"tour.context.body": "在论文上点右键，可以复制参考文献，也可以在「标记为」里把它标成重点文献。",
+		"tour.context.body": "在论文上点右键，可以复制参考文献，也可以在「标记为」里给它加上标记。",
 		"tour.context.try.title": "轮到你试试",
 		"tour.context.try.body": "在任意一篇论文上点一下右键。",
 		"tour.context.done.title": "就是这样",
@@ -1855,11 +1855,11 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"settings.sidebarButtons": "Left ribbon buttons",
 		"settings.paperMarks": "Paper marks",
 		"settings.paperFlagPicker": "Marks in use",
+		"settings.paperFlagPickerDesc": "Up to 4. Turn them all off to hide marks in the library. Marks already on papers are kept.",
 		"settings.paperFlagTile": "{label}: {count} papers",
-		"settings.paperFlagFixedTile": "{label}: always mark 1, {count} papers",
-		"settings.paperFlagFull": "{label}: 3 marks are already on. Turn one off first.",
+		"settings.paperFlagFull": "{label}: 4 marks are already on. Turn one off first.",
 		"settings.hubNavReadingStatus": "Show reading status in the sidebar",
-		"settings.hubNavReadingStatusDesc": "The reading / read / unread row at the bottom of the library sidebar. Turning it off only hides the row; list dots and the “Mark as” menu keep working.",
+		"settings.hubNavReadingStatusDesc": "The reading / read / unread row at the top of the library sidebar. Turning it off only hides the row; list dots and the “Mark as” menu keep working.",
 		"settings.externalFiles": "PDFs and Markdown outside the library",
 		"settings.feedback": "Send feedback",
 		"settings.pendingZotero": "{count} Zotero changes need your choice: entries with multiple PDFs or papers deleted from Zotero. Automatic sync will not delete files.",
@@ -2367,7 +2367,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"tour.detail.single.title": "Details and actions",
 		"tour.detail.single.body": "This shows the selected paper’s authors, source and quick notes. Click Convert for a paper that is not converted yet; afterwards, open the text, translation or PDF from the same place. Click Back to list to return.",
 		"tour.context.title": "Right-click for common actions",
-		"tour.context.body": "Right-click a paper to copy its reference, or use “Mark as” to flag it as a key paper.",
+		"tour.context.body": "Right-click a paper to copy its reference, or use “Mark as” to add a mark.",
 		"tour.context.try.title": "Your turn",
 		"tour.context.try.body": "Right-click any paper in the list.",
 		"tour.context.done.title": "That's it",
@@ -4008,7 +4008,7 @@ const DEFAULT_SETTINGS = {
 	// 不进设置页，在 Hub 翻译按钮与「阅读 ▾」下拉里改；见 normalizeRectoTranslationStyle。
 	translationStyle: "plain",
 	paperNoteStyle: "blank",
-	// T260：论文库左栏底部是否显示阅读状态那一行图标格（只管显示，阅读状态本身照常）。
+	// T260：论文库左栏（T262 起在顶部）是否显示阅读状态那一行图标格（只管显示，阅读状态本身照常）。
 	// 标记槽位 paperFlagSlots 故意不放默认值：loadPluginData 靠「没存过」判断要不要按老数据迁移一次。
 	hubNavReadingStatus: true,
 	// T124：论文目录与文件命名。老用户保持「title」；新安装在 loadPluginData 里改成「作者 年份 - 题名」。
@@ -10284,7 +10284,7 @@ class RectoHubNotesStore {
 	forget(recordId) { this.cancelTimer(recordId); this.records.delete(recordId); }
 }
 
-// T260：附加标记改成「预设库 + 槽位」。第 1 格固定「重点文献」，后 3 格由用户在设置里从预设库挑（可空出不用）。
+// T260：附加标记改成「预设库 + 槽位」。T263 起 4 格全由用户在设置里从预设库挑（重点文献不再固定），可以一个都不启用。
 // 标记按 id 存进 data.json 的 paperFlags；换掉某个槽位**不删**论文上的这个标记，只是不再显示，换回来就恢复——
 // 所以存盘归一按整个预设库（HUB_PAPER_FLAG_CATALOG），界面上的增删、筛选、计数只认当前启用的（getHubPaperFlags）。
 // 预设库只增不删、id 永不改名：删掉一个 id，存量论文上的这个标记会在下次归一时被丢掉。
@@ -10301,17 +10301,16 @@ const HUB_PAPER_FLAG_CATALOG = Object.freeze([
 	{ id: "reproduce", icon: "flask-conical" },
 	{ id: "verify", icon: "circle-help" },
 ].map(item => Object.freeze(item)));
-const HUB_PAPER_FLAG_FIXED = "important";
-const HUB_PAPER_FLAG_SLOT_COUNT = 3;
-// 新装默认：大量扫读时最常用的三种——扫过一眼、值得回头精读、写作要引。
-const HUB_PAPER_FLAG_DEFAULT_SLOTS = Object.freeze(["skimmed", "close-read", "cite"]);
+const HUB_PAPER_FLAG_SLOT_COUNT = 4;
+// 新装默认：重点文献，加大量扫读时最常用的三种——扫过一眼、值得回头精读、写作要引。
+const HUB_PAPER_FLAG_DEFAULT_SLOTS = Object.freeze(["important", "skimmed", "close-read", "cite"]);
 // T155–T258 的固定四格；老用户真用过其中哪个，迁移时就留哪个（resolveInitialPaperFlagSlots）。
-const HUB_PAPER_FLAG_LEGACY_SLOTS = Object.freeze(["reproduce", "cite", "verify"]);
+const HUB_PAPER_FLAG_LEGACY_SLOTS = Object.freeze(["important", "reproduce", "cite", "verify"]);
 const HUB_PAPER_FLAG_IDS = new Set(HUB_PAPER_FLAG_CATALOG.map(flag => flag.id));
 
 function normalizePaperFlagSlots(value, fallback = HUB_PAPER_FLAG_DEFAULT_SLOTS) {
 	if (!Array.isArray(value)) return [...fallback];
-	const seen = new Set([HUB_PAPER_FLAG_FIXED]);
+	const seen = new Set();
 	const slots = [];
 	for (let index = 0; index < HUB_PAPER_FLAG_SLOT_COUNT; index++) {
 		const id = typeof value[index] === "string" ? value[index] : "";
@@ -10328,13 +10327,19 @@ function resolveInitialPaperFlagSlots(store) {
 	for (const flags of Object.values(store && typeof store === "object" ? store : {})) {
 		for (const id of Array.isArray(flags) ? flags : []) used.add(id);
 	}
-	const kept = HUB_PAPER_FLAG_LEGACY_SLOTS.filter(id => used.has(id));
+	const kept = HUB_PAPER_FLAG_LEGACY_SLOTS.filter(id => id === "important" || used.has(id)); // 重点文献一直是第 1 个，没用过也留着
 	return normalizePaperFlagSlots([...kept, ...HUB_PAPER_FLAG_DEFAULT_SLOTS.filter(id => !kept.includes(id))]);
+}
+
+// T263：1.2.20 存的是「固定重点文献以外」的 3 格，现在一律存满 4 格（空位为 ""）。按长度认出旧格式，把当时固定的重点文献补回第 1 格；
+// 存过 4 格的不再动——用户关掉重点文献后，不能下次启动又给加回来。
+function migrateStoredPaperFlagSlots(value) {
+	return normalizePaperFlagSlots(Array.isArray(value) && value.length === 3 ? ["important", ...value] : value);
 }
 
 let hubActivePaperFlags = Object.freeze([]);
 function setHubPaperFlagSlots(slots) {
-	const ids = [HUB_PAPER_FLAG_FIXED, ...normalizePaperFlagSlots(slots).filter(Boolean)];
+	const ids = normalizePaperFlagSlots(slots).filter(Boolean);
 	hubActivePaperFlags = Object.freeze(ids.map(id => HUB_PAPER_FLAG_CATALOG.find(flag => flag.id === id)));
 	return hubActivePaperFlags;
 }
@@ -10687,6 +10692,17 @@ function restoreFoldersFromSystemTrash(absolutePaths, platform = process.platfor
 }
 
 // Popovers use their owning window; Hub layout breakpoints remain CSS-only.
+// T263：标记图标与标记浮层的退场——先播完收起动画再移除。期间 inert，点不到也不占焦点；
+// 用计时而不等 animationend：窗口在后台时动画事件可能不来，元素会一直留着。
+function removeHubFlagElement(el, ms) {
+	const win = el.ownerDocument && el.ownerDocument.defaultView;
+	if (!win || !el.isConnected || win.matchMedia("(prefers-reduced-motion: reduce)").matches) { el.remove(); return; }
+	el.inert = true;
+	el.removeClass("is-entering");
+	el.addClass("is-leaving");
+	win.setTimeout(() => el.remove(), ms);
+}
+
 function positionHubFlagPopover(menu, anchor) {
 	const rect = anchor.getBoundingClientRect(), win = anchor.ownerDocument.defaultView;
 	const width = menu.offsetWidth, height = menu.offsetHeight, gap = 4;
@@ -17914,7 +17930,7 @@ function describeRectoReaderMarkMenu(readingStatus, flags = []) {
 	const owned = new Set(visibleHubPaperFlags(flags));
 	return [
 		...READING_STATUS_SEQUENCE.map(id => ({ kind: "status", id, icon: READING_STATUS_ICONS[id], label: `hub.status.${id}`, checked: id === status })),
-		{ kind: "separator" },
+		...(getHubPaperFlags().length ? [{ kind: "separator" }] : []),
 		...getHubPaperFlags().map(flag => ({ kind: "flag", id: flag.id, icon: flag.icon, label: `hub.flag.${flag.id}`, checked: owned.has(flag.id) })),
 	];
 }
@@ -21891,7 +21907,10 @@ class RectoPlugin extends obsidian.Plugin {
 		if (!Array.isArray(this.settings.paperFlagSlots)) {
 			this.settings.paperFlagSlots = resolveInitialPaperFlagSlots(this.paperFlags);
 			migrated = true;
-		} else this.settings.paperFlagSlots = normalizePaperFlagSlots(this.settings.paperFlagSlots);
+		} else {
+			migrated = this.settings.paperFlagSlots.length === 3 || migrated; // T263：旧 3 格 → 4 格
+			this.settings.paperFlagSlots = migrateStoredPaperFlagSlots(this.settings.paperFlagSlots);
+		}
 		setHubPaperFlagSlots(this.settings.paperFlagSlots);
 		if (migrated) await this.save();
 	}
@@ -40866,6 +40885,8 @@ function createRectoHubViewClass(api) {
 			this.registerDomEvent(this.listEl, "contextmenu", (event) => this.handleListContextMenu(event));
 			this.registerDomEvent(this.listEl, "keydown", (event) => this.handleListKeydown(event));
 			this.registerDomEvent(this.navEl, "click", (event) => this.handleNavClick(event));
+			// T262：分类树滚到固定块底下时才画块的下沿线；没滚动时「我的文库」与它的分类之间不该隔一条线。
+			this.registerDomEvent(this.navEl, "scroll", () => this.navEl.toggleClass("is-scrolled", this.navEl.scrollTop > 0));
 			this.registerDomEvent(this.navEl, "contextmenu", (event) => this.handleNavContextMenu(event));
 			// T106：论文行拖到左栏分类。默认移动，按住 Ctrl（Mac 为 ⌥）为添加。
 			this.registerDomEvent(this.listEl, "dragstart", (event) => this.handlePaperDragStart(event));
@@ -40980,6 +41001,8 @@ function createRectoHubViewClass(api) {
 			if (this.searchTimer) clearTimeout(this.searchTimer);
 			this.searchTimer = null;
 			this.cancelNavHoverClose();
+			if (this.navPinnedObserver) this.navPinnedObserver.disconnect();
+			this.navPinnedObserver = null;
 			clearTimeout(this.detailArrivingTimer);
 			if (this.unsubscribeTaskQueue) this.unsubscribeTaskQueue();
 			this.unsubscribeTaskQueue = null;
@@ -41695,7 +41718,7 @@ function createRectoHubViewClass(api) {
 			// **「最近」也是这一维**（T86-C）：正在读/已读/未读是手动标的，「最近」是插件自己记的
 			// ——打开过、转换过、导进来过。四项互斥、各带计数，点击语义与其余三项完全一样。
 			// 「最近」排在最前、带时钟图标、下面一条分隔线（T86-C 第四轮，用户拍板）。
-			// **它和阅读状态格、标记格不是一种东西**：那些是可以和分类叠加的筛选（T260 起在左栏底部），它是一个独立分类模式
+			// **它和阅读状态格、标记格不是一种东西**：那些是可以和分类叠加的筛选（T262 起在左栏最上面），它是一个独立分类模式
 			// ——进它就清掉分类与转换筛选，点任何分类又会退出它。图标与分隔线就是在点破这件事，
 			// 让人在点之前就有预感，而不是点完发现列表行为不一样。
 			// T120：原「全部论文」行删掉——它只清阅读状态、不退出分类，名字与效果对不上。
@@ -41708,9 +41731,13 @@ function createRectoHubViewClass(api) {
 				{ label: rectoUiText("hub.unread"), count: summary.unread, status: "unread", icon: READING_STATUS_ICONS.unread },
 			];
 			// T155：阅读状态与附加标记各压成一行图标格；「最近」仍是整行——它是独立分类模式，压成小格就看不出它和邻居不是一种东西。
-			// T260：两行图标格挪到左栏底部（renderNavFilters）。
+			// T260 挪到底部，T262（用户拍板）回到顶部、放在「最近」之上：底部角落离视线太远，而夹在「最近」与「我的文库」
+			// 之间正是 T260 前被嫌不顺的老位置——这两行都是「看哪一批」的入口，挨着读最顺。
+			// 三样包进同一个固定块（用户拍板）：分类树滚到哪，筛选、「最近」与退回全库的「我的文库」都够得着。
+			const pinned = this.navEl.createDiv({ cls: "recto-hub-nav-pinned" });
+			this.renderNavFilters(pinned, quick.slice(1), scoped);
 			const recent = quick[0];
-			const row = this.navEl.createDiv({ cls: "recto-hub-nav-row is-standalone" });
+			const row = pinned.createDiv({ cls: "recto-hub-nav-row is-standalone" });
 			row.dataset.hubStatus = recent.status;
 			this.markAsButton(row);
 			row.toggleClass("is-active", !this.pendingMode && this.filters.status === recent.status);
@@ -41726,34 +41753,54 @@ function createRectoHubViewClass(api) {
 			}
 			// T120：分类树的根「我的文库」（照 Zotero），点它即退出分类、看全库；计数是全库篇数。
 			// 原「分类」标题上的「包含子分类」开关挪进它的右键菜单；新建顶层分类也在那里。
-			const library = this.navEl.createDiv({ cls: "recto-hub-nav-row is-library" });
+			const library = pinned.createDiv({ cls: "recto-hub-nav-row is-library" });
 			library.dataset.hubLibrary = "";
 			this.markAsButton(library);
 			setChromeIcon(library.createSpan({ cls: "recto-hub-nav-icon", attr: { "aria-hidden": "true" } }), "library");
 			library.createSpan({ cls: "recto-hub-nav-name", text: rectoUiText("hub.myLibrary") });
 			library.createSpan({ cls: "recto-hub-nav-count", text: String(this.entries.length) });
 			this.renderNavTree(this.tree, 0);
-			this.renderNavFilters(quick.slice(1), scoped);
 			this.syncNavState();
+			this.observeNavPinned(pinned);
 		}
 
-		// T260：阅读状态与附加标记两行图标格放在左栏底部（照 Zotero 左栏底部的标签筛选）。它们筛的是上面选中的分类
-		// （与分类 AND，计数也按当前分类算），所以读起来是「先选范围、再往下细筛」；CSS 把这块钉在底部，分类树再长也一直看得见。
-		// 阅读状态行可在设置里隐藏（只是左栏不显示，阅读状态本身照常）；标记格只画启用中的（第 1 格固定重点文献，后 3 格由设置选）。
+		// T262：固定块盖着滚动区的上沿，scrollIntoView 与 Tab 聚焦都得让出它的高度，否则目标行滚到块底下。
+		// 高度随阅读状态行显隐、字号变，所以量实际值。Tab 聚焦靠 ResizeObserver 事先写好（免得每次重画左栏都强制排版）；
+		// 它要等下一帧才回调，所以 revealCollection 重画后立刻滚动前自己再量一次。
+		syncNavScrollPadding() {
+			const pinned = this.navEl.querySelector(".recto-hub-nav-pinned");
+			if (pinned && pinned.offsetHeight) this.navEl.style.scrollPaddingTop = `${pinned.offsetHeight}px`;
+		}
+
+		observeNavPinned(pinned) {
+			if (this.navPinnedObserver) this.navPinnedObserver.disconnect();
+			this.navPinnedObserver = null;
+			const win = this.navEl.ownerDocument && this.navEl.ownerDocument.defaultView;
+			if (!win || typeof win.ResizeObserver !== "function") return;
+			this.navPinnedObserver = new win.ResizeObserver(() => this.syncNavScrollPadding());
+			this.navPinnedObserver.observe(pinned);
+		}
+
+		// T260 / T262：阅读状态与附加标记两行图标格，T262 起放在左栏最上面。它们筛的是下面选中的分类
+		// （与分类 AND，计数也按当前分类算）；和「最近」「我的文库」同在固定块里，分类树再长也一直看得见。
+		// 阅读状态行可在设置里隐藏（只是左栏不显示，阅读状态本身照常）；标记格只画启用中的（设置里最多选 4 个，T263 起可以一个不选，那一行就不画）。
 		// 标记格常驻：数到 0 的变淡但照样能点——按用到与否增减格子，换分类时整块会跳，也像功能缺了几个（T155 用户真机反馈）。
-		renderNavFilters(statusItems, scoped) {
-			const footer = this.navEl.createDiv({ cls: "recto-hub-nav-filters" });
-			if (this.plugin.settings?.hubNavReadingStatus !== false) {
-				const statusChips = footer.createDiv({ cls: "recto-hub-nav-chips" });
+		renderNavFilters(parent, statusItems, scoped) {
+			const flags = getHubPaperFlags(), showStatus = this.plugin.settings?.hubNavReadingStatus !== false;
+			if (!flags.length && !showStatus) return; // 两行都关掉：连分隔线也不留
+			const filtersEl = parent.createDiv({ cls: "recto-hub-nav-filters" });
+			if (showStatus) {
+				const statusChips = filtersEl.createDiv({ cls: "recto-hub-nav-chips" });
 				for (const item of statusItems) {
 					const chip = this.createNavChip(statusChips, item.label, item.count, item.icon, `recto-hub-status-icon is-${item.status}`);
 					chip.dataset.hubStatus = item.status;
 					chip.toggleClass("is-active", !this.pendingMode && this.filters.status === item.status);
 				}
 			}
+			if (!flags.length) return;
 			const flagCounts = countHubPaperFlags(scoped);
-			const flagChips = footer.createDiv({ cls: "recto-hub-nav-chips" });
-			for (const flag of getHubPaperFlags()) {
+			const flagChips = filtersEl.createDiv({ cls: "recto-hub-nav-chips" });
+			for (const flag of flags) {
 				const chip = this.createNavChip(flagChips, rectoUiText(`hub.flag.${flag.id}`), flagCounts[flag.id], flag.icon);
 				chip.dataset.hubFlag = flag.id;
 				chip.toggleClass("is-active", !this.pendingMode && this.filters.flag === flag.id);
@@ -42037,6 +42084,10 @@ function createRectoHubViewClass(api) {
 		syncRowPaperFlags(el, entry) {
 			const flags = visibleHubPaperFlags(entry.paperFlags);
 			let marks = el.querySelector(".recto-hub-paper-flags");
+			// T263：一个标记都没启用时，行内也不留加号。
+			if (!getHubPaperFlags().length) { if (marks) marks.remove(); return; }
+			// 只有就地增删才播进出场；新画的行（滚动、筛选、切标题）直接是最终样子。
+			const animate = !!marks;
 			if (!marks) {
 				marks = el.createSpan({ cls: "recto-hub-paper-flags" });
 				const add = marks.createEl("button", { cls: "recto-hub-flag-add", attr: { type: "button", "aria-label": rectoUiText("hub.flags.add"), title: rectoUiText("hub.flags.add"), "aria-haspopup": "dialog", "aria-expanded": "false" } });
@@ -42049,19 +42100,26 @@ function createRectoHubViewClass(api) {
 				});
 			}
 			const add = marks.querySelector(".recto-hub-flag-add");
-			for (const button of marks.querySelectorAll("[data-paper-flag]")) {
-				if (!flags.includes(button.dataset.paperFlag)) button.remove();
+			for (const button of marks.querySelectorAll("[data-paper-flag]:not(.is-leaving)")) {
+				if (!flags.includes(button.dataset.paperFlag)) removeHubFlagElement(button, 160);
 			}
+			// 正在退场的图标不算位置：算进去会让后面的图标被重新插入，动画从头再播一遍。
+			const settled = node => { while (node && node.classList.contains("is-leaving")) node = node.nextElementSibling; return node; };
 			let previous = null;
 			for (const flag of getHubPaperFlags().filter(item => flags.includes(item.id))) {
-				let icon = marks.querySelector(`[data-paper-flag="${flag.id}"]`);
+				let icon = marks.querySelector(`[data-paper-flag="${flag.id}"]:not(.is-leaving)`);
 				if (!icon) {
 					const label = rectoUiText("hub.flags.remove", { label: rectoUiText(`hub.flag.${flag.id}`) });
 					icon = marks.createEl("button", { cls: "recto-hub-paper-flag", attr: { type: "button", "aria-label": label, title: label, "data-paper-flag": flag.id } });
 					setChromeIcon(icon, flag.icon);
+					if (animate) {
+						const entered = icon;
+						entered.addClass("is-entering");
+						entered.addEventListener("animationend", () => entered.removeClass("is-entering"), { once: true });
+					}
 					icon.addEventListener("click", event => { event.stopPropagation(); void this.runInlinePaperFlagAction(entry.recordId, flag.id, false, icon); });
 				}
-				const next = previous ? previous.nextElementSibling : marks.firstElementChild;
+				const next = settled(previous ? previous.nextElementSibling : marks.firstElementChild);
 				if (icon !== next) marks.insertBefore(icon, next || add);
 				previous = icon;
 			}
@@ -42950,9 +43008,9 @@ function createRectoHubViewClass(api) {
 				const cell = this.findRowEl(entry.recordId)?.querySelector(".recto-hub-col-title");
 				if (cell) this.syncRowPaperFlags(cell, entry);
 			}
-			// T155：左栏标记计数跟着变（某个标记第一次出现 / 全部摘掉时那一行要出现 / 消失）；
-			// 正在按标记筛选时，摘掉标记的论文要离开列表，与按阅读状态筛选时改圆点同一规矩。
-			this.renderNav();
+			// T155：左栏标记计数跟着变；正在按标记筛选时，摘掉标记的论文要离开列表，与按阅读状态筛选时改圆点同一规矩。
+			// T263：只就地改数字。标记格是常驻的，而一次点击会走到这里三次（开始、存盘后、收尾），每次整列重画会闪。
+			this.syncNavState();
 			if (this.filters.flag) this.applyFilters({ preserveDetail: true, preserveScroll: true, quiet: true });
 		}
 
@@ -43007,7 +43065,7 @@ function createRectoHubViewClass(api) {
 				doc.removeEventListener("pointerdown", outside, true); doc.removeEventListener("focusin", outside);
 				doc.removeEventListener("keydown", keydown, true); doc.removeEventListener("scroll", dismiss, true);
 				win.removeEventListener("resize", dismiss); win.removeEventListener("blur", dismiss);
-				menu.remove(); anchor.setAttribute("aria-expanded", "false");
+				removeHubFlagElement(menu, 110); anchor.setAttribute("aria-expanded", "false");
 				this.flagMenuCleanup = null; this.flagMenuRecordId = null;
 				if (focus && anchor.isConnected) anchor.focus({ preventScroll: true });
 			};
@@ -43119,13 +43177,14 @@ function createRectoHubViewClass(api) {
 						.setIcon(flag.icon).setChecked(checked).setDisabled(busy(`flag:add:${flag.id}`))
 						.onClick(() => this.runContextAction(ids, `flag:${checked ? "remove" : "add"}:${flag.id}`)));
 				}
-				child.addSeparator();
+				if (getHubPaperFlags().length) child.addSeparator();
 				for (const status of ["unread", "reading", "read"]) {
 					child.addItem(item => item.setTitle(rectoUiText(`hub.${status}`))
 						.setChecked(entries.every(entry => entry.readingStatus === status))
 						.setDisabled(busy(`status:${status}`) || !entries.some(entry => entry.readingKey))
 						.onClick(() => this.runContextAction(ids, `status:${status}`)));
 				}
+				if (!getHubPaperFlags().length) return;
 				child.addSeparator();
 				add(child, rectoUiText("hub.flags.clear"), "", "flag:clear", !entries.some(entry => visibleHubPaperFlags(entry.paperFlags).length));
 			});
@@ -43436,8 +43495,6 @@ function createRectoHubViewClass(api) {
 			} else {
 				before = this.navEl.querySelector("[data-hub-collection=\"" + UNFILED_COLLECTION + "\"]");
 				before = before ? before.closest(".recto-hub-nav-branch") : null;
-				// T260：左栏底部是筛选格，新建的顶层分类要插在它前面。
-				if (!before) before = this.navEl.querySelector(":scope > .recto-hub-nav-filters");
 			}
 			const row = container.createDiv({ cls: `recto-hub-nav-row recto-hub-nav-editing ${depth ? "is-nested" : "is-root"}` });
 			if (before) container.insertBefore(row, before);
@@ -43509,6 +43566,7 @@ function createRectoHubViewClass(api) {
 		revealCollection(parts) {
 			for (let depth = 1; depth < parts.length; depth++) this.collapsedPaths.delete(getZoteroCollectionPathKey(parts.slice(0, depth)));
 			this.renderNav();
+			this.syncNavScrollPadding();
 			const row = this.navEl.querySelector(`[data-hub-collection="${CSS.escape(getZoteroCollectionPathKey(parts))}"]`);
 			if (row && typeof row.scrollIntoView === "function") row.scrollIntoView({ block: "nearest" });
 		}
@@ -45222,8 +45280,9 @@ class RectoHubTour {
 		const submenu = this.openFakeSubmenu(menu, "mark", this.markSubmenuItems(), run);
 		if (!submenu) return;
 		await this.wait(380, run);
-		await this.pointAtMenuItem(submenu, "important", run);
-		await this.scribble(() => this.liveRect(submenu.items.get("important")), run, 31);
+		const target = getHubPaperFlags()[0]?.id || "read"; // T263：标记可以全关掉，那时圈「已读」
+		await this.pointAtMenuItem(submenu, target, run);
+		await this.scribble(() => this.liveRect(submenu.items.get(target)), run, 31);
 		await this.wait(1400, run);
 		this.closeFakeMenus();
 		this.hideCursor();
@@ -45232,7 +45291,7 @@ class RectoHubTour {
 
 	markSubmenuItems() {
 		const items = getHubPaperFlags().map(flag => ({ id: flag.id, key: `hub.flag.${flag.id}`, icon: flag.icon }));
-		items.push({ separator: true });
+		if (items.length) items.push({ separator: true });
 		for (const status of ["unread", "reading", "read"]) items.push({ id: status, key: `hub.${status}`, icon: "" });
 		return items;
 	}
@@ -50929,12 +50988,13 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		addAppearanceDropdown("interfaceSurface", "theme", RECTO_INTERFACE_SURFACES);
 	}
 
-	// T260：论文标记。一排只有图标的小方块，点亮的就是启用的：星标固定第 1 个，其余最多点亮 3 个，按点亮顺序编号 2、3、4；
-	// 再点一下熄灭，后面的往前补。名称与「多少篇论文带这个标记」放在悬停提示（aria-label，宿主统一的提示气泡）——
+	// T260：论文标记。一排只有图标的小方块，点亮的就是启用的，最多 4 个，按点亮顺序编号；
+	// 再点一下熄灭，后面的往前补；全部熄灭则论文库里不再有标记（T263：重点文献不再固定）。名称与「多少篇论文带这个标记」放在悬停提示（aria-label，宿主统一的提示气泡）——
 	// 设置页本来不弹气泡，只图标的方块是例外（用户 2026-12-21 定，settings-render 门里同样只放行它）。
 	// 熄灭的标记不从论文上删，再点亮就恢复。
 	renderPaperMarkSettings(container, s) {
-		const row = new obsidian.Setting(container).setName(rectoUiText("settings.paperFlagPicker"));
+		const row = new obsidian.Setting(container).setName(rectoUiText("settings.paperFlagPicker"))
+			.setDesc(rectoUiText("settings.paperFlagPickerDesc"));
 		row.settingEl.addClass("recto-mark-picker-row");
 		const grid = row.controlEl.createDiv({ cls: "recto-mark-picker", attr: { role: "group" } });
 		if (row.nameEl?.id !== undefined) { row.nameEl.id ||= "recto-mark-picker-name"; grid.setAttribute("aria-labelledby", row.nameEl.id); }
@@ -50949,19 +51009,16 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 		let saving = false;
 		const chosen = () => normalizePaperFlagSlots(s.paperFlagSlots).filter(Boolean);
 		const sync = () => {
-			const on = [HUB_PAPER_FLAG_FIXED, ...chosen()];
-			const full = on.length > HUB_PAPER_FLAG_SLOT_COUNT;
+			const on = chosen();
+			const full = on.length >= HUB_PAPER_FLAG_SLOT_COUNT;
 			for (const { id, tile, order } of tiles) {
-				const index = on.indexOf(id), fixed = id === HUB_PAPER_FLAG_FIXED, lit = index >= 0;
+				const index = on.indexOf(id), lit = index >= 0;
 				const label = rectoUiText(`hub.flag.${id}`), count = countFlag(id);
 				tile.toggleClass("is-on", lit);
-				tile.toggleClass("is-fixed", fixed);
 				order.setText(lit ? String(index + 1) : "");
 				tile.setAttribute("aria-pressed", String(lit));
-				tile.setAttribute("aria-disabled", String(fixed || (!lit && full) || saving));
-				tile.setAttribute("aria-label", fixed ? rectoUiText("settings.paperFlagFixedTile", { label, count })
-					: !lit && full ? rectoUiText("settings.paperFlagFull", { label, count })
-					: rectoUiText("settings.paperFlagTile", { label, count }));
+				tile.setAttribute("aria-disabled", String((!lit && full) || saving));
+				tile.setAttribute("aria-label", rectoUiText(!lit && full ? "settings.paperFlagFull" : "settings.paperFlagTile", { label, count }));
 			}
 		};
 		const toggle = async (id, tile) => {
@@ -51347,6 +51404,7 @@ if (process.env.NODE_ENV === "test") {
 		normalizeHubPaperFlagStore,
 		HUB_PAPER_FLAG_CATALOG,
 		normalizePaperFlagSlots,
+		migrateStoredPaperFlagSlots,
 		resolveInitialPaperFlagSlots,
 		setHubPaperFlagSlots,
 		getHubPaperFlags,
