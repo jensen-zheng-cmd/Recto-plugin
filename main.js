@@ -1373,13 +1373,36 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"chat.error.tooLarge": "论文和对话内容太长，请新建对话后再问",
 		"chat.error.incomplete": "回答被中止，可以重试",
 		"chat.error.interrupted": "回答中断，可以重试",
-		"chat.starter.contribution": "这篇论文解决什么问题，主要贡献是什么？",
-		"chat.starter.method": "方法的核心思路是什么？和已有方法有何不同？",
-		"chat.starter.experiments": "实验怎么做的，结论可靠吗？有哪些局限？",
-		"chat.quick.explain": "解释这段",
-		"chat.quick.role": "这段在全文中起什么作用？",
-		"chat.quick.simpler": "用更通俗的话说",
-		"chat.quick.formula": "解释这里的公式和符号",
+		"chat.starter.overview": "通俗讲讲这篇论文",
+		"chat.starter.example": "用一个具体例子讲讲它的方法",
+		"chat.starter.evidence": "关键结论靠得住吗？实验是怎么证明的？",
+		"chat.starter.background": "读懂它需要先知道哪些概念？",
+		"chat.quick.explain": "讲讲这段",
+		"chat.quick.plain": "通俗点讲",
+		"chat.quick.example": "举个例子",
+		"chat.quick.walkthrough": "逐句讲",
+		"chat.quick.role": "这段有什么用？",
+		"chat.quick.formula": "讲讲公式",
+		"chat.follow.plain": "再通俗点",
+		"chat.follow.example": "举个例子",
+		"chat.follow.deeper": "讲细一点",
+		"chat.follow.shorter": "只留重点",
+		"chat.annot.explain": "讲讲这里",
+		"chat.edit": "修改这个问题",
+		"chat.editing": "正在修改上一个问题",
+		"chat.editCancel": "取消修改",
+		"chat.variant.previous": "上一版回答",
+		"chat.variant.next": "下一版回答",
+		"chat.elsewhere": "另一段对话还在生成",
+		"chat.elsewhere.view": "查看",
+		"chat.remaining": "今天还剩 {count} 次",
+		"chat.preferences": "回答偏好…",
+		"chat.progress.search": "正在检索论文：{query}",
+		"chat.progress.passages": "正在检索段落：{query}",
+		"chat.progress.outline": "正在看目录：{paper}",
+		"chat.progress.read": "正在阅读：{paper}",
+		"chat.progress.notes": "正在读笔记：{paper}",
+		"chat.progress.list": "正在浏览论文列表…",
 		"chat.viewTitle": "AI 问答",
 		"chat.noPaper": "在中间打开一篇论文后即可提问",
 		"chat.noMarkdown": "这篇论文还没有可读的正文",
@@ -1481,6 +1504,9 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"reader.selection.askAi": "问 AI",
 		"settings.paperChatEnabled": "在论文中显示「问 AI」",
 		"settings.paperChatEnabledDesc": "在页头和选中文字时显示入口。提问需登录，正文、选段和对话会发送至 Recto 云端。",
+		"settings.chatPreferences": "回答偏好",
+		"settings.chatPreferencesDesc": "写下你的专业背景和喜欢的讲法，每次提问都会带上，并随问题发送至 Recto 云端。",
+		"settings.chatPreferencesPlaceholder": "例如：我读电力系统方向，机器学习基础一般。先举例子再讲原理，公式逐个符号解释。",
 		"settings.libraryChatBeta": "分类与全库问答（Beta）",
 		"settings.libraryChatBetaDesc": "可在问答面板切换提问范围。检索到的相关论文段落、笔记和速记片段会发送至 Recto 云端。",
 		"consent.chat": "使用 AI 问答时，会发送当前论文正文、你的问题与本段对话记录；Recto 服务器不保存这些内容，第三方模型服务按其条款处理，可能短期保留（例如缓存）。",
@@ -2987,13 +3013,36 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"chat.error.tooLarge": "This paper and conversation are too long. Start a new conversation and ask again.",
 		"chat.error.incomplete": "The answer was cut off. You can retry.",
 		"chat.error.interrupted": "The answer was interrupted. You can retry.",
-		"chat.starter.contribution": "What problem does this paper solve, and what are its main contributions?",
-		"chat.starter.method": "What is the core idea of the method, and how does it differ from prior work?",
-		"chat.starter.experiments": "How were the experiments done, how reliable are the conclusions, and what are the limitations?",
-		"chat.quick.explain": "Explain this passage",
-		"chat.quick.role": "What role does this passage play in the paper?",
-		"chat.quick.simpler": "Say it more simply",
-		"chat.quick.formula": "Explain the formula and symbols here",
+		"chat.starter.overview": "Explain this paper in plain terms",
+		"chat.starter.example": "Walk me through its method with a concrete example",
+		"chat.starter.evidence": "Do the key conclusions hold up? How do the experiments support them?",
+		"chat.starter.background": "Which concepts do I need to know first?",
+		"chat.quick.explain": "Explain this",
+		"chat.quick.plain": "In plain terms",
+		"chat.quick.example": "Give an example",
+		"chat.quick.walkthrough": "Line by line",
+		"chat.quick.role": "Why is this here?",
+		"chat.quick.formula": "Explain the formula",
+		"chat.follow.plain": "Simpler",
+		"chat.follow.example": "Give an example",
+		"chat.follow.deeper": "More detail",
+		"chat.follow.shorter": "Key points only",
+		"chat.annot.explain": "Explain this part",
+		"chat.edit": "Edit question",
+		"chat.editing": "Editing your last question",
+		"chat.editCancel": "Cancel editing",
+		"chat.variant.previous": "Previous version",
+		"chat.variant.next": "Next version",
+		"chat.elsewhere": "Another conversation is still generating",
+		"chat.elsewhere.view": "View",
+		"chat.remaining": "{count} questions left today",
+		"chat.preferences": "Answer preferences…",
+		"chat.progress.search": "Searching papers: {query}",
+		"chat.progress.passages": "Searching passages: {query}",
+		"chat.progress.outline": "Checking the outline: {paper}",
+		"chat.progress.read": "Reading: {paper}",
+		"chat.progress.notes": "Reading notes: {paper}",
+		"chat.progress.list": "Browsing the paper list…",
 		"chat.viewTitle": "AI Q&A",
 		"chat.noPaper": "Open a paper in the main area to ask about it.",
 		"chat.noMarkdown": "This paper has no readable text yet.",
@@ -3095,6 +3144,9 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"reader.selection.askAi": "Ask AI",
 		"settings.paperChatEnabled": "Show Ask AI in papers",
 		"settings.paperChatEnabledDesc": "Show AI in the header and on text selection. Asking requires sign-in and sends the paper text, selection and chat to Recto.",
+		"settings.chatPreferences": "Answer preferences",
+		"settings.chatPreferencesDesc": "Your background and how you like things explained. Sent to Recto with every question.",
+		"settings.chatPreferencesPlaceholder": "Example: I study power systems and know little machine learning. Start with an example, then explain each symbol in a formula.",
 		"settings.libraryChatBeta": "Collection and library Q&A (Beta)",
 		"settings.libraryChatBetaDesc": "Choose a scope in the chat panel. Relevant passages, notes and quick note excerpts are sent to Recto.",
 		"consent.chat": "When you use AI Q&A, the current paper's text, your question and this conversation are sent. Recto's servers don't keep them; the third-party model service handles them under its own terms and may keep them briefly (for example, in a cache).",
@@ -3993,6 +4045,8 @@ const DEFAULT_SETTINGS = {
 	readerHeadingNav: true,
 	// T218：论文 AI 问答入口（页头「AI 问答」、选区「问 AI」）。读法 !== false。
 	paperChatEnabled: true,
+	// 问答里「关于我与回答偏好」：用户自己写的一段话，每次提问都带上；空 = 不带。
+	chatPreferences: "",
 	// T223：分类 / 全论文库问答（Beta），默认关、谁都能开。读法 === true。
 	libraryChatBeta: false,
 	// T166：Recto 往原文写过格式的论文，「去掉格式记号后的指纹」与见过的逐字哈希；源哈希校验据此认「只差格式」为同一版本。
@@ -14960,8 +15014,48 @@ function isPaperIntakeSideFileText(text, title = "") {
 	return hit / expected.size < 0.8;
 }
 
+// 正文里有没有完整题名（按顺序）。T265：审稿用的预印本每行带行号，题名折行时中间会夹一个数字（SSRN 7302133），
+// 正文一侧的独立 1～3 位数字可以跳过；题名自己的词和数字一个都不能少。
+function hasPaperIntakeTitlePhrase(text, titleKey) {
+	const title = titleKey.split(" ");
+	if (title.length < 4) return false;
+	const key = paperIntakeTitleKey(text);
+	if (` ${key} `.includes(` ${titleKey} `)) return true;
+	const words = key.split(" ");
+	return words.some((word, start) => {
+		if (word !== title[0]) return false;
+		let next = 1;
+		for (let at = start + 1; at < words.length && next < title.length; at++) {
+			if (words[at] === title[next]) next++;
+			else if (!/^\d{1,3}$/.test(words[at])) return false;
+		}
+		return next === title.length;
+	});
+}
+
+// T265：首页词表，另把词尾 1～2 位数字的单位上标去掉（「Chaudhary¹」「Chaudhary1」→ chaudhary），只用于比对作者。
+function paperIntakeAuthorTokens(text) {
+	return paperIntakeTitleKey(text).split(" ").map(word => word.replace(/^([a-z]{2,})\d{1,2}$/, "$1"));
+}
+
+// T265：首页只印「C. Chaudhary」或「Chaudhary C」时，名的首字母要紧挨着姓才算命中。多作者论文至少要命中两位：
+// 评论、回应类文章会整句引用原题名，但通常只写第一作者 et al.。
+function matchPaperIntakeInitialedAuthors(text, creators) {
+	const words = paperIntakeAuthorTokens(String(text || "").slice(0, 6000));
+	const people = creators.map(creator => creator && (creator.lastName ? creator : splitPaperIntakePersonName(creator.name))).filter(Boolean)
+		.map(person => ({ initial: paperIntakeTitleKey(person.firstName).charAt(0), last: paperIntakeTitleKey(person.lastName).split(" ").filter(Boolean) }))
+		.filter(person => /[a-z]/.test(person.initial) && person.last.join("").length >= 2);
+	const matched = people.filter(({ initial, last }) => words.some((_, at) => {
+		if (!last.every((word, offset) => words[at + offset] === word)) return false;
+		if (words[at + last.length] === initial) return true;
+		for (let before = at - 1; before >= Math.max(0, at - 3) && words[before].length === 1; before--) if (words[before] === initial) return true;
+		return false;
+	}));
+	return people.length > 0 && matched.length >= Math.min(2, people.length);
+}
+
 // 与 zotero-local-batch 的 ingest_ready.inspect_pdf 同一道门：前 6 页题名词覆盖 ≥ 0.8；
-// 有作者时要求任一作者命中；题名不足 4 个词又没有作者时不自动接受；没有文字层交给人工。
+// 有作者时要求任一作者命中（T265：整句题名或 DOI 已对上时，首字母加姓也算）；题名不足 4 个词又没有作者时不自动接受；没有文字层交给人工。
 function checkPaperIntakePdfIdentity(input = {}) {
 	const text = String(input.text || "");
 	const title = String(input.title || "");
@@ -14973,22 +15067,24 @@ function checkPaperIntakePdfIdentity(input = {}) {
 	let hit = 0;
 	for (const word of expected) if (found.has(word)) hit++;
 	if (!expected.size || hit / expected.size < 0.8) return { ok: false, reason: "identity_mismatch" };
+	const titleKey = paperIntakeTitleKey(title);
+	const titlePhrase = hasPaperIntakeTitlePhrase(text, titleKey);
+	const doi = normalizePaperIntakeDoi(input.doi);
+	let doiFound = false;
+	if (doi) for (const match of text.slice(0, 20000).matchAll(PAPER_INTAKE_DOI_IN_TEXT)) if (normalizePaperIntakeDoi(match[1]) === doi) { doiFound = true; break; }
 	const authorSets = creators.map(getPaperIntakeCreatorWords).filter(set => set.size);
 	if (authorSets.length) {
+		const names = new Set([...found, ...paperIntakeAuthorTokens(text)]);
 		const matched = authorSets.some(set => {
 			let count = 0;
-			for (const word of set) if (found.has(word)) count++;
+			for (const word of set) if (names.has(word)) count++;
 			return count >= Math.min(2, set.size);
-		});
+		}) || ((titlePhrase || doiFound) && matchPaperIntakeInitialedAuthors(text, creators));
 		if (!matched) return { ok: false, reason: "identity_mismatch" };
 	} else if (expected.size < 4) {
 		return { ok: false, reason: "identity_mismatch" };
 	}
-	const titleKey = paperIntakeTitleKey(title);
-	const doi = normalizePaperIntakeDoi(input.doi);
-	let doiFound = false;
-	if (doi) for (const match of text.slice(0, 20000).matchAll(PAPER_INTAKE_DOI_IN_TEXT)) if (normalizePaperIntakeDoi(match[1]) === doi) { doiFound = true; break; }
-	return { ok: true, authorsChecked: authorSets.length > 0, titlePhrase: titleKey.split(" ").length >= 4 && ` ${paperIntakeTitleKey(text)} `.includes(` ${titleKey} `),
+	return { ok: true, authorsChecked: authorSets.length > 0, titlePhrase,
 		doiFound, arxivStamp: /arXiv:\s*\d{4}\.\d{4,5}/.test(text.slice(0, 6000)) };
 }
 
@@ -15582,16 +15678,16 @@ const RECTO_COMPANIONS = {
 		"SKILL.md": "---\nname: recto-paper-intake\ndescription: Work with the user's Recto paper library in Obsidian. Read, search, compare and cite its papers paragraph by paragraph; add, convert, translate, delete or restore (undo a deletion of) papers (optionally also in Zotero) by DOI, arXiv ID, title, or record_id; file them into new or existing collections (categories) and reorganize collections (move papers, rename, merge, delete); write reading-order quick notes. Use when the user asks about papers in their Recto or Obsidian paper library (summarize, compare, write a review or notes with citations), or asks to add/import/convert/translate/delete papers, reorganize collections, or send feedback (a bug report or suggestion) to Recto: \"\u8bfb\u8bba\u6587\u5e93\", \"\u8fd9\u51e0\u7bc7\u8bb2\u4e86\u4ec0\u4e48\", \"\u6bd4\u8f83\u8fd9\u51e0\u7bc7\", \"\u5199\u7efc\u8ff0\", \"\u6309\u6bb5\u843d\u5f15\u7528\", \"\u6dfb\u52a0\u8bba\u6587\", \"\u8bba\u6587\u5165\u5e93\", \"\u52a0\u5230\u8bba\u6587\u5e93\", \"\u8f6c\u6362\u8bba\u6587\", \"\u7ffb\u8bd1\u8bba\u6587\", \"\u5220\u9664\u8bba\u6587\", \"\u64a4\u9500\u5220\u9664\", \"\u627e\u56de\u8bba\u6587\", \"\u6574\u7406\u5206\u7c7b\", \"\u5408\u5e76\u5206\u7c7b\", \"\u5220\u6389\u8fd9\u4e2a\u5206\u7c7b\", \"\u6574\u7406\u901f\u8bb0\", \"\u6309\u5206\u7c7b\u52a0\u8fdb\u53bb\", \"\u7ed9 Recto \u53cd\u9988\", \"\u62a5\u4e2a bug\", \"\u63d0\u4e2a\u5efa\u8bae\", or wants found papers saved with their PDFs. Works through the library files and Recto's file hand-off folder; no plugin internals, no network ports.\n---\n\n# Recto paper intake\n\nSkill version: 12\n\nRecto (an Obsidian plugin) does the mechanical work \u2014 finding legal open-access PDFs, verifying them, filing them, queueing the rest for the user's browser. Your job is the judgment: choosing papers, checking metadata, writing quick notes, and reporting honestly.\n\nProtocol details and JSON schemas: [references/protocol.md](references/protocol.md).\n\n## Before you start\n\n1. Find the hand-off folder: `<vault>/<paper library>/_recto-intake/` containing `context.json`. Ask the user for the vault path if you don't know it, then search for `_recto-intake/context.json`.\n   - Missing folder \u2192 the user must turn on **Recto settings \u2192 \u8bba\u6587\u5e93 \u2192 \u8fde\u63a5\u4f60\u7684 Agent \u2192 Agent** (English UI: Settings \u2192 Library \u2192 Connect your agent \u2192 Agent). Tell them; don't create the folder yourself.\n2. Read `context.json`: protocol version (must be `1`), existing papers (`papers[].doi` / `title`), collections, pending papers, whether Zotero is available.\n   - If `context.skill_version` is higher than this file's `Skill version`, Recto has a newer copy of this skill at `context.skill_path`. Replace your installed copy with it (tell the user), then re-read it.\n3. **Never read** `.obsidian/plugins/recto/data.json` or anything else in the plugin folder. It holds account data. `context.json`, `papers.jsonl`, and `_recto/AGENT-GUIDE.md` in the library are all you need. (When reading or citing papers, follow `_recto/AGENT-GUIDE.md` for `^rc-` paragraph links, Sidecar page lookup, and `obsidian://recto-open` deep links.)\n\n## First-time walkthrough (skill_version \u2265 10; browser-extension timing \u2265 11)\n\nWhen the user pasted Recto's setup guide (it ends with a hand-off folder path), get them started in short turns, waiting for the user between steps. Recto's own tour has already shown its interface, so don't re-teach it. Use the names exactly as Recto shows them: \u300c\u6dfb\u52a0\u300d, \u300c\u8bba\u6587\u5e93\u300d, \u300c\u5f85\u8865 PDF\u300d, \u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d (English UI: Add, library, Needs PDF, Browser downloads).\n\n1. **Three ways to add papers** \u2014 explain briefly, then move on:\n   - **By hand**: the \u300c\u6dfb\u52a0\u300d button at the top of Recto's \u8bba\u6587\u5e93 (the one the tour pointed at). Paste a paper title, arXiv ID or link, several lines at once; PDFs can be dropped onto the paper list.\n   - **Through you**: the user tells you what they want; you add a whole batch at once, filed into collections, with quick notes. Say that you hand the request to Recto through its hand-off folder and Recto fetches and files the PDFs exactly as the \u300c\u6dfb\u52a0\u300d button does. Don't call it MCP or an API.\n   - **From the browser**: with the Recto browser extension, one click on any paper page saves it to Recto, using the browser's existing sign-in for paywalled papers.\n2. **Demo**: with the user's go-ahead, add the example paper named in the guide into the collection the guide names (\u300cRecto \u793a\u4f8b\u300d in the Chinese guide, \"Recto examples\" in the English one), report the result, and tell the user where it now shows up in Recto. `duplicate` is fine and common: Recto's own tour offers the same example paper, so the user may already have added (and converted) it. Then it is simply filed into the demo collection too.\n3. **Browser extension** (skip when `context.extension_path` is empty) \u2014 depends on the demo result:\n   - The demo paper ended up in \u300c\u5f85\u8865 PDF\u300d (Needs PDF): offer the extension right here. Explain that the publisher blocked the automatic download or the paper is paywalled, and that the extension fetches it with their own sign-in.\n   - The demo paper arrived normally: don't ask about it as a separate step. Mention it as one line in step 4 instead, and walk them through it only if they say yes then (or later, when a paper ends up in \u300c\u5f85\u8865 PDF\u300d).\n\n   If they want it: ask which browser, then walk them through `README.md` in `context.extension_path` one step at a time (developer mode, load the unpacked folder, open Recto settings \u2192 \u8bba\u6587\u5e93, expand \u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d, and pick that browser under \u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d; English UI: Settings \u2192 Library \u2192 expand Browser downloads \u2192 Browser). Finally have them open any paper page and click the extension button, wait a few seconds for Recto to pick up the downloaded PDF, and check that the paper arrived (`context.json \u2192 papers` or the result they see in Recto); if it has not arrived after ~1 minute, check \u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d (PDF transfer folder) under the same Browser downloads section. The user does the clicking; never change browser settings yourself.\n4. **What else you can do** \u2014 one short list, no demos: reorganize collections (move, merge, rename, delete); write or tidy quick notes; convert or translate papers when asked (translation uses their pages); delete papers and restore them within 7 days; when something goes wrong, find out which step failed and, if they want, write and send feedback (bug report or suggestion) with screenshots. If step 3 was deferred, add one line: for paywalled papers you can fetch PDFs through their browser sign-in with the Recto browser extension, and you can set it up whenever they like.\n5. **Clean up** \u2014 depends on the demo result:\n   - `added` (new to the library): ask whether to delete it now (it can be restored within 7 days). Only on an explicit yes: `remove_papers` for it, then a `collections` request deleting the demo collection if it is now empty.\n   - `duplicate` (the user already had it): never offer to delete the paper itself. At most offer to delete the demo collection; deleting a collection never deletes papers.\n\nStick to this list; don't promote other features in the walkthrough. Everything later in this file still applies when the user asks.\n\n## Workflow\n\n1. **Select papers.** Search with your own tools (OpenAlex, Crossref, arXiv, Semantic Scholar\u2026). Mark which ones are already in `context.json \u2192 papers` (match DOI, else exact title). Present candidates to the user when they asked for a search rather than specific papers. Papers already in the library still belong in the request when the user wants them filed into a collection (see \"Collections\"); otherwise skip them.\n2. **Verify identity and metadata.** DOI and title must belong to the same work; prefer the DOI. Give `title` and `creators` when you know them \u2014 Recto uses them to check that a downloaded PDF really is this paper. Give a full `metadata` object only if it is verified (itemType, title, creators); otherwise leave it out and Recto fills metadata from Crossref/OpenAlex.\n3. **Write quick notes** (optional, `quick_note`): three short lines \u2014 `<topic>-<NN>` reading number, what problem and method the paper is about (from the abstract or text you actually read, not guessed), `\u8bfb\u6cd5\uff1a` how to read it. Separate the paper's claims from your reading advice. If you only read the abstract, say so. Never include `[Recto Quick Note v1]` markers.\n4. **Write request files** of about 20 items each (hard limit 50) into `_recto-intake/`. Recto handles one request at a time (about 3 papers in parallel, roughly 10 s per paper on average), so smaller requests return results sooner and keep Recto free between them for the user's own work. Write all of them up front; Recto processes them in name order. For each file: write `<id>.request.json.tmp` first, then rename to `<id>.request.json` so Recto never reads a half-written file. `<id>`: letters, digits, `.`, `_`, `-`.\n5. **Optionally wake Recto** by opening `obsidian://recto-intake` (Recto also notices new files by itself within a few seconds while Obsidian is open).\n6. **Wait for `<id>.result.json`**, polling every 5\u201310 s. While Recto works on a request it keeps `<id>.progress.json` next to it (`done` / `total`, `counts`, `updated_at`, refreshed at least every few seconds while papers finish). Keep waiting as long as `updated_at` keeps moving; tell the user the count when they ask. No progress file and no result means Recto has not started it yet: Obsidian is closed, or Recto is busy with another task (it retries every few seconds) \u2014 wait, and after ~5 minutes with nothing, ask the user to check Obsidian. A progress file whose `updated_at` has not moved for ~5 minutes means Recto stopped (e.g. Obsidian was closed); tell the user, don't resubmit under a new id. If `context.skill_version` is below 4 there is no progress file: allow about 20 s per paper.\n7. **Report** to the user per item: `added`, `duplicate`, `waiting` (with the reason text and `browser_url`), `rejected` / `failed` (with reason). Say how many were added versus waiting; never call a waiting paper done.\n\n## Collections (\u5206\u7c7b)\n\nRecto creates collections on its own: a collection path that does not exist yet appears as soon as a paper is filed into it. You never create folders or edit settings for this.\n\n1. **Plan the tree first.** Read `context.json \u2192 collections` (existing paths, levels separated by ` / `). When the user wants found papers grouped, propose a tree under one parent they name, e.g. `LLM \u52a0\u7535\u529b\u7cfb\u7edf / A \u8d1f\u8377\u9884\u6d4b`, `LLM \u52a0\u7535\u529b\u7cfb\u7edf / B \u8c03\u5ea6\u4f18\u5316`. Show it with the paper count per collection and how many papers are already in the library, and get the user's go-ahead before writing any request. Point out an existing collection with a similar name (reuse it or not is the user's call).\n2. **Names**: no ` / ` inside a single level name (it is the level separator), not `\u672a\u5206\u7c7b\u6761\u76ee`, keep them short.\n3. **In the request**: give each item its own `collections` array (one paper may sit in several collections, up to 10); `collection` (one string) still works, and request-level `collection` is the default for items that give none. List each paper once per request with all its collections, not once per collection.\n4. **Papers already in the library** come back as `duplicate`; Recto adds them to the requested collections (an intake request never removes them from collections they are already in; use the collections action below for that) and reports the paths in `filed_into`. `filing_failed: true` means that paper could not be filed \u2014 tell the user. An intake `quick_note` only fills an empty quick note: the result's `quick_note` says `written`, `unchanged` or `kept_existing` (skill_version \u2265 12). Never report a `kept_existing` note as updated; replace it with the quick notes action (see \"Rewriting quick notes\").\n5. **Many papers**: split into requests of about 20 (new `<id>` each, e.g. `topic-01`, `topic-02`); collections work across requests.\n6. If `context.skill_version` is below 3, Recto is older: it ignores `collections` and does not file duplicates. Use the single `collection` string and tell the user that papers already in the library stay where they are.\n\nReport each request as its result arrives, and at the end give per collection: added, already in the library and filed, waiting, failed.\n\n## Reorganizing collections and deleting papers (skill_version \u2265 6)\n\nTo move papers out of a collection, merge, rename, re-parent or delete collections, write one request with `\"action\": \"collections\"` and an ordered `operations` list (details and fields: protocol.md \u2192 \"Collections action\"). Each paper's current collections are in `context.json \u2192 papers[].collections` (or `papers.jsonl`).\n\n1. **Plan, show, confirm.** Present the change as before \u2192 after (per collection: which papers move where, which collections are renamed or deleted) and get the user's go-ahead before writing the request.\n2. **Order matters.** Steps run in order and stop at the first failure. Typical merge of A into B: `file` with `mode: \"move\"`, `from: A`, `collection: B` for A's papers, then `delete` A. Make a paper live only in B: `file` with `mode: \"set\"`.\n3. **Deleting a collection never deletes papers.** Papers in it are taken out; those left with no collection become unfiled. Say so when you report.\n4. **Report** from `<id>.result.json`: per operation `done` / `failed` (with `reason_text`) / `not_run`, and the final `collections` list. If Recto is older (`context.skill_version` below 6) it rejects these actions with `invalid_action`: tell the user to update Recto, or to do it in Recto's Hub by hand.\n\nTo **delete papers** from the library, write `\"action\": \"remove_papers\"` with `record_ids` (up to 50). Each paper's whole folder \u2014 PDF, Markdown, translation, notes and quick notes \u2014 goes to the system recycle bin; Zotero items stay untouched, and Recto stops syncing those papers in. Recto shows **no** confirmation dialog, so list exactly which papers will be deleted and get an explicit yes in the conversation first. A `busy` result means Recto is running another task: wait until its status bar is idle, then resubmit under a new id.\n\nDeleted papers can be **restored for 7 days** (skill_version \u2265 8; each removed item carries `restorable_until`). When the user asks to undo a deletion, write `\"action\": \"restore_papers\"` with the same `record_ids`. On Windows Recto puts the folders back from the recycle bin itself and brings back the record, reading progress, marks and collections. An item that fails with `not_in_trash` means Recto could not find the folder: ask the user to restore it from the system trash by hand \u2014 Recto picks it up automatically once it is back. Never recreate a deleted paper by re-adding it when the user wants it restored.\n\n## Rewriting quick notes (skill_version \u2265 12)\n\nWhen a reorganization renumbers the reading order, papers already in the library need new quick notes too. Write `\"action\": \"quick_notes\"` with `items` of `record_id` + `quick_note` (details: protocol.md \u2192 \"Quick notes action\").\n\n1. **Read the current notes first.** Send the new notes with `\"mode\": \"if_empty\"`: papers without a quick note get it right away (`written`), the others come back `kept_existing` with the current text in `existing`.\n2. **Plan, show, confirm.** For the `kept_existing` ones, show the user old \u2192 new per paper. Keep anything the user wrote themselves (their own remarks, not an old reading number or your earlier summary) by merging it into the new note, or ask. Get the go-ahead before replacing.\n3. **Replace** with `\"mode\": \"replace\"` (the default). Each `replaced` item returns the old note in `previous`; keep it, so you can undo by writing `previous` back with `replace`.\n4. **Report** per paper: `written` / `replaced` / `unchanged`; `skipped` with `editing` means the user is editing that note in Recto right now \u2014 ask them to finish, then resubmit that item under a new id. Older Recto (`context.skill_version` below 12) answers `invalid_action`: tell the user to update Recto, or give them the notes to paste in Recto's Hub.\n\n## Papers that end up waiting\n\n`waiting` means no legal open copy could be fetched automatically (paywall, bot check, no OA version). Options, in order:\n\n- Set `\"fetch_in_browser\": true` in the request (or ask the user to click \u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d in Recto). Recto opens each paper in the user's own browser; with the Recto browser extension installed, the PDF is saved using the user's existing sign-in (institution, employer or personal subscription) and added automatically. If the extension is not installed yet, `context.extension_path` holds its files and README; walk the user through it.\n- Give the user the `browser_url` list to open themselves.\n- If **you** downloaded a PDF legitimately (e.g. from the author's page), pass it as `pdf_path` with verified `title` + `creators`; Recto still checks the first two pages and rejects a mismatch.\n\nNever solve CAPTCHAs, bypass paywalls, use shadow libraries, or substitute a different paper.\n\n## Converting and translating existing papers (skill_version \u2265 5)\n\nWhen the user asks to convert or translate papers already in the library (get their `record_id` from `context.json` or `papers.jsonl`, or from an intake `result.json`), write a request file with `\"action\"`: `\"convert\"`, `\"translate\"`, or `\"convert_and_translate\"`, and `\"record_ids\": [\"<id>\", ...]` (up to 50 per request).\n\n- Recto validates account session, cloud consent, local PDF/Sidecar, language, and translation-page balance, then enqueues runnable papers into its normal task queue and writes `<id>.result.json` with `queued_count` and per-item `queued` / `skipped` reasons (or request-level `sign_in_required`, `cloud_consent_required`, `insufficient_credits`).\n- Conversion and translation run asynchronously in Recto's queue (visible in Obsidian's status bar). When anything was queued, the result names a `status_file` (`<id>.status.json`, skill_version \u2265 7). Recto keeps it current: each queued paper is `queued` \u2192 `running` \u2192 `done` or `failed` (with `reason` and `reason_text`), and the whole file turns `\"status\": \"finished\"` once every paper has a verdict. Poll it every 30\u201360 s; a conversion usually takes a few minutes per paper. Report `done` / `failed` per paper and read the new Markdown via `papers.jsonl` once it is `done`. With skill_version below 7 there is no status file: watch `papers.jsonl` (`conversion_status`, `translations`) instead.\n- Translations use the user's translation pages. The user asking you to translate is the go-ahead; don't queue translations on your own initiative.\n\n## When something goes wrong\n\nWhen the user says a paper did not arrive, a conversion failed, or Recto \"did nothing\", look before guessing:\n\n- Your own requests: `<id>.result.json` (`reason` / `reason_text` per item, or a request-level `error`), `<id>.progress.json` (`updated_at` still moving?), and for convert / translate the `status_file`.\n- Papers waiting for a PDF: `context.json \u2192 pending` (`reason`, `browser_url`).\n- Paper state: `papers.jsonl` (`conversion_status`, `translations`).\n\nTell the user in plain words which step failed and what they can do (sign in, open the paper in the browser, retry later). If it looks like a Recto bug, offer to send feedback with the facts you found (next section); send only after they say yes.\n\n## Sending feedback to Recto (skill_version \u2265 9)\n\nWhen the user wants to report a Recto problem or suggest something, write the feedback for them and submit it through the hand-off folder (details: protocol.md \u2192 \"Feedback action\"). Recto sends it with the user's account and shows **no** confirmation dialog. The user asking you to send feedback is the go-ahead; if you noticed a problem yourself, suggest it to the user instead of sending it.\n\n1. **Collect facts before writing.** What the user did, what they expected, what actually happened (copy error text exactly: Recto notices, the status bar, `reason_text` in result files), whether it happens again, which paper (title, DOI or `record_id`), Recto version and OS if known. Reproduce it yourself when that is harmless. Screenshots only if the user gave them or you can take them; crop to the part that matters.\n2. **Write `_recto-intake/<id>/feedback.md`** from the template below, in the user's language. Keep facts and guesses apart: a cause you suspect goes under \"\u5df2\u6392\u67e5 / \u63a8\u6d4b\u539f\u56e0\" and says it is a guess. Put each screenshot right after the step it shows: `![\u8bf4\u660e](shots/1.png)` (relative to the .md file; Obsidian `![[shots/1.png]]` also works). Quote paper or Markdown text inside a code block (image links there are not uploaded), and only the part needed; never paste a whole paper, account data, tokens, or anything from the plugin folder.\n3. **Write `<id>.request.json`** (`.tmp` then rename) with `\"action\": \"feedback\"`, `\"category\"` (`issue` / `feature` / `other`) and `\"message_file\": \"<id>/feedback.md\"`.\n4. **Wait for `<id>.result.json`.** `done` with `feedback_id` \u2192 tell the user it was sent and show what you sent. `rejected` \u2192 fix what `error` says (`image` names the file at fault) and resubmit under a new id; `sign_in_required` \u2192 ask the user to sign in to Recto; `submit_failed` \u2192 tell the user `reason_text` and try later under a new id. Older Recto (`context.skill_version` below 9) answers `invalid_action`: give the user the text to paste into Recto's feedback window instead.\n\nBug report template (\u6545\u969c):\n\n```markdown\n# <\u4e00\u53e5\u8bdd\u8bf4\u6e05\u95ee\u9898>\n\n## \u73af\u5883\n- Recto \u7248\u672c\uff1a\u2026\uff08\u77e5\u9053\u624d\u5199\uff09\n- \u7cfb\u7edf\uff1aWindows / macOS / Linux\n\n## \u64cd\u4f5c\u6b65\u9aa4\n1. \u2026\uff08\u4ece\u6253\u5f00 Obsidian \u8d77\uff0c\u4e00\u6b65\u4e00\u884c\uff09\n\n## \u671f\u671b\u7ed3\u679c\n\u2026\n\n## \u5b9e\u9645\u7ed3\u679c\n\u2026\uff08\u62a5\u9519\u539f\u6587\u7167\u6284\uff1b\u622a\u56fe\u63d2\u5728\u5bf9\u5e94\u6b65\u9aa4\u540e\uff09\n\n## \u80fd\u5426\u590d\u73b0\n\u6bcf\u6b21\u90fd\u4f1a / \u5076\u5c14 / \u53ea\u51fa\u73b0\u8fc7\u4e00\u6b21\n\n## \u6d89\u53ca\u7684\u8bba\u6587\n\u6807\u9898\u3001DOI \u6216 record_id\uff1b\u9700\u8981\u65f6\u9644\u76f8\u5173\u539f\u6587\u7247\u6bb5\n\n## \u5df2\u6392\u67e5 / \u63a8\u6d4b\u539f\u56e0\n\u2026\uff08\u63a8\u6d4b\u8981\u5199\u660e\u201c\u63a8\u6d4b\u201d\uff09\n```\n\nSuggestion template (\u5efa\u8bae):\n\n```markdown\n# <\u4e00\u53e5\u8bdd\u8bf4\u6e05\u60f3\u8981\u4ec0\u4e48>\n\n## \u73b0\u5728\u7684\u505a\u6cd5\u4e0e\u4e0d\u4fbf\n## \u5e0c\u671b\u7684\u505a\u6cd5\n## \u4f7f\u7528\u573a\u666f\uff08\u4e3a\u4ec0\u4e48\u9700\u8981\u3001\u591a\u4e45\u7528\u4e00\u6b21\uff09\n```\n\n## Reading and citing papers\n\nFor questions about papers in the library (what a paper says, comparisons, reviews, notes), follow `_recto/AGENT-GUIDE.md` in the library folder; read it first. In short: filter `papers.jsonl` with `rg` / `jq` instead of loading it whole, read only the sections you need from `source_path` / `ch_path`, and cite with `^rc-` paragraph links (`[[src-<stem>#^rc-000123|Smith et al. 2020]]`) in Obsidian notes, or `obsidian://recto-open` links when you answer outside Obsidian. You need no request file for reading.\n\n## Boundaries\n\n- One request = one batch the user authorized. Searching or discussing is not authorization to add.\n- `destination: \"zotero\"` writes into the user's Zotero too (Zotero must be running; first time the user clicks Allow in Zotero). Use it only when the user asked for Zotero.\n- Deleting papers and reorganizing collections each need the user's explicit go-ahead for that exact change; a request to add papers is not permission to move or delete others.\n- Do not edit Recto's notes, papers or settings directly; everything goes through request files.\n- Send feedback only when the user asked for it; it goes out under the user's account.\n",
 	},
 	"recto-browser-extension": {
-		"background.js": "// Recto Paper Fetcher \u2014 background service worker (T100-R).\n// Only tabs that Recto opened with \"#recto-intake=<task>\" become jobs; every other tab is ignored.\n// A job follows its tab through redirects, finds the PDF, saves it as Downloads/Recto/recto-<task>.pdf\n// and closes the tab. Logins, CAPTCHAs and blocks are never handled here: the tab stays open for\n// the user, marked with \"!\" on the toolbar icon; reloading the page after fixing it resumes the job.\nimportScripts(\"resolver.js\");\nconst R = self.RectoResolver;\n\nconst MAX_STEPS = 6;\nconst MAX_WAITS = 8;\nconst WAIT_MS = 4000;\nconst SETTLE_MS = 1500;\nconst JOB_TTL_MS = 45 * 60 * 1000;\nconst OPEN_WAIT_MS = 25000;\n\nconst sleep = ms => new Promise(resolve => setTimeout(resolve, ms));\n\n// T182: once this extension listens to onDeterminingFilename (T144), the browser takes the name from that listener\n// even for the extension's own downloads, and the `filename` given to downloads.download is dropped (2026-11-29: the\n// PDF and metadata landed as \"<site name>.pdf\" and \"\u4e0b\u8f7d.json\", so Recto never found them). Remember the name per URL\n// and hand it back in the listener.\nconst ownNames = new Map();\n\nfunction downloadAs(url, filename) {\n\tconst target = R.stripFragment(url);\n\townNames.set(target, filename);\n\treturn chrome.downloads.download({ url: target, filename, conflictAction: \"overwrite\", saveAs: false });\n}\n\nasync function readJobs() {\n\treturn (await chrome.storage.session.get(\"jobs\")).jobs || {};\n}\n\nasync function writeJob(tabId, job) {\n\tconst jobs = await readJobs();\n\tif (job) jobs[tabId] = job;\n\telse delete jobs[tabId];\n\tawait chrome.storage.session.set({ jobs });\n}\n\nasync function badge(tabId, text, title) {\n\ttry {\n\t\tawait chrome.action.setBadgeText({ tabId, text });\n\t\tawait chrome.action.setBadgeBackgroundColor({ tabId, color: text === \"!\" ? \"#b3261e\" : text === \"\u2713\" ? \"#1e8e3e\" : \"#5f6368\" });\n\t\tif (title) await chrome.action.setTitle({ tabId, title });\n\t} catch { /* tab already closed */ }\n}\n\nconst USER_TITLES = {\n\tchallenge: \"Recto: this page needs you (sign-in, verification or a block). Fix it here, then reload the page.\",\n\taccess: \"Recto: no access to the PDF with the current sign-in. Sign in through your institution, then reload.\",\n\t\"no-pdf\": \"Recto: could not find the PDF on this page. Download it yourself into Downloads/Recto, or close the tab.\",\n\t\"not-pdf\": \"Recto: the site returned a web page instead of a PDF. Check the page, then reload.\",\n\t\"page-blocked\": \"Recto: this site is outside the extension's permissions. Download the PDF yourself.\",\n\ttimeout: \"Recto: gave up waiting. Reload the page to try again.\",\n};\n\nasync function handToUser(tabId, job, reason) {\n\tif (job && job.kind === \"save\") return saveNeedsUser(tabId, job, reason);\n\tawait writeJob(tabId, { ...job, state: \"user\", reason });\n\tawait badge(tabId, \"!\", USER_TITLES[reason] || USER_TITLES.challenge);\n}\n\nasync function evaluate(tabId, pageUrl = \"\") {\n\tlet job = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tif (Date.now() - job.startedAt > JOB_TTL_MS) return handToUser(tabId, job, \"timeout\");\n\tawait sleep(SETTLE_MS);\n\tjob = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tconst currentUrl = pageUrl || job.lastUrl || \"\";\n\tlet info = null;\n\tlet decision = null;\n\ttry {\n\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId }, func: R.collectPageInfo });\n\t\tinfo = result && result.result;\n\t} catch {\n\t\tdecision = R.resolveBlockedPageAction(currentUrl);\n\t}\n\tif (!decision) {\n\t\t// Keep the best page metadata seen along the way (IEEE: the article page has it, the stamp page does not).\n\t\tconst merged = R.mergePageMetadata(job.meta, R.buildPageMetadata(info || {}));\n\t\tif (merged && JSON.stringify(merged) !== JSON.stringify(job.meta)) {\n\t\t\tjob = { ...job, meta: merged };\n\t\t\tawait writeJob(tabId, job);\n\t\t}\n\t\tdecision = R.resolvePdfAction(info || {});\n\t}\n\tif (decision.action === \"wait\") {\n\t\tif (job.waits >= MAX_WAITS) return handToUser(tabId, job, \"challenge\");\n\t\tawait writeJob(tabId, { ...job, waits: job.waits + 1 });\n\t\tawait sleep(WAIT_MS);\n\t\treturn evaluate(tabId);\n\t}\n\tif (decision.action === \"navigate\") {\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tawait writeJob(tabId, plan.job);\n\t\tawait chrome.tabs.update(tabId, { url: decision.url });\n\t\treturn;\n\t}\n\tif (decision.action === \"open\") {\n\t\t// T144 (CNKI): the page itself follows the PDF link, so the site sees its own page as the referrer. The file\n\t\t// the browser then starts is claimed in onDeterminingFilename below; a sign-in page loads in this tab instead.\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tconst claimSince = Date.now();\n\t\tawait writeJob(tabId, { ...plan.job, claimUrl: decision.url, claimSince });\n\t\ttry {\n\t\t\tawait chrome.scripting.executeScript({ target: { tabId }, func: R.followLink, args: [decision.url] });\n\t\t} catch {\n\t\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t\t}\n\t\t// Nothing happened (no file, no new page): leave the tab to the user. A file that starts later is still claimed.\n\t\tawait sleep(OPEN_WAIT_MS);\n\t\tconst later = (await readJobs())[tabId];\n\t\tif (later && later.state === \"working\" && !later.downloadId && later.claimSince === claimSince) await handToUser(tabId, later, \"no-pdf\");\n\t\treturn;\n\t}\n\tif (decision.action === \"download\") {\n\t\t// Remember whether the page offered institutional access, so a failed download is explained as an access problem.\n\t\tjob = { ...job, accessHint: R.noAccess(info || {}) };\n\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t// A save task (T197) writes its record last, after the PDF (finishSave); Recto's own fetches write it first.\n\t\tif (job.kind !== \"save\" && job.meta && !job.metaSaved) {\n\t\t\t// Abstract + keywords go next to the PDF as recto-<task>.json (a data: URL, no network request).\n\t\t\ttry {\n\t\t\t\tconst metaDownloadId = await downloadAs(\n\t\t\t\t\t`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(job.meta))}`, R.metadataName(job.token));\n\t\t\t\tjob = { ...job, metaSaved: true, metaDownloadId };\n\t\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t\t} catch { /* metadata is optional */ }\n\t\t}\n\t\ttry {\n\t\t\tconst downloadId = await downloadAs(decision.url, R.pdfNameFor(job));\n\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\", downloadId });\n\t\t} catch {\n\t\t\tawait handToUser(tabId, job, \"not-pdf\");\n\t\t}\n\t\treturn;\n\t}\n\treturn handToUser(tabId, job, decision.reason || \"challenge\");\n}\n\n// T144: an unpacked extension keeps running the code it was loaded with until someone presses Reload, so after\n// Recto writes a newer copy (a plugin update) fetches would still follow the old rules (2026-11-23: CNKI support\n// was on disk, the browser still ran 0.1.4). Before a Recto tab is handled, compare the version on disk with the\n// running one; when it changed, reload, and the new code restarts the Recto tabs (their address keeps the\n// #recto-intake mark). Reads only this extension's own manifest.json.\nasync function reloadIfUpdated() {\n\tlet onDisk = \"\";\n\ttry {\n\t\tonDisk = (await (await fetch(chrome.runtime.getURL(\"manifest.json\"), { cache: \"no-store\" })).json()).version || \"\";\n\t} catch { return false; }\n\tif (!R.diskCopyChanged(chrome.runtime.getManifest().version, onDisk)) return false;\n\t// T182: session storage is cleared by the reload, and some sites drop the #recto-intake mark while redirecting\n\t// (ScienceDirect: \"\u2026?via=ihub\"). Put the mark back on every job tab first (a fragment change, the page stays), so\n\t// onInstalled below finds and restarts them.\n\tfor (const [tabId, job] of Object.entries(await readJobs().catch(() => ({})))) {\n\t\t// Save tasks (T197) are not restarted: their tabs never carried a mark.\n\t\tconst tab = job && job.token && job.kind !== \"save\" ? await chrome.tabs.get(Number(tabId)).catch(() => null) : null;\n\t\tif (tab && tab.url && !R.tokenFromUrl(tab.url)) await chrome.tabs.update(tab.id, { url: R.withIntakeMark(tab.url, job.token) }).catch(() => {});\n\t}\n\tchrome.runtime.reload();\n\treturn true;\n}\n\nchrome.runtime.onInstalled.addListener(async details => {\n\tif (details.reason !== \"update\") return;\n\t// Only tabs on the sites listed in the manifest expose their address here; only marked ones are reloaded.\n\tfor (const tab of await chrome.tabs.query({}).catch(() => [])) {\n\t\tif (R.tokenFromUrl(tab.url)) await chrome.tabs.reload(tab.id).catch(() => {});\n\t}\n});\n\nchrome.webNavigation.onBeforeNavigate.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst token = R.tokenFromUrl(details.url);\n\tif (!token) return;\n\tif (await reloadIfUpdated()) return;\n\tif (!R.shouldStartJob((await readJobs())[details.tabId], token)) return;\n\tawait writeJob(details.tabId, { token, lastUrl: details.url, state: \"working\", steps: 0, waits: 0, tried: [], startedAt: Date.now() });\n\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n});\n\nchrome.webNavigation.onCompleted.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst job = (await readJobs())[details.tabId];\n\tif (!job) return;\n\t// T197: a save task's background tab starts on about:blank before it is sent to the paper page.\n\tif (job.kind === \"save\" && !/^https?:/i.test(details.url || \"\")) return;\n\t// T182: a job tab reloaded after the site dropped the mark never passes onBeforeNavigate's check; check here too.\n\t// T197: not in the middle of a save task \u2014 a reload would drop it (session storage) before its record is written.\n\tif (job.kind !== \"save\") {\n\t\tif (await reloadIfUpdated()) return;\n\t}\n\tconst lastUrl = /^https?:/i.test(details.url || \"\") ? details.url : job.lastUrl || \"\";\n\tif (job.state === \"user\") {\n\t\t// The user fixed something (signed in, passed a check) and reloaded: resume, and allow the same jumps again.\n\t\tawait writeJob(details.tabId, { ...job, lastUrl, state: \"working\", waits: 0, steps: 0, tried: [] });\n\t\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n\t} else if (job.state !== \"working\") {\n\t\treturn;\n\t} else if (lastUrl && lastUrl !== job.lastUrl) {\n\t\tawait writeJob(details.tabId, { ...job, lastUrl });\n\t}\n\tawait evaluate(details.tabId, lastUrl);\n});\n\n// T144: name the file a job's page started (see \"open\") Recto/recto-<task>.pdf. Downloads made by this extension\n// and any download while no job waits for one are passed through untouched, without being looked at further.\nchrome.downloads.onDeterminingFilename.addListener((item, suggest) => {\n\tif (item.byExtensionId) {\n\t\t// Our own downloads get back the name they were started with (T182); other extensions' pass untouched.\n\t\tconst filename = item.byExtensionId === chrome.runtime.id ? ownNames.get(item.url) || ownNames.get(R.stripFragment(item.url)) : \"\";\n\t\townNames.delete(item.url);\n\t\townNames.delete(R.stripFragment(item.url));\n\t\tif (filename) suggest({ filename, conflictAction: \"overwrite\" });\n\t\telse suggest();\n\t\treturn;\n\t}\n\treadJobs().then(async jobs => {\n\t\tconst tabId = R.claimDownload(jobs, item);\n\t\tif (!tabId) return suggest();\n\t\tconst job = jobs[tabId];\n\t\tawait writeJob(Number(tabId), { ...job, state: \"downloading\", downloadId: item.id, pdfByName: /\\.pdf$/i.test(item.filename || \"\") });\n\t\tsuggest({ filename: R.pdfNameFor(job), conflictAction: \"overwrite\" });\n\t\tawait badge(Number(tabId), \"\u2026\", \"Recto: saving the PDF\");\n\t}).catch(() => suggest());\n\treturn true;\n});\n\nchrome.downloads.onChanged.addListener(async delta => {\n\tif (!delta.state || ![\"complete\", \"interrupted\"].includes(delta.state.current)) return;\n\tconst jobs = await readJobs();\n\t// The metadata file is an internal hand-off: once written, drop it from the browser's download list\n\t// (erase removes the list entry only; Recto moves the file to the Recycle Bin after importing).\n\tconst metaEntry = Object.entries(jobs).find(([, job]) => job.metaDownloadId === delta.id);\n\tif (metaEntry) {\n\t\tif (delta.state.current === \"complete\") await chrome.downloads.erase({ id: delta.id }).catch(() => {});\n\t\t// A save task (T197) is over once its record is written.\n\t\tif (metaEntry[1].kind === \"save\" && metaEntry[1].state === \"recorded\") await writeJob(metaEntry[0], null);\n\t\treturn;\n\t}\n\tconst entry = Object.entries(jobs).find(([, job]) => job.downloadId === delta.id);\n\tif (!entry) return;\n\tconst tabId = Number(entry[0]);\n\tconst job = entry[1];\n\tconst [item] = await chrome.downloads.search({ id: delta.id });\n\t// A file the site itself named *.pdf counts even when served as application/octet-stream (T144).\n\tconst isPdf = delta.state.current === \"complete\" && item && (/pdf/i.test(item.mime || \"\") || !!job.pdfByName);\n\tif (job.kind === \"save\") return settleSaveDownload(entry[0], job, item, isPdf, delta);\n\tif (isPdf) {\n\t\tawait writeJob(tabId, null);\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tawait handToUser(tabId, { ...job, state: \"working\" }, job.accessHint ? \"access\" : \"not-pdf\");\n});\n\nchrome.tabs.onRemoved.addListener(tabId => { void tabClosed(tabId); });\n\nasync function tabClosed(tabId) {\n\tconst job = (await readJobs())[tabId];\n\tawait writeJob(tabId, null);\n\tif (!job || job.kind !== \"save\") return;\n\t// T197: a save task's background tab was closed. A PDF already on its way keeps going (the download does\n\t// not need the tab); otherwise the task ends here and its record still goes to Recto.\n\tif (job.state === \"downloading\" && job.downloadId != null) await writeJob(R.saveJobKey(job.token), { ...job, background: false });\n\telse await finishSave(null, job, \"none\", job.reason || \"timeout\");\n}\n\n// ===== T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab =====\n// Clicking the icon grants activeTab for that one tab only: its page is read once, here, and never navigated or\n// closed. When the PDF needs a jump, a wait or the page's own click, that happens in a new background tab (only on\n// the sites in host_permissions, since activeTab does not reach other tabs), closed once the PDF is saved. The\n// PDF lands as Downloads/Recto/recto-save-<token>.pdf; the record recto-save-<token>.json is written last, also\n// when no PDF could be had (pdf \"none\"), and Recto takes its appearance as \"this save is done\".\nconst SAVE_BUSY_MS = 5 * 60 * 1000;\nconst savingTabs = new Set();\n\nconst SAVE_TITLES = {\n\tworking: \"Recto: saving this paper\u2026\",\n\tsaved: \"Recto: saved. Switch back to Obsidian to see it.\",\n\trefuse: \"Recto: open a paper page or its PDF, then click this button again.\",\n\tfailed: \"Recto: could not write the hand-off file. Click this button again to retry.\",\n\tbackground: \"Recto: this page needs you (sign-in, verification or a block). After fixing it, go back to the paper page and click the Recto button again.\",\n};\n\nconst SAVE_NONE_HINTS = {\n\tchallenge: \"The site asks for a sign-in or a check: finish it (a tab was left open for it), then click the Recto button again on the paper page.\",\n\taccess: \"No access to the PDF with the current sign-in: sign in through your institution, then click the Recto button again.\",\n\t\"no-pdf\": \"No PDF link found on this page: open the PDF itself and click the Recto button again, or save it into Downloads/Recto.\",\n\t\"not-pdf\": \"The site returned a web page instead of a PDF: open the PDF itself and click the Recto button again.\",\n\t\"page-blocked\": \"This site is outside the extension's permissions: open the PDF itself and click the Recto button again.\",\n\ttimeout: \"Gave up waiting: click the Recto button again to retry.\",\n};\n\nfunction saveNoneTitle(reason) {\n\treturn `Recto: saved the paper's details without the PDF; it waits in Recto's list. ${SAVE_NONE_HINTS[reason] || SAVE_NONE_HINTS[\"no-pdf\"]}`;\n}\n\nchrome.action.onClicked.addListener(tab => { void saveCurrentPage(tab); });\n\nasync function saveCurrentPage(tab) {\n\tif (!tab || typeof tab.id !== \"number\" || savingTabs.has(tab.id)) return;\n\tsavingTabs.add(tab.id);\n\ttry {\n\t\tconst jobs = await readJobs();\n\t\t// A tab Recto itself opened, or a save's background tab still at work, is already being fetched.\n\t\tif (jobs[tab.id]) return;\n\t\tif (R.saveInProgress(jobs, tab.id, Date.now(), SAVE_BUSY_MS)) return badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tconst pageUrl = String(tab.url || \"\");\n\t\tif (!/^https?:\\/\\//i.test(pageUrl)) return badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\tconst token = R.saveToken(crypto.getRandomValues(new Uint8Array(6)));\n\t\tconst key = R.saveJobKey(token);\n\t\tlet job = { kind: \"save\", token, pageUrl, userTabId: tab.id, state: \"starting\", startedAt: Date.now() };\n\t\tawait writeJob(key, job);\n\t\tawait badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tlet info = null;\n\t\ttry {\n\t\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: R.collectPageInfo });\n\t\t\tinfo = (result && result.result) || null;\n\t\t} catch { info = null; }\n\t\tconst plan = R.planSave(pageUrl, info, chrome.runtime.getManifest().host_permissions || []);\n\t\tjob = { ...job, meta: info ? R.buildPageMetadata(info) : null, accessHint: info ? R.noAccess(info) : false, failReason: plan.failReason || \"\" };\n\t\tif (plan.mode === \"refuse\") {\n\t\t\tawait writeJob(key, null);\n\t\t\treturn badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\t}\n\t\tif (plan.mode === \"none\") return finishSave(key, job, \"none\", plan.reason);\n\t\tif (plan.mode === \"download\") {\n\t\t\t// The PDF address is known: download it straight away, no new tab.\n\t\t\tawait writeJob(key, { ...job, state: \"downloading\" });\n\t\t\ttry {\n\t\t\t\tconst downloadId = await downloadAs(plan.url, R.saveDownloadName(token));\n\t\t\t\tawait writeJob(key, { ...job, state: \"downloading\", downloadId });\n\t\t\t} catch {\n\t\t\t\tawait finishSave(key, job, \"none\", job.failReason || \"not-pdf\");\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\t\t// plan.mode === \"background\": the existing job machinery runs in a tab of its own, behind the user's tab.\n\t\t// It starts on about:blank so the task is stored under its tab id before the paper page begins loading.\n\t\tconst background = await chrome.tabs.create({ url: \"about:blank\", active: false, windowId: tab.windowId, index: tab.index + 1 });\n\t\tawait writeJob(key, null);\n\t\tawait writeJob(background.id, { ...job, state: \"working\", background: true, waits: 0,\n\t\t\tsteps: plan.navigated ? 1 : 0, tried: plan.navigated ? [plan.url] : [] });\n\t\tawait chrome.tabs.update(background.id, { url: plan.url });\n\t} finally {\n\t\tsavingTabs.delete(tab.id);\n\t}\n}\n\n// The PDF of a save task finished downloading (or failed).\nasync function settleSaveDownload(key, job, item, isPdf, delta) {\n\tif (isPdf) {\n\t\tawait finishSave(key, job, \"saved\", \"\");\n\t\tif (job.background) await chrome.tabs.remove(Number(key)).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tconst reason = job.failReason || (job.accessHint ? \"access\" : \"not-pdf\");\n\tif (job.background) return handToUser(Number(key), { ...job, state: \"working\" }, reason);\n\treturn finishSave(key, job, \"none\", reason);\n}\n\n// A save task's background tab stopped on something only the user can handle: the record is written now\n// (pdf \"none\"), the tab stays open for the user marked \"!\" and is not resumed later (README: click again).\nasync function saveNeedsUser(tabId, job, reason) {\n\tawait finishSave(tabId, job, \"none\", reason);\n\tif (reason === \"page-blocked\") {\n\t\t// Nothing to do in that tab: the site is outside the extension's permissions.\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\treturn;\n\t}\n\tawait badge(tabId, \"!\", SAVE_TITLES.background);\n}\n\n// Write recto-save-<token>.json \u2014 always the last file of a save task \u2014 and show the result on the user's tab.\nasync function finishSave(key, job, pdf, reason) {\n\tconst recordKey = R.saveJobKey(job.token);\n\tif (key !== null && key !== undefined && String(key) !== recordKey) await writeJob(key, null);\n\tconst record = R.buildSaveRecord({ pageUrl: job.pageUrl, savedAt: new Date().toISOString(), pdf, reason, meta: job.meta });\n\tconst done = { kind: \"save\", token: job.token, userTabId: job.userTabId, pageUrl: job.pageUrl, state: \"recorded\", startedAt: job.startedAt };\n\tawait writeJob(recordKey, done);\n\ttry {\n\t\tconst metaDownloadId = await downloadAs(`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(record))}`, R.saveMetadataName(job.token));\n\t\tawait writeJob(recordKey, { ...done, metaDownloadId });\n\t} catch {\n\t\tawait writeJob(recordKey, null);\n\t\tawait badge(job.userTabId, \"!\", SAVE_TITLES.failed);\n\t\treturn;\n\t}\n\tif (record.pdf === \"saved\") await badge(job.userTabId, \"\u2713\", SAVE_TITLES.saved);\n\telse await badge(job.userTabId, \"!\", saveNoneTitle(record.reason));\n}\n\n// T125: Recto looks for the PDFs in the usual Downloads/Desktop places. When this browser saves somewhere else\n// (D:\\Downloads, OneDrive\u2026), Recto never sees them. A minute after a PDF is saved, check whether Recto has taken\n// it (it removes the file once it is in the library). If it is still there, open inbox.html once, which asks the\n// browser to pass the folder to Obsidian (obsidian://recto-intake?inbox=\u2026). Recto only accepts the folder after\n// finding this fetch's own task file in it. Session storage only: forgotten when the browser closes.\nconst INBOX_CHECK_ALARM = \"recto-inbox-check\";\nconst INBOX_CHECK_DELAY_MIN = 1;\n\nasync function scheduleInboxCheck(downloadId, folder) {\n\tif (!folder) return;\n\tconst { inboxKnown, inboxChecks = [] } = await chrome.storage.session.get([\"inboxKnown\", \"inboxChecks\"]);\n\tif (R.sameFolder(inboxKnown, folder)) return;\n\tawait chrome.storage.session.set({ inboxChecks: [...inboxChecks, { id: downloadId, folder }].slice(-10) });\n\tawait chrome.alarms.create(INBOX_CHECK_ALARM, { delayInMinutes: INBOX_CHECK_DELAY_MIN });\n}\n\nchrome.alarms.onAlarm.addListener(async alarm => {\n\tif (alarm.name !== INBOX_CHECK_ALARM) return;\n\tconst { inboxChecks = [] } = await chrome.storage.session.get(\"inboxChecks\");\n\tawait chrome.storage.session.set({ inboxChecks: [] });\n\tif (!inboxChecks.length) return;\n\t// search() starts the browser's file-existence check; the second search reads its result.\n\tconst ids = inboxChecks.map(check => check.id);\n\tfor (const id of ids) await chrome.downloads.search({ id }).catch(() => []);\n\tawait sleep(2000);\n\tlet taken = \"\";\n\tlet left = \"\";\n\tfor (const check of inboxChecks) {\n\t\tconst [item] = await chrome.downloads.search({ id: check.id }).catch(() => []);\n\t\tif (!item) continue;\n\t\tif (item.exists === false) taken = check.folder;\n\t\telse left = check.folder;\n\t}\n\tif (taken && !left) {\n\t\t// Recto already watches this folder: nothing to report.\n\t\tawait chrome.storage.session.set({ inboxKnown: taken });\n\t\treturn;\n\t}\n\tif (!left) return;\n\tawait chrome.storage.session.set({ inboxKnown: left });\n\tawait chrome.tabs.create({ url: chrome.runtime.getURL(`inbox.html#${encodeURIComponent(left)}`), active: true });\n});\n",
+		"background.js": "// Recto Paper Fetcher \u2014 background service worker (T100-R).\n// Only tabs that Recto opened with \"#recto-intake=<task>\" become jobs; every other tab is ignored.\n// A job follows its tab through redirects, finds the PDF, saves it as Downloads/Recto/recto-<task>.pdf\n// and closes the tab. Logins, CAPTCHAs and blocks are never handled here: the tab stays open for\n// the user, marked with \"!\" on the toolbar icon; reloading the page after fixing it resumes the job.\nimportScripts(\"resolver.js\");\nconst R = self.RectoResolver;\n\nconst MAX_STEPS = 6;\nconst MAX_WAITS = 8;\nconst WAIT_MS = 4000;\nconst SETTLE_MS = 1500;\nconst JOB_TTL_MS = 45 * 60 * 1000;\nconst OPEN_WAIT_MS = 25000;\n\nconst sleep = ms => new Promise(resolve => setTimeout(resolve, ms));\n\n// T182: once this extension listens to onDeterminingFilename (T144), the browser takes the name from that listener\n// even for the extension's own downloads, and the `filename` given to downloads.download is dropped (2026-11-29: the\n// PDF and metadata landed as \"<site name>.pdf\" and \"\u4e0b\u8f7d.json\", so Recto never found them). Remember the name per URL\n// and hand it back in the listener.\nconst ownNames = new Map();\n\nfunction downloadAs(url, filename) {\n\tconst target = R.stripFragment(url);\n\townNames.set(target, filename);\n\treturn chrome.downloads.download({ url: target, filename, conflictAction: \"overwrite\", saveAs: false });\n}\n\nasync function readJobs() {\n\treturn (await chrome.storage.session.get(\"jobs\")).jobs || {};\n}\n\nasync function writeJob(tabId, job) {\n\tconst jobs = await readJobs();\n\tif (job) jobs[tabId] = job;\n\telse delete jobs[tabId];\n\tawait chrome.storage.session.set({ jobs });\n}\n\nasync function badge(tabId, text, title) {\n\ttry {\n\t\tawait chrome.action.setBadgeText({ tabId, text });\n\t\tawait chrome.action.setBadgeBackgroundColor({ tabId, color: text === \"!\" ? \"#b3261e\" : text === \"\u2713\" ? \"#1e8e3e\" : \"#5f6368\" });\n\t\tif (title) await chrome.action.setTitle({ tabId, title });\n\t} catch { /* tab already closed */ }\n}\n\nconst USER_TITLES = {\n\tchallenge: \"Recto: this page needs you (sign-in, verification or a block). Fix it here, then reload the page.\",\n\taccess: \"Recto: no access to the PDF with the current sign-in. Sign in through your institution, then reload.\",\n\t\"no-pdf\": \"Recto: could not find the PDF on this page. Download it yourself into Downloads/Recto, or close the tab.\",\n\t\"page-click\": \"Recto: click the PDF download button on this page yourself; Recto takes the file from there.\",\n\t\"not-pdf\": \"Recto: the site returned a web page instead of a PDF. Check the page, then reload.\",\n\t\"page-blocked\": \"Recto: this site is outside the extension's permissions. Download the PDF yourself.\",\n\ttimeout: \"Recto: gave up waiting. Reload the page to try again.\",\n};\n\nasync function handToUser(tabId, job, reason) {\n\tif (job && job.kind === \"save\") return saveNeedsUser(tabId, job, reason);\n\t// T265: on SSRN the file the user downloads by hand is claimed (R.claimDownload). A finished or failed download must\n\t// not stay on the job, or it would count as still busy and nothing could be claimed.\n\tconst { downloadId, ...rest } = job;\n\tconst claimUrl = R.userClaimUrl(job.lastUrl) || job.claimUrl;\n\tawait writeJob(tabId, { ...rest, ...(claimUrl ? { claimUrl } : {}), state: \"user\", reason });\n\tconst title = reason !== \"challenge\" && R.userClaimUrl(job.lastUrl) ? USER_TITLES[\"page-click\"] : USER_TITLES[reason];\n\tawait badge(tabId, \"!\", title || USER_TITLES.challenge);\n}\n\nasync function evaluate(tabId, pageUrl = \"\") {\n\tlet job = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tif (Date.now() - job.startedAt > JOB_TTL_MS) return handToUser(tabId, job, \"timeout\");\n\tawait sleep(SETTLE_MS);\n\tjob = (await readJobs())[tabId];\n\tif (!job || job.state !== \"working\") return;\n\tconst currentUrl = pageUrl || job.lastUrl || \"\";\n\tlet info = null;\n\tlet decision = null;\n\ttry {\n\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId }, func: R.collectPageInfo });\n\t\tinfo = result && result.result;\n\t} catch {\n\t\tdecision = R.resolveBlockedPageAction(currentUrl);\n\t}\n\tif (!decision) {\n\t\t// Keep the best page metadata seen along the way (IEEE: the article page has it, the stamp page does not).\n\t\tconst merged = R.mergePageMetadata(job.meta, R.buildPageMetadata(info || {}));\n\t\tif (merged && JSON.stringify(merged) !== JSON.stringify(job.meta)) {\n\t\t\tjob = { ...job, meta: merged };\n\t\t\tawait writeJob(tabId, job);\n\t\t}\n\t\tdecision = R.resolvePdfAction(info || {});\n\t}\n\tif (decision.action === \"wait\") {\n\t\tif (job.waits >= MAX_WAITS) return handToUser(tabId, job, \"challenge\");\n\t\tawait writeJob(tabId, { ...job, waits: job.waits + 1 });\n\t\tawait sleep(WAIT_MS);\n\t\treturn evaluate(tabId);\n\t}\n\tif (decision.action === \"navigate\") {\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tawait writeJob(tabId, plan.job);\n\t\tawait chrome.tabs.update(tabId, { url: decision.url });\n\t\treturn;\n\t}\n\tif (decision.action === \"open\") {\n\t\t// T144 (CNKI): the page itself follows the PDF link, so the site sees its own page as the referrer. The file\n\t\t// the browser then starts is claimed in onDeterminingFilename below; a sign-in page loads in this tab instead.\n\t\tconst plan = R.planNavigate(job, decision.url, info || {}, MAX_STEPS);\n\t\tif (plan.handTo) return handToUser(tabId, job, plan.handTo);\n\t\tconst claimSince = Date.now();\n\t\tawait writeJob(tabId, { ...plan.job, claimUrl: decision.url, claimSince });\n\t\ttry {\n\t\t\tawait chrome.scripting.executeScript({ target: { tabId }, func: R.followLink, args: [decision.url] });\n\t\t} catch {\n\t\t\treturn handToUser(tabId, job, \"page-blocked\");\n\t\t}\n\t\t// Nothing happened (no file, no new page): leave the tab to the user. A file that starts later is still claimed.\n\t\tawait sleep(OPEN_WAIT_MS);\n\t\tconst later = (await readJobs())[tabId];\n\t\tif (later && later.state === \"working\" && !later.downloadId && later.claimSince === claimSince) await handToUser(tabId, later, \"no-pdf\");\n\t\treturn;\n\t}\n\tif (decision.action === \"download\") {\n\t\t// Remember whether the page offered institutional access, so a failed download is explained as an access problem.\n\t\tjob = { ...job, accessHint: R.noAccess(info || {}) };\n\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t// A save task (T197) writes its record last, after the PDF (finishSave); Recto's own fetches write it first.\n\t\tif (job.kind !== \"save\" && job.meta && !job.metaSaved) {\n\t\t\t// Abstract + keywords go next to the PDF as recto-<task>.json (a data: URL, no network request).\n\t\t\ttry {\n\t\t\t\tconst metaDownloadId = await downloadAs(\n\t\t\t\t\t`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(job.meta))}`, R.metadataName(job.token));\n\t\t\t\tjob = { ...job, metaSaved: true, metaDownloadId };\n\t\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\" });\n\t\t\t} catch { /* metadata is optional */ }\n\t\t}\n\t\ttry {\n\t\t\tconst downloadId = await downloadAs(decision.url, R.pdfNameFor(job));\n\t\t\tawait writeJob(tabId, { ...job, state: \"downloading\", downloadId });\n\t\t} catch {\n\t\t\tawait handToUser(tabId, job, \"not-pdf\");\n\t\t}\n\t\treturn;\n\t}\n\treturn handToUser(tabId, job, decision.reason || \"challenge\");\n}\n\n// T144: an unpacked extension keeps running the code it was loaded with until someone presses Reload, so after\n// Recto writes a newer copy (a plugin update) fetches would still follow the old rules (2026-11-23: CNKI support\n// was on disk, the browser still ran 0.1.4). Before a Recto tab is handled, compare the version on disk with the\n// running one; when it changed, reload, and the new code restarts the Recto tabs (their address keeps the\n// #recto-intake mark). Reads only this extension's own manifest.json.\nasync function reloadIfUpdated() {\n\tlet onDisk = \"\";\n\ttry {\n\t\tonDisk = (await (await fetch(chrome.runtime.getURL(\"manifest.json\"), { cache: \"no-store\" })).json()).version || \"\";\n\t} catch { return false; }\n\tif (!R.diskCopyChanged(chrome.runtime.getManifest().version, onDisk)) return false;\n\t// T182: session storage is cleared by the reload, and some sites drop the #recto-intake mark while redirecting\n\t// (ScienceDirect: \"\u2026?via=ihub\"). Put the mark back on every job tab first (a fragment change, the page stays), so\n\t// onInstalled below finds and restarts them.\n\tfor (const [tabId, job] of Object.entries(await readJobs().catch(() => ({})))) {\n\t\t// Save tasks (T197) are not restarted: their tabs never carried a mark.\n\t\tconst tab = job && job.token && job.kind !== \"save\" ? await chrome.tabs.get(Number(tabId)).catch(() => null) : null;\n\t\tif (tab && tab.url && !R.tokenFromUrl(tab.url)) await chrome.tabs.update(tab.id, { url: R.withIntakeMark(tab.url, job.token) }).catch(() => {});\n\t}\n\tchrome.runtime.reload();\n\treturn true;\n}\n\nchrome.runtime.onInstalled.addListener(async details => {\n\tif (details.reason !== \"update\") return;\n\t// Only tabs on the sites listed in the manifest expose their address here; only marked ones are reloaded.\n\tfor (const tab of await chrome.tabs.query({}).catch(() => [])) {\n\t\tif (R.tokenFromUrl(tab.url)) await chrome.tabs.reload(tab.id).catch(() => {});\n\t}\n});\n\nchrome.webNavigation.onBeforeNavigate.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst token = R.tokenFromUrl(details.url);\n\tif (!token) return;\n\tif (await reloadIfUpdated()) return;\n\tif (!R.shouldStartJob((await readJobs())[details.tabId], token)) return;\n\tawait writeJob(details.tabId, { token, lastUrl: details.url, state: \"working\", steps: 0, waits: 0, tried: [], startedAt: Date.now() });\n\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n});\n\nchrome.webNavigation.onCompleted.addListener(async details => {\n\tif (details.frameId !== 0) return;\n\tconst job = (await readJobs())[details.tabId];\n\tif (!job) return;\n\t// T197: a save task's background tab starts on about:blank before it is sent to the paper page.\n\tif (job.kind === \"save\" && !/^https?:/i.test(details.url || \"\")) return;\n\t// T182: a job tab reloaded after the site dropped the mark never passes onBeforeNavigate's check; check here too.\n\t// T197: not in the middle of a save task \u2014 a reload would drop it (session storage) before its record is written.\n\tif (job.kind !== \"save\") {\n\t\tif (await reloadIfUpdated()) return;\n\t}\n\tconst lastUrl = /^https?:/i.test(details.url || \"\") ? details.url : job.lastUrl || \"\";\n\tif (job.state === \"user\") {\n\t\t// The user fixed something (signed in, passed a check) and reloaded: resume, and allow the same jumps again.\n\t\tawait writeJob(details.tabId, { ...job, lastUrl, state: \"working\", waits: 0, steps: 0, tried: [] });\n\t\tawait badge(details.tabId, \"\u2026\", \"Recto: looking for the PDF\");\n\t} else if (job.state !== \"working\") {\n\t\treturn;\n\t} else if (lastUrl && lastUrl !== job.lastUrl) {\n\t\tawait writeJob(details.tabId, { ...job, lastUrl });\n\t}\n\tawait evaluate(details.tabId, lastUrl);\n});\n\n// T144: name the file a job's page started (see \"open\") Recto/recto-<task>.pdf. Downloads made by this extension\n// and any download while no job waits for one are passed through untouched, without being looked at further.\nchrome.downloads.onDeterminingFilename.addListener((item, suggest) => {\n\tif (item.byExtensionId) {\n\t\t// Our own downloads get back the name they were started with (T182); other extensions' pass untouched.\n\t\tconst filename = item.byExtensionId === chrome.runtime.id ? ownNames.get(item.url) || ownNames.get(R.stripFragment(item.url)) : \"\";\n\t\townNames.delete(item.url);\n\t\townNames.delete(R.stripFragment(item.url));\n\t\tif (filename) suggest({ filename, conflictAction: \"overwrite\" });\n\t\telse suggest();\n\t\treturn;\n\t}\n\treadJobs().then(async jobs => {\n\t\tconst tabId = R.claimDownload(jobs, item);\n\t\tif (!tabId) return suggest();\n\t\tconst job = jobs[tabId];\n\t\tawait writeJob(Number(tabId), { ...job, state: \"downloading\", downloadId: item.id, pdfByName: /\\.pdf$/i.test(item.filename || \"\") });\n\t\tsuggest({ filename: R.pdfNameFor(job), conflictAction: \"overwrite\" });\n\t\tawait badge(Number(tabId), \"\u2026\", \"Recto: saving the PDF\");\n\t}).catch(() => suggest());\n\treturn true;\n});\n\nchrome.downloads.onChanged.addListener(async delta => {\n\tif (!delta.state || ![\"complete\", \"interrupted\"].includes(delta.state.current)) return;\n\tconst jobs = await readJobs();\n\t// The metadata file is an internal hand-off: once written, drop it from the browser's download list\n\t// (erase removes the list entry only; Recto moves the file to the Recycle Bin after importing).\n\tconst metaEntry = Object.entries(jobs).find(([, job]) => job.metaDownloadId === delta.id);\n\tif (metaEntry) {\n\t\tif (delta.state.current === \"complete\") await chrome.downloads.erase({ id: delta.id }).catch(() => {});\n\t\t// A save task (T197) is over once its record is written.\n\t\tif (metaEntry[1].kind === \"save\" && metaEntry[1].state === \"recorded\") await writeJob(metaEntry[0], null);\n\t\treturn;\n\t}\n\tconst entry = Object.entries(jobs).find(([, job]) => job.downloadId === delta.id);\n\tif (!entry) return;\n\tconst tabId = Number(entry[0]);\n\tconst job = entry[1];\n\tconst [item] = await chrome.downloads.search({ id: delta.id });\n\t// A file the site itself named *.pdf counts even when served as application/octet-stream (T144).\n\tconst isPdf = delta.state.current === \"complete\" && item && (/pdf/i.test(item.mime || \"\") || !!job.pdfByName);\n\tif (job.kind === \"save\") return settleSaveDownload(entry[0], job, item, isPdf, delta);\n\tif (isPdf) {\n\t\tawait writeJob(tabId, null);\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tawait handToUser(tabId, { ...job, state: \"working\" }, job.accessHint ? \"access\" : \"not-pdf\");\n});\n\nchrome.tabs.onRemoved.addListener(tabId => { void tabClosed(tabId); });\n\nasync function tabClosed(tabId) {\n\tconst job = (await readJobs())[tabId];\n\tawait writeJob(tabId, null);\n\tif (!job || job.kind !== \"save\") return;\n\t// T197: a save task's background tab was closed. A PDF already on its way keeps going (the download does\n\t// not need the tab); otherwise the task ends here and its record still goes to Recto.\n\tif (job.state === \"downloading\" && job.downloadId != null) await writeJob(R.saveJobKey(job.token), { ...job, background: false });\n\telse await finishSave(null, job, \"none\", job.reason || \"timeout\");\n}\n\n// ===== T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab =====\n// Clicking the icon grants activeTab for that one tab only: its page is read once, here, and never navigated or\n// closed. When the PDF needs a jump, a wait or the page's own click, that happens in a new background tab (only on\n// the sites in host_permissions, since activeTab does not reach other tabs), closed once the PDF is saved. The\n// PDF lands as Downloads/Recto/recto-save-<token>.pdf; the record recto-save-<token>.json is written last, also\n// when no PDF could be had (pdf \"none\"), and Recto takes its appearance as \"this save is done\".\nconst SAVE_BUSY_MS = 5 * 60 * 1000;\nconst savingTabs = new Set();\n\nconst SAVE_TITLES = {\n\tworking: \"Recto: saving this paper\u2026\",\n\tsaved: \"Recto: saved. Switch back to Obsidian to see it.\",\n\trefuse: \"Recto: open a paper page or its PDF, then click this button again.\",\n\tfailed: \"Recto: could not write the hand-off file. Click this button again to retry.\",\n\tbackground: \"Recto: this page needs you (sign-in, verification or a block). After fixing it, go back to the paper page and click the Recto button again.\",\n};\n\nconst SAVE_NONE_HINTS = {\n\tchallenge: \"The site asks for a sign-in or a check: finish it (a tab was left open for it), then click the Recto button again on the paper page.\",\n\taccess: \"No access to the PDF with the current sign-in: sign in through your institution, then click the Recto button again.\",\n\t\"no-pdf\": \"No PDF link found on this page: open the PDF itself and click the Recto button again, or save it into Downloads/Recto.\",\n\t\"not-pdf\": \"The site returned a web page instead of a PDF: open the PDF itself and click the Recto button again.\",\n\t\"page-blocked\": \"This site is outside the extension's permissions: open the PDF itself and click the Recto button again.\",\n\ttimeout: \"Gave up waiting: click the Recto button again to retry.\",\n};\n\nfunction saveNoneTitle(reason) {\n\treturn `Recto: saved the paper's details without the PDF; it waits in Recto's list. ${SAVE_NONE_HINTS[reason] || SAVE_NONE_HINTS[\"no-pdf\"]}`;\n}\n\nchrome.action.onClicked.addListener(tab => { void saveCurrentPage(tab); });\n\nasync function saveCurrentPage(tab) {\n\tif (!tab || typeof tab.id !== \"number\" || savingTabs.has(tab.id)) return;\n\tsavingTabs.add(tab.id);\n\ttry {\n\t\tconst jobs = await readJobs();\n\t\t// A tab Recto itself opened, or a save's background tab still at work, is already being fetched.\n\t\tif (jobs[tab.id]) return;\n\t\tif (R.saveInProgress(jobs, tab.id, Date.now(), SAVE_BUSY_MS)) return badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tconst pageUrl = String(tab.url || \"\");\n\t\tif (!/^https?:\\/\\//i.test(pageUrl)) return badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\tconst token = R.saveToken(crypto.getRandomValues(new Uint8Array(6)));\n\t\tconst key = R.saveJobKey(token);\n\t\tlet job = { kind: \"save\", token, pageUrl, userTabId: tab.id, state: \"starting\", startedAt: Date.now() };\n\t\tawait writeJob(key, job);\n\t\tawait badge(tab.id, \"\u2026\", SAVE_TITLES.working);\n\t\tlet info = null;\n\t\ttry {\n\t\t\tconst [result] = await chrome.scripting.executeScript({ target: { tabId: tab.id }, func: R.collectPageInfo });\n\t\t\tinfo = (result && result.result) || null;\n\t\t} catch { info = null; }\n\t\tconst plan = R.planSave(pageUrl, info, chrome.runtime.getManifest().host_permissions || []);\n\t\tjob = { ...job, meta: info ? R.buildPageMetadata(info) : null, accessHint: info ? R.noAccess(info) : false, failReason: plan.failReason || \"\" };\n\t\tif (plan.mode === \"refuse\") {\n\t\t\tawait writeJob(key, null);\n\t\t\treturn badge(tab.id, \"!\", SAVE_TITLES.refuse);\n\t\t}\n\t\tif (plan.mode === \"none\") return finishSave(key, job, \"none\", plan.reason);\n\t\tif (plan.mode === \"download\") {\n\t\t\t// The PDF address is known: download it straight away, no new tab.\n\t\t\tawait writeJob(key, { ...job, state: \"downloading\" });\n\t\t\ttry {\n\t\t\t\tconst downloadId = await downloadAs(plan.url, R.saveDownloadName(token));\n\t\t\t\tawait writeJob(key, { ...job, state: \"downloading\", downloadId });\n\t\t\t} catch {\n\t\t\t\tawait finishSave(key, job, \"none\", job.failReason || \"not-pdf\");\n\t\t\t}\n\t\t\treturn;\n\t\t}\n\t\t// plan.mode === \"background\": the existing job machinery runs in a tab of its own, behind the user's tab.\n\t\t// It starts on about:blank so the task is stored under its tab id before the paper page begins loading.\n\t\tconst background = await chrome.tabs.create({ url: \"about:blank\", active: false, windowId: tab.windowId, index: tab.index + 1 });\n\t\tawait writeJob(key, null);\n\t\tawait writeJob(background.id, { ...job, state: \"working\", background: true, waits: 0,\n\t\t\tsteps: plan.navigated ? 1 : 0, tried: plan.navigated ? [plan.url] : [] });\n\t\tawait chrome.tabs.update(background.id, { url: plan.url });\n\t} finally {\n\t\tsavingTabs.delete(tab.id);\n\t}\n}\n\n// The PDF of a save task finished downloading (or failed).\nasync function settleSaveDownload(key, job, item, isPdf, delta) {\n\tif (isPdf) {\n\t\tawait finishSave(key, job, \"saved\", \"\");\n\t\tif (job.background) await chrome.tabs.remove(Number(key)).catch(() => {});\n\t\tawait scheduleInboxCheck(delta.id, R.folderOf(item.filename));\n\t\treturn;\n\t}\n\t// A login page or block saved under a .pdf name would only confuse Recto's inbox: remove it.\n\tif (delta.state.current === \"complete\") await chrome.downloads.removeFile(delta.id).catch(() => {});\n\tconst reason = job.failReason || (job.accessHint ? \"access\" : \"not-pdf\");\n\tif (job.background) return handToUser(Number(key), { ...job, state: \"working\" }, reason);\n\treturn finishSave(key, job, \"none\", reason);\n}\n\n// A save task's background tab stopped on something only the user can handle: the record is written now\n// (pdf \"none\"), the tab stays open for the user marked \"!\" and is not resumed later (README: click again).\nasync function saveNeedsUser(tabId, job, reason) {\n\tawait finishSave(tabId, job, \"none\", reason);\n\tif (reason === \"page-blocked\") {\n\t\t// Nothing to do in that tab: the site is outside the extension's permissions.\n\t\tawait chrome.tabs.remove(tabId).catch(() => {});\n\t\treturn;\n\t}\n\tawait badge(tabId, \"!\", SAVE_TITLES.background);\n}\n\n// Write recto-save-<token>.json \u2014 always the last file of a save task \u2014 and show the result on the user's tab.\nasync function finishSave(key, job, pdf, reason) {\n\tconst recordKey = R.saveJobKey(job.token);\n\tif (key !== null && key !== undefined && String(key) !== recordKey) await writeJob(key, null);\n\tconst record = R.buildSaveRecord({ pageUrl: job.pageUrl, savedAt: new Date().toISOString(), pdf, reason, meta: job.meta });\n\tconst done = { kind: \"save\", token: job.token, userTabId: job.userTabId, pageUrl: job.pageUrl, state: \"recorded\", startedAt: job.startedAt };\n\tawait writeJob(recordKey, done);\n\ttry {\n\t\tconst metaDownloadId = await downloadAs(`data:application/json;charset=utf-8,${encodeURIComponent(JSON.stringify(record))}`, R.saveMetadataName(job.token));\n\t\tawait writeJob(recordKey, { ...done, metaDownloadId });\n\t} catch {\n\t\tawait writeJob(recordKey, null);\n\t\tawait badge(job.userTabId, \"!\", SAVE_TITLES.failed);\n\t\treturn;\n\t}\n\tif (record.pdf === \"saved\") await badge(job.userTabId, \"\u2713\", SAVE_TITLES.saved);\n\telse await badge(job.userTabId, \"!\", saveNoneTitle(record.reason));\n}\n\n// T125: Recto looks for the PDFs in the usual Downloads/Desktop places. When this browser saves somewhere else\n// (D:\\Downloads, OneDrive\u2026), Recto never sees them. A minute after a PDF is saved, check whether Recto has taken\n// it (it removes the file once it is in the library). If it is still there, open inbox.html once, which asks the\n// browser to pass the folder to Obsidian (obsidian://recto-intake?inbox=\u2026). Recto only accepts the folder after\n// finding this fetch's own task file in it. Session storage only: forgotten when the browser closes.\nconst INBOX_CHECK_ALARM = \"recto-inbox-check\";\nconst INBOX_CHECK_DELAY_MIN = 1;\n\nasync function scheduleInboxCheck(downloadId, folder) {\n\tif (!folder) return;\n\tconst { inboxKnown, inboxChecks = [] } = await chrome.storage.session.get([\"inboxKnown\", \"inboxChecks\"]);\n\tif (R.sameFolder(inboxKnown, folder)) return;\n\tawait chrome.storage.session.set({ inboxChecks: [...inboxChecks, { id: downloadId, folder }].slice(-10) });\n\tawait chrome.alarms.create(INBOX_CHECK_ALARM, { delayInMinutes: INBOX_CHECK_DELAY_MIN });\n}\n\nchrome.alarms.onAlarm.addListener(async alarm => {\n\tif (alarm.name !== INBOX_CHECK_ALARM) return;\n\tconst { inboxChecks = [] } = await chrome.storage.session.get(\"inboxChecks\");\n\tawait chrome.storage.session.set({ inboxChecks: [] });\n\tif (!inboxChecks.length) return;\n\t// search() starts the browser's file-existence check; the second search reads its result.\n\tconst ids = inboxChecks.map(check => check.id);\n\tfor (const id of ids) await chrome.downloads.search({ id }).catch(() => []);\n\tawait sleep(2000);\n\tlet taken = \"\";\n\tlet left = \"\";\n\tfor (const check of inboxChecks) {\n\t\tconst [item] = await chrome.downloads.search({ id: check.id }).catch(() => []);\n\t\tif (!item) continue;\n\t\tif (item.exists === false) taken = check.folder;\n\t\telse left = check.folder;\n\t}\n\tif (taken && !left) {\n\t\t// Recto already watches this folder: nothing to report.\n\t\tawait chrome.storage.session.set({ inboxKnown: taken });\n\t\treturn;\n\t}\n\tif (!left) return;\n\tawait chrome.storage.session.set({ inboxKnown: left });\n\tawait chrome.tabs.create({ url: chrome.runtime.getURL(`inbox.html#${encodeURIComponent(left)}`), active: true });\n});\n",
 		"icons/icon-128.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAYAAADDPmHLAAAC2ElEQVR42u3YIXLyQBiAYVxdHSeorKtjZkVPwKzB1dXhcJW4HqQOh6tjVW/QE9Th6nD8MBNmEP9AKJDshke8mux+D8kmvRRDT7ebTQDAJgAgAASAABAAAkAACAABIAAEgAAQALfZXYrhJcXwkWL4TjGsM2iZYlhsru09xfAIwPUapxh+Mhn6oWYboA8AXK5+9Q9bF9SqulMBcIHhfxc2/P3GbQMYbDZw1HLDapB/uf5FwcPfNWwawPag9FYdTnLaiM8Uw9MJ65h0YPjr6txy3xSA7Q99Zf5sHNVcx29HAGybNgVgXsgBaXBkHa8dGv7uVfHqAJ4L2pDFkbV8dgzAugb6swHMCtuQQ+/Ky5p3kmnLB9yXEx65k2sDKO116dBZ4GIb2tDXyeWlzgHnXMjqxgCMMvpeMc8BwBqA1poBAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUBCAFQCtNc8BwPeNAZhkMvy7FMMyBwCzwgA8HFhLnQ1dVZs6arGXFMPXJcGeA+C5oOEvjqzls8AzzbEG1wZQ91nUdqsam/HaseEv687wXAD3J9yS2hr+qOY6fjsEYNoUgN2h5K3mc7TJtrf1pxPWMenI8H8q0I0B2G/Q8iFp2zDF0P/j9S86AGB4ypp7Gb3b5lC/wNfb/canrtnQ/4+gtDvBqnpF7AFwucbV8zT34c+OfOMA4MwD7vaf9ZHRo2FZ3aHeUwyP567RkG88mwCATQBAAAgAASAABIAAEAACQAAIAAGgrvYPwRFdAEWAxmAAAAAASUVORK5CYII=" },
 		"icons/icon-16.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAAAUklEQVR42mM4EGDDQATWxoKVQXLICkLRsCVUbseBAJv/OHAfzIAfOBS4Q+nHBwJsVqHhjyA5mAG4bAiF0quweOvqqAGjBlDdAIqTMsWZiezsDACYVNtUgkhhxwAAAABJRU5ErkJggg==" },
 		"icons/icon-32.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAAkklEQVR42mM4EGDDMJCYYTg5QOZAgI02EZiP2g5gPxBgs/FAgM1/IvGPAwE2hbgcEHMgwGYVEbgPajFIz2ISLEfGfugOkCHRgGSovh9IYlcJ4MdIahejO0CbRAc0QPUhixGKrlAktatGHTDqgFEHjDpg1AGjDhh1wKgDRh0w6Bww4I3SAW+WD4qOyZDsmg3t3jEASKUGxMzM2JMAAAAASUVORK5CYII=" },
 		"icons/icon-48.png": { base64: "iVBORw0KGgoAAAANSUhEUgAAADAAAAAwCAYAAABXAvmHAAAAyUlEQVR42u3ZIQ4CMRCF4TpOwClwuE1G4HBkDJfgBEgOgltXh0POBZA4TsAlICS7yZglLYXdlPzimYqZ+ZqqTjCVUHMCAAAARm3YmMr2gyymBrwGuJjKoyAnU5nnAFamcjSVmJG2uzFfZ2Yqt8Lh+5xTAZvCRntXa/el4fs0KYBY2OTqarXu/G4qy+5JpWb95nJGAcSB85z42gcAAAAAAAAAAAAAAAAAAAAAAAAAAAAAqAAwyedu9d/r1S84/mLFxJKPPTEAAL/PExMHGKxqQpPCAAAAAElFTkSuQmCC" },
 		"inbox.html": "<!doctype html>\n<html>\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n<title>Recto</title>\n<link rel=\"icon\" type=\"image/png\" href=\"icons/icon-32.png\">\n<style>\n\t/* Same tokens as the Recto panel (styles.css .recto-ui): brand red, 4/8/12/16 gaps, 6/10/14 radii, Lucide icons. */\n\t:root {\n\t\t--rc-brand: #c0503c;\n\t\t--rc-brand-contrast: #ffffff;\n\t\t--rc-bg: #f6f5f2;\n\t\t--rc-surface: #ffffff;\n\t\t--rc-surface-2: #f1f0ec;\n\t\t--rc-border: #e3e1db;\n\t\t--rc-text: #1f1e1c;\n\t\t--rc-muted: #6b6860;\n\t\t--rc-success: #2f7d4f;\n\t\t--rc-gap-1: 4px;\n\t\t--rc-gap-2: 8px;\n\t\t--rc-gap-3: 12px;\n\t\t--rc-gap-4: 16px;\n\t\t--rc-radius-s: 6px;\n\t\t--rc-radius-m: 10px;\n\t\t--rc-radius-l: 14px;\n\t\t--rc-font-ui: \"Inter\", \"Segoe UI\", system-ui, -apple-system, \"PingFang SC\", \"Microsoft YaHei\", sans-serif;\n\t\t--rc-font-mono: ui-monospace, \"Cascadia Mono\", Consolas, monospace;\n\t\tcolor-scheme: light dark;\n\t}\n\t@media (prefers-color-scheme: dark) {\n\t\t:root {\n\t\t\t--rc-brand: #e08a77;\n\t\t\t--rc-brand-contrast: #202020;\n\t\t\t--rc-bg: #1c1c1c;\n\t\t\t--rc-surface: #262626;\n\t\t\t--rc-surface-2: #2f2f2f;\n\t\t\t--rc-border: #3a3a3a;\n\t\t\t--rc-text: #e6e4df;\n\t\t\t--rc-muted: #a19d94;\n\t\t\t--rc-success: #6cc18e;\n\t\t}\n\t}\n\t* { box-sizing: border-box; }\n\tbody { margin: 0; min-height: 100vh; background: var(--rc-bg); color: var(--rc-text); font: 14px/1.6 var(--rc-font-ui); -webkit-font-smoothing: antialiased; }\n\tmain { max-width: 520px; margin: 0 auto; padding: 12vh var(--rc-gap-4) var(--rc-gap-4); }\n\t.card { background: var(--rc-surface); border: 1px solid var(--rc-border); border-radius: var(--rc-radius-l); padding: 28px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.05); }\n\t.brand { display: inline-flex; align-items: center; gap: var(--rc-gap-2); font-weight: 650; font-size: 15px; letter-spacing: -0.01em; margin-bottom: 20px; }\n\t.brand svg { width: 18px; height: 18px; color: var(--rc-brand); }\n\th1 { font-size: 18px; font-weight: 650; line-height: 1.4; margin: 0 0 var(--rc-gap-2); }\n\tp { margin: 0; }\n\t.lead { color: var(--rc-muted); margin-bottom: var(--rc-gap-3); }\n\t.path { display: flex; align-items: center; gap: var(--rc-gap-2); padding: 10px var(--rc-gap-3); margin-bottom: 20px; background: var(--rc-surface-2); border-radius: var(--rc-radius-m); font: 13px/1.5 var(--rc-font-mono); word-break: break-all; }\n\t.icon { flex: 0 0 auto; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }\n\t.path .icon { color: var(--rc-muted); }\n\tol { list-style: none; counter-reset: step; margin: 0 0 20px; padding: 0; display: grid; gap: var(--rc-gap-3); }\n\tli { counter-increment: step; display: grid; grid-template-columns: 22px 1fr; gap: var(--rc-gap-3); align-items: start; }\n\tli::before { content: counter(step); width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; color: var(--rc-brand); background: color-mix(in srgb, var(--rc-brand) 12%, transparent); }\n\tli b { font-weight: 600; }\n\t.actions { display: flex; flex-wrap: wrap; gap: var(--rc-gap-2); }\n\tbutton { display: inline-flex; align-items: center; gap: 6px; font: inherit; font-weight: 500; padding: 7px 14px; border-radius: var(--rc-radius-s); border: 1px solid var(--rc-border); background: var(--rc-surface); color: var(--rc-text); cursor: pointer; transition: background-color 0.15s, border-color 0.15s, filter 0.15s; }\n\tbutton:hover { background: var(--rc-surface-2); }\n\tbutton:focus-visible { outline: 2px solid var(--rc-brand); outline-offset: 2px; }\n\tbutton:disabled { opacity: 0.5; cursor: default; filter: none; }\n\tbutton.primary { background: var(--rc-brand); border-color: var(--rc-brand); color: var(--rc-brand-contrast); }\n\tbutton.primary:hover { background: var(--rc-brand); filter: brightness(1.06); }\n\tbutton.is-done .icon { color: var(--rc-success); }\n\t.status { min-height: 1.6em; margin-top: var(--rc-gap-3); font-size: 13px; color: var(--rc-muted); }\n\t.manual { margin-top: 20px; padding-top: var(--rc-gap-4); border-top: 1px solid var(--rc-border); font-size: 13px; color: var(--rc-muted); }\n\t@media (prefers-reduced-motion: reduce) { button { transition: none; } }\n</style>\n</head>\n<body>\n<main>\n\t<div class=\"card\">\n\t\t<div class=\"brand\">\n\t\t\t<svg viewBox=\"0 0 100 100\" aria-hidden=\"true\"><rect x=\"12.5\" y=\"16.7\" width=\"33.3\" height=\"66.6\" rx=\"5\" fill=\"currentColor\"/><rect x=\"54.2\" y=\"16.7\" width=\"33.3\" height=\"66.6\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"7\"/></svg>\n\t\t\t<span>Recto</span>\n\t\t</div>\n\t\t<h1 id=\"title\"></h1>\n\t\t<p class=\"lead\" id=\"lead\"></p>\n\t\t<div class=\"path\">\n\t\t\t<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z\"/></svg>\n\t\t\t<span id=\"folder\"></span>\n\t\t</div>\n\t\t<ol>\n\t\t\t<li><span id=\"step1\"></span></li>\n\t\t\t<li><span id=\"step2\"></span></li>\n\t\t\t<li><span id=\"step3\"></span></li>\n\t\t</ol>\n\t\t<div class=\"actions\">\n\t\t\t<button id=\"open\" class=\"primary\" type=\"button\">\n\t\t\t\t<svg class=\"icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M15 3h6v6\"/><path d=\"M10 14 21 3\"/><path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\"/></svg>\n\t\t\t\t<span id=\"openLabel\"></span>\n\t\t\t</button>\n\t\t\t<button id=\"copy\" type=\"button\">\n\t\t\t\t<svg class=\"icon\" id=\"copyIcon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/></svg>\n\t\t\t\t<span id=\"copyLabel\"></span>\n\t\t\t</button>\n\t\t</div>\n\t\t<p class=\"status\" id=\"status\" role=\"status\"></p>\n\t\t<p class=\"manual\" id=\"manual\"></p>\n\t</div>\n</main>\n<script src=\"resolver.js\"></script>\n<script src=\"inbox.js\"></script>\n</body>\n</html>\n",
 		"inbox.js": "// T125: shown when Recto has not picked up a saved PDF within a minute, which usually means this browser saves\n// downloads outside the Downloads/Desktop folders Recto looks in. Passes the folder to Obsidian through\n// obsidian://recto-intake?inbox=\u2026; Recto accepts it only after finding a file of the current fetch there.\n// Nothing happens until the user clicks: the browser's own \"Open Obsidian?\" prompt should follow a click they made.\n(function () {\n\t\"use strict\";\n\tconst folder = decodeURIComponent(location.hash.slice(1));\n\tconst zh = /^zh\\b/i.test(navigator.language || \"\");\n\tconst text = zh ? {\n\t\ttitle: \"\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\",\n\t\tlead: \"\u8fd9\u4e2a\u6d4f\u89c8\u5668\u628a\u8bba\u6587 PDF \u5b58\u5728\u4e86\u4e0b\u9762\u7684\u6587\u4ef6\u5939\uff0cRecto \u8fd8\u6ca1\u5728\u8fd9\u91cc\u6536\u5230\u6587\u4ef6\uff1a\",\n\t\tstep1: \"\u70b9\u4e0b\u65b9\u7684 <b>\u4ea4\u7ed9 Obsidian</b>\u3002\",\n\t\tstep2: \"\u6d4f\u89c8\u5668\u4f1a\u8be2\u95ee\u662f\u5426\u6253\u5f00 Obsidian\uff1a\u52fe\u9009 <b>\u59cb\u7ec8\u5141\u8bb8</b>\uff0c\u518d\u70b9 <b>\u6253\u5f00</b>\u3002\",\n\t\tstep3: \"Recto \u6838\u5bf9\u8fd9\u91cc\u786e\u5b9e\u6709\u672c\u6b21\u53d6\u4ef6\u7684\u6587\u4ef6\u540e\uff0c\u4f1a\u8bb0\u4f4f\u8fd9\u4e2a\u4f4d\u7f6e\u5e76\u81ea\u52a8\u6536\u4ef6\u3002\u4e4b\u540e\u4e0d\u4f1a\u518d\u51fa\u73b0\u672c\u9875\u3002\",\n\t\topen: \"\u4ea4\u7ed9 Obsidian\",\n\t\tcopy: \"\u590d\u5236\u8def\u5f84\",\n\t\tcopied: \"\u5df2\u590d\u5236\",\n\t\tsent: \"\u5df2\u4ea4\u7ed9 Obsidian\uff0c\u8bf7\u56de\u5230 Obsidian \u67e5\u770b\u63d0\u793a\u3002\u6ca1\u6709\u5f39\u51fa\u786e\u8ba4\u65f6\uff0c\u53ef\u4ee5\u518d\u70b9\u4e00\u6b21\u3002\",\n\t\tmanual: \"\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1aRecto \u8bbe\u7f6e \u2192 \u8bba\u6587\u5e93 \u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192 PDF \u4e2d\u8f6c\u6587\u4ef6\u5939\uff0c\u9009\u62e9\u4e0a\u9762\u8fd9\u4e2a\u6587\u4ef6\u5939\u3002\",\n\t} : {\n\t\ttitle: \"Help Recto find your downloads\",\n\t\tlead: \"This browser saved the paper PDF in the folder below, and Recto has not picked it up there yet:\",\n\t\tstep1: \"Click <b>Send to Obsidian</b> below.\",\n\t\tstep2: \"Your browser asks whether to open Obsidian: tick <b>Always allow</b>, then click <b>Open</b>.\",\n\t\tstep3: \"Once Recto finds a file from this fetch there, it remembers the folder and picks up PDFs automatically. You will not see this page again.\",\n\t\topen: \"Send to Obsidian\",\n\t\tcopy: \"Copy path\",\n\t\tcopied: \"Copied\",\n\t\tsent: \"Sent to Obsidian. Check Obsidian for a confirmation. If no prompt appeared, click again.\",\n\t\tmanual: \"Or set it yourself: Recto settings \u2192 Library \u2192 expand Browser downloads \u2192 PDF transfer folder, and choose the folder above.\",\n\t};\n\tconst $ = id => document.getElementById(id);\n\tdocument.documentElement.lang = zh ? \"zh-CN\" : \"en\";\n\tdocument.title = `Recto \u00b7 ${text.title}`;\n\t$(\"title\").textContent = text.title;\n\t$(\"lead\").textContent = text.lead;\n\t$(\"folder\").textContent = folder;\n\t// Step texts are fixed strings from this file (only <b> markup), never page or URL input.\n\tfor (const key of [\"step1\", \"step2\", \"step3\"]) $(key).innerHTML = text[key];\n\t$(\"openLabel\").textContent = text.open;\n\t$(\"copyLabel\").textContent = text.copy;\n\t$(\"manual\").textContent = text.manual;\n\tconst url = self.RectoResolver.inboxReportUrl(folder);\n\t$(\"open\").addEventListener(\"click\", () => {\n\t\tlocation.href = url;\n\t\t$(\"status\").textContent = text.sent;\n\t});\n\t$(\"copy\").addEventListener(\"click\", async () => {\n\t\ttry {\n\t\t\tawait navigator.clipboard.writeText(folder);\n\t\t\t$(\"copyLabel\").textContent = text.copied;\n\t\t\t$(\"copy\").classList.add(\"is-done\");\n\t\t\t$(\"copyIcon\").innerHTML = '<path d=\"M20 6 9 17l-5-5\"/>';\n\t\t} catch { /* clipboard unavailable: the path stays visible on the page */ }\n\t});\n\tif (!folder) $(\"open\").disabled = true;\n})();\n",
-		"manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Recto Paper Fetcher\",\n  \"version\": \"0.1.13\",\n  \"description\": \"Saves the PDF of papers that Recto opens in your browser (links marked #recto-intake only), or of the page you click its button on, using your own sign-in. Ignores all other tabs.\",\n  \"minimum_chrome_version\": \"116\",\n  \"permissions\": [\"activeTab\", \"downloads\", \"webNavigation\", \"scripting\", \"storage\", \"alarms\"],\n  \"host_permissions\": [\n    \"https://doi.org/*\",\n    \"https://dx.doi.org/*\",\n    \"https://ieeexplore.ieee.org/*\",\n    \"https://www.sciencedirect.com/*\",\n    \"https://linkinghub.elsevier.com/*\",\n    \"https://pdf.sciencedirectassets.com/*\",\n    \"https://www.cell.com/*\",\n    \"https://cell.com/*\",\n    \"https://www.science.org/*\",\n    \"https://www.pnas.org/*\",\n    \"https://pubs.acs.org/*\",\n    \"https://pubs.rsc.org/*\",\n    \"https://academic.oup.com/*\",\n    \"https://journals.sagepub.com/*\",\n    \"https://www.cambridge.org/*\",\n    \"https://journals.aps.org/*\",\n    \"https://*.onlinelibrary.wiley.com/*\",\n    \"https://onlinelibrary.wiley.com/*\",\n    \"https://link.springer.com/*\",\n    \"https://www.tandfonline.com/*\",\n    \"https://www.mdpi.com/*\",\n    \"https://iopscience.iop.org/*\",\n    \"https://www.frontiersin.org/*\",\n    \"https://www.nature.com/*\",\n    \"https://dl.acm.org/*\",\n    \"https://pubs.aip.org/*\",\n    \"https://arxiv.org/*\",\n    \"https://www.thelancet.com/*\",\n    \"https://www.nejm.org/*\",\n    \"https://papers.ssrn.com/*\",\n    \"https://www.jbe-platform.com/*\",\n    \"https://www.jmir.org/*\",\n    \"https://chemrxiv.org/*\",\n    \"https://www.chndoi.org/*\",\n    \"https://chndoi.org/*\",\n    \"https://*.cnki.net/*\"\n  ],\n  \"background\": { \"service_worker\": \"background.js\" },\n  \"icons\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\", \"48\": \"icons/icon-48.png\", \"128\": \"icons/icon-128.png\" },\n  \"action\": { \"default_title\": \"Save to Recto\", \"default_icon\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\" } }\n}\n",
-		"README.md": "# Recto \u8bba\u6587\u53d6\u4ef6\uff08\u6d4f\u89c8\u5668\u6269\u5c55\uff09\n\n\u914d\u5408 Recto \u8bba\u6587\u5e93\u91cc\u7684\u300c\u5f85\u8865 PDF\u300d\u4f7f\u7528\uff1a\u5728 Recto \u91cc\u70b9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d\uff0c\u8fd9\u4e2a\u6269\u5c55\u4f1a\u5728\u4f60\u81ea\u5df1\u7684\u6d4f\u89c8\u5668\u91cc\uff0c\u7528\u4f60\u5df2\u6709\u7684\u767b\u5f55\uff08\u5b66\u6821\u3001\u5355\u4f4d\u6216\u4e2a\u4eba\u8ba2\u9605\uff09\uff0c\u628a\u8bba\u6587 PDF \u5b58\u5230 `\u4e0b\u8f7d\u76ee\u5f55/Recto/`\uff0cRecto \u968f\u540e\u4ece\u8fd9\u4e2a\u4e2d\u8f6c\u6587\u4ef6\u5939\u628a\u5b83\u52a0\u5165\u8bba\u6587\u5e93\u3002\n\n## \u5b89\u88c5\uff08Edge / Chrome\uff09\n\n1. \u6253\u5f00 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\uff0c\u6253\u5f00\u300c\u5f00\u53d1\u4eba\u5458\u6a21\u5f0f\u300d\u3002\n2. \u70b9\u300c\u52a0\u8f7d\u89e3\u538b\u7f29\u7684\u6269\u5c55\u300d\uff0c\u9009\u4e2d\u8fd9\u4e2a\u6587\u4ef6\u5939 `recto-browser-extension`\u3002\n3. \u5728 Recto \u8bbe\u7f6e \u2192\u300c\u8bba\u6587\u5e93\u300d\u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192\u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d\u91cc\u9009\u8fd9\u4e2a\u6d4f\u89c8\u5668\uff08\u9ed8\u8ba4\u662f\u7cfb\u7edf\u9ed8\u8ba4\u6d4f\u89c8\u5668\uff09\u3002\n4. \u901a\u5e38\u4e0d\u7528\u518d\u8bbe\u7f6e\uff1a\u53d6\u4ef6\u65f6 Recto \u4f1a\u5728\u300c\u4e0b\u8f7d\u300d\u6216\u300c\u684c\u9762\u300d\u6587\u4ef6\u5939\u91cc\u81ea\u52a8\u8bc6\u522b `Recto` \u4e2d\u8f6c\u6587\u4ef6\u5939\u3002\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u5728\u522b\u5904\uff08\u5982 `D:\\Downloads`\u3001OneDrive\uff09\u65f6\uff0c\u6269\u5c55\u4f1a\u5728 PDF \u5b58\u597d\u7ea6\u4e00\u5206\u949f\u3001Recto \u4ecd\u672a\u6536\u8d70\u65f6\u6253\u5f00\u4e00\u9875\u300c\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u300d\uff0c\u70b9\u300c\u4ea4\u7ed9 Obsidian\u300d\u5e76\u5728\u6d4f\u89c8\u5668\u7684\u786e\u8ba4\u91cc\u5141\u8bb8\u6253\u5f00 Obsidian \u5373\u53ef\uff0c\u6bcf\u6b21\u6253\u5f00\u6d4f\u89c8\u5668\u6700\u591a\u51fa\u73b0\u4e00\u6b21\u3002\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1a\u5728\u6d4f\u89c8\u5668\u6253\u5f00 `edge://settings/downloads`\uff08Chrome \u4e3a `chrome://settings/downloads`\uff09\u67e5\u770b\u4e0b\u8f7d\u4f4d\u7f6e\uff0c\u518d\u5230 Recto \u8bbe\u7f6e \u2192\u300c\u8bba\u6587\u5e93\u300d\u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192\u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d\u91cc\u9009\u62e9\u8fd9\u4e2a\u4e0b\u8f7d\u4f4d\u7f6e\uff08\u4e0d\u7528\u81ea\u5df1\u5efa `Recto` \u6587\u4ef6\u5939\uff09\u3002\n\n## \u5b58\u5f53\u524d\u9875\uff08\u5de5\u5177\u680f\u6309\u94ae\u300cSave to Recto\u300d\uff09\n\n\u5728\u4efb\u610f\u8bba\u6587\u9875\uff08\u51fa\u7248\u793e\u6587\u7ae0\u9875\u3001arXiv\u3001\u6216\u6d4f\u89c8\u5668\u76f4\u63a5\u6253\u5f00\u7684 PDF\uff09\u70b9\u6269\u5c55\u7684\u5de5\u5177\u680f\u56fe\u6807\uff0c\u5c31\u628a\u8fd9\u4e00\u7bc7\u5b58\u7ed9 Recto\uff0c\u4e0d\u7528\u5148\u5728 Recto \u91cc\u6dfb\u52a0\u3002\n\n- \u70b9\u51fb\u65f6\u56fe\u6807\u663e\u793a\u300c\u2026\u300d\uff1b\u5b58\u597d\u663e\u793a\u7eff\u8272\u300c\u2713\u300d\uff0c\u9f20\u6807\u60ac\u505c\u63d0\u793a\u300c\u5df2\u5b58\uff0c\u5207\u56de Obsidian \u5373\u53ef\u770b\u5230\u300d\u3002\u540c\u4e00\u6807\u7b7e\u9875\u6b63\u5728\u5b58\u65f6\u518d\u70b9\u4e0d\u4f1a\u91cd\u590d\u5f00\u4efb\u52a1\u3002\n- \u5f53\u524d\u9875\u672c\u8eab\u662f PDF\uff08\u5730\u5740\u50cf PDF\uff0c\u6216\u9875\u9762\u662f\u6d4f\u89c8\u5668\u7684 PDF \u67e5\u770b\u5668\uff09\u5c31\u76f4\u63a5\u4e0b\u8f7d\u8fd9\u4e2a\u5730\u5740\uff1b\u6587\u7ae0\u9875\u4e0a\u80fd\u76f4\u63a5\u627e\u5230 PDF \u94fe\u63a5\uff08`citation_pdf_url` \u6216\u51fa\u7248\u5546\u89c4\u5219\uff09\u4e5f\u76f4\u63a5\u4e0b\u8f7d\uff0c\u4e0d\u5f00\u65b0\u9875\u3002\n- \u9700\u8981\u8df3\u8f6c\u3001\u7b49\u5f85\u81ea\u52a8\u68c0\u67e5\u6216\u7531\u9875\u9762\u81ea\u5df1\u70b9\u300cPDF\u4e0b\u8f7d\u300d\u65f6\uff08IEEE\u3001ScienceDirect\u3001\u77e5\u7f51\u7b49\uff09\uff0c\u6269\u5c55\u5728**\u65b0\u5f00\u7684\u540e\u53f0\u6807\u7b7e\u9875**\u91cc\u505a\uff0c\u4e0d\u62a2\u7126\u70b9\uff0c\u5b58\u597d\u540e\u5173\u6389\u8fd9\u4e2a\u540e\u53f0\u9875\u3002\u4f60\u81ea\u5df1\u7684\u6807\u7b7e\u9875\u53ea\u88ab\u8bfb\u4e00\u6b21\uff0c**\u4e0d\u4f1a\u88ab\u8df3\u8d70\u3001\u5237\u65b0\u6216\u5173\u95ed**\u3002\u540e\u53f0\u9875\u53ea\u80fd\u5f00\u5728\u4e0b\u9762\u300c\u6743\u9650\u300d\u5217\u51fa\u7684\u7f51\u7ad9\u4e0a\uff1b\u5176\u4ed6\u7f51\u7ad9\u4e0a\u9700\u8981\u8df3\u8f6c\u65f6\u6309\u300c\u62ff\u4e0d\u5230 PDF\u300d\u5904\u7406\u3002\n- \u6587\u4ef6\uff1aPDF \u5b58\u4e3a `\u4e0b\u8f7d\u76ee\u5f55/Recto/recto-save-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u968f\u540e\uff08\u603b\u662f\u6700\u540e\u4e00\u4e2a\uff09\u5199 `recto-save-<\u4efb\u52a1\u53f7>.json`\uff0cRecto \u770b\u5230\u8fd9\u4efd json \u5c31\u5f53\u8fd9\u4e00\u7bc7\u5df2\u5b58\u5b8c\u3002\u4efb\u52a1\u53f7\u6bcf\u6b21\u70b9\u51fb\u968f\u673a\u751f\u6210\uff0812 \u4f4d\u5341\u516d\u8fdb\u5236\uff09\u3002json \u5185\u5bb9\uff1a\u9875\u9762\u5730\u5740\u3001\u5b58\u7684\u65f6\u95f4\u3001\u662f\u5426\u62ff\u5230 PDF\uff08`pdf`: `saved` / `none`\uff09\u53ca\u539f\u56e0\uff0c\u4ee5\u53ca\u9875\u9762\u4e0a\u6807\u51c6\u6807\u7b7e\u91cc\u7684\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u3001\u6458\u8981\u3001\u5173\u952e\u8bcd\uff08\u6ca1\u6709\u5c31\u7559\u7a7a\uff09\u3002json \u7528 data: URL \u5199\u51fa\uff0c\u5199\u5b8c\u4ece\u6d4f\u89c8\u5668\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- **\u8bfb\u4ec0\u4e48**\uff1a\u53ea\u5728\u4f60\u70b9\u6309\u94ae\u7684\u90a3\u4e00\u523b\u8bfb\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\u7684\u5730\u5740\u3001\u6807\u9898\u3001\u6b63\u6587\u5f00\u5934\u3001\u94fe\u63a5\u548c `citation_*` / Dublin Core \u6807\u7b7e\uff08`activeTab` \u6388\u6743\uff0c\u4ec5\u9650\u8fd9\u4e00\u9875\uff09\u3002\u5176\u4ed6\u6807\u7b7e\u9875\u4ecd\u4e00\u6982\u4e0d\u8bfb\uff1b\u4e0d\u8bfb cookie\uff0c\u4e0d\u8054\u7f51\u4e0a\u62a5\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u3002\n- **\u62ff\u4e0d\u5230 PDF \u65f6**\uff08\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u3001\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u3001\u9875\u9762\u4e0a\u627e\u4e0d\u5230 PDF\u3001\u4e0b\u56de\u6765\u7684\u4e0d\u662f PDF\uff09\uff1a\u6269\u5c55\u4e0d\u5904\u7406\u9a8c\u8bc1\u7801\u3001\u4e0d\u66ff\u4f60\u767b\u5f55\uff0c\u7167\u6837\u5199\u4e00\u4efd `pdf` \u4e3a `none` \u7684 json\uff0cRecto \u4f1a\u628a\u8fd9\u4e00\u7bc7\u653e\u8fdb\u5f85\u8865\uff1b\u56fe\u6807\u663e\u793a\u300c!\u300d\uff0c\u60ac\u505c\u53ef\u770b\u539f\u56e0\u3002\u5982\u679c\u540e\u53f0\u6807\u7b7e\u9875\u505c\u5728\u8981\u4f60\u5904\u7406\u7684\u9875\u9762\uff08\u767b\u5f55\u3001\u9a8c\u8bc1\uff09\uff0c\u8fd9\u4e2a\u6807\u7b7e\u9875\u4f1a\u7559\u7740\u3001\u6807\u300c!\u300d\u3002\u5904\u7406\u597d\u4e4b\u540e\uff0c\u56de\u5230\u8bba\u6587\u9875\uff08\u6216\u5c31\u5728\u90a3\u4e2a\u6807\u7b7e\u9875\u7684\u8bba\u6587\u9875\u4e0a\uff09**\u518d\u70b9\u4e00\u6b21\u6309\u94ae**\u5373\u53ef\u5b58 PDF\uff1b\u6269\u5c55\u4e0d\u4f1a\u5728\u90a3\u4e2a\u540e\u53f0\u9875\u91cc\u81ea\u52a8\u7eed\u5b58\uff08json \u5df2\u7ecf\u5199\u8fc7\uff0c\u4fdd\u6301\u7b80\u5355\uff09\u3002\n- Recto \u6253\u5f00\u7684\u53d6\u4ef6\u6807\u7b7e\u9875\u4e0a\u70b9\u6309\u94ae\u4e0d\u4f1a\u91cd\u590d\u5b58\uff0c\u5b83\u672c\u6765\u5c31\u5728\u53d6\u4ef6\u3002\n\n## \u5b83\u505a\u4ec0\u4e48\uff0c\u4e0d\u505a\u4ec0\u4e48\n\n- **\u53ea\u5904\u7406 Recto \u6253\u5f00\u7684\u6807\u7b7e\u9875**\uff08\u5de5\u5177\u680f\u6309\u94ae\u300c\u5b58\u5f53\u524d\u9875\u300d\u9664\u5916\uff0c\u89c1\u4e0a\uff09\uff1a\u7f51\u5740\u672b\u5c3e\u5e26 `#recto-intake=<\u4efb\u52a1\u53f7>` \u7684\u6807\u7b7e\u9875\u624d\u4f1a\u88ab\u5904\u7406\uff0c\u5176\u4ed6\u6d4f\u89c8\u4e00\u6982\u4e0d\u8bfb\u53d6\u3001\u4e0d\u8bb0\u5f55\u3002\n- \u5728\u51fa\u7248\u5546\u9875\u9762\u4e0a\u627e\u5230 PDF \u94fe\u63a5\uff08citation_pdf_url\uff0c\u6216 IEEE\u3001ScienceDirect\u3001Wiley\u3001Taylor & Francis \u7684\u56fa\u5b9a\u89c4\u5219\uff09\uff0c\u4e0b\u8f7d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u4e0b\u8f7d\u5b8c\u5173\u95ed\u6807\u7b7e\u9875\u3002\n- \u4e2d\u6587 DOI\uff08\u77e5\u7f51\u3001\u4e07\u65b9\u7b49\uff09\u5148\u843d\u5230 chndoi.org \u7684\u300c\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\u300d\uff0c\u6269\u5c55\u81ea\u52a8\u9009\u5883\u5185\u94fe\u63a5\u63a5\u7740\u8d70\u3002\u77e5\u7f51\u53ea\u7ed9\u4ece\u5b83\u81ea\u5df1\u9875\u9762\u70b9\u51fa\u7684\u4e0b\u8f7d\uff0c\u6240\u4ee5\u5728\u77e5\u7f51\u8be6\u60c5\u9875\u4e0a\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cPDF\u4e0b\u8f7d\u300d\uff08\u4e0d\u9009 CAJ\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684\u8fd9\u4e2a PDF \u4e0b\u8f7d\u6539\u540d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\u3002\u6ca1\u767b\u5f55\u65f6\u77e5\u7f51\u4f1a\u8f6c\u5230\u767b\u5f55\u9875\uff0c\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff1b\u767b\u5f55\u540e\u77e5\u7f51\u901a\u5e38\u4f1a\u81ea\u52a8\u63a5\u7740\u4e0b\u8f7d\uff0c\u6ca1\u6709\u7684\u8bdd\u56de\u5230\u8be6\u60c5\u9875\u5237\u65b0\u5373\u53ef\u3002\u53ea\u6709\u5728\u67d0\u4e2a\u53d6\u4ef6\u4efb\u52a1\u6b63\u7b49\u7740\u5b83\u7684\u6587\u4ef6\u65f6\uff0c\u6269\u5c55\u624d\u4f1a\u770b\u6d4f\u89c8\u5668\u65b0\u5f00\u59cb\u7684\u4e0b\u8f7d\uff0c\u800c\u4e14\u53ea\u8ba4\u540c\u4e00\u7f51\u7ad9\u7684 PDF\uff0c\u5176\u4f59\u4e0b\u8f7d\u539f\u6837\u653e\u8fc7\u3002\n- \u9047\u5230\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u7801\u3001\u300cUnusual Traffic\u300d\u6216\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u65f6\uff0c**\u4ec0\u4e48\u90fd\u4e0d\u505a**\uff1a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff0c\u5de5\u5177\u680f\u56fe\u6807\u663e\u793a\u300c!\u300d\u3002\u5904\u7406\u597d\u540e\u5237\u65b0\u9875\u9762\uff0c\u6269\u5c55\u4f1a\u63a5\u7740\u4e0b\u8f7d\u3002\n- \u9875\u9762\u4e0a\u6709\u6807\u51c6\u7684\u6458\u8981\u3001\u5173\u952e\u8bcd\u3001\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u6807\u7b7e\uff08`citation_abstract`\u3001`citation_keywords`\u3001`citation_title`\u3001`citation_doi`\u3001`citation_author`\u3001Dublin Core\uff1bIEEE \u4ece\u9875\u9762\u5185\u5d4c\u6570\u636e\u8bfb DOI\uff09\u65f6\uff0c\u53e6\u5b58\u4e00\u4efd `recto-<\u4efb\u52a1\u53f7>.json`\u3002\u53ea\u6709\u8bba\u6587\u9875\u94fe\u63a5\u3001Recto \u8bfb\u4e0d\u5230 DOI \u7684\u5f85\u8865\u8bba\u6587\uff0c\u9760\u8fd9\u4efd\u6587\u4ef6\u8ba4\u51fa\u662f\u54ea\u7bc7\u3002\u8fd9\u4efd\u6587\u4ef6\u7528 data: URL \u5199\u51fa\uff08\u4e0d\u53d1\u7f51\u7edc\u8bf7\u6c42\uff09\uff0c\u5199\u5b8c\u4f1a\u4ece\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- Recto \u786e\u8ba4 PDF \u5df2\u9010\u5b57\u8282\u5b8c\u6574\u590d\u5236\u8fdb\u8bba\u6587\u5e93\u540e\uff0c\u4f1a\u76f4\u63a5\u5220\u9664\u8fd9\u4e24\u4e2a\u6587\u4ef6\uff08\u8bba\u6587\u5e93\u91cc\u6709\u540c\u6837\u7684\u4e00\u4efd\uff09\uff0c\u7a7a\u7684 `Recto` \u6587\u4ef6\u5939\u968f\u4e4b\u5220\u9664\u3002\u6838\u9a8c\u6ca1\u901a\u8fc7\u3001\u6216\u5bf9\u4e0d\u4e0a\u4efb\u4f55\u4efb\u52a1\u7684\u6587\u4ef6\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\uff0c\u7531\u4f60\u5728 Recto \u91cc\u9009\u62e9\u300c\u4e22\u5f03\u300d\uff0c\u53ea\u79fb\u5230\u56de\u6536\u7ad9\u3002\n- **\u5347\u7ea7\u540e\u8981\u624b\u52a8\u91cd\u65b0\u52a0\u8f7d\u4e00\u6b21**\uff1aEdge \u4f1a\u7f13\u5b58\u6269\u5c55\u7684\u540e\u53f0\u811a\u672c\uff0c\u6269\u5c55\u81ea\u5df1\u8c03\u7528\u91cd\u65b0\u52a0\u8f7d\u65f6\u53ea\u6362\u6389 `manifest.json`\uff0c\u4ee3\u7801\u4ecd\u662f\u65e7\u7684\uff082026-11-29 \u5b9e\u6d4b\uff1a\u6743\u9650\u5df2\u66f4\u65b0\uff0c`Service Worker/ScriptCache` \u91cc\u4ecd\u662f 0.1.7 \u7684\u811a\u672c\uff09\u3002\u6240\u4ee5 Recto \u66f4\u65b0\u6269\u5c55\u540e\uff0c\u8bf7\u5230 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\u5bf9 Recto Paper Fetcher \u70b9\u4e00\u6b21\u300c\u91cd\u65b0\u52a0\u8f7d\u300d\u3002\u6269\u5c55\u63a5\u5230\u53d6\u4ef6\u6807\u7b7e\u9875\u65f6\u4ecd\u4f1a\u6bd4\u5bf9\u78c1\u76d8\u7248\u672c\u5e76\u5c1d\u8bd5\u81ea\u91cd\u8f7d\uff0c\u4f46\u4e0d\u80fd\u4ee3\u66ff\u8fd9\u4e00\u6b65\u3002\n- macOS\uff1a\u652f\u6301 Chrome \u4e0e Edge\uff1bSafari \u7684\u6269\u5c55\u683c\u5f0f\u4e0d\u540c\uff0c\u6682\u4e0d\u652f\u6301\u3002\n- \u4e0d\u5bfc\u51fa cookie \u6216\u5bc6\u7801\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u6216\u4efb\u4f55\u5176\u4ed6\u670d\u52a1\u5668\uff0c\u4e0d\u4f2a\u88c5\u6d4f\u89c8\u5668\u8eab\u4efd\uff0c\u4e0d\u7834\u89e3\u9a8c\u8bc1\u7801\u3002\n- \u4e0b\u8f7d\u56de\u6765\u7684\u4e0d\u662f PDF\uff08\u6bd4\u5982\u767b\u5f55\u9875\uff09\u65f6\uff0c\u4f1a\u5220\u9664\u8fd9\u4e2a\u6587\u4ef6\uff0c\u5e76\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3002\n- \u53ea\u628a\u4e00\u6837\u4e1c\u897f\u4ea4\u7ed9 Recto\uff1aPDF \u5b9e\u9645\u5b58\u653e\u7684\u6587\u4ef6\u5939\u8def\u5f84\uff0c\u7ecf `obsidian://recto-intake?inbox=\u2026` \u94fe\u63a5\u4f20\u7ed9 Obsidian\uff0c\u5e76\u4e14\u53ea\u5728 Recto \u4e00\u5206\u949f\u5185\u6ca1\u6536\u8d70\u6587\u4ef6\u65f6\u624d\u4f20\u3002Recto \u8981\u5728\u8fd9\u4e2a\u6587\u4ef6\u5939\u91cc\u770b\u5230\u672c\u6b21\u53d6\u4ef6\u7684\u4efb\u52a1\u53f7\u6587\u4ef6\u624d\u4f1a\u91c7\u7528\u5b83\u3002\n\n## \u6743\u9650\n\n- `activeTab`\uff1a\u53ea\u5728\u4f60\u70b9\u5de5\u5177\u680f\u6309\u94ae\u65f6\uff0c\u4e34\u65f6\u8bfb\u53d6\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\uff09\u3002\u8fd9\u9879\u6388\u6743\u4e0d\u4f1a\u5ef6\u4f38\u5230\u5176\u4ed6\u6807\u7b7e\u9875\uff0c\u4e5f\u4e0d\u4f1a\u4ea7\u751f\u5b89\u88c5\u63d0\u793a\u3002\n- `downloads`\uff1a\u4fdd\u5b58 PDF\uff1b\u7ed9\u53d6\u4ef6\u9875\u9762\u81ea\u5df1\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\uff08\u77e5\u7f51\uff09\u6539\u540d\u3002\n- `webNavigation`\uff1a\u8bc6\u522b\u54ea\u4e9b\u6807\u7b7e\u9875\u662f Recto \u6253\u5f00\u7684\uff08\u5e26 `#recto-intake` \u6807\u8bb0\uff09\u3002\n- `scripting` \u4e0e\u4e0b\u5217\u7f51\u7ad9\u7684\u8bbf\u95ee\u6743\u9650\uff1a\u5728\u8fd9\u4e9b\u9875\u9762\u4e0a\u67e5\u627e PDF \u94fe\u63a5\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\u7684\u540e\u53f0\u6807\u7b7e\u9875\u4e5f\u53ea\u80fd\u5f00\u5728\u8fd9\u4e9b\u7f51\u7ad9\u4e0a\uff09\u3002doi.org\u3001IEEE Xplore\u3001ScienceDirect\uff08\u542b linkinghub.elsevier.com \u4e0e PDF \u6587\u4ef6\u7ad9 pdf.sciencedirectassets.com\uff09\u3001Cell\u3001The Lancet\u3001Science\u3001PNAS\u3001NEJM\u3001ACS\u3001RSC\u3001Oxford Academic\u3001SAGE\u3001Cambridge\u3001APS\u3001Wiley\u3001Springer\u3001Taylor & Francis\u3001MDPI\u3001IOP\u3001Frontiers\u3001Nature\u3001ACM\u3001AIP\u3001JMIR\u3001John Benjamins\u3001SSRN\u3001arXiv\u3001ChemRxiv\u3001chndoi.org\uff08\u4e2d\u6587 DOI \u89e3\u6790\uff09\u3001\u77e5\u7f51\uff08cnki.net\uff09\u3002\u6e05\u5355\u4ee5 `manifest.json` \u7684 `host_permissions` \u4e3a\u51c6\u3002\n- `storage`\uff1a\u5728\u6d4f\u89c8\u5668\u4f1a\u8bdd\u5185\u8bb0\u4f4f\u8fdb\u884c\u4e2d\u7684\u4efb\u52a1\u548c\u5df2\u786e\u8ba4\u7684\u4e0b\u8f7d\u6587\u4ef6\u5939\uff0c\u6d4f\u89c8\u5668\u5173\u95ed\u5373\u6e05\u7a7a\u3002\n- `alarms`\uff1aPDF \u5b58\u597d\u4e00\u5206\u949f\u540e\u68c0\u67e5 Recto \u662f\u5426\u5df2\u6536\u8d70\uff08\u6269\u5c55\u540e\u53f0\u4e0d\u80fd\u957f\u65f6\u95f4\u7b49\u5f85\uff09\u3002\n\n\u901a\u8fc7 WebVPN \u4e00\u7c7b\u6539\u5199\u57df\u540d\u7684\u65b9\u5f0f\u8bbf\u95ee\u51fa\u7248\u5546\u65f6\uff0c\u9875\u9762\u4e0d\u5728\u4e0a\u8ff0\u7f51\u7ad9\u4e4b\u5185\uff0c\u6269\u5c55\u4e0d\u4f1a\u5904\u7406\uff1b\u8fd9\u65f6\u8bf7\u5728\u9875\u9762\u4e0a\u624b\u52a8\u4e0b\u8f7d PDF\uff0c\u5b58\u8fdb `\u4e0b\u8f7d\u76ee\u5f55/Recto`\u3002\n",
-		"resolver.js": "// Recto Paper Fetcher \u2014 pure decision core (T100-R). No chrome.* calls here, so Node tests can load it.\n// Given a snapshot of the current page, decide the next step: download a PDF, navigate to the PDF\n// page, wait for an automatic check to finish, or hand the tab to the user. Never solves CAPTCHAs,\n// never fakes the browser identity: anything interactive is left to the person using the browser.\n(function (root, factory) {\n\tconst api = factory();\n\tif (typeof module === \"object\" && module.exports) module.exports = api;\n\telse root.RectoResolver = api;\n})(typeof self !== \"undefined\" ? self : this, function () {\n\t\"use strict\";\n\n\tconst TOKEN_PATTERN = /#(?:.*&)?recto-intake=([a-f0-9]{8,32})(?:&|$)/i;\n\t// Interstitials that clear by themselves in a real browser (seen in T100-R spike: Wiley ~7 s).\n\tconst AUTO_CHECK = [/^just a moment/i, /^\u8bf7\u7a0d\u5019/, /checking your browser/i, /^attention required/i, /\u6b63\u5728\u8fdb\u884c\u5b89\u5168\u9a8c\u8bc1/];\n\t// Anything that needs a human, or a hard block. The tab is left to the user.\n\tconst USER_CHECK = [/are you a robot/i, /verify you are (a )?human/i, /complete the captcha/i, /captcha challenge/i,\n\t\t/unusual traffic detected/i, /error 418/i, /request unsuccessful/i, /access denied/i, /\u4eba\u673a\u9a8c\u8bc1/];\n\tconst NO_ACCESS = [/purchase (this )?(article|pdf)/i, /get access/i, /institutional (sign in|login|access)/i,\n\t\t/sign in to (view|access|download)/i, /buy (this )?article/i, /subscribe to/i];\n\n\tfunction tokenFromUrl(url) {\n\t\tconst match = String(url || \"\").match(TOKEN_PATTERN);\n\t\treturn match ? match[1].toLowerCase() : \"\";\n\t}\n\n\t// T182: the same address with the task mark put back (the site's own fragment, if any, is replaced).\n\tfunction withIntakeMark(url, token) {\n\t\treturn `${String(url || \"\").split(\"#\")[0]}#recto-intake=${String(token).toLowerCase()}`;\n\t}\n\n\t// T199: chrome.downloads strips fragments on DownloadItem.url, so keep downloadAs / ownNames fragment-free.\n\tfunction stripFragment(url) {\n\t\tconst value = String(url || \"\");\n\t\treturn /^https?:\\/\\//i.test(value) ? value.split(\"#\")[0] : value;\n\t}\n\n\tfunction downloadName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction metadataName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// T125: the folder a finished download really landed in (DownloadItem.filename is an absolute path).\n\tfunction folderOf(filename) {\n\t\tconst value = String(filename || \"\");\n\t\tconst cut = Math.max(value.lastIndexOf(\"/\"), value.lastIndexOf(\"\\\\\"));\n\t\treturn cut > 0 ? value.slice(0, cut) : \"\";\n\t}\n\n\tfunction sameFolder(a, b) {\n\t\tconst key = value => String(value || \"\").replace(/\\\\/g, \"/\").replace(/\\/+$/, \"\").toLowerCase();\n\t\treturn !!a && !!b && key(a) === key(b);\n\t}\n\n\t// The page that asks the browser to hand the folder to Obsidian (obsidian://recto-intake?inbox=\u2026).\n\tfunction inboxReportUrl(folder) {\n\t\treturn `obsidian://recto-intake?inbox=${encodeURIComponent(String(folder || \"\"))}`;\n\t}\n\n\t// Abstract and author keywords from standard meta tags only (citation_* / Dublin Core). og:description and\n\t// generic \"description\"/\"keywords\" tags are skipped: they are often truncated or site-wide. Recto cleans\n\t// and validates again on its side; this is a best-effort hint, never required.\n\tfunction buildPageMetadata(info) {\n\t\tconst abstract = String(info && info.metaAbstract || \"\").replace(/\\s+/g, \" \").trim().slice(0, 20000);\n\t\tconst seen = new Set();\n\t\tconst keywords = [];\n\t\tfor (const raw of Array.isArray(info && info.metaKeywords) ? info.metaKeywords : []) {\n\t\t\tfor (const part of String(raw || \"\").split(/[;,]/)) {\n\t\t\t\tconst name = part.replace(/\\s+/g, \" \").trim();\n\t\t\t\tif (name.length < 2 || name.length > 120 || seen.has(name.toLowerCase())) continue;\n\t\t\t\tseen.add(name.toLowerCase());\n\t\t\t\tkeywords.push(name);\n\t\t\t\tif (keywords.length >= 40) break;\n\t\t\t}\n\t\t}\n\t\t// T128: the paper's identity from the same standard tags (plus IEEE's embedded \"doi\" field), so Recto can\n\t\t// take papers it only had a page link for. Recto looks the DOI up itself and still checks the PDF text.\n\t\tconst title = String(info && info.metaTitle || \"\").replace(/\\s+/g, \" \").trim().slice(0, 500);\n\t\tconst doi = (String(info && info.metaDoi || \"\").match(/10\\.\\d{4,9}\\/[^\\s\"<>]+/) || [\"\"])[0].replace(/[.,;]+$/, \"\").slice(0, 200);\n\t\tconst authors = [];\n\t\tfor (const raw of Array.isArray(info && info.metaAuthors) ? info.metaAuthors : []) {\n\t\t\tconst name = String(raw || \"\").replace(/\\s+/g, \" \").trim();\n\t\t\tif (name.length >= 2 && name.length <= 120 && !authors.includes(name)) authors.push(name);\n\t\t\tif (authors.length >= 50) break;\n\t\t}\n\t\tif (abstract.length < 80 && !keywords.length && !title && !doi) return null;\n\t\treturn { version: 1, abstract: abstract.length >= 80 ? abstract : \"\", keywords, title, doi, authors };\n\t}\n\n\t// Pages along one job (IEEE: article page, then the stamp page) each add what they have; the first value wins,\n\t// except that a longer keyword list replaces a shorter one.\n\tfunction mergePageMetadata(previous, next) {\n\t\tif (!next) return previous || null;\n\t\tif (!previous) return next;\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tabstract: previous.abstract || next.abstract || \"\",\n\t\t\tkeywords: (next.keywords || []).length > (previous.keywords || []).length ? next.keywords : previous.keywords || [],\n\t\t\ttitle: previous.title || next.title || \"\",\n\t\t\tdoi: previous.doi || next.doi || \"\",\n\t\t\tauthors: (previous.authors || []).length ? previous.authors : next.authors || [],\n\t\t};\n\t}\n\n\tfunction absolute(href, base) {\n\t\tconst value = String(href || \"\").trim();\n\t\t// new URL(\"\", base) returns the page itself \u2014 an empty link must stay empty.\n\t\tif (!value) return \"\";\n\t\ttry { return new URL(value.replace(/&amp;/g, \"&\"), base).href; } catch { return \"\"; }\n\t}\n\n\tfunction hostOf(url) {\n\t\ttry { return new URL(url).hostname.toLowerCase(); } catch { return \"\"; }\n\t}\n\n\tfunction pathOf(url) {\n\t\ttry { return new URL(url).pathname; } catch { return \"\"; }\n\t}\n\n\tfunction detectChallenge(info) {\n\t\tconst title = String(info && info.title || \"\").trim();\n\t\tconst text = String(info && info.text || \"\").slice(0, 3000);\n\t\tif (USER_CHECK.some(pattern => pattern.test(title) || pattern.test(text))) return \"user\";\n\t\tif (AUTO_CHECK.some(pattern => pattern.test(title) || pattern.test(text.trim()))) return \"auto\";\n\t\treturn \"\";\n\t}\n\n\tfunction looksLikePdfUrl(url) {\n\t\tconst path = pathOf(url).toLowerCase();\n\t\treturn path.endsWith(\".pdf\") || /\\/stamppdf\\/getpdf\\.jsp/i.test(path) || /\\/pdfdirect\\//.test(path);\n\t}\n\n\tfunction doiFromPath(path) {\n\t\tconst match = String(path || \"\").match(/\\/doi\\/(?:abs\\/|full\\/|epdf\\/|pdf\\/|pdfdirect\\/|reader\\/)?(10\\.\\d{4,9}\\/[^?#]+)/i);\n\t\treturn match ? decodeURIComponent(match[1]) : \"\";\n\t}\n\n\tfunction noAccess(info) {\n\t\tconst text = String(info && info.text || \"\").slice(0, 4000);\n\t\treturn NO_ACCESS.some(pattern => pattern.test(text));\n\t}\n\n\tfunction pdfLinkFrom(info) {\n\t\tconst links = Array.isArray(info && info.links) ? info.links : [];\n\t\tconst scored = links.map(link => {\n\t\t\tconst href = absolute(link && link.href, info.url);\n\t\t\tconst text = String(link && link.text || \"\");\n\t\t\tlet score = 0;\n\t\t\tif (!href || /^javascript:/i.test(href)) return null;\n\t\t\tif (/\\.pdf(\\?|$)/i.test(href)) score += 2;\n\t\t\tif (/\\/(pdf|pdfft|pdfdirect)\\b/i.test(href)) score += 2;\n\t\t\tif (/\\b(download )?pdf\\b/i.test(text)) score += 2;\n\t\t\t// T254: NEJM's disclosure forms sit under /suppl_file/ (\"Disclosure Forms PDF\"); saving one as the paper put the\n\t\t\t// wrong file in the library (2026-12-15). Side files of the article never count as its PDF.\n\t\t\tif (/suppl|appendix|esm|figure|slides|disclosure|icmje|\\bcoi\\b|reporting[-_ ]?summary|checklist|peer[-_ ]?review|cover[-_ ]?letter/i.test(href + \" \" + text)) score -= 4;\n\t\t\treturn score >= 3 ? { href, score } : null;\n\t\t}).filter(Boolean).sort((a, b) => b.score - a.score);\n\t\treturn scored.length ? scored[0].href : \"\";\n\t}\n\n\t// T144: Chinese DOIs (CNKI, Wanfang\u2026) resolve through chndoi.org's \"\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\", which only lists\n\t// links (\u5883\u5916 / \u5883\u5185) without choosing. Take the domestic one: the overseas CNKI mirror answered 404 for a\n\t// paper the domestic link served (checked 2026-11-23).\n\tfunction chinaDoiTarget(info) {\n\t\tconst base = String(info && info.url || \"\");\n\t\tconst links = (Array.isArray(info && info.links) ? info.links : [])\n\t\t\t.map(link => absolute(link && link.href, base))\n\t\t\t.filter(href => /^https?:\\/\\//i.test(href) && !/(^|\\.)chndoi\\.org$/.test(hostOf(href)));\n\t\treturn links.find(href => !/oversea/i.test(hostOf(href))) || links[0] || \"\";\n\t}\n\n\t// T144: CNKI. bar.cnki.net only serves the file to a request coming from a CNKI page (without the page as\n\t// Referer it answers \"\u6765\u6e90\u5e94\u7528\u4e0d\u6b63\u786e\"), so the extension cannot download the link itself: the page follows it,\n\t// as a click would (\"open\"), and the file it starts is claimed by claimDownload. Signing in stays with the user.\n\tfunction resolveCnki(info, host, path, url) {\n\t\tif (host === \"login.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tif (/^\\/verify\\//i.test(path)) return { action: \"user\", reason: \"challenge\" };\n\t\tif (host === \"bar.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tconst link = (Array.isArray(info.links) ? info.links : []).find(item => {\n\t\t\tconst href = absolute(item && item.href, url);\n\t\t\treturn /(^|\\.)cnki\\.net$/.test(hostOf(href)) && /\\/download\\//i.test(pathOf(href))\n\t\t\t\t&& /PDF\\s*\u4e0b\u8f7d|download\\s*pdf/i.test(String(item && item.text || \"\")) && !/caj/i.test(String(item && item.text || \"\"));\n\t\t});\n\t\tif (link) return { action: \"open\", url: absolute(link.href, url) };\n\t\tif (/\\/(kcms2?|KCMS)\\b/i.test(path)) return { action: \"user\", reason: \"no-pdf\" };\n\t\treturn null;\n\t}\n\n\t// T144: a download the browser started by itself (a page following a link, see \"open\") belongs to the job that\n\t// opened that link. Only PDFs, only jobs waiting for one; when the URL is not an exact match, only a single\n\t// waiting job on the same site may claim it. Returns the job's tab id, or \"\".\n\tfunction claimDownload(jobs, item) {\n\t\tif (!item || !(/pdf/i.test(item.mime || \"\") || /\\.pdf$/i.test(item.filename || \"\"))) return \"\";\n\t\tconst waiting = Object.entries(jobs || {}).filter(([, job]) => job && job.claimUrl && !job.downloadId && (job.state === \"working\" || job.state === \"user\"));\n\t\tconst exact = waiting.find(([, job]) => job.claimUrl === item.url || job.claimUrl === item.finalUrl);\n\t\tif (exact) return exact[0];\n\t\tconst site = value => hostOf(value).split(\".\").slice(-2).join(\".\");\n\t\tconst same = waiting.filter(([, job]) => site(job.claimUrl) && [item.url, item.finalUrl, item.referrer].some(value => site(value) === site(job.claimUrl)));\n\t\treturn same.length === 1 ? same[0][0] : \"\";\n\t}\n\n\t// T144: the extension folder on disk holds another version than the running code (Recto wrote a newer copy).\n\tfunction diskCopyChanged(running, onDisk) {\n\t\treturn !!onDisk && String(onDisk) !== String(running || \"\");\n\t}\n\n\t// Injected into the page: follow the link in this tab, as clicking it would (the page stays the referrer).\n\tfunction followLink(url) {\n\t\tlocation.assign(url);\n\t}\n\n\t// info: { url, title, text, metaPdf, links: [{ href, text }], frames: [src] }\n\tfunction resolvePdfAction(info) {\n\t\tconst url = String(info && info.url || \"\");\n\t\tconst host = hostOf(url);\n\t\tconst path = pathOf(url);\n\t\tconst challenge = detectChallenge(info);\n\t\tif (challenge === \"user\") return { action: \"user\", reason: \"challenge\" };\n\t\tif (challenge === \"auto\") return { action: \"wait\", reason: \"challenge\" };\n\t\t// T182-R: ScienceDirect's file host first runs a browser check (\"main.pdf?ref=craft_challenge\" \u2192 /craft/\u2026) that\n\t\t// forwards to the plain main.pdf by itself; downloading the check address only saves its web page (2026-11-29).\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(url))) return { action: \"wait\", reason: \"challenge\" };\n\t\tif (isPdfPage(url, info)) return { action: \"download\", url: stripFragment(url) };\n\n\t\tif (host === \"ieeexplore.ieee.org\") {\n\t\t\tconst doc = path.match(/^\\/document\\/(\\d+)/);\n\t\t\tif (doc) return { action: \"navigate\", url: `https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=${doc[1]}` };\n\t\t\tif (/^\\/stamp\\/stamp\\.jsp/.test(path)) {\n\t\t\t\tconst frame = (info.frames || []).map(src => absolute(src, url)).find(src => /getpdf\\.jsp|\\.pdf(\\?|$)/i.test(src));\n\t\t\t\tif (frame) return { action: \"download\", url: frame };\n\t\t\t\treturn { action: \"user\", reason: \"access\" };\n\t\t\t}\n\t\t}\n\n\t\tif (/(^|\\.)sciencedirect\\.com$/.test(host) && /\\/science\\/article\\//.test(path)) {\n\t\t\t// T182: \u2026/pdfft answers with a web page that sends the browser on to the signed file on\n\t\t\t// pdf.sciencedirectassets.com (downloading it directly saved \"pdfft.htm\", 2026-11-29). Open it in the tab,\n\t\t\t// wait while it forwards, then the .pdf address is downloaded by the generic rule above.\n\t\t\tif (/\\/pdfft\\b/.test(path)) return { action: \"wait\", reason: \"challenge\" };\n\t\t\tconst meta = absolute(info.metaPdf, url);\n\t\t\tconst link = meta || (info.links || []).map(item => absolute(item && item.href, url)).find(href => /\\/pdfft\\b/.test(href));\n\t\t\tif (link) return /\\/pdfft\\b/.test(pathOf(link)) ? { action: \"navigate\", url: link } : { action: \"download\", url: link };\n\t\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)onlinelibrary\\.wiley\\.com$/.test(host)) {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/pdfdirect\\//.test(path)) return { action: \"download\", url: `https://${host}/doi/pdfdirect/${doi}?download=true` };\n\t\t}\n\n\t\tif (host === \"www.tandfonline.com\") {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/doi\\/pdf\\//.test(path)) return { action: \"download\", url: `https://www.tandfonline.com/doi/pdf/${doi}?download=true` };\n\t\t}\n\n\t\t// T254: SSRN's citation_pdf_url (Delivery.cfm) answers with a web page; the page's own \"Open PDF in Browser\" link\n\t\t// is a signed download.ssrn.com file, valid for five minutes after the page loads (2026-12-15). Take that one.\n\t\tif (host === \"papers.ssrn.com\") {\n\t\t\tconst signed = (info.links || []).map(item => absolute(item && item.href, url)).find(href => hostOf(href) === \"download.ssrn.com\");\n\t\t\tif (signed) return { action: \"download\", url: signed };\n\t\t}\n\n\t\tif (/(^|\\.)chndoi\\.org$/.test(host)) {\n\t\t\tconst target = chinaDoiTarget(info);\n\t\t\treturn target ? { action: \"navigate\", url: target } : { action: \"user\", reason: \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)cnki\\.net$/.test(host)) {\n\t\t\tconst cnki = resolveCnki(info, host, path, url);\n\t\t\tif (cnki) return cnki;\n\t\t}\n\n\t\tconst meta = absolute(info && info.metaPdf, url);\n\t\tif (meta) return { action: \"download\", url: meta };\n\t\tconst link = pdfLinkFrom(info || {});\n\t\tif (link) return { action: \"download\", url: link };\n\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t}\n\n\t// T199: when executeScript fails (site outside host_permissions, or the browser's PDF viewer refuses\n\t// scripts), a tab whose address is already a PDF can still be downloaded via chrome.downloads (which\n\t// needs no host permission); ScienceDirect's craft check URL still waits. Other pages stay page-blocked.\n\tfunction resolveBlockedPageAction(url) {\n\t\tconst clean = stripFragment(url);\n\t\tif (!/^https?:\\/\\//i.test(clean)) return { action: \"user\", reason: \"page-blocked\" };\n\t\tconst host = hostOf(clean);\n\t\tconst path = pathOf(clean);\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(clean))) {\n\t\t\treturn { action: \"wait\", reason: \"challenge\" };\n\t\t}\n\t\tif (isPdfPage(clean, null)) return { action: \"download\", url: clean };\n\t\treturn { action: \"user\", reason: \"page-blocked\" };\n\t}\n\n\t// A tagged navigation in a tab already working on the same task is the site re-navigating by itself\n\t// (IEEE adds or drops a trailing slash and keeps the fragment). Keep the counters, or the job restarts\n\t// forever; only a different task starts fresh.\n\tfunction shouldStartJob(existing, token) {\n\t\treturn !existing || existing.token !== token;\n\t}\n\n\t// Being sent back from the PDF page twice means no access (IEEE: stamp.jsp returns to the article page).\n\t// One bounce is tolerated: IEEE sometimes bounces once just to start a session (;jsessionid=\u2026) and the\n\t// second try works. Then hand the tab to the user instead of bouncing until the step limit.\n\t// Signing in and reloading starts over.\n\tfunction planNavigate(job, url, info, maxSteps) {\n\t\tconst tried = Array.isArray(job && job.tried) ? job.tried : [];\n\t\tif (tried.filter(item => item === url).length >= 2) return { handTo: \"access\" };\n\t\tconst steps = Number(job && job.steps) || 0;\n\t\tif (steps >= maxSteps) return { handTo: \"no-pdf\" };\n\t\treturn { job: { ...job, steps: steps + 1, tried: [...tried, url] } };\n\t}\n\n\t// T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab. Each click is its own task with a\n\t// 12-hex-digit token; the PDF and the record use their own names, so Recto tells them apart from its own fetches.\n\tconst SAVE_REASONS = [\"challenge\", \"access\", \"no-pdf\", \"not-pdf\", \"page-blocked\", \"timeout\"];\n\tconst SAVE_PREFIX = \"save:\";\n\n\t// bytes: 6 random bytes (crypto.getRandomValues in the extension).\n\tfunction saveToken(bytes) {\n\t\treturn Array.prototype.slice.call(bytes || [], 0, 6).map(byte => (Number(byte) & 255).toString(16).padStart(2, \"0\")).join(\"\").padEnd(12, \"0\");\n\t}\n\n\tfunction saveDownloadName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction saveMetadataName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// Session-storage key of a save task that has no background tab (direct download, or record being written).\n\tfunction saveJobKey(token) {\n\t\treturn `${SAVE_PREFIX}${String(token).toLowerCase()}`;\n\t}\n\n\tfunction pdfNameFor(job) {\n\t\treturn job && job.kind === \"save\" ? saveDownloadName(job.token) : downloadName(job && job.token);\n\t}\n\n\t// The tab shows a PDF itself: the browser's PDF viewer (document.contentType), or a PDF address with no page text.\n\t// info is null when the page could not be read (some PDF viewers refuse scripts): then the address decides.\n\tfunction isPdfPage(url, info) {\n\t\tif (!/^https?:\\/\\//i.test(String(url || \"\"))) return false;\n\t\tif (info && /pdf/i.test(String(info.contentType || \"\"))) return true;\n\t\tconst pdfAddress = looksLikePdfUrl(url) || (hostOf(url) === \"arxiv.org\" && /^\\/pdf\\//i.test(pathOf(url)));\n\t\treturn pdfAddress && !(info && info.text);\n\t}\n\n\t// Whether the manifest's host permissions cover this address. A tab the extension opens itself gets no activeTab\n\t// grant (that covers only the tab the user clicked), so only these sites can be worked on in a background tab.\n\tfunction hostAllowed(url, patterns) {\n\t\tlet parsed;\n\t\ttry { parsed = new URL(String(url || \"\")); } catch { return false; }\n\t\tif (parsed.protocol !== \"https:\") return false;\n\t\tconst host = parsed.hostname.toLowerCase();\n\t\treturn (Array.isArray(patterns) ? patterns : []).some(pattern => {\n\t\t\tconst match = String(pattern || \"\").match(/^https:\\/\\/([^/]+)\\/\\*$/i);\n\t\t\tif (!match) return false;\n\t\t\tconst want = match[1].toLowerCase();\n\t\t\tif (want.startsWith(\"*.\")) return host === want.slice(2) || host.endsWith(want.slice(1));\n\t\t\treturn host === want;\n\t\t});\n\t}\n\n\t// What one click does with the page it was made on (never navigates the user's own tab):\n\t//   download   \u2014 the page is a PDF, or links one directly: download that address\n\t//   background \u2014 the PDF needs a jump, a wait or the page's own click: do it in a new background tab\n\t//   none       \u2014 no PDF to be had from here: write the record with pdf \"none\" and this reason\n\t//   refuse     \u2014 not a web page (new tab, settings, file://): nothing is saved\n\tfunction planSave(pageUrl, info, patterns) {\n\t\tconst url = String(pageUrl || \"\");\n\t\tif (!/^https?:\\/\\//i.test(url)) return { mode: \"refuse\" };\n\t\tif (isPdfPage(url, info)) return { mode: \"download\", url };\n\t\t// Unreadable page that does not look like a PDF (a viewer that refuses scripts): try the address itself;\n\t\t// the download is checked and thrown away when it is not a PDF.\n\t\tif (!info) return { mode: \"download\", url, failReason: \"page-blocked\" };\n\t\tconst decision = resolvePdfAction(info);\n\t\tif (decision.action === \"download\") return { mode: \"download\", url: decision.url };\n\t\tif (decision.action === \"user\") return { mode: \"none\", reason: SAVE_REASONS.includes(decision.reason) ? decision.reason : \"no-pdf\" };\n\t\tconst target = decision.action === \"navigate\" ? decision.url : url;\n\t\tif (!hostAllowed(target, patterns)) return { mode: \"none\", reason: decision.action === \"wait\" ? \"challenge\" : \"page-blocked\" };\n\t\treturn { mode: \"background\", url: target, navigated: decision.action === \"navigate\" };\n\t}\n\n\t// The record Recto reads as \"this save is finished\". Flat; identity fields as in buildPageMetadata.\n\tfunction buildSaveRecord(input) {\n\t\tconst value = input || {};\n\t\tconst meta = value.meta || {};\n\t\tconst saved = value.pdf === \"saved\";\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tkind: \"save\",\n\t\t\tpage_url: String(value.pageUrl || \"\"),\n\t\t\tsaved_at: String(value.savedAt || \"\"),\n\t\t\tpdf: saved ? \"saved\" : \"none\",\n\t\t\treason: saved ? \"\" : SAVE_REASONS.includes(value.reason) ? value.reason : \"no-pdf\",\n\t\t\ttitle: String(meta.title || \"\"),\n\t\t\tdoi: String(meta.doi || \"\"),\n\t\t\tauthors: Array.isArray(meta.authors) ? meta.authors.slice() : [],\n\t\t\tabstract: String(meta.abstract || \"\"),\n\t\t\tkeywords: Array.isArray(meta.keywords) ? meta.keywords.slice() : [],\n\t\t};\n\t}\n\n\t// A save started from this tab is still running (a second click must not start another one).\n\tfunction saveInProgress(jobs, tabId, now, maxAgeMs) {\n\t\treturn Object.values(jobs || {}).some(job => job && job.kind === \"save\" && job.userTabId === tabId\n\t\t\t&& [\"starting\", \"working\", \"downloading\"].includes(job.state) && Number(now) - Number(job.startedAt || 0) < Number(maxAgeMs));\n\t}\n\n\t// Injected into the page with chrome.scripting.executeScript; must stay self-contained.\n\tfunction collectPageInfo() {\n\t\tconst pick = selector => Array.prototype.slice.call(document.querySelectorAll(selector));\n\t\tconst meta = document.querySelector('meta[name=\"citation_pdf_url\"]');\n\t\tconst content = selector => { const el = document.querySelector(selector); return el ? el.getAttribute(\"content\") || \"\" : \"\"; };\n\t\treturn {\n\t\t\tmetaAbstract: content('meta[name=\"citation_abstract\"]') || content('meta[name=\"dc.description\"]') || content('meta[name=\"DC.Description\"]') || content('meta[name=\"DC.description\"]'),\n\t\t\tmetaKeywords: pick('meta[name=\"citation_keywords\"], meta[name=\"dc.subject\"], meta[name=\"DC.Subject\"], meta[name=\"DC.subject\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\tmetaTitle: content('meta[name=\"citation_title\"]') || content('meta[name=\"dc.title\"]') || content('meta[name=\"DC.title\"]') || content('meta[name=\"DC.Title\"]'),\n\t\t\t// IEEE Xplore has no citation_doi tag; its page data carries \"doi\":\"10.\u2026\" in an inline script.\n\t\t\tmetaDoi: content('meta[name=\"citation_doi\"]') || content('meta[name=\"prism.doi\"]') || content('meta[name=\"dc.identifier\"]') || content('meta[name=\"DC.identifier\"]')\n\t\t\t\t|| ((pick(\"script:not([src])\").map(el => el.textContent || \"\").join(\"\\n\").slice(0, 600000).match(/\"doi\"\\s*:\\s*\"(10\\.\\d{4,9}\\/[^\"\\s]+)\"/i) || [])[1] || \"\"),\n\t\t\tmetaAuthors: pick('meta[name=\"citation_author\"], meta[name=\"dc.creator\"], meta[name=\"DC.creator\"], meta[name=\"DC.Creator\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\turl: location.href,\n\t\t\t// T197: \"application/pdf\" when the tab shows the browser's PDF viewer.\n\t\t\tcontentType: document.contentType || \"\",\n\t\t\ttitle: document.title || \"\",\n\t\t\ttext: document.body ? document.body.innerText.slice(0, 4000) : \"\",\n\t\t\tmetaPdf: meta ? meta.getAttribute(\"content\") || \"\" : \"\",\n\t\t\tlinks: pick(\"a[href]\").slice(0, 600).map(a => ({ href: a.href, text: (a.innerText || a.title || a.getAttribute(\"aria-label\") || \"\").trim().slice(0, 80) })),\n\t\t\tframes: pick(\"iframe[src], embed[src], object[data]\").map(el => el.src || el.data || \"\").filter(Boolean),\n\t\t};\n\t}\n\n\treturn { tokenFromUrl, withIntakeMark, stripFragment, downloadName, metadataName, folderOf, sameFolder, inboxReportUrl, buildPageMetadata, mergePageMetadata, detectChallenge, resolvePdfAction, resolveBlockedPageAction, collectPageInfo, looksLikePdfUrl,\n\t\tshouldStartJob, planNavigate, noAccess, claimDownload, followLink, diskCopyChanged,\n\t\tSAVE_REASONS, saveToken, saveDownloadName, saveMetadataName, saveJobKey, pdfNameFor, isPdfPage, hostAllowed, planSave, buildSaveRecord, saveInProgress };\n});\n",
+		"manifest.json": "{\n  \"manifest_version\": 3,\n  \"name\": \"Recto Paper Fetcher\",\n  \"version\": \"0.1.15\",\n  \"description\": \"Saves the PDF of papers that Recto opens in your browser (links marked #recto-intake only), or of the page you click its button on, using your own sign-in. Ignores all other tabs.\",\n  \"minimum_chrome_version\": \"116\",\n  \"permissions\": [\"activeTab\", \"downloads\", \"webNavigation\", \"scripting\", \"storage\", \"alarms\"],\n  \"host_permissions\": [\n    \"https://doi.org/*\",\n    \"https://dx.doi.org/*\",\n    \"https://ieeexplore.ieee.org/*\",\n    \"https://www.sciencedirect.com/*\",\n    \"https://linkinghub.elsevier.com/*\",\n    \"https://pdf.sciencedirectassets.com/*\",\n    \"https://www.cell.com/*\",\n    \"https://cell.com/*\",\n    \"https://www.science.org/*\",\n    \"https://www.pnas.org/*\",\n    \"https://pubs.acs.org/*\",\n    \"https://pubs.rsc.org/*\",\n    \"https://academic.oup.com/*\",\n    \"https://journals.sagepub.com/*\",\n    \"https://www.cambridge.org/*\",\n    \"https://journals.aps.org/*\",\n    \"https://*.onlinelibrary.wiley.com/*\",\n    \"https://onlinelibrary.wiley.com/*\",\n    \"https://link.springer.com/*\",\n    \"https://www.tandfonline.com/*\",\n    \"https://www.mdpi.com/*\",\n    \"https://iopscience.iop.org/*\",\n    \"https://www.frontiersin.org/*\",\n    \"https://www.nature.com/*\",\n    \"https://dl.acm.org/*\",\n    \"https://pubs.aip.org/*\",\n    \"https://arxiv.org/*\",\n    \"https://www.thelancet.com/*\",\n    \"https://www.nejm.org/*\",\n    \"https://papers.ssrn.com/*\",\n    \"https://www.jbe-platform.com/*\",\n    \"https://www.jmir.org/*\",\n    \"https://chemrxiv.org/*\",\n    \"https://www.chndoi.org/*\",\n    \"https://chndoi.org/*\",\n    \"https://*.cnki.net/*\"\n  ],\n  \"background\": { \"service_worker\": \"background.js\" },\n  \"icons\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\", \"48\": \"icons/icon-48.png\", \"128\": \"icons/icon-128.png\" },\n  \"action\": { \"default_title\": \"Save to Recto\", \"default_icon\": { \"16\": \"icons/icon-16.png\", \"32\": \"icons/icon-32.png\" } }\n}\n",
+		"README.md": "# Recto \u8bba\u6587\u53d6\u4ef6\uff08\u6d4f\u89c8\u5668\u6269\u5c55\uff09\n\n\u914d\u5408 Recto \u8bba\u6587\u5e93\u91cc\u7684\u300c\u5f85\u8865 PDF\u300d\u4f7f\u7528\uff1a\u5728 Recto \u91cc\u70b9\u300c\u5728\u6d4f\u89c8\u5668\u4e2d\u53d6\u4ef6\u300d\uff0c\u8fd9\u4e2a\u6269\u5c55\u4f1a\u5728\u4f60\u81ea\u5df1\u7684\u6d4f\u89c8\u5668\u91cc\uff0c\u7528\u4f60\u5df2\u6709\u7684\u767b\u5f55\uff08\u5b66\u6821\u3001\u5355\u4f4d\u6216\u4e2a\u4eba\u8ba2\u9605\uff09\uff0c\u628a\u8bba\u6587 PDF \u5b58\u5230 `\u4e0b\u8f7d\u76ee\u5f55/Recto/`\uff0cRecto \u968f\u540e\u4ece\u8fd9\u4e2a\u4e2d\u8f6c\u6587\u4ef6\u5939\u628a\u5b83\u52a0\u5165\u8bba\u6587\u5e93\u3002\n\n## \u5b89\u88c5\uff08Edge / Chrome\uff09\n\n1. \u6253\u5f00 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\uff0c\u6253\u5f00\u300c\u5f00\u53d1\u4eba\u5458\u6a21\u5f0f\u300d\u3002\n2. \u70b9\u300c\u52a0\u8f7d\u89e3\u538b\u7f29\u7684\u6269\u5c55\u300d\uff0c\u9009\u4e2d\u8fd9\u4e2a\u6587\u4ef6\u5939 `recto-browser-extension`\u3002\n3. \u5728 Recto \u8bbe\u7f6e \u2192\u300c\u8bba\u6587\u5e93\u300d\u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192\u300c\u53d6\u4ef6\u6d4f\u89c8\u5668\u300d\u91cc\u9009\u8fd9\u4e2a\u6d4f\u89c8\u5668\uff08\u9ed8\u8ba4\u662f\u7cfb\u7edf\u9ed8\u8ba4\u6d4f\u89c8\u5668\uff09\u3002\n4. \u901a\u5e38\u4e0d\u7528\u518d\u8bbe\u7f6e\uff1a\u53d6\u4ef6\u65f6 Recto \u4f1a\u5728\u300c\u4e0b\u8f7d\u300d\u6216\u300c\u684c\u9762\u300d\u6587\u4ef6\u5939\u91cc\u81ea\u52a8\u8bc6\u522b `Recto` \u4e2d\u8f6c\u6587\u4ef6\u5939\u3002\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u5728\u522b\u5904\uff08\u5982 `D:\\Downloads`\u3001OneDrive\uff09\u65f6\uff0c\u6269\u5c55\u4f1a\u5728 PDF \u5b58\u597d\u7ea6\u4e00\u5206\u949f\u3001Recto \u4ecd\u672a\u6536\u8d70\u65f6\u6253\u5f00\u4e00\u9875\u300c\u8ba9 Recto \u627e\u5230\u4f60\u7684\u4e0b\u8f7d\u4f4d\u7f6e\u300d\uff0c\u70b9\u300c\u4ea4\u7ed9 Obsidian\u300d\u5e76\u5728\u6d4f\u89c8\u5668\u7684\u786e\u8ba4\u91cc\u5141\u8bb8\u6253\u5f00 Obsidian \u5373\u53ef\uff0c\u6bcf\u6b21\u6253\u5f00\u6d4f\u89c8\u5668\u6700\u591a\u51fa\u73b0\u4e00\u6b21\u3002\u4e5f\u53ef\u4ee5\u624b\u52a8\u8bbe\u7f6e\uff1a\u5728\u6d4f\u89c8\u5668\u6253\u5f00 `edge://settings/downloads`\uff08Chrome \u4e3a `chrome://settings/downloads`\uff09\u67e5\u770b\u4e0b\u8f7d\u4f4d\u7f6e\uff0c\u518d\u5230 Recto \u8bbe\u7f6e \u2192\u300c\u8bba\u6587\u5e93\u300d\u2192 \u5c55\u5f00\u300c\u6d4f\u89c8\u5668\u53d6\u4ef6\u300d\u2192\u300cPDF \u4e2d\u8f6c\u6587\u4ef6\u5939\u300d\u91cc\u9009\u62e9\u8fd9\u4e2a\u4e0b\u8f7d\u4f4d\u7f6e\uff08\u4e0d\u7528\u81ea\u5df1\u5efa `Recto` \u6587\u4ef6\u5939\uff09\u3002\n\n## \u5b58\u5f53\u524d\u9875\uff08\u5de5\u5177\u680f\u6309\u94ae\u300cSave to Recto\u300d\uff09\n\n\u5728\u4efb\u610f\u8bba\u6587\u9875\uff08\u51fa\u7248\u793e\u6587\u7ae0\u9875\u3001arXiv\u3001\u6216\u6d4f\u89c8\u5668\u76f4\u63a5\u6253\u5f00\u7684 PDF\uff09\u70b9\u6269\u5c55\u7684\u5de5\u5177\u680f\u56fe\u6807\uff0c\u5c31\u628a\u8fd9\u4e00\u7bc7\u5b58\u7ed9 Recto\uff0c\u4e0d\u7528\u5148\u5728 Recto \u91cc\u6dfb\u52a0\u3002\n\n- \u70b9\u51fb\u65f6\u56fe\u6807\u663e\u793a\u300c\u2026\u300d\uff1b\u5b58\u597d\u663e\u793a\u7eff\u8272\u300c\u2713\u300d\uff0c\u9f20\u6807\u60ac\u505c\u63d0\u793a\u300c\u5df2\u5b58\uff0c\u5207\u56de Obsidian \u5373\u53ef\u770b\u5230\u300d\u3002\u540c\u4e00\u6807\u7b7e\u9875\u6b63\u5728\u5b58\u65f6\u518d\u70b9\u4e0d\u4f1a\u91cd\u590d\u5f00\u4efb\u52a1\u3002\n- \u5f53\u524d\u9875\u672c\u8eab\u662f PDF\uff08\u5730\u5740\u50cf PDF\uff0c\u6216\u9875\u9762\u662f\u6d4f\u89c8\u5668\u7684 PDF \u67e5\u770b\u5668\uff09\u5c31\u76f4\u63a5\u4e0b\u8f7d\u8fd9\u4e2a\u5730\u5740\uff1b\u6587\u7ae0\u9875\u4e0a\u80fd\u76f4\u63a5\u627e\u5230 PDF \u94fe\u63a5\uff08`citation_pdf_url` \u6216\u51fa\u7248\u5546\u89c4\u5219\uff09\u4e5f\u76f4\u63a5\u4e0b\u8f7d\uff0c\u4e0d\u5f00\u65b0\u9875\u3002\n- \u9700\u8981\u8df3\u8f6c\u3001\u7b49\u5f85\u81ea\u52a8\u68c0\u67e5\u6216\u7531\u9875\u9762\u81ea\u5df1\u70b9\u300cPDF\u4e0b\u8f7d\u300d\u65f6\uff08IEEE\u3001ScienceDirect\u3001\u77e5\u7f51\u7b49\uff09\uff0c\u6269\u5c55\u5728**\u65b0\u5f00\u7684\u540e\u53f0\u6807\u7b7e\u9875**\u91cc\u505a\uff0c\u4e0d\u62a2\u7126\u70b9\uff0c\u5b58\u597d\u540e\u5173\u6389\u8fd9\u4e2a\u540e\u53f0\u9875\u3002\u4f60\u81ea\u5df1\u7684\u6807\u7b7e\u9875\u53ea\u88ab\u8bfb\u4e00\u6b21\uff0c**\u4e0d\u4f1a\u88ab\u8df3\u8d70\u3001\u5237\u65b0\u6216\u5173\u95ed**\u3002\u540e\u53f0\u9875\u53ea\u80fd\u5f00\u5728\u4e0b\u9762\u300c\u6743\u9650\u300d\u5217\u51fa\u7684\u7f51\u7ad9\u4e0a\uff1b\u5176\u4ed6\u7f51\u7ad9\u4e0a\u9700\u8981\u8df3\u8f6c\u65f6\u6309\u300c\u62ff\u4e0d\u5230 PDF\u300d\u5904\u7406\u3002\n- \u6587\u4ef6\uff1aPDF \u5b58\u4e3a `\u4e0b\u8f7d\u76ee\u5f55/Recto/recto-save-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u968f\u540e\uff08\u603b\u662f\u6700\u540e\u4e00\u4e2a\uff09\u5199 `recto-save-<\u4efb\u52a1\u53f7>.json`\uff0cRecto \u770b\u5230\u8fd9\u4efd json \u5c31\u5f53\u8fd9\u4e00\u7bc7\u5df2\u5b58\u5b8c\u3002\u4efb\u52a1\u53f7\u6bcf\u6b21\u70b9\u51fb\u968f\u673a\u751f\u6210\uff0812 \u4f4d\u5341\u516d\u8fdb\u5236\uff09\u3002json \u5185\u5bb9\uff1a\u9875\u9762\u5730\u5740\u3001\u5b58\u7684\u65f6\u95f4\u3001\u662f\u5426\u62ff\u5230 PDF\uff08`pdf`: `saved` / `none`\uff09\u53ca\u539f\u56e0\uff0c\u4ee5\u53ca\u9875\u9762\u4e0a\u6807\u51c6\u6807\u7b7e\u91cc\u7684\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u3001\u6458\u8981\u3001\u5173\u952e\u8bcd\uff08\u6ca1\u6709\u5c31\u7559\u7a7a\uff09\u3002json \u7528 data: URL \u5199\u51fa\uff0c\u5199\u5b8c\u4ece\u6d4f\u89c8\u5668\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- **\u8bfb\u4ec0\u4e48**\uff1a\u53ea\u5728\u4f60\u70b9\u6309\u94ae\u7684\u90a3\u4e00\u523b\u8bfb\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\u7684\u5730\u5740\u3001\u6807\u9898\u3001\u6b63\u6587\u5f00\u5934\u3001\u94fe\u63a5\u548c `citation_*` / Dublin Core \u6807\u7b7e\uff08`activeTab` \u6388\u6743\uff0c\u4ec5\u9650\u8fd9\u4e00\u9875\uff09\u3002\u5176\u4ed6\u6807\u7b7e\u9875\u4ecd\u4e00\u6982\u4e0d\u8bfb\uff1b\u4e0d\u8bfb cookie\uff0c\u4e0d\u8054\u7f51\u4e0a\u62a5\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u3002\n- **\u62ff\u4e0d\u5230 PDF \u65f6**\uff08\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u3001\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u3001\u9875\u9762\u4e0a\u627e\u4e0d\u5230 PDF\u3001\u4e0b\u56de\u6765\u7684\u4e0d\u662f PDF\uff09\uff1a\u6269\u5c55\u4e0d\u5904\u7406\u9a8c\u8bc1\u7801\u3001\u4e0d\u66ff\u4f60\u767b\u5f55\uff0c\u7167\u6837\u5199\u4e00\u4efd `pdf` \u4e3a `none` \u7684 json\uff0cRecto \u4f1a\u628a\u8fd9\u4e00\u7bc7\u653e\u8fdb\u5f85\u8865\uff1b\u56fe\u6807\u663e\u793a\u300c!\u300d\uff0c\u60ac\u505c\u53ef\u770b\u539f\u56e0\u3002\u5982\u679c\u540e\u53f0\u6807\u7b7e\u9875\u505c\u5728\u8981\u4f60\u5904\u7406\u7684\u9875\u9762\uff08\u767b\u5f55\u3001\u9a8c\u8bc1\uff09\uff0c\u8fd9\u4e2a\u6807\u7b7e\u9875\u4f1a\u7559\u7740\u3001\u6807\u300c!\u300d\u3002\u5904\u7406\u597d\u4e4b\u540e\uff0c\u56de\u5230\u8bba\u6587\u9875\uff08\u6216\u5c31\u5728\u90a3\u4e2a\u6807\u7b7e\u9875\u7684\u8bba\u6587\u9875\u4e0a\uff09**\u518d\u70b9\u4e00\u6b21\u6309\u94ae**\u5373\u53ef\u5b58 PDF\uff1b\u6269\u5c55\u4e0d\u4f1a\u5728\u90a3\u4e2a\u540e\u53f0\u9875\u91cc\u81ea\u52a8\u7eed\u5b58\uff08json \u5df2\u7ecf\u5199\u8fc7\uff0c\u4fdd\u6301\u7b80\u5355\uff09\u3002\n- Recto \u6253\u5f00\u7684\u53d6\u4ef6\u6807\u7b7e\u9875\u4e0a\u70b9\u6309\u94ae\u4e0d\u4f1a\u91cd\u590d\u5b58\uff0c\u5b83\u672c\u6765\u5c31\u5728\u53d6\u4ef6\u3002\n\n## \u5b83\u505a\u4ec0\u4e48\uff0c\u4e0d\u505a\u4ec0\u4e48\n\n- **\u53ea\u5904\u7406 Recto \u6253\u5f00\u7684\u6807\u7b7e\u9875**\uff08\u5de5\u5177\u680f\u6309\u94ae\u300c\u5b58\u5f53\u524d\u9875\u300d\u9664\u5916\uff0c\u89c1\u4e0a\uff09\uff1a\u7f51\u5740\u672b\u5c3e\u5e26 `#recto-intake=<\u4efb\u52a1\u53f7>` \u7684\u6807\u7b7e\u9875\u624d\u4f1a\u88ab\u5904\u7406\uff0c\u5176\u4ed6\u6d4f\u89c8\u4e00\u6982\u4e0d\u8bfb\u53d6\u3001\u4e0d\u8bb0\u5f55\u3002\n- \u5728\u51fa\u7248\u5546\u9875\u9762\u4e0a\u627e\u5230 PDF \u94fe\u63a5\uff08citation_pdf_url\uff0c\u6216 IEEE\u3001ScienceDirect\u3001Wiley\u3001Taylor & Francis \u7684\u56fa\u5b9a\u89c4\u5219\uff09\uff0c\u4e0b\u8f7d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\uff0c\u4e0b\u8f7d\u5b8c\u5173\u95ed\u6807\u7b7e\u9875\u3002\n- \u4e2d\u6587 DOI\uff08\u77e5\u7f51\u3001\u4e07\u65b9\u7b49\uff09\u5148\u843d\u5230 chndoi.org \u7684\u300c\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\u300d\uff0c\u6269\u5c55\u81ea\u52a8\u9009\u5883\u5185\u94fe\u63a5\u63a5\u7740\u8d70\u3002\u77e5\u7f51\u53ea\u7ed9\u4ece\u5b83\u81ea\u5df1\u9875\u9762\u70b9\u51fa\u7684\u4e0b\u8f7d\uff0c\u6240\u4ee5\u5728\u77e5\u7f51\u8be6\u60c5\u9875\u4e0a\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cPDF\u4e0b\u8f7d\u300d\uff08\u4e0d\u9009 CAJ\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684\u8fd9\u4e2a PDF \u4e0b\u8f7d\u6539\u540d\u4e3a `Recto/recto-<\u4efb\u52a1\u53f7>.pdf`\u3002\u6ca1\u767b\u5f55\u65f6\u77e5\u7f51\u4f1a\u8f6c\u5230\u767b\u5f55\u9875\uff0c\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff1b\u767b\u5f55\u540e\u77e5\u7f51\u901a\u5e38\u4f1a\u81ea\u52a8\u63a5\u7740\u4e0b\u8f7d\uff0c\u6ca1\u6709\u7684\u8bdd\u56de\u5230\u8be6\u60c5\u9875\u5237\u65b0\u5373\u53ef\u3002\u53ea\u6709\u5728\u67d0\u4e2a\u53d6\u4ef6\u4efb\u52a1\u6b63\u7b49\u7740\u5b83\u7684\u6587\u4ef6\u65f6\uff0c\u6269\u5c55\u624d\u4f1a\u770b\u6d4f\u89c8\u5668\u65b0\u5f00\u59cb\u7684\u4e0b\u8f7d\uff0c\u800c\u4e14\u53ea\u8ba4\u540c\u4e00\u7f51\u7ad9\u7684 PDF\uff0c\u5176\u4f59\u4e0b\u8f7d\u539f\u6837\u653e\u8fc7\u3002\n- SSRN\uff1a\u4e0b\u8f7d\u8bba\u6587\u9875\u4e0a\u300cOpen PDF in Browser\u300d\u7ed9\u51fa\u7684\u7b7e\u540d\u5730\u5740\u3002\u9875\u9762\u4e0a\u6ca1\u6709\u8fd9\u4e2a\u5730\u5740\u65f6\uff0c\u7531\u9875\u9762\u81ea\u5df1\u6253\u5f00\u300cDownload This Paper\u300d\uff08\u548c\u4f60\u70b9\u4e00\u4e0b\u4e00\u6837\uff09\uff0c\u6d4f\u89c8\u5668\u968f\u540e\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\u81ea\u52a8\u6539\u540d\u4ea4\u7ed9 Recto\uff1b\u6ca1\u6709\u5f00\u59cb\u4e0b\u8f7d\u5c31\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3001\u56fe\u6807\u663e\u793a\u300c!\u300d\uff0c\u4f60\u5728\u9875\u9762\u4e0a\u70b9\u4e00\u6b21\u4e0b\u8f7d\uff0c\u540c\u6837\u4f1a\u88ab\u6536\u8d70\u3002\u540c\u65f6\u5f00\u7740\u51e0\u7bc7 SSRN \u65f6\u6309\u8bba\u6587\u7f16\u53f7\u5bf9\u5e94\uff0c\u522b\u7684\u8bba\u6587\u7684\u6587\u4ef6\u4e0d\u4f1a\u88ab\u8ba4\u9886\u3002\n- \u9047\u5230\u767b\u5f55\u9875\u3001\u9a8c\u8bc1\u7801\u3001\u300cUnusual Traffic\u300d\u6216\u6ca1\u6709\u8bbf\u95ee\u6743\u9650\u65f6\uff0c**\u4ec0\u4e48\u90fd\u4e0d\u505a**\uff1a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\uff0c\u5de5\u5177\u680f\u56fe\u6807\u663e\u793a\u300c!\u300d\u3002\u5904\u7406\u597d\u540e\u5237\u65b0\u9875\u9762\uff0c\u6269\u5c55\u4f1a\u63a5\u7740\u4e0b\u8f7d\u3002\n- \u9875\u9762\u4e0a\u6709\u6807\u51c6\u7684\u6458\u8981\u3001\u5173\u952e\u8bcd\u3001\u9898\u540d\u3001DOI\u3001\u4f5c\u8005\u6807\u7b7e\uff08`citation_abstract`\u3001`citation_keywords`\u3001`citation_title`\u3001`citation_doi`\u3001`citation_author`\u3001Dublin Core\uff1bIEEE \u4ece\u9875\u9762\u5185\u5d4c\u6570\u636e\u8bfb DOI\uff09\u65f6\uff0c\u53e6\u5b58\u4e00\u4efd `recto-<\u4efb\u52a1\u53f7>.json`\u3002\u53ea\u6709\u8bba\u6587\u9875\u94fe\u63a5\u3001Recto \u8bfb\u4e0d\u5230 DOI \u7684\u5f85\u8865\u8bba\u6587\uff0c\u9760\u8fd9\u4efd\u6587\u4ef6\u8ba4\u51fa\u662f\u54ea\u7bc7\u3002\u8fd9\u4efd\u6587\u4ef6\u7528 data: URL \u5199\u51fa\uff08\u4e0d\u53d1\u7f51\u7edc\u8bf7\u6c42\uff09\uff0c\u5199\u5b8c\u4f1a\u4ece\u6d4f\u89c8\u5668\u7684\u4e0b\u8f7d\u5217\u8868\u91cc\u62b9\u6389\u8fd9\u4e00\u6761\u3002\n- Recto \u786e\u8ba4 PDF \u5df2\u9010\u5b57\u8282\u5b8c\u6574\u590d\u5236\u8fdb\u8bba\u6587\u5e93\u540e\uff0c\u4f1a\u76f4\u63a5\u5220\u9664\u8fd9\u4e24\u4e2a\u6587\u4ef6\uff08\u8bba\u6587\u5e93\u91cc\u6709\u540c\u6837\u7684\u4e00\u4efd\uff09\uff0c\u7a7a\u7684 `Recto` \u6587\u4ef6\u5939\u968f\u4e4b\u5220\u9664\u3002\u6838\u9a8c\u6ca1\u901a\u8fc7\u3001\u6216\u5bf9\u4e0d\u4e0a\u4efb\u4f55\u4efb\u52a1\u7684\u6587\u4ef6\u4e0d\u4f1a\u81ea\u52a8\u5220\u9664\uff0c\u7531\u4f60\u5728 Recto \u91cc\u9009\u62e9\u300c\u4e22\u5f03\u300d\uff0c\u53ea\u79fb\u5230\u56de\u6536\u7ad9\u3002\n- **\u5347\u7ea7\u540e\u8981\u624b\u52a8\u91cd\u65b0\u52a0\u8f7d\u4e00\u6b21**\uff1aEdge \u4f1a\u7f13\u5b58\u6269\u5c55\u7684\u540e\u53f0\u811a\u672c\uff0c\u6269\u5c55\u81ea\u5df1\u8c03\u7528\u91cd\u65b0\u52a0\u8f7d\u65f6\u53ea\u6362\u6389 `manifest.json`\uff0c\u4ee3\u7801\u4ecd\u662f\u65e7\u7684\uff082026-11-29 \u5b9e\u6d4b\uff1a\u6743\u9650\u5df2\u66f4\u65b0\uff0c`Service Worker/ScriptCache` \u91cc\u4ecd\u662f 0.1.7 \u7684\u811a\u672c\uff09\u3002\u6240\u4ee5 Recto \u66f4\u65b0\u6269\u5c55\u540e\uff0c\u8bf7\u5230 `edge://extensions`\uff08Chrome \u4e3a `chrome://extensions`\uff09\u5bf9 Recto Paper Fetcher \u70b9\u4e00\u6b21\u300c\u91cd\u65b0\u52a0\u8f7d\u300d\u3002\u6269\u5c55\u63a5\u5230\u53d6\u4ef6\u6807\u7b7e\u9875\u65f6\u4ecd\u4f1a\u6bd4\u5bf9\u78c1\u76d8\u7248\u672c\u5e76\u5c1d\u8bd5\u81ea\u91cd\u8f7d\uff0c\u4f46\u4e0d\u80fd\u4ee3\u66ff\u8fd9\u4e00\u6b65\u3002\n- macOS\uff1a\u652f\u6301 Chrome \u4e0e Edge\uff1bSafari \u7684\u6269\u5c55\u683c\u5f0f\u4e0d\u540c\uff0c\u6682\u4e0d\u652f\u6301\u3002\n- \u4e0d\u5bfc\u51fa cookie \u6216\u5bc6\u7801\uff0c\u4e0d\u8fde\u63a5 Recto \u670d\u52a1\u5668\u6216\u4efb\u4f55\u5176\u4ed6\u670d\u52a1\u5668\uff0c\u4e0d\u4f2a\u88c5\u6d4f\u89c8\u5668\u8eab\u4efd\uff0c\u4e0d\u7834\u89e3\u9a8c\u8bc1\u7801\u3002\n- \u4e0b\u8f7d\u56de\u6765\u7684\u4e0d\u662f PDF\uff08\u6bd4\u5982\u767b\u5f55\u9875\uff09\u65f6\uff0c\u4f1a\u5220\u9664\u8fd9\u4e2a\u6587\u4ef6\uff0c\u5e76\u628a\u6807\u7b7e\u9875\u7559\u7ed9\u4f60\u3002\n- \u53ea\u628a\u4e00\u6837\u4e1c\u897f\u4ea4\u7ed9 Recto\uff1aPDF \u5b9e\u9645\u5b58\u653e\u7684\u6587\u4ef6\u5939\u8def\u5f84\uff0c\u7ecf `obsidian://recto-intake?inbox=\u2026` \u94fe\u63a5\u4f20\u7ed9 Obsidian\uff0c\u5e76\u4e14\u53ea\u5728 Recto \u4e00\u5206\u949f\u5185\u6ca1\u6536\u8d70\u6587\u4ef6\u65f6\u624d\u4f20\u3002Recto \u8981\u5728\u8fd9\u4e2a\u6587\u4ef6\u5939\u91cc\u770b\u5230\u672c\u6b21\u53d6\u4ef6\u7684\u4efb\u52a1\u53f7\u6587\u4ef6\u624d\u4f1a\u91c7\u7528\u5b83\u3002\n\n## \u6743\u9650\n\n- `activeTab`\uff1a\u53ea\u5728\u4f60\u70b9\u5de5\u5177\u680f\u6309\u94ae\u65f6\uff0c\u4e34\u65f6\u8bfb\u53d6\u5f53\u524d\u8fd9\u4e00\u4e2a\u6807\u7b7e\u9875\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\uff09\u3002\u8fd9\u9879\u6388\u6743\u4e0d\u4f1a\u5ef6\u4f38\u5230\u5176\u4ed6\u6807\u7b7e\u9875\uff0c\u4e5f\u4e0d\u4f1a\u4ea7\u751f\u5b89\u88c5\u63d0\u793a\u3002\n- `downloads`\uff1a\u4fdd\u5b58 PDF\uff1b\u7ed9\u53d6\u4ef6\u9875\u9762\u81ea\u5df1\u5f00\u59cb\u7684 PDF \u4e0b\u8f7d\uff08\u77e5\u7f51\u3001SSRN\uff0c\u5305\u62ec\u4f60\u5728 SSRN \u53d6\u4ef6\u9875\u4e0a\u81ea\u5df1\u70b9\u7684\u4e0b\u8f7d\uff09\u6539\u540d\u3002\n- `webNavigation`\uff1a\u8bc6\u522b\u54ea\u4e9b\u6807\u7b7e\u9875\u662f Recto \u6253\u5f00\u7684\uff08\u5e26 `#recto-intake` \u6807\u8bb0\uff09\u3002\n- `scripting` \u4e0e\u4e0b\u5217\u7f51\u7ad9\u7684\u8bbf\u95ee\u6743\u9650\uff1a\u5728\u8fd9\u4e9b\u9875\u9762\u4e0a\u67e5\u627e PDF \u94fe\u63a5\uff08\u300c\u5b58\u5f53\u524d\u9875\u300d\u7684\u540e\u53f0\u6807\u7b7e\u9875\u4e5f\u53ea\u80fd\u5f00\u5728\u8fd9\u4e9b\u7f51\u7ad9\u4e0a\uff09\u3002doi.org\u3001IEEE Xplore\u3001ScienceDirect\uff08\u542b linkinghub.elsevier.com \u4e0e PDF \u6587\u4ef6\u7ad9 pdf.sciencedirectassets.com\uff09\u3001Cell\u3001The Lancet\u3001Science\u3001PNAS\u3001NEJM\u3001ACS\u3001RSC\u3001Oxford Academic\u3001SAGE\u3001Cambridge\u3001APS\u3001Wiley\u3001Springer\u3001Taylor & Francis\u3001MDPI\u3001IOP\u3001Frontiers\u3001Nature\u3001ACM\u3001AIP\u3001JMIR\u3001John Benjamins\u3001SSRN\u3001arXiv\u3001ChemRxiv\u3001chndoi.org\uff08\u4e2d\u6587 DOI \u89e3\u6790\uff09\u3001\u77e5\u7f51\uff08cnki.net\uff09\u3002\u6e05\u5355\u4ee5 `manifest.json` \u7684 `host_permissions` \u4e3a\u51c6\u3002\n- `storage`\uff1a\u5728\u6d4f\u89c8\u5668\u4f1a\u8bdd\u5185\u8bb0\u4f4f\u8fdb\u884c\u4e2d\u7684\u4efb\u52a1\u548c\u5df2\u786e\u8ba4\u7684\u4e0b\u8f7d\u6587\u4ef6\u5939\uff0c\u6d4f\u89c8\u5668\u5173\u95ed\u5373\u6e05\u7a7a\u3002\n- `alarms`\uff1aPDF \u5b58\u597d\u4e00\u5206\u949f\u540e\u68c0\u67e5 Recto \u662f\u5426\u5df2\u6536\u8d70\uff08\u6269\u5c55\u540e\u53f0\u4e0d\u80fd\u957f\u65f6\u95f4\u7b49\u5f85\uff09\u3002\n\n\u901a\u8fc7 WebVPN \u4e00\u7c7b\u6539\u5199\u57df\u540d\u7684\u65b9\u5f0f\u8bbf\u95ee\u51fa\u7248\u5546\u65f6\uff0c\u9875\u9762\u4e0d\u5728\u4e0a\u8ff0\u7f51\u7ad9\u4e4b\u5185\uff0c\u6269\u5c55\u4e0d\u4f1a\u5904\u7406\uff1b\u8fd9\u65f6\u8bf7\u5728\u9875\u9762\u4e0a\u624b\u52a8\u4e0b\u8f7d PDF\uff0c\u5b58\u8fdb `\u4e0b\u8f7d\u76ee\u5f55/Recto`\u3002\n",
+		"resolver.js": "// Recto Paper Fetcher \u2014 pure decision core (T100-R). No chrome.* calls here, so Node tests can load it.\n// Given a snapshot of the current page, decide the next step: download a PDF, navigate to the PDF\n// page, wait for an automatic check to finish, or hand the tab to the user. Never solves CAPTCHAs,\n// never fakes the browser identity: anything interactive is left to the person using the browser.\n(function (root, factory) {\n\tconst api = factory();\n\tif (typeof module === \"object\" && module.exports) module.exports = api;\n\telse root.RectoResolver = api;\n})(typeof self !== \"undefined\" ? self : this, function () {\n\t\"use strict\";\n\n\tconst TOKEN_PATTERN = /#(?:.*&)?recto-intake=([a-f0-9]{8,32})(?:&|$)/i;\n\t// Interstitials that clear by themselves in a real browser (seen in T100-R spike: Wiley ~7 s).\n\tconst AUTO_CHECK = [/^just a moment/i, /^\u8bf7\u7a0d\u5019/, /checking your browser/i, /^attention required/i, /\u6b63\u5728\u8fdb\u884c\u5b89\u5168\u9a8c\u8bc1/];\n\t// Anything that needs a human, or a hard block. The tab is left to the user.\n\tconst USER_CHECK = [/are you a robot/i, /verify you are (a )?human/i, /complete the captcha/i, /captcha challenge/i,\n\t\t/unusual traffic detected/i, /error 418/i, /request unsuccessful/i, /access denied/i, /\u4eba\u673a\u9a8c\u8bc1/];\n\tconst NO_ACCESS = [/purchase (this )?(article|pdf)/i, /get access/i, /institutional (sign in|login|access)/i,\n\t\t/sign in to (view|access|download)/i, /buy (this )?article/i, /subscribe to/i];\n\n\tfunction tokenFromUrl(url) {\n\t\tconst match = String(url || \"\").match(TOKEN_PATTERN);\n\t\treturn match ? match[1].toLowerCase() : \"\";\n\t}\n\n\t// T182: the same address with the task mark put back (the site's own fragment, if any, is replaced).\n\tfunction withIntakeMark(url, token) {\n\t\treturn `${String(url || \"\").split(\"#\")[0]}#recto-intake=${String(token).toLowerCase()}`;\n\t}\n\n\t// T199: chrome.downloads strips fragments on DownloadItem.url, so keep downloadAs / ownNames fragment-free.\n\tfunction stripFragment(url) {\n\t\tconst value = String(url || \"\");\n\t\treturn /^https?:\\/\\//i.test(value) ? value.split(\"#\")[0] : value;\n\t}\n\n\tfunction downloadName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction metadataName(token) {\n\t\treturn `Recto/recto-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// T125: the folder a finished download really landed in (DownloadItem.filename is an absolute path).\n\tfunction folderOf(filename) {\n\t\tconst value = String(filename || \"\");\n\t\tconst cut = Math.max(value.lastIndexOf(\"/\"), value.lastIndexOf(\"\\\\\"));\n\t\treturn cut > 0 ? value.slice(0, cut) : \"\";\n\t}\n\n\tfunction sameFolder(a, b) {\n\t\tconst key = value => String(value || \"\").replace(/\\\\/g, \"/\").replace(/\\/+$/, \"\").toLowerCase();\n\t\treturn !!a && !!b && key(a) === key(b);\n\t}\n\n\t// The page that asks the browser to hand the folder to Obsidian (obsidian://recto-intake?inbox=\u2026).\n\tfunction inboxReportUrl(folder) {\n\t\treturn `obsidian://recto-intake?inbox=${encodeURIComponent(String(folder || \"\"))}`;\n\t}\n\n\t// Abstract and author keywords from standard meta tags only (citation_* / Dublin Core). og:description and\n\t// generic \"description\"/\"keywords\" tags are skipped: they are often truncated or site-wide. Recto cleans\n\t// and validates again on its side; this is a best-effort hint, never required.\n\tfunction buildPageMetadata(info) {\n\t\tconst abstract = String(info && info.metaAbstract || \"\").replace(/\\s+/g, \" \").trim().slice(0, 20000);\n\t\tconst seen = new Set();\n\t\tconst keywords = [];\n\t\tfor (const raw of Array.isArray(info && info.metaKeywords) ? info.metaKeywords : []) {\n\t\t\tfor (const part of String(raw || \"\").split(/[;,]/)) {\n\t\t\t\tconst name = part.replace(/\\s+/g, \" \").trim();\n\t\t\t\tif (name.length < 2 || name.length > 120 || seen.has(name.toLowerCase())) continue;\n\t\t\t\tseen.add(name.toLowerCase());\n\t\t\t\tkeywords.push(name);\n\t\t\t\tif (keywords.length >= 40) break;\n\t\t\t}\n\t\t}\n\t\t// T128: the paper's identity from the same standard tags (plus IEEE's embedded \"doi\" field), so Recto can\n\t\t// take papers it only had a page link for. Recto looks the DOI up itself and still checks the PDF text.\n\t\tconst title = String(info && info.metaTitle || \"\").replace(/\\s+/g, \" \").trim().slice(0, 500);\n\t\tconst doi = (String(info && info.metaDoi || \"\").match(/10\\.\\d{4,9}\\/[^\\s\"<>]+/) || [\"\"])[0].replace(/[.,;]+$/, \"\").slice(0, 200);\n\t\tconst authors = [];\n\t\tfor (const raw of Array.isArray(info && info.metaAuthors) ? info.metaAuthors : []) {\n\t\t\tconst name = String(raw || \"\").replace(/\\s+/g, \" \").trim();\n\t\t\tif (name.length >= 2 && name.length <= 120 && !authors.includes(name)) authors.push(name);\n\t\t\tif (authors.length >= 50) break;\n\t\t}\n\t\tif (abstract.length < 80 && !keywords.length && !title && !doi) return null;\n\t\treturn { version: 1, abstract: abstract.length >= 80 ? abstract : \"\", keywords, title, doi, authors };\n\t}\n\n\t// Pages along one job (IEEE: article page, then the stamp page) each add what they have; the first value wins,\n\t// except that a longer keyword list replaces a shorter one.\n\tfunction mergePageMetadata(previous, next) {\n\t\tif (!next) return previous || null;\n\t\tif (!previous) return next;\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tabstract: previous.abstract || next.abstract || \"\",\n\t\t\tkeywords: (next.keywords || []).length > (previous.keywords || []).length ? next.keywords : previous.keywords || [],\n\t\t\ttitle: previous.title || next.title || \"\",\n\t\t\tdoi: previous.doi || next.doi || \"\",\n\t\t\tauthors: (previous.authors || []).length ? previous.authors : next.authors || [],\n\t\t};\n\t}\n\n\tfunction absolute(href, base) {\n\t\tconst value = String(href || \"\").trim();\n\t\t// new URL(\"\", base) returns the page itself \u2014 an empty link must stay empty.\n\t\tif (!value) return \"\";\n\t\ttry { return new URL(value.replace(/&amp;/g, \"&\"), base).href; } catch { return \"\"; }\n\t}\n\n\tfunction hostOf(url) {\n\t\ttry { return new URL(url).hostname.toLowerCase(); } catch { return \"\"; }\n\t}\n\n\tfunction pathOf(url) {\n\t\ttry { return new URL(url).pathname; } catch { return \"\"; }\n\t}\n\n\tfunction detectChallenge(info) {\n\t\tconst title = String(info && info.title || \"\").trim();\n\t\tconst text = String(info && info.text || \"\").slice(0, 3000);\n\t\tif (USER_CHECK.some(pattern => pattern.test(title) || pattern.test(text))) return \"user\";\n\t\tif (AUTO_CHECK.some(pattern => pattern.test(title) || pattern.test(text.trim()))) return \"auto\";\n\t\treturn \"\";\n\t}\n\n\tfunction looksLikePdfUrl(url) {\n\t\tconst path = pathOf(url).toLowerCase();\n\t\treturn path.endsWith(\".pdf\") || /\\/stamppdf\\/getpdf\\.jsp/i.test(path) || /\\/pdfdirect\\//.test(path);\n\t}\n\n\tfunction doiFromPath(path) {\n\t\tconst match = String(path || \"\").match(/\\/doi\\/(?:abs\\/|full\\/|epdf\\/|pdf\\/|pdfdirect\\/|reader\\/)?(10\\.\\d{4,9}\\/[^?#]+)/i);\n\t\treturn match ? decodeURIComponent(match[1]) : \"\";\n\t}\n\n\tfunction noAccess(info) {\n\t\tconst text = String(info && info.text || \"\").slice(0, 4000);\n\t\treturn NO_ACCESS.some(pattern => pattern.test(text));\n\t}\n\n\tfunction pdfLinkFrom(info) {\n\t\tconst links = Array.isArray(info && info.links) ? info.links : [];\n\t\tconst scored = links.map(link => {\n\t\t\tconst href = absolute(link && link.href, info.url);\n\t\t\tconst text = String(link && link.text || \"\");\n\t\t\tlet score = 0;\n\t\t\tif (!href || /^javascript:/i.test(href)) return null;\n\t\t\tif (/\\.pdf(\\?|$)/i.test(href)) score += 2;\n\t\t\tif (/\\/(pdf|pdfft|pdfdirect)\\b/i.test(href)) score += 2;\n\t\t\tif (/\\b(download )?pdf\\b/i.test(text)) score += 2;\n\t\t\t// T254: NEJM's disclosure forms sit under /suppl_file/ (\"Disclosure Forms PDF\"); saving one as the paper put the\n\t\t\t// wrong file in the library (2026-12-15). Side files of the article never count as its PDF.\n\t\t\tif (/suppl|appendix|esm|figure|slides|disclosure|icmje|\\bcoi\\b|reporting[-_ ]?summary|checklist|peer[-_ ]?review|cover[-_ ]?letter/i.test(href + \" \" + text)) score -= 4;\n\t\t\treturn score >= 3 ? { href, score } : null;\n\t\t}).filter(Boolean).sort((a, b) => b.score - a.score);\n\t\treturn scored.length ? scored[0].href : \"\";\n\t}\n\n\t// T144: Chinese DOIs (CNKI, Wanfang\u2026) resolve through chndoi.org's \"\u591a\u91cd\u89e3\u6790\u5730\u5740\u9009\u62e9\u9875\u9762\", which only lists\n\t// links (\u5883\u5916 / \u5883\u5185) without choosing. Take the domestic one: the overseas CNKI mirror answered 404 for a\n\t// paper the domestic link served (checked 2026-11-23).\n\tfunction chinaDoiTarget(info) {\n\t\tconst base = String(info && info.url || \"\");\n\t\tconst links = (Array.isArray(info && info.links) ? info.links : [])\n\t\t\t.map(link => absolute(link && link.href, base))\n\t\t\t.filter(href => /^https?:\\/\\//i.test(href) && !/(^|\\.)chndoi\\.org$/.test(hostOf(href)));\n\t\treturn links.find(href => !/oversea/i.test(hostOf(href))) || links[0] || \"\";\n\t}\n\n\t// T144: CNKI. bar.cnki.net only serves the file to a request coming from a CNKI page (without the page as\n\t// Referer it answers \"\u6765\u6e90\u5e94\u7528\u4e0d\u6b63\u786e\"), so the extension cannot download the link itself: the page follows it,\n\t// as a click would (\"open\"), and the file it starts is claimed by claimDownload. Signing in stays with the user.\n\tfunction resolveCnki(info, host, path, url) {\n\t\tif (host === \"login.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tif (/^\\/verify\\//i.test(path)) return { action: \"user\", reason: \"challenge\" };\n\t\tif (host === \"bar.cnki.net\") return { action: \"user\", reason: \"access\" };\n\t\tconst link = (Array.isArray(info.links) ? info.links : []).find(item => {\n\t\t\tconst href = absolute(item && item.href, url);\n\t\t\treturn /(^|\\.)cnki\\.net$/.test(hostOf(href)) && /\\/download\\//i.test(pathOf(href))\n\t\t\t\t&& /PDF\\s*\u4e0b\u8f7d|download\\s*pdf/i.test(String(item && item.text || \"\")) && !/caj/i.test(String(item && item.text || \"\"));\n\t\t});\n\t\tif (link) return { action: \"open\", url: absolute(link.href, url) };\n\t\tif (/\\/(kcms2?|KCMS)\\b/i.test(path)) return { action: \"user\", reason: \"no-pdf\" };\n\t\treturn null;\n\t}\n\n\t// T265: SSRN's paper number, carried by the paper page, its Delivery.cfm links and the signed file address.\n\tfunction ssrnPaperId(url) {\n\t\tif (!/(^|\\.)ssrn\\.com$/.test(hostOf(url))) return \"\";\n\t\tconst match = String(url).match(/[?&]abstract_?id=(\\d+)/i) || pathOf(url).match(/\\/Delivery\\.cfm\\/(\\d+)\\.pdf$/i);\n\t\treturn match ? match[1] : \"\";\n\t}\n\n\t// T265: a tab handed to the user on an SSRN paper page waits for the file the user's own click downloads.\n\t// Returns the address claimDownload matches against, or \"\" on every other site.\n\tfunction userClaimUrl(pageUrl) {\n\t\treturn ssrnPaperId(pageUrl) ? stripFragment(pageUrl) : \"\";\n\t}\n\n\t// T144: a download the browser started by itself (a page following a link, see \"open\") belongs to the job that\n\t// opened that link. Only PDFs, only jobs waiting for one; when the URL is not an exact match, only a single\n\t// waiting job on the same site may claim it. Returns the job's tab id, or \"\".\n\tfunction claimDownload(jobs, item) {\n\t\tif (!item || !(/pdf/i.test(item.mime || \"\") || /\\.pdf$/i.test(item.filename || \"\"))) return \"\";\n\t\tconst waiting = Object.entries(jobs || {}).filter(([, job]) => job && job.claimUrl && !job.downloadId && (job.state === \"working\" || job.state === \"user\"));\n\t\tconst exact = waiting.find(([, job]) => job.claimUrl === item.url || job.claimUrl === item.finalUrl);\n\t\tif (exact) return exact[0];\n\t\t// T265: several SSRN tabs may wait at once; the paper number tells them apart, and another paper's file is never taken.\n\t\tconst paper = [item.url, item.finalUrl, item.referrer].map(ssrnPaperId).find(Boolean);\n\t\tif (paper) return (waiting.find(([, job]) => ssrnPaperId(job.claimUrl) === paper) || [\"\"])[0];\n\t\tconst site = value => hostOf(value).split(\".\").slice(-2).join(\".\");\n\t\tconst same = waiting.filter(([, job]) => site(job.claimUrl) && [item.url, item.finalUrl, item.referrer].some(value => site(value) === site(job.claimUrl)));\n\t\treturn same.length === 1 ? same[0][0] : \"\";\n\t}\n\n\t// T144: the extension folder on disk holds another version than the running code (Recto wrote a newer copy).\n\tfunction diskCopyChanged(running, onDisk) {\n\t\treturn !!onDisk && String(onDisk) !== String(running || \"\");\n\t}\n\n\t// Injected into the page: follow the link in this tab, as clicking it would (the page stays the referrer).\n\tfunction followLink(url) {\n\t\tlocation.assign(url);\n\t}\n\n\t// info: { url, title, text, metaPdf, links: [{ href, text }], frames: [src] }\n\tfunction resolvePdfAction(info) {\n\t\tconst url = String(info && info.url || \"\");\n\t\tconst host = hostOf(url);\n\t\tconst path = pathOf(url);\n\t\tconst challenge = detectChallenge(info);\n\t\tif (challenge === \"user\") return { action: \"user\", reason: \"challenge\" };\n\t\tif (challenge === \"auto\") return { action: \"wait\", reason: \"challenge\" };\n\t\t// T182-R: ScienceDirect's file host first runs a browser check (\"main.pdf?ref=craft_challenge\" \u2192 /craft/\u2026) that\n\t\t// forwards to the plain main.pdf by itself; downloading the check address only saves its web page (2026-11-29).\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(url))) return { action: \"wait\", reason: \"challenge\" };\n\t\tif (isPdfPage(url, info)) return { action: \"download\", url: stripFragment(url) };\n\n\t\tif (host === \"ieeexplore.ieee.org\") {\n\t\t\tconst doc = path.match(/^\\/document\\/(\\d+)/);\n\t\t\tif (doc) return { action: \"navigate\", url: `https://ieeexplore.ieee.org/stamp/stamp.jsp?tp=&arnumber=${doc[1]}` };\n\t\t\tif (/^\\/stamp\\/stamp\\.jsp/.test(path)) {\n\t\t\t\tconst frame = (info.frames || []).map(src => absolute(src, url)).find(src => /getpdf\\.jsp|\\.pdf(\\?|$)/i.test(src));\n\t\t\t\tif (frame) return { action: \"download\", url: frame };\n\t\t\t\treturn { action: \"user\", reason: \"access\" };\n\t\t\t}\n\t\t}\n\n\t\tif (/(^|\\.)sciencedirect\\.com$/.test(host) && /\\/science\\/article\\//.test(path)) {\n\t\t\t// T182: \u2026/pdfft answers with a web page that sends the browser on to the signed file on\n\t\t\t// pdf.sciencedirectassets.com (downloading it directly saved \"pdfft.htm\", 2026-11-29). Open it in the tab,\n\t\t\t// wait while it forwards, then the .pdf address is downloaded by the generic rule above.\n\t\t\tif (/\\/pdfft\\b/.test(path)) return { action: \"wait\", reason: \"challenge\" };\n\t\t\tconst meta = absolute(info.metaPdf, url);\n\t\t\tconst link = meta || (info.links || []).map(item => absolute(item && item.href, url)).find(href => /\\/pdfft\\b/.test(href));\n\t\t\tif (link) return /\\/pdfft\\b/.test(pathOf(link)) ? { action: \"navigate\", url: link } : { action: \"download\", url: link };\n\t\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)onlinelibrary\\.wiley\\.com$/.test(host)) {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/pdfdirect\\//.test(path)) return { action: \"download\", url: `https://${host}/doi/pdfdirect/${doi}?download=true` };\n\t\t}\n\n\t\tif (host === \"www.tandfonline.com\") {\n\t\t\tconst doi = doiFromPath(path);\n\t\t\tif (doi && !/\\/doi\\/pdf\\//.test(path)) return { action: \"download\", url: `https://www.tandfonline.com/doi/pdf/${doi}?download=true` };\n\t\t}\n\n\t\t// T254: SSRN's citation_pdf_url (Delivery.cfm) answers with a web page; the page's own \"Open PDF in Browser\" link\n\t\t// is a signed download.ssrn.com file, valid for five minutes after the page loads (2026-12-15). Take that one.\n\t\tif (host === \"papers.ssrn.com\") {\n\t\t\tconst signed = (info.links || []).map(item => absolute(item && item.href, url)).find(href => hostOf(href) === \"download.ssrn.com\");\n\t\t\tif (signed) return { action: \"download\", url: signed };\n\t\t\t// T265: many papers have no such link; Delivery.cfm signs the file only when the page itself follows it (2026-12-25:\n\t\t\t// the address was signed the second the user clicked), while downloading it directly saves a web page. Follow it as\n\t\t\t// a click would, like CNKI; the file it starts is claimed. \"Open PDF in Browser\" is the second choice.\n\t\t\tconst isDelivery = href => /\\/Delivery\\.cfm\\b/i.test(pathOf(href));\n\t\t\tconst delivery = (info.links || []).map(item => ({ href: absolute(item && item.href, url), text: String(item && item.text || \"\") })).filter(item => isDelivery(item.href));\n\t\t\tconst target = (delivery.find(item => /download/i.test(item.text)) || delivery[0] || { href: absolute(info.metaPdf, url) }).href;\n\t\t\tif (isDelivery(target)) return { action: \"open\", url: target };\n\t\t}\n\n\t\tif (/(^|\\.)chndoi\\.org$/.test(host)) {\n\t\t\tconst target = chinaDoiTarget(info);\n\t\t\treturn target ? { action: \"navigate\", url: target } : { action: \"user\", reason: \"no-pdf\" };\n\t\t}\n\n\t\tif (/(^|\\.)cnki\\.net$/.test(host)) {\n\t\t\tconst cnki = resolveCnki(info, host, path, url);\n\t\t\tif (cnki) return cnki;\n\t\t}\n\n\t\tconst meta = absolute(info && info.metaPdf, url);\n\t\tif (meta) return { action: \"download\", url: meta };\n\t\tconst link = pdfLinkFrom(info || {});\n\t\tif (link) return { action: \"download\", url: link };\n\t\treturn { action: \"user\", reason: noAccess(info) ? \"access\" : \"no-pdf\" };\n\t}\n\n\t// T199: when executeScript fails (site outside host_permissions, or the browser's PDF viewer refuses\n\t// scripts), a tab whose address is already a PDF can still be downloaded via chrome.downloads (which\n\t// needs no host permission); ScienceDirect's craft check URL still waits. Other pages stay page-blocked.\n\tfunction resolveBlockedPageAction(url) {\n\t\tconst clean = stripFragment(url);\n\t\tif (!/^https?:\\/\\//i.test(clean)) return { action: \"user\", reason: \"page-blocked\" };\n\t\tconst host = hostOf(clean);\n\t\tconst path = pathOf(clean);\n\t\tif (host === \"pdf.sciencedirectassets.com\" && (/^\\/craft\\//.test(path) || /[?&]ref=craft_challenge\\b/.test(clean))) {\n\t\t\treturn { action: \"wait\", reason: \"challenge\" };\n\t\t}\n\t\tif (isPdfPage(clean, null)) return { action: \"download\", url: clean };\n\t\treturn { action: \"user\", reason: \"page-blocked\" };\n\t}\n\n\t// A tagged navigation in a tab already working on the same task is the site re-navigating by itself\n\t// (IEEE adds or drops a trailing slash and keeps the fragment). Keep the counters, or the job restarts\n\t// forever; only a different task starts fresh.\n\tfunction shouldStartJob(existing, token) {\n\t\treturn !existing || existing.token !== token;\n\t}\n\n\t// Being sent back from the PDF page twice means no access (IEEE: stamp.jsp returns to the article page).\n\t// One bounce is tolerated: IEEE sometimes bounces once just to start a session (;jsessionid=\u2026) and the\n\t// second try works. Then hand the tab to the user instead of bouncing until the step limit.\n\t// Signing in and reloading starts over.\n\tfunction planNavigate(job, url, info, maxSteps) {\n\t\tconst tried = Array.isArray(job && job.tried) ? job.tried : [];\n\t\tif (tried.filter(item => item === url).length >= 2) return { handTo: \"access\" };\n\t\tconst steps = Number(job && job.steps) || 0;\n\t\tif (steps >= maxSteps) return { handTo: \"no-pdf\" };\n\t\treturn { job: { ...job, steps: steps + 1, tried: [...tried, url] } };\n\t}\n\n\t// T197\u300c\u5b58\u5230 Recto\u300d: the toolbar button saves the paper in the current tab. Each click is its own task with a\n\t// 12-hex-digit token; the PDF and the record use their own names, so Recto tells them apart from its own fetches.\n\tconst SAVE_REASONS = [\"challenge\", \"access\", \"no-pdf\", \"not-pdf\", \"page-blocked\", \"timeout\"];\n\tconst SAVE_PREFIX = \"save:\";\n\n\t// bytes: 6 random bytes (crypto.getRandomValues in the extension).\n\tfunction saveToken(bytes) {\n\t\treturn Array.prototype.slice.call(bytes || [], 0, 6).map(byte => (Number(byte) & 255).toString(16).padStart(2, \"0\")).join(\"\").padEnd(12, \"0\");\n\t}\n\n\tfunction saveDownloadName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.pdf`;\n\t}\n\n\tfunction saveMetadataName(token) {\n\t\treturn `Recto/recto-save-${String(token).toLowerCase()}.json`;\n\t}\n\n\t// Session-storage key of a save task that has no background tab (direct download, or record being written).\n\tfunction saveJobKey(token) {\n\t\treturn `${SAVE_PREFIX}${String(token).toLowerCase()}`;\n\t}\n\n\tfunction pdfNameFor(job) {\n\t\treturn job && job.kind === \"save\" ? saveDownloadName(job.token) : downloadName(job && job.token);\n\t}\n\n\t// The tab shows a PDF itself: the browser's PDF viewer (document.contentType), or a PDF address with no page text.\n\t// info is null when the page could not be read (some PDF viewers refuse scripts): then the address decides.\n\tfunction isPdfPage(url, info) {\n\t\tif (!/^https?:\\/\\//i.test(String(url || \"\"))) return false;\n\t\tif (info && /pdf/i.test(String(info.contentType || \"\"))) return true;\n\t\tconst pdfAddress = looksLikePdfUrl(url) || (hostOf(url) === \"arxiv.org\" && /^\\/pdf\\//i.test(pathOf(url)));\n\t\treturn pdfAddress && !(info && info.text);\n\t}\n\n\t// Whether the manifest's host permissions cover this address. A tab the extension opens itself gets no activeTab\n\t// grant (that covers only the tab the user clicked), so only these sites can be worked on in a background tab.\n\tfunction hostAllowed(url, patterns) {\n\t\tlet parsed;\n\t\ttry { parsed = new URL(String(url || \"\")); } catch { return false; }\n\t\tif (parsed.protocol !== \"https:\") return false;\n\t\tconst host = parsed.hostname.toLowerCase();\n\t\treturn (Array.isArray(patterns) ? patterns : []).some(pattern => {\n\t\t\tconst match = String(pattern || \"\").match(/^https:\\/\\/([^/]+)\\/\\*$/i);\n\t\t\tif (!match) return false;\n\t\t\tconst want = match[1].toLowerCase();\n\t\t\tif (want.startsWith(\"*.\")) return host === want.slice(2) || host.endsWith(want.slice(1));\n\t\t\treturn host === want;\n\t\t});\n\t}\n\n\t// What one click does with the page it was made on (never navigates the user's own tab):\n\t//   download   \u2014 the page is a PDF, or links one directly: download that address\n\t//   background \u2014 the PDF needs a jump, a wait or the page's own click: do it in a new background tab\n\t//   none       \u2014 no PDF to be had from here: write the record with pdf \"none\" and this reason\n\t//   refuse     \u2014 not a web page (new tab, settings, file://): nothing is saved\n\tfunction planSave(pageUrl, info, patterns) {\n\t\tconst url = String(pageUrl || \"\");\n\t\tif (!/^https?:\\/\\//i.test(url)) return { mode: \"refuse\" };\n\t\tif (isPdfPage(url, info)) return { mode: \"download\", url };\n\t\t// Unreadable page that does not look like a PDF (a viewer that refuses scripts): try the address itself;\n\t\t// the download is checked and thrown away when it is not a PDF.\n\t\tif (!info) return { mode: \"download\", url, failReason: \"page-blocked\" };\n\t\tconst decision = resolvePdfAction(info);\n\t\tif (decision.action === \"download\") return { mode: \"download\", url: decision.url };\n\t\tif (decision.action === \"user\") return { mode: \"none\", reason: SAVE_REASONS.includes(decision.reason) ? decision.reason : \"no-pdf\" };\n\t\tconst target = decision.action === \"navigate\" ? decision.url : url;\n\t\tif (!hostAllowed(target, patterns)) return { mode: \"none\", reason: decision.action === \"wait\" ? \"challenge\" : \"page-blocked\" };\n\t\treturn { mode: \"background\", url: target, navigated: decision.action === \"navigate\" };\n\t}\n\n\t// The record Recto reads as \"this save is finished\". Flat; identity fields as in buildPageMetadata.\n\tfunction buildSaveRecord(input) {\n\t\tconst value = input || {};\n\t\tconst meta = value.meta || {};\n\t\tconst saved = value.pdf === \"saved\";\n\t\treturn {\n\t\t\tversion: 1,\n\t\t\tkind: \"save\",\n\t\t\tpage_url: String(value.pageUrl || \"\"),\n\t\t\tsaved_at: String(value.savedAt || \"\"),\n\t\t\tpdf: saved ? \"saved\" : \"none\",\n\t\t\treason: saved ? \"\" : SAVE_REASONS.includes(value.reason) ? value.reason : \"no-pdf\",\n\t\t\ttitle: String(meta.title || \"\"),\n\t\t\tdoi: String(meta.doi || \"\"),\n\t\t\tauthors: Array.isArray(meta.authors) ? meta.authors.slice() : [],\n\t\t\tabstract: String(meta.abstract || \"\"),\n\t\t\tkeywords: Array.isArray(meta.keywords) ? meta.keywords.slice() : [],\n\t\t};\n\t}\n\n\t// A save started from this tab is still running (a second click must not start another one).\n\tfunction saveInProgress(jobs, tabId, now, maxAgeMs) {\n\t\treturn Object.values(jobs || {}).some(job => job && job.kind === \"save\" && job.userTabId === tabId\n\t\t\t&& [\"starting\", \"working\", \"downloading\"].includes(job.state) && Number(now) - Number(job.startedAt || 0) < Number(maxAgeMs));\n\t}\n\n\t// Injected into the page with chrome.scripting.executeScript; must stay self-contained.\n\tfunction collectPageInfo() {\n\t\tconst pick = selector => Array.prototype.slice.call(document.querySelectorAll(selector));\n\t\tconst meta = document.querySelector('meta[name=\"citation_pdf_url\"]');\n\t\tconst content = selector => { const el = document.querySelector(selector); return el ? el.getAttribute(\"content\") || \"\" : \"\"; };\n\t\treturn {\n\t\t\tmetaAbstract: content('meta[name=\"citation_abstract\"]') || content('meta[name=\"dc.description\"]') || content('meta[name=\"DC.Description\"]') || content('meta[name=\"DC.description\"]'),\n\t\t\tmetaKeywords: pick('meta[name=\"citation_keywords\"], meta[name=\"dc.subject\"], meta[name=\"DC.Subject\"], meta[name=\"DC.subject\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\tmetaTitle: content('meta[name=\"citation_title\"]') || content('meta[name=\"dc.title\"]') || content('meta[name=\"DC.title\"]') || content('meta[name=\"DC.Title\"]'),\n\t\t\t// IEEE Xplore has no citation_doi tag; its page data carries \"doi\":\"10.\u2026\" in an inline script.\n\t\t\tmetaDoi: content('meta[name=\"citation_doi\"]') || content('meta[name=\"prism.doi\"]') || content('meta[name=\"dc.identifier\"]') || content('meta[name=\"DC.identifier\"]')\n\t\t\t\t|| ((pick(\"script:not([src])\").map(el => el.textContent || \"\").join(\"\\n\").slice(0, 600000).match(/\"doi\"\\s*:\\s*\"(10\\.\\d{4,9}\\/[^\"\\s]+)\"/i) || [])[1] || \"\"),\n\t\t\tmetaAuthors: pick('meta[name=\"citation_author\"], meta[name=\"dc.creator\"], meta[name=\"DC.creator\"], meta[name=\"DC.Creator\"]').map(el => el.getAttribute(\"content\") || \"\").filter(Boolean).slice(0, 60),\n\t\t\turl: location.href,\n\t\t\t// T197: \"application/pdf\" when the tab shows the browser's PDF viewer.\n\t\t\tcontentType: document.contentType || \"\",\n\t\t\ttitle: document.title || \"\",\n\t\t\ttext: document.body ? document.body.innerText.slice(0, 4000) : \"\",\n\t\t\tmetaPdf: meta ? meta.getAttribute(\"content\") || \"\" : \"\",\n\t\t\tlinks: pick(\"a[href]\").slice(0, 600).map(a => ({ href: a.href, text: (a.innerText || a.title || a.getAttribute(\"aria-label\") || \"\").trim().slice(0, 80) })),\n\t\t\tframes: pick(\"iframe[src], embed[src], object[data]\").map(el => el.src || el.data || \"\").filter(Boolean),\n\t\t};\n\t}\n\n\treturn { tokenFromUrl, withIntakeMark, stripFragment, downloadName, metadataName, folderOf, sameFolder, inboxReportUrl, buildPageMetadata, mergePageMetadata, detectChallenge, resolvePdfAction, resolveBlockedPageAction, collectPageInfo, looksLikePdfUrl,\n\t\tshouldStartJob, planNavigate, noAccess, userClaimUrl, claimDownload, followLink, diskCopyChanged,\n\t\tSAVE_REASONS, saveToken, saveDownloadName, saveMetadataName, saveJobKey, pdfNameFor, isPdfPage, hostAllowed, planSave, buildSaveRecord, saveInProgress };\n});\n",
 	},
 };
 const RECTO_INTAKE_SKILL_VERSION = 12;
@@ -15878,7 +15974,8 @@ function parsePaperIntakeRequest(text, options = {}) {
 			creatorType: cleanPaperIntakeAgentText(creator.creatorType, 40) || "author", firstName: cleanPaperIntakeAgentText(creator.firstName, 200),
 			lastName: cleanPaperIntakeAgentText(creator.lastName, 200), name: cleanPaperIntakeAgentText(creator.name, 200),
 		} : null).filter(creator => creator && (creator.lastName || creator.name));
-		// 已核实的完整元数据（有题名、有作者、有类型）才整份采用；不全就只用标识符，让 Crossref/OpenAlex 补齐。
+		// 已核实的完整元数据（有题名、有作者、有类型）才整份采用；不全就只用来核对 PDF，由 Crossref/OpenAlex 补齐
+		// （T265：带 pdf_path 的也一样，以前把临时拼的题名 + 作者当成最终元数据，入库后缺年份、期刊）。
 		const given = normalizeZoteroItemMetadata(item.metadata);
 		const metadata = given && getZoteroMetadataField(given, "title") && given.creators.length && given.itemType ? given
 			: title && creators.length ? normalizeZoteroItemMetadata({ itemType: "journalArticle", fields: { title, ...(doi ? { DOI: doi } : {}) }, creators }) : null;
@@ -15887,7 +15984,7 @@ function parsePaperIntakeRequest(text, options = {}) {
 		if (pdfPath && !metadata) { rejected.push({ index, error: "metadata_required" }); return; }
 		rows.push({
 			agentIndex: index, kind: doi ? "doi" : arxivId ? "arxiv" : "title", doi, arxivId, title: doi || arxivId ? "" : title, raw: title || doi || arxivId,
-			destination, quickNote, ...(metadata && (pdfPath || given) ? { metadata } : {}), ...(metadata && !pdfPath && !given ? { identityMetadata: metadata } : {}),
+			destination, quickNote, ...(metadata ? (metadata === given ? { metadata } : { identityMetadata: metadata }) : {}),
 			collectionParts: parsePaperIntakeAgentCollections(item, requestCollection), ...(pdfPath ? { agentPdfPath: pdfPath } : {}),
 		});
 	});
@@ -18608,20 +18705,20 @@ const RECTO_CHAT_CONTEXT_TOKEN_BUDGET = 100000;
 const RECTO_CHAT_CONTEXT_MAX_BYTES = 480 * 1024;
 const RECTO_CHAT_TOTAL_TOKEN_LIMIT = 120000;
 const RECTO_CHAT_TOTAL_TOKEN_MARGIN = 1000;
-const RECTO_CHAT_HISTORY_MAX_BYTES = 96 * 1024;
+const RECTO_CHAT_HISTORY_MAX_BYTES = 200 * 1024;
 const RECTO_CHAT_HISTORY_MAX_MESSAGES = 30;
-const RECTO_CHAT_HISTORY_ENTRY_MAX_BYTES = 32 * 1024;
+const RECTO_CHAT_HISTORY_ENTRY_MAX_BYTES = 60 * 1024;
 const RECTO_CHAT_QUOTE_MAX_CHARS = 4000;
 const RECTO_CHAT_QUOTE_MAX_BYTES = 16 * 1024;
 const RECTO_CHAT_SECTION_MAX_CHARS = 200;
 const RECTO_CHAT_TITLE_MAX_BYTES = 600;
-const RECTO_CHAT_QUESTION_MAX_BYTES = 8 * 1024;
+const RECTO_CHAT_QUESTION_MAX_BYTES = 24 * 1024;
 const RECTO_CHAT_SSE_MAX_EVENT_BYTES = 256 * 1024;
 const RECTO_CHAT_CONVERSATION_TITLE_CHARS = 40;
 const RECTO_CHAT_NOTE_QUESTION_CHARS = 200;
-// T229 回答里的引用批注：每条问题最多几条、引文与批注各多少字（拼进问题后仍要落在 8 KB 问题上限里）。
+// T229 回答里的引用批注：每条问题最多几条、引文与批注各多少字（拼进问题后仍要落在 24 KB 问题上限里）。
 const RECTO_CHAT_ANNOTATION_MAX = 5;
-const RECTO_CHAT_ANNOTATION_TEXT_CHARS = 400;
+const RECTO_CHAT_ANNOTATION_TEXT_CHARS = 1000;
 const RECTO_CHAT_ANNOTATION_NOTE_CHARS = 500;
 // 「继续」一轮的用户内容：本轮由后端换成它自己的固定追问；进历史时用这句，前缀缓存保持稳定。
 const RECTO_CHAT_CONTINUE_PROMPT = "Continue the previous answer from where it stopped, without repeating what was already written.";
@@ -18632,11 +18729,26 @@ const RECTO_CHAT_ANCHOR = /^(?:\^?rc-)?(\d{6}(?:-d\d{2})?)$/;
 const RECTO_CHAT_MESSAGE_STATUSES = ["complete", "incomplete", "error", "stopped"];
 const RECTO_CHAT_MESSAGE_KINDS = ["ask", "continue", "quick"];
 const RECTO_CHAT_QUOTE_ROLES = ["source", "translation", "bilingual"];
-// 空态的三个起手问题（文案在 i18n：chat.starter.*）。
+// 讲法：插件只发名字，提示词在后端 src/reading-chat/reading-chat-guidance.ts（改讲法不用发插件新版）。
+// 名字存进对话文件（重新生成要用），只增不改。
+const RECTO_CHAT_STYLES = Object.freeze(["overview", "explain", "plain", "example", "walkthrough", "formula", "role", "deeper", "shorter"]);
+const RECTO_CHAT_NEXT_MAX = 3;
+const RECTO_CHAT_NEXT_CHARS = 160;
+const RECTO_CHAT_VARIANTS_MAX = 5;
+const RECTO_CHAT_PREFERENCES_CHARS = 1000;
+// 空态的起手问题（文案在 i18n：chat.starter.*）：先整体、再例子、再判断可靠性、再补背景。
 const RECTO_CHAT_STARTER_PROMPTS = Object.freeze([
-	Object.freeze({ id: "contribution", label: "chat.starter.contribution" }),
-	Object.freeze({ id: "method", label: "chat.starter.method" }),
-	Object.freeze({ id: "experiments", label: "chat.starter.experiments" }),
+	Object.freeze({ id: "overview", label: "chat.starter.overview", style: "overview", icon: "book-open" }),
+	Object.freeze({ id: "example", label: "chat.starter.example", style: "example", icon: "lightbulb" }),
+	Object.freeze({ id: "evidence", label: "chat.starter.evidence", icon: "flask-conical" }),
+	Object.freeze({ id: "background", label: "chat.starter.background", icon: "key-round" }),
+]);
+// 最后一条回答下面的一键追问：换个讲法再讲一遍（作用于上一条回答）。
+const RECTO_CHAT_FOLLOW_UPS = Object.freeze([
+	Object.freeze({ id: "plain", label: "chat.follow.plain", style: "plain" }),
+	Object.freeze({ id: "example", label: "chat.follow.example", style: "example" }),
+	Object.freeze({ id: "deeper", label: "chat.follow.deeper", style: "deeper" }),
+	Object.freeze({ id: "shorter", label: "chat.follow.shorter", style: "shorter" }),
 ]);
 // token 估算里算「一个字一个 token」的码位区间（升序、闭区间）。与后端 src/reading-chat/reading-chat-tokens.ts
 // 同一张表、同一组测试向量（tools/fixtures/reading-chat-token-vectors.json 是后端那份的逐字节拷贝），改一边必须同步改另一边。
@@ -19009,7 +19121,7 @@ function rewriteRectoChatLinks(text) {
 		const open = text.indexOf("[", i);
 		if (open < 0) break;
 		const close = !isRectoChatEscaped(text, open) && pairs.has(open) ? pairs.get(open) : -1;
-		const dest = close >= 0 && text[close + 1] === "(" ? parseRectoChatLinkDestination(text, close + 1) : null;
+		const dest = close >= 0 && text[close + 1] === "(" ? parseRectoChatLinkDestination(text, close + 1, 2048) : null; // 与兜底层同一上限，满屏的 x]( 不会拖成平方
 		if (!dest) {
 			out += text.slice(i, open + 1);
 			i = open + 1;
@@ -19065,9 +19177,138 @@ function sanitizeRectoChatLine(rest) {
 	return transformRectoChatInline(line, sanitizeRectoChatText, part => part.kind === "code" ? sanitizeRectoChatCodeSpan(part.text) : sanitizeRectoChatMath(part.text));
 }
 
+// ── 公式定界符与表格里的竖线 ─────────────────────────────────────
+// 模型常用 LaTeX 的 \( \) 与 \[ \]，Obsidian 不认：代码之外成对、内容像公式的换成 $…$ 与 $$…$$。
+// \(…\) 与 \[…\] 也可能只是转义括号（「\[12\]」「\(见图 3\)」），所以要看内容；带段落锚点的一律不是公式。
+const RECTO_CHAT_MATH_MAX_CHARS = 4000;
+const RECTO_CHAT_MATH_WORDS = /\b(?:log|ln|exp|sin|cos|tan|tanh|sinh|cosh|min|max|arg|argmin|argmax|sup|inf|lim|det|dim|mod|gcd|rank|sign|diag)\b/g;
+function looksLikeRectoChatMath(content, display) {
+	const text = String(content || "").trim();
+	if (!text || text.length > RECTO_CHAT_MATH_MAX_CHARS || /[\u200b\ue000\ue001`]|rc-\d{6}|!\[|\[\[[^\]]*\]\]/.test(text) || /(?:^|[^\\])\$/.test(text)) return false;
+	if (/\\[A-Za-z]|[_^=<>]/.test(text)) return true;
+	// 没有明显记号：\[ \] 当成转义方括号；\( \) 只收「x」「f(x)」「a + b」「O(n log n)」这类短式子，纯整数、单词、中文都不是。
+	if (display || text.length > 60 || /[\u2e80-\uffef]|[A-Za-z]\.\s/.test(text) || /^[\d\s,;-]+$/.test(text)) return false;
+	return !/[A-Za-z]{3,}/.test(text.replace(RECTO_CHAT_MATH_WORDS, ""));
+}
+
+function trimRectoChatMath(content) {
+	const text = String(content || "").trim();
+	return (text.match(/\\+$/) || [""])[0].length % 2 ? text.slice(0, -1).trimEnd() : text; // 末尾落单的 \ 会把收尾的 $ 转义掉
+}
+
+// 一行里成对的定界符。rest 之外返回 open：没在本行闭合的 \[ 的位置（没有为 -1）。
+function convertRectoChatInlineMath(rest) {
+	const pieces = [];
+	let converted = false, open = -1, length = 0;
+	const push = (text, math) => {
+		if (!text) return;
+		// 相邻的两个公式会连成 $a$$b$，中间隔一个空格。
+		if (converted && text[0] === "$" && pieces.length && /(?:^|[^\\])\$$/.test(pieces[pieces.length - 1].text)) { pieces.push({ text: " " }); length++; }
+		pieces.push({ text, math });
+		length += text.length;
+	};
+	for (const part of splitRectoChatInline(rest)) {
+		open = -1;
+		if (part.kind !== "text") { push(part.text, true); continue; }
+		const text = part.text;
+		let from = 0, at = -1;
+		for (let i = 0; i + 1 < text.length; i++) {
+			if (text[i] !== "\\") continue;
+			const mark = text[i + 1];
+			if (mark === "(" || mark === "[") at = i;
+			else if (at >= 0 && mark === (text[at + 1] === "(" ? ")" : "]")) {
+				const inner = text.slice(at + 2, i);
+				const display = text[at + 1] === "[";
+				if (looksLikeRectoChatMath(inner, display)) {
+					push(text.slice(from, at));
+					converted = true;
+					push(display ? `$$${trimRectoChatMath(inner)}$$` : `$${trimRectoChatMath(inner)}$`, true);
+					from = i + 2;
+				}
+				at = -1;
+			}
+			i++;
+		}
+		if (at >= from && text[at + 1] === "[") {
+			push(text.slice(from, at));
+			open = length;
+			push(text.slice(at), true);
+		} else push(text.slice(from));
+	}
+	// 同一行里的价格（$5）会和新写出的 $ 配成一对：转义掉。
+	const text = pieces.map(piece => (converted && !piece.math ? piece.text.replace(/(^|[^\\])\$(?=\d)/g, "$1\\$") : piece.text)).join("");
+	if (open >= 0) open += text.length - length;
+	return { text, open };
+}
+
+// 未转义的 mark（两个字符，如 \]）在 text 里的位置。
+function findRectoChatEscapedMark(text, mark) {
+	for (let i = 0; i + 1 < text.length; i++) {
+		if (text[i] !== "\\") continue;
+		if (text[i + 1] === mark) return i;
+		i++;
+	}
+	return -1;
+}
+
+function normalizeRectoChatMathDelimiters(markdown) {
+	const source = String(markdown || "").replace(/\r\n?/g, "\n");
+	if (!/\\[[(]/.test(source)) return source;
+	const { lines } = scanRectoChatLines(source);
+	const out = [];
+	for (let i = 0; i < lines.length; i++) {
+		const { kind, prefix, rest, line } = lines[i];
+		if (kind !== "text" || !/\\[[(]/.test(rest)) { out.push(line); continue; }
+		const { text, open } = convertRectoChatInlineMath(rest);
+		// \[ 独占几行：往下找 \]，中间不能有空行、别的 \[ 或 $（流式分块按空行切，跨空行改写会动到已经显示的块）。
+		let end = -1, close = -1, size = 0;
+		for (let j = i + 1; open >= 0 && j < lines.length && size <= RECTO_CHAT_MATH_MAX_CHARS; j++) {
+			const next = lines[j];
+			if (next.kind !== "text" || next.prefix !== prefix || !next.rest.trim() || findRectoChatEscapedMark(next.rest, "[") >= 0) break;
+			size += next.rest.length + 1;
+			close = findRectoChatEscapedMark(next.rest, "]");
+			if (close >= 0) { end = j; break; }
+		}
+		const content = end < 0 ? [] : [text.slice(open + 2), ...lines.slice(i + 1, end).map(item => item.rest), lines[end].rest.slice(0, close)].filter(item => item.trim());
+		if (!content.length || !looksLikeRectoChatMath(content.join("\n"), true)) { out.push(prefix + text); continue; }
+		const before = text.slice(0, open);
+		const indent = before.trim() ? lines[i + 1].rest.match(/^[ \t]*/)[0] : before;
+		if (before.trim()) out.push(prefix + before.trimEnd());
+		out.push(`${prefix}${indent}$$`, ...content.map(item => prefix + item.trimEnd()));
+		const after = lines[end].rest.slice(close + 2);
+		i = end;
+		if (/[\p{L}\p{N}]/u.test(after)) {
+			// 公式后面还有话：另起一行接着处理，紧跟着的句末标点留在公式这行。
+			const mark = after.match(/^[ \t]*([.,;:\u3002\uff0c\uff1b\uff1a]?)[ \t]*/);
+			out.push(`${prefix}${indent}$$${mark[1]}`);
+			lines[end] = { kind: "text", prefix, rest: indent + after.slice(mark[0].length), line: prefix + indent + after.slice(mark[0].length) };
+			i = end - 1;
+		} else out.push(`${prefix}${indent}$$${after.trimEnd()}`);
+	}
+	return out.join("\n");
+}
+
+// 表格行的公式里 | 会切开单元格：换成 \vert / \Vert。连公式里的竖线一起数，列数正好对上表头的，
+// 说明那是分隔符（「| 5$ | 6$ |」配成了公式），不动。
+function normalizeRectoChatTableMath(rest, columns) {
+	const parts = splitRectoChatInline(rest);
+	if (!parts.some(part => part.kind === "math" && part.text.includes("|")) || countRectoChatTableColumns(rest) === columns) return rest;
+	return parts.map(part => (part.kind === "math" ? escapeRectoChatMathPipes(part.text) : part.text)).join("");
+}
+
+function countRectoChatTableColumns(rest) {
+	return (rest.trim().replace(/^\|/, "").replace(/(^|[^\\])\|$/, "$1").match(/\\.|\|/g) || []).filter(mark => mark === "|").length + 1;
+}
+
 function sanitizeRectoChatMarkdown(markdown, ctx = {}) {
 	const blocked = new Set(Array.from(ctx.blockedLanguages || [], lang => String(lang).toLowerCase()));
-	const { lines } = scanRectoChatLines(markdown);
+	const { lines } = scanRectoChatLines(normalizeRectoChatMathDelimiters(markdown));
+	const tableRows = findRectoChatTableLines(lines);
+	let columns = 0;
+	for (const index of [...tableRows].sort((a, b) => a - b)) {
+		if (!tableRows.has(index - 1)) columns = countRectoChatTableColumns(lines[index + 1].rest); // 表头：下一行是分隔行
+		lines[index].rest = normalizeRectoChatTableMath(lines[index].rest, columns);
+	}
 	const out = lines.map(item => {
 		if (item.kind === "fence-open") {
 			const lang = String(item.info || "").trim().split(/\s+/)[0].toLowerCase();
@@ -19078,7 +19319,8 @@ function sanitizeRectoChatMarkdown(markdown, ctx = {}) {
 		if (item.kind === "math-open" || item.kind === "math" || item.kind === "math-close") return `${item.prefix}${sanitizeRectoChatMath(item.rest)}`;
 		return `${item.prefix}${sanitizeRectoChatLine(item.rest)}`;
 	}).join("\n");
-	return guardRectoChatMarkdown(out, blocked);
+	// 清洗可能把 \(…\) 里的链接换成了文字，再归一一次，重复清洗才得到同样的结果。
+	return guardRectoChatMarkdown(normalizeRectoChatMathDelimiters(out), blocked);
 }
 
 // 兜底层（不看上下文）：逐行分类与 Obsidian 的实际解析总有出入（跨行的行内代码、Tab 缩进的围栏、列表里的围栏、
@@ -19087,7 +19329,7 @@ function sanitizeRectoChatMarkdown(markdown, ctx = {}) {
 // 拆法是插零宽空格：真代码里看不见，正文里让语法失效。重复调用结果不变。
 function guardRectoChatMarkdown(markdown, blocked = new Set()) {
 	let out = String(markdown || "");
-	out = out.replace(/!\[/g, "!\u200b[").replace(/\[\[/g, "[\u200b[");
+	out = out.replace(/!\[/g, "!\u200b[").replace(/\[(?=\[)/g, "[\u200b");
 	// \u5f15\u7528\u5f0f\u94fe\u63a5\u5b9a\u4e49\uff1a\u540c\u4e00\u884c\u7d27\u8ddf\u767d\u540d\u5355\u7f51\u5740\u7684\u7559\u4e0b\uff0c\u5176\u4f59\uff08\u542b\u76ee\u6807\u5199\u5728\u4e0b\u4e00\u884c\u7684\uff09\u4e00\u5f8b\u62c6\u5f00\uff1b\u811a\u6ce8\u5b9a\u4e49\u4e0d\u52a8\u3002
 	out = out.replace(/(\[\^[^\]\n]*)?\]:(?![ \t]*<?(?:https?:\/\/|mailto:))/gi, (all, footnote) => footnote ? all : "]\u200b:");
 	let linked = "", from = 0;
@@ -19111,24 +19353,36 @@ function guardRectoChatMarkdown(markdown, blocked = new Set()) {
 	})).join("\n");
 }
 
-// 存入笔记前：回答里的标题降级为粗体行（围栏内不动），setext 下划线 === 一并去掉、--- 前补空行变成分隔线。
+// 存入笔记前：回答里的标题降级为粗体行（围栏内不动），留两级——回答用到的最高一级是 **粗体**，更深的是 ***粗斜体***，
+// 前面没有空行就补一行（标题能打断段落，粗体行不能）。setext 下划线 === 一并去掉、--- 前补空行变成分隔线。
 function demoteRectoChatHeadings(markdown) {
 	const { lines } = scanRectoChatLines(markdown);
 	const out = [];
+	const bare = text => text.replace(/\*\*/g, "").trim();
+	let top = 7;
+	lines.forEach((item, index) => {
+		if (item.kind !== "text") return;
+		const heading = item.rest.match(/^[ \t]{0,3}(#{1,6})(?:[ \t]|$)/);
+		if (heading) top = Math.min(top, heading[1].length);
+		else if (/^[ \t]{0,3}=+[ \t]*$/.test(item.rest) && lines[index - 1]?.kind === "text" && lines[index - 1].rest.trim()) top = 1;
+	});
 	for (let i = 0; i < lines.length; i++) {
 		const item = lines[i];
 		if (item.kind !== "text") { out.push(item.line); continue; }
-		const heading = item.rest.match(/^[ \t]{0,3}#{1,6}(?:[ \t]+(.*))?$/);
+		const heading = item.rest.match(/^[ \t]{0,3}(#{1,6})(?:[ \t]+(.*))?$/);
 		if (heading) {
-			const title = String(heading[1] || "").trim().replace(/(?:^|[ \t])#+$/, "").trim();
-			if (title) out.push(`${item.prefix}**${title}**`);
+			const title = bare(String(heading[2] || "").trim().replace(/(?:^|[ \t])#+$/, ""));
+			if (!title) continue;
+			const mark = heading[1].length <= top ? "**" : "***";
+			if (i && lines[i - 1].prefix === item.prefix && lines[i - 1].rest.trim()) out.push(item.prefix.trimEnd());
+			out.push(`${item.prefix}${mark}${title}${mark}`);
 			continue;
 		}
 		const previous = lines[i - 1];
 		const underline = item.rest.match(/^[ \t]{0,3}(=+|-+)[ \t]*$/);
 		if (underline && previous && previous.kind === "text" && previous.rest.trim() && out.length) {
 			if (underline[1][0] === "=") {
-				out[out.length - 1] = `${previous.prefix}**${previous.rest.trim()}**`;
+				out[out.length - 1] = `${previous.prefix}**${bare(previous.rest)}**`;
 				continue;
 			}
 			out.push(item.prefix.trimEnd());
@@ -19166,8 +19420,42 @@ function escapeRectoChatTableWikiPipes(text) {
 // 清洗之后、渲染之前调。代码与公式之外的完整 ^rc-NNNNNN(-dNN)：不在 anchors 里 → 删掉；在 → 改成指回论文的链接：
 // mode "panel"（默认）显示为本条回答内的首次出现序号 1、2、3…（同锚点同号），"copy" / "note" 显示为 ↩。
 // 这样段末锚点不会被当成块 ID 吞掉，复制粘贴也不会在用户笔记里造出与论文同号的块 ID。
-// anchors 为 null / undefined 时不过滤（读不到上下文时用）；streaming 时末尾不完整的 ^rc-… 原样留到下一次。
+// anchors 为 null / undefined 时不过滤（读不到上下文时用）；streaming 时末尾不完整的 ^rc-…（含「–000004」这样写了一半的区间）
+// 原样留到下一次，尾块稳定化会先把它藏起来。
 // 已有的 [[…]] 与链接目标不碰，所以重复调用不会套两层。
+// 引用组：挨着的几个锚点（空格、逗号、顿号、「和」、区间「–」「至」「to」隔开，后面几个可以省掉 ^rc- 或 ^）当一组处理——
+// 去掉无效的、同号相邻只留一个、只剩引用时脱掉外面的括号；整组都无效时连空括号和多余的标点一起去掉。
+// 独立公式收尾 $$ 后面的锚点挪到公式下一行：跟在 $$ 后面既不会被改写，也会露出源码。
+const RECTO_CHAT_CITE_ID = "\\d{6}(?:-d\\d{2})?";
+const RECTO_CHAT_CITE_BARE_ID = "00\\d{4}(?:-d\\d{2})?"; // 省掉 rc- 的只认 00 开头：论文到不了一万段，正文里的六位数也不会以 00 开头
+const RECTO_CHAT_CITE_RANGE = "(?:[-\\u2013\\u2014~\\uff5e]|to|\\u81f3|\\u5230)";
+const RECTO_CHAT_CITE_WORD = "(?:and|or|&|\\u548c|\\u4e0e|\\u53ca|\\u6216)";
+const RECTO_CHAT_CITE_COMMA = "[,\\uff0c\\u3001;\\uff1b]";
+const RECTO_CHAT_CITE_SEP = `(?:${RECTO_CHAT_CITE_RANGE}|${RECTO_CHAT_CITE_WORD}|${RECTO_CHAT_CITE_COMMA}|/)`;
+// 每种间隔只能有一种匹配方式：两段空白中间夹个可有可无的分隔号，遇到结尾对不上的长串会指数级回溯、卡死界面。
+const RECTO_CHAT_CITE_GAP = `(?:[ \\t]{0,4}${RECTO_CHAT_CITE_SEP}[ \\t]{0,4}|[ \\t]{0,4})`;
+const RECTO_CHAT_CITE_END = "(?!\\w|-(?!\\^?rc-|00\\d{4}(?!\\d)))";
+const RECTO_CHAT_CITE_OPEN = "[\\[(\\uff08\\u3010]";
+const RECTO_CHAT_CITE_CLOSE = "[\\])\\uff09\\u3011]";
+const RECTO_CHAT_CITE_LEADIN = "(?:see|cf\\.?|\\u53c2\\u89c1|\\u8be6\\u89c1|\\u89c1)"; // 「见」「参见」「详见」
+// 改写途中的占位符：\ue002N\ue003 = 第 N 组引用，\ue004 = 整组无效，\ue005N\ue006 = 已有链接。
+const RECTO_CHAT_CITE_GROUP = "\\ue002\\d+\\ue003";
+const RECTO_CHAT_CITE_PATTERNS = {
+	list: new RegExp(`(?:\\\\?\\^rc-|(?<=${RECTO_CHAT_CITE_OPEN}[ \\t]{0,4}(?:${RECTO_CHAT_CITE_LEADIN}[ \\t]{0,4})?)rc-)${RECTO_CHAT_CITE_ID}${RECTO_CHAT_CITE_END}(?:${RECTO_CHAT_CITE_GAP}(?:\\\\?\\^?rc-${RECTO_CHAT_CITE_ID}|${RECTO_CHAT_CITE_BARE_ID})${RECTO_CHAT_CITE_END})*`, "g"),
+	item: new RegExp(`(?:\\\\?\\^?rc-)?(${RECTO_CHAT_CITE_ID})`, "g"),
+	range: new RegExp(`^[ \\t]*${RECTO_CHAT_CITE_RANGE}[ \\t]*$`),
+	word: new RegExp(`^[ \\t]*${RECTO_CHAT_CITE_WORD}[ \\t]*$`),
+	wrap: new RegExp(`\\\\?(?:[(\\uff08][ \\t]{0,4}(${RECTO_CHAT_CITE_GROUP})[ \\t]{0,4}\\\\?[)\\uff09]|[\\[\\u3010][ \\t]{0,4}(${RECTO_CHAT_CITE_GROUP})[ \\t]{0,4}\\\\?[\\]\\u3011])`, "g"),
+	run: new RegExp(`${RECTO_CHAT_CITE_GROUP}(?:${RECTO_CHAT_CITE_GAP}${RECTO_CHAT_CITE_GROUP})+`, "g"),
+	opener: new RegExp(`\\\\?${RECTO_CHAT_CITE_OPEN}[ \\t]{0,4}(?=${RECTO_CHAT_CITE_GROUP}[ \\t]{0,4}${RECTO_CHAT_CITE_SEP}?[ \\t]{0,4}$)`),
+	emptyWrap: new RegExp(`\\\\?${RECTO_CHAT_CITE_OPEN}[ \\t]{0,4}(?:${RECTO_CHAT_CITE_LEADIN}[ \\t]{0,4})?\\ue004[ \\t]{0,4}\\\\?${RECTO_CHAT_CITE_CLOSE}`, "g"),
+	emptyTail: new RegExp(`[ \\t]{0,4}${RECTO_CHAT_CITE_COMMA}[ \\t]{0,4}\\ue004(?=[ \\t]{0,4}(?:${RECTO_CHAT_CITE_CLOSE}|[.,:;!?\\u3002\\uff0c\\u3001\\uff1b\\uff1a\\uff01\\uff1f]|$))`, "g"),
+	emptyHead: new RegExp(`(${RECTO_CHAT_CITE_OPEN})[ \\t]{0,4}\\ue004[ \\t]{0,4}(?:${RECTO_CHAT_CITE_COMMA}[ \\t]{0,4})?`, "g"),
+	// 流式末尾：写了一半的锚点；上一个锚点后面写了一半的区间 / 并列。
+	partial: /\\?\^(?:r(?:c(?:-(?:\d{1,6}(?:-(?:d\d{0,2})?)?)?)?)?)?$/,
+	partialNext: new RegExp(`(?<=rc-${RECTO_CHAT_CITE_ID})[ \\t]{0,4}${RECTO_CHAT_CITE_SEP}[ \\t]{0,4}(?:\\\\?\\^(?:r(?:c(?:-\\d{0,6})?)?)?|rc-\\d{0,6}|0\\d{0,5})(?:-(?:d\\d{0,2})?)?$`),
+	codeOnly: new RegExp(`^${RECTO_CHAT_CITE_OPEN}?\\^?rc-${RECTO_CHAT_CITE_ID}(?:${RECTO_CHAT_CITE_GAP}\\^?rc-${RECTO_CHAT_CITE_ID})*${RECTO_CHAT_CITE_CLOSE}?$`),
+};
 function rewriteRectoChatCitations(markdown, options = {}) {
 	const copy = options.mode === "copy" || options.mode === "note";
 	const allowed = options.anchors == null ? null : new Set(Array.from(options.anchors, normalizeRectoChatAnchor).filter(Boolean));
@@ -19175,41 +19463,97 @@ function rewriteRectoChatCitations(markdown, options = {}) {
 	let source = String(markdown || "").replace(/\r\n?/g, "\n");
 	let held = "";
 	if (options.streaming) {
-		const tail = source.match(/\^(?:r(?:c(?:-(?:\d{1,6}(?:-(?:d\d{0,2})?)?)?)?)?)?$/);
+		const last = source.slice(-160);
+		const tail = last.match(RECTO_CHAT_CITE_PATTERNS.partialNext) || last.match(RECTO_CHAT_CITE_PATTERNS.partial);
 		if (tail) { held = tail[0]; source = source.slice(0, -held.length); }
 	}
 	const numbers = new Map();
 	const citations = [];
 	let dropped = 0;
-	const cite = (lead, id) => {
+	const cite = id => {
 		const anchor = `^rc-${id}`;
 		if ((allowed && !allowed.has(anchor)) || !linktext) { dropped++; return ""; }
 		if (!numbers.has(anchor)) {
 			numbers.set(anchor, numbers.size + 1);
 			citations.push({ anchor, number: numbers.size });
 		}
-		return `${lead}[[${linktext}#${anchor}|${copy ? "\u21a9" : numbers.get(anchor)}]]`;
+		return `[[${linktext}#${anchor}|${copy ? "\u21a9" : numbers.get(anchor)}]]`;
 	};
-	const pattern = /\[\[[^\]\n]{0,500}\]\]|\]\([^)\n]{0,2000}\)|([ \t]?)\[\^rc-(\d{6}(?:-d\d{2})?)\](?![\w-])|([ \t]?)\^rc-(\d{6}(?:-d\d{2})?)(?![\w-])/g;
-	// 紧跟在 ! 后面的引用补一个空格，否则 ![[论文#^rc-…]] 会变成嵌入。
-	const rewriteText = text => text.replace(pattern, (all, leadA, idA, leadB, idB, offset, whole) => {
-		const id = idA || idB;
-		if (!id) return all;
-		const lead = idA ? leadA : leadB;
-		const link = cite(lead, id);
-		return link && !lead && whole[offset - 1] === "!" ? ` ${link}` : link;
-	});
+	const patterns = RECTO_CHAT_CITE_PATTERNS;
+	// 两个引用之间的原文 → 连接方式：区间统一成「–」，「和」「and」照原文，其余一个空格。
+	const joiner = gap => (patterns.range.test(gap) ? "\u2013" : patterns.word.test(gap) ? gap : " ");
+	const renderGroup = items => {
+		let out = "", previous = "", skipped = false;
+		for (const item of items) {
+			const link = cite(item.id);
+			if (!link) { skipped = true; continue; }
+			if (link !== previous) out += (out ? (skipped ? " " : item.join) : "") + link;
+			previous = link;
+			skipped = false;
+		}
+		return out || "\ue004";
+	};
+	const rewriteText = (source, atEnd = false) => {
+		if (!/rc-\d{6}/.test(source)) return source;
+		const links = [], groups = [];
+		let text = source.replace(/[\ue002-\ue006]/g, "")
+			.replace(/\[\[[^\]\n]{0,500}\]\]|\]\([^)\n]{0,2000}\)/g, link => `\ue005${links.push(link) - 1}\ue006`);
+		const group = items => `\ue002${groups.push(items) - 1}\ue003`;
+		text = text.replace(patterns.list, all => {
+			const items = [];
+			let end = 0;
+			for (const match of all.matchAll(patterns.item)) {
+				items.push({ id: match[1], join: joiner(all.slice(end, match.index)) });
+				end = match.index + match[0].length;
+			}
+			return group(items);
+		});
+		const unwrap = () => { text = text.replace(patterns.wrap, (all, round, square) => round || square); };
+		unwrap();
+		text = text.replace(patterns.run, all => {
+			const items = [];
+			let end = 0;
+			for (const match of all.matchAll(/\ue002(\d+)\ue003/g)) {
+				const [first, ...others] = groups[Number(match[1])];
+				items.push({ id: first.id, join: joiner(all.slice(end, match.index)) }, ...others);
+				end = match.index + match[0].length;
+			}
+			return group(items);
+		});
+		unwrap();
+		if (atEnd) text = text.replace(patterns.opener, ""); // 流式：括号还没写完，里面目前只有引用，先不露出半个括号
+		text = text.replace(/([!\[]?)\ue002(\d+)\ue003/g, (all, before, index) => {
+			const link = renderGroup(groups[Number(index)]);
+			// 紧跟在 ! 后面的引用补一个空格，否则 ![[论文#^rc-…]] 会变成嵌入；[ 后面同理。
+			return `${before}${before && link !== "\ue004" ? " " : ""}${link}`;
+		});
+		if (text.includes("\ue004")) {
+			text = text.replace(patterns.emptyWrap, "\ue004").replace(patterns.emptyTail, "").replace(patterns.emptyHead, "$1").replace(/[ \t]?\ue004/g, "");
+		}
+		return text.replace(/\ue005(\d+)\ue006/g, (all, index) => links[Number(index)] ?? "");
+	};
 	const anchorOnlyCode = part => {
 		if (part.kind !== "code") return false;
 		const inner = part.text.replace(/^`+|`+$/g, "").trim();
-		return /^\^rc-\d{6}(?:-d\d{2})?$/.test(inner) ? inner : false;
+		return patterns.codeOnly.test(inner) ? inner.replace(/\^?rc-/g, "^rc-") : false;
 	};
 	const { lines } = scanRectoChatLines(source);
 	const tableRows = findRectoChatTableLines(lines);
-	const rewriteRow = text => escapeRectoChatTableWikiPipes(rewriteText(text));
-	const text = lines.map((item, index) => item.kind === "text"
-		? `${item.prefix}${transformRectoChatInline(item.rest, tableRows.has(index) ? rewriteRow : rewriteText, null, anchorOnlyCode)}`
-		: item.line).join("\n");
+	const text = lines.map((item, index) => {
+		const last = !!options.streaming && index === lines.length - 1;
+		const rewrite = rest => transformRectoChatInline(rest, masked => {
+			const out = rewriteText(masked, last);
+			return tableRows.has(index) ? escapeRectoChatTableWikiPipes(out) : out;
+		}, null, anchorOnlyCode);
+		if (item.kind === "text") return `${item.prefix}${rewrite(item.rest)}`;
+		if (item.kind !== "math-close") return item.line;
+		const close = item.rest.indexOf("$$") + 2;
+		const after = item.rest.slice(close);
+		if (!/rc-\d{6}/.test(after)) return item.line;
+		// 只换行、不空行：空一行会在流式中多出一个切分点，已经显示的块就变了。
+		const moved = rewrite(after.trim()).trim();
+		return `${item.prefix}${item.rest.slice(0, close)}${moved ? `\n${item.prefix}${item.rest.match(/^[ \t]*/)[0]}${moved}` : ""}`;
+	}).join("\n");
 	return { text: text + held, citations, dropped };
 }
 
@@ -19238,9 +19582,10 @@ function splitRectoChatStreamBlocks(markdown) {
 }
 
 // ── 论文上下文 ───────────────────────────────────────────────────
-// 签名：(markdown, { budgetTokens, maxBytes, keepAnchor })
+// 签名：(markdown, { budgetTokens, maxBytes, keepAnchor, tables, record, dropReferences })
 //   → { text, anchors: Set<"^rc-…">, estimatedTokens, truncated, omittedSections: string[] }
-// 1 去 frontmatter / HTML 注释，图片 → [figure: alt]，连续空行收成一行；2 删参考文献节；3 超预算依次：删附录 →
+// 1 去 frontmatter / HTML 注释，图片 → 表格文字（tables 里有的）或 [figure: alt]，连续空行收成一行；2 参考文献节去掉段落锚点
+// （不该被引用），放得下就留着，好回答「引用了谁」；3 超预算依次：删参考文献 → 删附录 →
 // 从后往前把节压成「标题 + 首段 + 省略标记」（文首与 keepAnchor 所在节不动）→ 仍超就在块边界截尾；
 // 有裁剪时在文末加英文说明；anchors 是最终文本里出现的锚点。
 function cleanRectoChatHeadingTitle(raw) {
@@ -19262,11 +19607,17 @@ function isRectoChatReferencesHeading(title) {
 	return RECTO_BILINGUAL_REFERENCES_HEADING.test(`# ${key}`) || RECTO_CHAT_REFERENCES_EXTRA.test(key);
 }
 
-function cleanRectoChatContextMarkdown(markdown) {
+// options.tables（buildRectoChatTableMap 的结果）：表格截图的那行图片换成表格文字，自成一块。
+function cleanRectoChatContextMarkdown(markdown, options = {}) {
+	const tables = options.tables instanceof Map && options.tables.size ? options.tables : null;
+	const figure = (target, alt) => {
+		const table = tables?.get(rectoChatImageFileName(target));
+		return table ? `\n\n${table}\n\n` : rectoChatFigureLabel(alt);
+	};
 	return stripRectoBilingualFrontmatter(String(markdown || ""))
 		.replace(/<!--[\s\S]*?-->/g, "")
-		.replace(/!\[\[([^\]\n]{0,500})\]\]/g, (_, inner) => rectoChatFigureLabel(rectoChatWikiEmbedAlt(inner)))
-		.replace(/!\[((?:[^[\]\n]|\[[^[\]\n]{0,200}\]){0,500})\]\((?:[^()\n]|\([^()\n]{0,500}\)){0,2000}\)/g, (_, alt) => rectoChatFigureLabel(alt))
+		.replace(/!\[\[([^\]\n]{0,500})\]\]/g, (_, inner) => figure(inner, rectoChatWikiEmbedAlt(inner)))
+		.replace(/!\[((?:[^[\]\n]|\[[^[\]\n]{0,200}\]){0,500})\]\(((?:[^()\n]|\([^()\n]{0,500}\)){0,2000})\)/g, (_, alt, target) => figure(target.replace(/\s+["'(].*$/, ""), alt))
 		.replace(/[ \t]+$/gm, "")
 		.replace(/\n{3,}/g, "\n\n")
 		.trim();
@@ -19317,22 +19668,54 @@ function formatRectoChatSectionList(titles) {
 	return items.join("; ");
 }
 
+// 题录一行（作者、年份、期刊）放在正文最前：转换后的 Markdown 常常没有期刊和年份。题名在请求体里另外发。
+function buildRectoChatPaperRecordLine(input = {}) {
+	const clean = value => stripHubTitleMarkup(value).replace(/\s+/g, " ").trim();
+	const authors = (Array.isArray(input.authors) ? input.authors : []).map(clean).filter(Boolean);
+	const shown = authors.slice(0, 10).join("; ") + (authors.length > 10 ? `; and ${authors.length - 10} more` : "");
+	const parts = [["Authors", shown], ["Year", clean(input.year)], ["Published in", clean(input.venue)]]
+		.filter(([, value]) => value).map(([name, value]) => `${name}: ${truncateRectoChatChars(value, 600).text}`);
+	return parts.length ? `[Bibliographic record. ${parts.join(". ")}]` : "";
+}
+
 function buildRectoChatPaperContext(markdown, options = {}) {
-	const budget = Number(options.budgetTokens) > 0 ? Number(options.budgetTokens) : RECTO_CHAT_CONTEXT_TOKEN_BUDGET;
-	const maxBytes = Number(options.maxBytes) > 0 ? Number(options.maxBytes) : RECTO_CHAT_CONTEXT_MAX_BYTES;
+	const full = buildRectoChatPaperContextOnce(markdown, options);
+	if (!options.tables || !full.omittedSections.length) return full;
+	// 表格把正文挤掉了：退回不带表格的版本，正文比数字表要紧。
+	const plain = buildRectoChatPaperContextOnce(markdown, { ...options, tables: null });
+	return plain.omittedSections.length < full.omittedSections.length ? plain : full;
+}
+
+function buildRectoChatPaperContextOnce(markdown, options = {}) {
+	const record = String(options.record || "").trim();
+	const recordCount = record ? countRectoChatText(record) : { cjk: 0, other: -2, bytes: -2 }; // 题录行连同后面的空行先占掉预算
+	const budget = (Number(options.budgetTokens) > 0 ? Number(options.budgetTokens) : RECTO_CHAT_CONTEXT_TOKEN_BUDGET) - recordCount.cjk - Math.ceil((recordCount.other + 2) / 4);
+	const maxBytes = (Number(options.maxBytes) > 0 ? Number(options.maxBytes) : RECTO_CHAT_CONTEXT_MAX_BYTES) - recordCount.bytes - 2;
 	const empty = { text: "", anchors: new Set(), estimatedTokens: 0, truncated: false, omittedSections: [] };
-	const body = cleanRectoChatContextMarkdown(markdown);
+	const body = cleanRectoChatContextMarkdown(markdown, { tables: options.tables });
 	if (!body) return empty;
 	const chunks = splitRectoChatContextChunks(body);
-	// 2. 参考文献：删到下一个同级或更高级标题。
+	// 2. 参考文献：到下一个同级或更高级标题为止，去掉段落锚点。
+	const references = [];
+	const stripAnchors = text => text.replace(/[ \t]*\^rc-\d{6}(?:-d\d{2})?(?![\w-])/g, "");
 	for (let i = 0; i < chunks.length; i++) {
 		const heading = chunks[i].heading;
 		if (!heading || !isRectoChatReferencesHeading(heading.title)) continue;
 		let j = i;
-		do chunks[j++].state = "removed";
+		do references.push(chunks[j++]);
 		while (j < chunks.length && !(chunks[j].heading && chunks[j].heading.level <= heading.level));
 		i = j - 1;
 	}
+	for (const chunk of references) {
+		chunk.headingText = stripAnchors(chunk.headingText);
+		chunk.blocks = chunk.blocks.map(stripAnchors).filter(block => block.trim());
+	}
+	let referencesDropped = false;
+	const dropReferences = () => {
+		referencesDropped = references.length > 0;
+		for (const chunk of references) chunk.state = "removed";
+	};
+	if (options.dropReferences) dropReferences();
 	// 受保护：第 0 节（文首 / 题名）、紧跟无标题前言的一级题名、摘要与引言、keepAnchor 所在节。
 	const keep = String(options.keepAnchor || "").match(/(\d{6})/);
 	const keepPattern = keep ? new RegExp(`(?:^|[\\t ])\\^rc-${keep[1]}(?:-d\\d{2})?[\\t ]*$`, "m") : null;
@@ -19346,7 +19729,7 @@ function buildRectoChatPaperContext(markdown, options = {}) {
 	const live = () => chunks.filter(chunk => chunk.state !== "removed");
 	const notes = cut => {
 		const titles = test => chunks.filter(chunk => chunk.heading && test(chunk)).map(chunk => chunk.heading.title);
-		const lines = [];
+		const lines = referencesDropped ? ["[Note: the reference list was omitted]"] : [];
 		const abridged = titles(chunk => chunk.omitted === "abridged" && !chunk.cut);
 		if (abridged.length) lines.push(`[Note: the following sections were abridged to title and first paragraph: ${formatRectoChatSectionList(abridged)}]`);
 		const appendix = titles(chunk => chunk.omitted === "appendix");
@@ -19376,6 +19759,8 @@ function buildRectoChatPaperContext(markdown, options = {}) {
 		return { tokens: cjk + Math.ceil(other / 4), bytes };
 	};
 	const fits = () => { const size = measure(); return size.tokens <= budget && size.bytes <= maxBytes; };
+	// 3. 超预算先删参考文献。
+	if (!fits()) dropReferences();
 	// 4a. 删附录：从附录标题删到更高级标题，或同级但既不像附录、也不是字母编号的标题。
 	if (!fits()) {
 		for (let i = 0; i < chunks.length; i++) {
@@ -19458,7 +19843,7 @@ function buildRectoChatPaperContext(markdown, options = {}) {
 		}
 	}
 	const note = notes(cut);
-	const text = [...parts, note].filter(Boolean).join("\n\n");
+	const text = [record, ...parts, note].filter(Boolean).join("\n\n");
 	const omittedSections = [];
 	for (const chunk of chunks) {
 		if ((chunk.omitted || chunk.cut) && chunk.heading && !omittedSections.includes(chunk.heading.title)) omittedSections.push(chunk.heading.title);
@@ -19518,15 +19903,146 @@ function shapeRectoChatQuote(input = {}) {
 	};
 }
 
-// 选段快捷问题（文案在 i18n：chat.quick.*）；选段含 $ 时第三个换成「解释这里的公式和符号」。
+// 选段快捷问题（文案在 i18n：chat.quick.*）；选段含 $ 时「讲公式」排在最前。
 function describeRectoChatQuickPrompts(quoteText) {
-	return [
-		{ id: "explain", label: "chat.quick.explain" },
-		{ id: "role", label: "chat.quick.role" },
-		String(quoteText || "").includes("$")
-			? { id: "formula", label: "chat.quick.formula" }
-			: { id: "simpler", label: "chat.quick.simpler" },
-	];
+	const prompt = style => ({ id: style, label: `chat.quick.${style}`, style });
+	const list = ["explain", "plain", "example", "walkthrough", "role"].map(prompt);
+	return String(quoteText || "").includes("$") ? [prompt("formula"), ...list] : list;
+}
+
+function normalizeRectoChatStyle(value) {
+	return typeof value === "string" && RECTO_CHAT_STYLES.includes(value) ? value : "";
+}
+
+// 设置里的「关于我与回答偏好」：每一问都带上。按码位截断，与后端上限一致。
+function normalizeRectoChatPreferences(value) {
+	return Array.from(typeof value === "string" ? value.replace(/\r\n?/g, "\n").trim() : "").slice(0, RECTO_CHAT_PREFERENCES_CHARS).join("").trim();
+}
+
+// 推荐追问由后端从回答末尾摘出来（done.nextQuestions），这里只当纯文字收：点了就原样当问题发出去。
+function normalizeRectoChatNextQuestions(raw) {
+	if (!Array.isArray(raw)) return [];
+	const list = [];
+	for (const item of raw) {
+		const text = typeof item === "string" ? item.replace(/\s+/g, " ").trim() : "";
+		if (!text || Array.from(text).length > RECTO_CHAT_NEXT_CHARS || list.includes(text)) continue;
+		list.push(text);
+		if (list.length >= RECTO_CHAT_NEXT_MAX) break;
+	}
+	return list;
+}
+
+// ── 回答的多个版本 ───────────────────────────────────────────────
+// 重新生成不再丢掉旧回答：message.variants 存全部版本（含当前），message.variant 是当前第几个，
+// message.content 等字段永远是当前版本的，所以历史、复制、存入笔记都不用改。
+const RECTO_CHAT_VARIANT_FIELDS = ["content", "createdAt", "status", "finishReason", "errorKey", "savedToNote", "trace", "documentCount", "nextQuestions"];
+
+function snapshotRectoChatVariant(message) {
+	const copy = {};
+	for (const field of RECTO_CHAT_VARIANT_FIELDS) if (message[field] !== undefined) copy[field] = message[field];
+	return copy;
+}
+
+// 把旧回答（replaced）的版本接到新回答前面；旧回答没内容（报错重试）就不留。
+function attachRectoChatVariants(message, replaced) {
+	if (!replaced || !String(replaced.content || "").trim()) return message;
+	const old = Array.isArray(replaced.variants) && replaced.variants.length ? replaced.variants.slice() : [snapshotRectoChatVariant(replaced)];
+	if (replaced.variants?.length && Number.isInteger(replaced.variant)) old[replaced.variant] = snapshotRectoChatVariant(replaced);
+	message.variants = [...old, snapshotRectoChatVariant(message)].slice(-RECTO_CHAT_VARIANTS_MAX);
+	message.variant = message.variants.length - 1;
+	return message;
+}
+
+function selectRectoChatVariant(message, index) {
+	const list = Array.isArray(message?.variants) ? message.variants : [];
+	if (!Number.isInteger(index) || index < 0 || index >= list.length || index === message.variant) return false;
+	list[message.variant] = snapshotRectoChatVariant(message); // 当前版本期间可能存过笔记
+	for (const field of RECTO_CHAT_VARIANT_FIELDS) {
+		if (list[index][field] === undefined) delete message[field];
+		else message[field] = list[index][field];
+	}
+	message.variant = index;
+	return true;
+}
+
+// 「继续」写出来的是单独一条消息：同一个问题的几段回答按顺序收齐，复制与存入笔记当成一条。
+function collectRectoChatAnswerChain(messages, messageId) {
+	const list = Array.isArray(messages) ? messages : [];
+	let start = list.findIndex(message => message.id === messageId && message.role === "assistant");
+	if (start < 0) return [];
+	while (start >= 2 && list[start - 1].role === "user" && list[start - 1].kind === "continue" && list[start - 2].role === "assistant") start -= 2;
+	const chain = [list[start]];
+	for (let i = start + 1; i + 1 < list.length && list[i].kind === "continue" && list[i + 1].role === "assistant"; i += 2) chain.push(list[i + 1]);
+	return chain.filter(message => String(message.content || "").trim() && message.status !== "streaming");
+}
+
+function joinRectoChatAnswerChain(chain) {
+	let out = "";
+	for (const message of chain) {
+		const raw = String(message.content || "");
+		const text = raw.replace(/^\s*\n|\s+$/g, "");
+		if (!text.trim()) continue;
+		if (!out) { out = raw.replace(/^\n+/, ""); continue; }
+		const tail = out.match(/\s*$/)[0];
+		const { lines, openFence, openMath } = scanRectoChatLines(out);
+		if (openFence || openMath) {
+			// 断在公式块 / 代码块里：后端要求续写时把整块重写一遍，那就去掉前面写了一半的；没重写就接在块里。
+			const reopened = openFence ? /^[ \t]{0,3}(?:`{3,}|~{3,})/.test(text) : /^[ \t]{0,3}(?:\$\$|\\\[)/.test(text);
+			const at = lines.map(item => item.kind).lastIndexOf(openFence ? "fence-open" : "math-open");
+			out = reopened ? `${lines.slice(0, at).map(item => item.line).join("\n").trimEnd()}\n\n${text}`.replace(/^\n+/, "") : `${out.trimEnd()}\n${text}`;
+			continue;
+		}
+		out = out.trimEnd();
+		if (/^\|/.test(text)) {
+			// 断在表格里：续写重写了表头就换掉前面那半张，只补行就接着排。
+			const rows = out.split("\n");
+			let first = rows.length;
+			while (first > 0 && /^\|/.test(rows[first - 1])) first--;
+			if (first < rows.length) {
+				const again = rows[first].trim() === text.split("\n", 1)[0].trim();
+				out = again ? `${rows.slice(0, first).join("\n").trimEnd()}\n\n${text}`.replace(/^\n+/, "") : `${out}\n${text}`;
+				continue;
+			}
+		}
+		// 断在句子中间就直接接上；断在句末、列表、标题处另起一段；原来有换行或空格的照旧。
+		const glue = /(?:[\u3002\uff01\uff1f.!?:\uff1a|]|\$\$|```)$/.test(out) || /^(?:#{1,6}\s|[-*+]\s|\d+[.)]\s|\||>|\$\$|```)/.test(text) ? "\n\n"
+			: tail.includes("\n") ? (/\n[ \t]*\n/.test(tail) ? "\n\n" : "\n")
+				: tail || /^[ \t]/.test(text) || (/[A-Za-z0-9]$/.test(out) && /^[A-Za-z0-9]/.test(text)) ? " " : "";
+		out += glue + (glue ? text.trimStart() : text);
+	}
+	return out.trimEnd();
+}
+
+// 笔记里的问题标题：一键追问（「举个例子」）自己看不出问的是什么，补上它跟着的那个问题。
+function describeRectoChatQuestionTitle(messages, question) {
+	if (!question) return "";
+	const own = String(question.content || "").trim() || String(question.annotations?.[0]?.note || question.annotations?.[0]?.text || "").trim();
+	if (question.kind !== "quick" || question.quote) return own;
+	const list = Array.isArray(messages) ? messages : [];
+	for (let i = list.indexOf(question) - 1; i >= 0; i--) {
+		const message = list[i];
+		if (message.role === "user" && message.kind === "ask" && String(message.content || "").trim()) return `${message.content.trim()} \u00b7 ${own}`;
+	}
+	return own;
+}
+
+// 回答里的公式渲染后选不出文字（字形来自 CSS）：按出现顺序列出源码，渲染后逐个记到节点上。
+function listRectoChatMathSources(markdown) {
+	const { lines } = scanRectoChatLines(markdown);
+	const out = [];
+	let block = null;
+	for (const item of lines) {
+		if (item.kind === "math-open") block = [item.rest];
+		else if (item.kind === "math" && block) block.push(item.rest);
+		else if (item.kind === "math-close" && block) {
+			const close = item.rest.indexOf("$$");
+			out.push([...block, item.rest.slice(0, close + 2)].join("\n").trim());
+			block = null;
+		} else if (item.kind === "text") {
+			for (const part of splitRectoChatInline(item.rest)) if (part.kind === "math") out.push(part.text);
+		}
+	}
+	return out;
 }
 
 // ── 对话文件 ─────────────────────────────────────────────────────
@@ -19588,7 +20104,7 @@ function composeRectoChatQuestionText(content, annotations) {
 
 // 单条消息：id / role / content 类型不对 → 丢这一条；可选字段类型不对 → 只丢那个字段。
 // 未知或 streaming 状态（写到一半崩了）→ 有内容记 incomplete，无内容记 error，并补「回答中断」。
-function normalizeRectoChatMessage(raw) {
+function normalizeRectoChatMessage(raw, nested = false) {
 	if (!raw || typeof raw !== "object") return null;
 	if (typeof raw.id !== "string" || !raw.id.trim() || raw.id.length > 64) return null;
 	if (raw.role !== "user" && raw.role !== "assistant") return null;
@@ -19602,6 +20118,8 @@ function normalizeRectoChatMessage(raw) {
 		if (quote) message.quote = quote;
 		const annotations = normalizeRectoChatAnnotations(raw.annotations); // T229
 		if (annotations.length) message.annotations = annotations;
+		const style = normalizeRectoChatStyle(raw.style);
+		if (style) message.style = style;
 		return message;
 	}
 	if (RECTO_CHAT_MESSAGE_STATUSES.includes(raw.status)) message.status = raw.status;
@@ -19614,6 +20132,19 @@ function normalizeRectoChatMessage(raw) {
 	const trace = normalizeRectoLibraryTrace(raw.trace); // T223：跨论文问答的过程记录
 	if (trace.length) message.trace = trace;
 	if (Number.isSafeInteger(raw.documentCount) && raw.documentCount > 0 && raw.documentCount <= RECTO_LIBRARY_CHAT_DOCUMENTS_MAX) message.documentCount = raw.documentCount;
+	const next = normalizeRectoChatNextQuestions(raw.nextQuestions);
+	if (next.length) message.nextQuestions = next;
+	if (Array.isArray(raw.variants) && raw.variants.length > 1 && !nested) {
+		// 每个版本按一条回答归一（不再往里套版本）；当前版本以消息本身为准。
+		const variants = raw.variants.slice(0, RECTO_CHAT_VARIANTS_MAX)
+			.map(item => normalizeRectoChatMessage({ ...(item || {}), id: raw.id, role: "assistant" }, true));
+		const index = raw.variant;
+		if (variants.every(Boolean) && Number.isInteger(index) && index >= 0 && index < variants.length) {
+			message.variants = variants.map(snapshotRectoChatVariant);
+			message.variants[index] = snapshotRectoChatVariant(message);
+			message.variant = index;
+		}
+	}
 	return message;
 }
 
@@ -19643,7 +20174,7 @@ function normalizeRectoChatConversation(raw, fileName, options = {}) {
 		title: typeof data.title === "string" ? truncateRectoChatChars(data.title.replace(/\s+/g, " ").trim(), 200).text : "",
 		createdAt: createdAt || updatedAt,
 		updatedAt,
-		messages: Array.isArray(data.messages) ? data.messages.map(normalizeRectoChatMessage).filter(Boolean) : [],
+		messages: Array.isArray(data.messages) ? data.messages.map(message => normalizeRectoChatMessage(message)).filter(Boolean) : [],
 	};
 	if (scope) {
 		conversation.scope = scope;
@@ -19675,6 +20206,7 @@ function createRectoChatConversation({ id, recordId, title = "", now = new Date(
 // selectRectoChatHistory(messages, { maxBytes, maxMessages, maxTokens }) → [{ role, content, quote? }]（旧 → 新）。
 // 只取成对的「user + 非空 assistant（complete / incomplete / 有内容的 stopped）」；从近往远加，
 // 超出字节（content + quote.text）/ 条数 / token 预算或单条上限就停，不跳过去拿更早的。
+// 最近一对例外：放不下就截短回答（留开头与结尾）也要带上——没有它「继续」无从接起，追问也没了上文。
 function selectRectoChatHistory(messages, options = {}) {
 	const maxBytes = Number(options.maxBytes) > 0 ? Number(options.maxBytes) : RECTO_CHAT_HISTORY_MAX_BYTES;
 	const maxMessages = Number(options.maxMessages) > 0 ? Number(options.maxMessages) : RECTO_CHAT_HISTORY_MAX_MESSAGES;
@@ -19714,12 +20246,38 @@ function selectRectoChatHistory(messages, options = {}) {
 			pairBytes += contentBytes + quoteBytes;
 			pairTokens += estimateRectoChatTokens(entry.content) + (entry.quote ? estimateRectoChatTokens(entry.quote.text) : 0);
 		}
-		if (oversized || bytes + pairBytes > maxBytes || picked.length + 2 > maxMessages || tokens + pairTokens > maxTokens) break;
+		if (oversized || bytes + pairBytes > maxBytes || picked.length + 2 > maxMessages || tokens + pairTokens > maxTokens) {
+			if (picked.length || maxMessages < 2) break;
+			const content = shortenRectoChatHistoryAnswer(pair[1].content, {
+				maxBytes: Math.min(RECTO_CHAT_HISTORY_ENTRY_MAX_BYTES, maxBytes - (pairBytes - rectoChatUtf8Bytes(pair[1].content))),
+				maxTokens: maxTokens - (pairTokens - estimateRectoChatTokens(pair[1].content)),
+			});
+			if (content) picked.unshift(pair[0], { role: "assistant", content });
+			break;
+		}
 		bytes += pairBytes;
 		tokens += pairTokens;
 		picked.unshift(...pair);
 	}
 	return picked;
+}
+
+// 截短一条太长的回答：留开头四分之一、结尾四分之三（接着写要看结尾），中间换成英文省略标记；一点都放不下返回 ""。
+function shortenRectoChatHistoryAnswer(content, { maxBytes, maxTokens }) {
+	const chars = Array.from(String(content || ""));
+	const marker = "\n\n[\u2026 part of this answer omitted \u2026]\n\n";
+	const build = size => {
+		const head = Math.floor(size / 4);
+		return `${chars.slice(0, head).join("").trimEnd()}${marker}${chars.slice(chars.length - (size - head)).join("").trimStart()}`;
+	};
+	let low = 0, high = chars.length;
+	while (low < high) {
+		const size = Math.ceil((low + high) / 2);
+		const text = build(size);
+		if (rectoChatUtf8Bytes(text) <= maxBytes && estimateRectoChatTokens(text) <= maxTokens) low = size;
+		else high = size - 1;
+	}
+	return low >= 40 ? build(low) : "";
 }
 
 function normalizeRectoChatRequestQuote(raw) {
@@ -19732,6 +20290,16 @@ function normalizeRectoChatRequestQuote(raw) {
 	const section = typeof raw.section === "string" ? truncateRectoChatChars(raw.section.replace(/\s+/g, " ").trim(), RECTO_CHAT_SECTION_MAX_CHARS).text : "";
 	if (section) quote.section = section;
 	return quote;
+}
+
+// 单篇与跨论文共用的可选字段：讲法、偏好、推荐追问。后端不认识就忽略，老后端照常回答。
+function addRectoChatRequestExtras(body, input) {
+	const style = body.question.kind === "continue" ? "" : normalizeRectoChatStyle(input.style);
+	if (style) body.question.style = style;
+	const preferences = normalizeRectoChatPreferences(input.preferences);
+	if (preferences) body.preferences = preferences;
+	if (input.suggestNext === true) body.suggestNext = true;
+	return body;
 }
 
 // 签名：({ turnId, locale, title, context, contextLanguage, priorMessages, question: { text, kind, quote } })
@@ -19747,9 +20315,12 @@ function buildRectoChatStreamBody(input = {}) {
 	const kind = question.kind === "continue" ? "continue" : "ask";
 	const questionText = kind === "continue" ? RECTO_CHAT_CONTINUE_PROMPT : String(question.text || "").trim();
 	const quote = kind === "continue" ? null : normalizeRectoChatRequestQuote(question.quote);
+	// 选的是译文、正文给的是原文：告诉后端，它会把对应的原文段放在选段旁边。
+	if (quote?.anchor && question.quote.sourceRole === "translation" && input.contextIsSource) quote.role = "translation";
 	const questionTokens = estimateRectoChatTokens(questionText) + (quote ? estimateRectoChatTokens(quote.text) : 0);
+	const preferenceTokens = estimateRectoChatTokens(normalizeRectoChatPreferences(input.preferences)); // 先留出来，不然历史会把它的位置占掉
 	const history = selectRectoChatHistory(input.priorMessages, {
-		maxTokens: RECTO_CHAT_TOTAL_TOKEN_LIMIT - RECTO_CHAT_TOTAL_TOKEN_MARGIN - contextTokens - questionTokens,
+		maxTokens: RECTO_CHAT_TOTAL_TOKEN_LIMIT - RECTO_CHAT_TOTAL_TOKEN_MARGIN - contextTokens - questionTokens - preferenceTokens,
 	});
 	const historyTokens = history.reduce((sum, entry) => sum + estimateRectoChatTokens(entry.content) + (entry.quote ? estimateRectoChatTokens(entry.quote.text) : 0), 0);
 	const paper = { title: truncateRectoChatBytes(String(input.title || "").replace(/\s+/g, " ").trim(), RECTO_CHAT_TITLE_MAX_BYTES), context: contextText };
@@ -19762,8 +20333,10 @@ function buildRectoChatStreamBody(input = {}) {
 		history,
 		question: { text: questionText, kind, ...(quote ? { quote } : {}) },
 	};
-	const estimatedTokens = contextTokens + historyTokens + questionTokens;
+	addRectoChatRequestExtras(body, input);
+	const estimatedTokens = contextTokens + historyTokens + questionTokens + preferenceTokens;
 	const overLimit = !questionText || rectoChatUtf8Bytes(questionText) > RECTO_CHAT_QUESTION_MAX_BYTES ? "question"
+		: kind === "continue" && !history.length && input.priorMessages?.length ? "total" // 上文一点都放不下，发出去也只会被拒
 		: estimatedTokens > RECTO_CHAT_TOTAL_TOKEN_LIMIT - RECTO_CHAT_TOTAL_TOKEN_MARGIN || rectoChatUtf8Bytes(contextText) > RECTO_CHAT_CONTEXT_MAX_BYTES ? "total" : "";
 	return { body, estimatedTokens, overLimit };
 }
@@ -19957,6 +20530,131 @@ function buildRectoChatTranscript(messages, options = {}) {
 		}
 	}
 	return parts.join("\n\n");
+}
+// ── 论文 AI 问答：定位数据里的表格 → 文字（纯核）─────────────────────
+// 转换后的论文里表格是截图，模型只看得到 [figure]，数字全丢。定位数据（recto/sidecar-v1.json）的 table 块留着
+// 完整的 <table> HTML（content.markup），经 relations（uses-resource）连到截图文件名：这里换成 Markdown 竖线表，
+// 由 cleanRectoChatContextMarkdown 在原位顶掉那行图片。核里同样不写中文字面量。
+const RECTO_CHAT_TABLE_MAX_CHARS = 24000;
+const RECTO_CHAT_TABLE_CELL_MAX_CHARS = 2000;
+const RECTO_CHAT_TABLE_MAX_COLUMNS = 100;
+// 只认这些标签：单元格里没转义的「$a<b$」不能当成标签吃掉。
+const RECTO_CHAT_TABLE_TAG = /<(\/?)(table|thead|tbody|tfoot|tr|td|th|caption|colgroup|col|b|i|u|s|em|strong|sup|sub|br|span|p|div|small|font|a|img|ul|ol|li|code|pre)(?=[\s/>])([^<>]*)>/gi;
+
+// 公式里的竖线：表格里 | 会切开单元格，换成 \vert / \Vert（后面紧跟字母才补空格，避免 $ 前多出空格）。
+function escapeRectoChatMathPipes(math) {
+	return String(math || "").replace(/\\\\|\\\||\|/g, (mark, at, whole) => {
+		if (mark === "\\\\") return mark;
+		return `${mark === "|" ? "\\vert" : "\\Vert"}${/[A-Za-z]/.test(whole[at + mark.length] || "") ? " " : ""}`;
+	});
+}
+
+function cleanRectoChatTableCell(html) {
+	const text = decodePaperIntakeEntities(String(html || "")
+		// 上下标直接去标签会把 10<sup>3</sup> 变成 103：留一个 ^ / _。
+		.replace(/<(sup|sub)\b[^<>]*>([^<>]{0,200})<\/\1>/gi, (_, tag, inner) => {
+			const value = inner.trim();
+			return value ? `${tag.toLowerCase() === "sup" ? "^" : "_"}${/\s/.test(value) ? `(${value})` : value}` : "";
+		})
+		.replace(RECTO_CHAT_TABLE_TAG, (_, close, tag) => (/^(?:br|p|div|li|img)$/i.test(tag) ? " " : "")))
+		.replace(/\s+/g, " ").trim();
+	return splitRectoChatInline(truncateRectoChatChars(text, RECTO_CHAT_TABLE_CELL_MAX_CHARS).text)
+		.map(part => (part.kind === "math" ? escapeRectoChatMathPipes(part.text) : part.text.replace(/\\?\|/g, "\\|"))).join("");
+}
+
+// <table> HTML → 行（每行是单元格文字数组），跨行 / 跨列的格子把值重复填满。
+function parseRectoChatTableRows(markup) {
+	const source = String(markup || "");
+	const raw = []; // [[{ from, to, colspan, rowspan }]]
+	let row = null, cell = null;
+	const endCell = at => { if (cell) { cell.to = at; cell = null; } };
+	for (const match of source.matchAll(RECTO_CHAT_TABLE_TAG)) {
+		const tag = match[2].toLowerCase();
+		if (!/^(?:tr|td|th|table)$/.test(tag)) continue;
+		endCell(match.index);
+		if (match[1]) { if (tag === "tr" || tag === "table") row = null; continue; }
+		if (tag === "table") continue;
+		if (tag === "tr" || !row) { row = []; raw.push(row); }
+		if (tag === "tr") continue;
+		const span = name => { const found = match[3].match(new RegExp(`\\b${name}\\s*=\\s*["']?\\s*(\\d+)`, "i")); return found ? Number(found[1]) : 1; };
+		cell = { from: match.index + match[0].length, to: source.length, colspan: Math.min(Math.max(span("colspan"), 1), RECTO_CHAT_TABLE_MAX_COLUMNS), rowspan: span("rowspan") };
+		row.push(cell);
+	}
+	const carry = []; // 列号 → { text, left }：上面行跨下来的格子
+	return raw.map((cells, index) => {
+		const out = [];
+		const fillCarried = () => {
+			while (carry[out.length]?.left > 0) { const item = carry[out.length]; item.left--; out.push(item.text); }
+		};
+		for (const item of cells) {
+			fillCarried();
+			const text = cleanRectoChatTableCell(source.slice(item.from, item.to));
+			const left = (item.rowspan === 0 ? raw.length - index : item.rowspan) - 1; // rowspan="0"：一直跨到表尾
+			for (let i = 0; i < item.colspan && out.length < RECTO_CHAT_TABLE_MAX_COLUMNS; i++) {
+				carry[out.length] = left > 0 ? { text, left } : null;
+				out.push(text);
+			}
+		}
+		// 行尾仍有跨下来的格子（中间缺的补空）。
+		for (let last = carry.length - 1; last >= out.length; last--) {
+			if (!(carry[last]?.left > 0)) continue;
+			while (out.length <= last) { fillCarried(); if (out.length <= last && !(carry[out.length]?.left > 0)) out.push(""); }
+			break;
+		}
+		return out;
+	}).filter(cells => cells.length);
+}
+
+// 一张表的 HTML → Markdown 竖线表；超过 maxChars 在行边界截断并用英文说明。没有任何文字时返回 ""（照旧显示 [figure]）。
+function convertRectoChatTableMarkup(markup, maxChars = RECTO_CHAT_TABLE_MAX_CHARS) {
+	const rows = parseRectoChatTableRows(markup);
+	if (!rows.length || !rows.some(row => row.some(Boolean))) return "";
+	const width = Math.max(...rows.map(row => row.length));
+	const line = row => `| ${Array.from({ length: width }, (_, i) => row[i] || "").join(" | ")} |`;
+	const lines = [line(rows[0]), `|${" --- |".repeat(width)}`];
+	let length = lines[0].length + lines[1].length + 1, shown = 1;
+	if (length > maxChars) return "";
+	for (; shown < rows.length; shown++) {
+		const next = line(rows[shown]);
+		if (length + next.length + 1 > maxChars) break;
+		lines.push(next);
+		length += next.length + 1;
+	}
+	const note = shown < rows.length ? `\n\n[Note: this table is too long; only the first ${shown} of ${rows.length} rows are shown.]` : "";
+	return lines.join("\n") + note;
+}
+
+// 签名：(sidecar) → Map(图片文件名 → Markdown 竖线表)。读不出表格的一律不进表，调用方照旧显示 [figure]。
+function buildRectoChatTableMap(sidecar) {
+	const tables = new Map();
+	const list = value => (Array.isArray(value) ? value : []);
+	const markups = new Map();
+	for (const block of list(sidecar?.blocks)) {
+		const markup = block?.type === "table" ? block.content?.markup : "";
+		if (typeof markup === "string" && /<t[dhr]\b/i.test(markup)) markups.set(block.id, markup);
+	}
+	if (!markups.size) return tables;
+	const files = new Map(list(sidecar.resources).filter(item => item && typeof item.path === "string").map(item => [item.id, rectoChatImageFileName(item.path)]));
+	const parts = new Map(); // 文件名 → 表格（同一张截图里有几张表就都放进去）
+	const seen = new Set();
+	for (const relation of list(sidecar.relations)) {
+		if (relation?.type !== "uses-resource" || relation.to?.kind !== "resource" || !markups.has(relation.fromBlockId)) continue;
+		const file = files.get(relation.to.id);
+		const key = `${relation.fromBlockId}\n${file}`;
+		if (!file || seen.has(key)) continue;
+		seen.add(key);
+		const table = convertRectoChatTableMarkup(markups.get(relation.fromBlockId));
+		if (table) parts.set(file, [...(parts.get(file) || []), table]);
+	}
+	for (const [file, items] of parts) tables.set(file, items.join("\n\n"));
+	return tables;
+}
+
+// 图片链接的目标 → 文件名（去掉别名、# 与目录；Markdown 链接里可能是百分号编码）。
+function rectoChatImageFileName(target) {
+	const path = String(target || "").split("|")[0].split("#")[0].trim().replace(/^<|>$/g, "");
+	const name = path.split(/[\\/]/).pop() || "";
+	try { return decodeURIComponent(name); } catch { return name; }
 }
 // ── T218 论文 AI 问答：SSE 流式网络内核 ─────────────────────────────
 // 签名：(settings, path, { body, signal, onEvent, timeouts, maxEventBytes })
@@ -20278,6 +20976,10 @@ const RECTO_LIBRARY_QUERY_MAX_CHARS = 500;
 const RECTO_LIBRARY_QUERY_MAX_TERMS = 32;
 const RECTO_LIBRARY_SNIPPET_CHARS = 420;
 const RECTO_LIBRARY_ABSTRACT_CHARS = 300;
+const RECTO_LIBRARY_ABSTRACT_LONG_CHARS = 1200; // 结果不多时摘要给到这么长：300 字常常只到研究背景，方法和结论都看不到
+const RECTO_LIBRARY_ABSTRACT_LONG_PAPERS = 10;
+const RECTO_LIBRARY_PASSAGES_PER_PAPER = 3; // 没指定论文时每篇最多几段，免得一篇占满结果
+const RECTO_LIBRARY_ALSO_MATCHING_MAX = 12;
 const RECTO_LIBRARY_QUICK_SNIPPET_CHARS = 160;
 const RECTO_LIBRARY_TITLE_CHARS = 200;
 const RECTO_LIBRARY_SECTION_CHARS = 80;
@@ -20623,6 +21325,7 @@ function createRectoLibraryOutput(maxBytes) {
 			return [...lines, ...tail].join("\n");
 		},
 		get truncated() { return dropped > 0; },
+		get room() { return dropped ? 0 : limit - reserve - bytes; },
 	};
 }
 
@@ -20722,7 +21425,9 @@ function executeRectoLibraryTool(parsed, ctx = {}) {
 	const out = createRectoLibraryOutput(ctx.maxBytes);
 	const header = recordId => formatRectoLibraryPaperHeader(assignRectoLibraryHandle(handles, recordId), meta.get(recordId));
 	if (parsed.name === "search_papers") return runRectoLibrarySearchPapers(parsed.args, { scopeIds, meta, handles, out, header });
-	if (parsed.name === "search_passages") return runRectoLibrarySearchPassages(parsed.args, { scopeIds: parsed.recordIds || scopeIds, bodies, handles, out, header });
+	if (parsed.name === "search_passages") return runRectoLibrarySearchPassages(parsed.args, {
+		scopeIds: parsed.recordIds || scopeIds, perPaper: parsed.recordIds ? Infinity : RECTO_LIBRARY_PASSAGES_PER_PAPER, meta, bodies, handles, out, header,
+	});
 	const recordId = parsed.recordId;
 	const handle = assignRectoLibraryHandle(handles, recordId);
 	const body = bodies.get(recordId);
@@ -20746,10 +21451,13 @@ function executeRectoLibraryTool(parsed, ctx = {}) {
 	}
 	if (!body || !body.hasBody) {
 		out.push(header(recordId));
-		out.push(`${handle} is not converted: its full text cannot be read. search_papers shows its metadata and abstract${meta.get(recordId)?.quick || body?.noteText ? "; read_notes shows the user's notes" : ""}.`);
+		// 直接给题录和摘要，省得模型再搜一次；摘要特别长时截到放得下。
+		const stub = buildRectoLibraryDocumentStub(meta.get(recordId));
+		out.push(truncateRectoChatBytes(stub, Math.max(0, out.room - 160)));
+		if (meta.get(recordId)?.quick || body?.noteText) out.push(`read_notes shows the user's notes on ${handle}.`);
 		return out.text();
 	}
-	if (parsed.name === "get_outline") return runRectoLibraryOutline(handle, body, { out, header: header(recordId) });
+	if (parsed.name === "get_outline") return runRectoLibraryOutline(handle, body, { out, header: header(recordId), abstract: readRectoLibraryAbstract(meta.get(recordId), body) });
 	return runRectoLibraryReadPassages(handle, body, parsed.args, { out, header: header(recordId) });
 }
 
@@ -20764,11 +21472,10 @@ function runRectoLibrarySearchPapers(args, { scopeIds, meta, handles, out, heade
 	const yearNote = args.yearFrom !== null || args.yearTo !== null ? ` from ${args.yearFrom ?? "any year"} to ${args.yearTo ?? "now"}` : "";
 	let ranked;
 	if (!args.query) {
-		ranked = candidates.slice().sort((a, b) => {
+		return runRectoLibraryCatalogue(candidates.slice().sort((a, b) => {
 			const left = meta.get(a), right = meta.get(b);
 			return (right.year || 0) - (left.year || 0) || left.label.localeCompare(right.label);
-		});
-		out.push(`${candidates.length} papers in scope${yearNote}${ranked.length > args.limit ? `; listing the ${args.limit} most recent` : ""}.`);
+		}), { meta, handles, out, yearNote });
 	} else {
 		if (!query.terms.length) return "The query has no searchable keywords. Use content words, e.g. method names or topics.";
 		const total = candidates.length;
@@ -20812,21 +21519,52 @@ function runRectoLibrarySearchPapers(args, { scopeIds, meta, handles, out, heade
 		}
 		out.push(`${ranked.length} of ${total} papers in scope${yearNote} match; ${ranked.length > args.limit ? `top ${args.limit}` : "all"} by relevance:`);
 	}
-	for (const id of ranked.slice(0, args.limit)) {
+	const shown = ranked.slice(0, args.limit);
+	const describe = (doc, chars) => {
+		const lines = [];
+		if (doc.abstract) lines.push(`  Abstract: ${truncateRectoChatChars(doc.abstract, chars).text}`);
+		if (doc.summary && doc.summary !== doc.abstract) lines.push(`  Summary: ${truncateRectoChatChars(doc.summary, chars).text}`);
+		return lines;
+	};
+	// 长摘要放不下（工具预算见底、中文摘要字节多）就全用短的：宁可每篇少一点，也别丢掉排在后面的论文。
+	let abstractChars = shown.length <= RECTO_LIBRARY_ABSTRACT_LONG_PAPERS ? RECTO_LIBRARY_ABSTRACT_LONG_CHARS : RECTO_LIBRARY_ABSTRACT_CHARS;
+	if (shown.reduce((sum, id) => sum + 600 + rectoChatUtf8Bytes(describe(meta.get(id), abstractChars).join("\n")), 0) > out.room) abstractChars = RECTO_LIBRARY_ABSTRACT_CHARS;
+	for (const id of shown) {
 		const doc = meta.get(id);
 		const details = [];
 		if (doc.venue) details.push(truncateRectoChatChars(doc.venue, 80).text);
 		if (doc.collections.length) details.push(`categories: ${truncateRectoChatChars(doc.collections.join("; "), 160).text}`);
 		if (!doc.converted) details.push("not converted (metadata and abstract only)");
 		if (!out.push([header(id), ...details].join(" | "))) break;
-		const abstract = doc.abstract || doc.summary;
-		if (abstract) out.push(`  ${doc.abstract ? "Abstract" : "Summary"}: ${truncateRectoChatChars(abstract, RECTO_LIBRARY_ABSTRACT_CHARS).text}`);
+		for (const line of describe(doc, abstractChars)) out.push(line);
 		if (doc.quick) out.push(`  Quick note: ${truncateRectoChatChars(doc.quick.replace(/\s+/g, " "), RECTO_LIBRARY_QUICK_SNIPPET_CHARS).text}`);
 	}
 	return out.text("lower-ranked papers were left out");
 }
 
-function runRectoLibrarySearchPassages(args, { scopeIds, bodies, handles, out, header }) {
+// 空查询 = 目录：范围内每篇一行（代号、短标签、标题、分类、有没有全文），不带摘要，放到字节上限为止。
+// 「库里都有什么」「按主题归类」这类问题要看到全部论文，只给最近 20 篇会答偏。
+function runRectoLibraryCatalogue(ids, { meta, handles, out, yearNote }) {
+	const unconverted = ids.filter(id => !meta.get(id).converted).length;
+	out.push(`${ids.length} papers in scope${yearNote}, newest first${unconverted ? `; ${ids.length - unconverted} converted (full text readable), ${unconverted} marked "not converted" (metadata and abstract only)` : ", all converted (full text readable)"}:`);
+	let listed = 0;
+	for (const id of ids) {
+		const doc = meta.get(id);
+		const title = truncateRectoChatChars(doc.title, RECTO_LIBRARY_TITLE_CHARS).text;
+		const line = [
+			[shortRectoCiteLabel(doc.label), title].filter(Boolean).join(" — "),
+			doc.collections.length ? truncateRectoChatChars(doc.collections.join("; "), 160).text : "",
+			doc.converted ? "" : "not converted",
+		].filter(Boolean).join(" | ");
+		if (rectoChatUtf8Bytes(line) + 9 > out.room) break; // 代号最长 [P9999] 加空格和换行；放不下的论文不分配代号
+		out.push(`[${assignRectoLibraryHandle(handles, id)}] ${line}`);
+		listed++;
+	}
+	const left = ids.length - listed;
+	return left ? `${out.text()}\n(${left} older papers are left out for size; narrow with year_from / year_to or give a query.)` : out.text();
+}
+
+function runRectoLibrarySearchPassages(args, { scopeIds, perPaper = Infinity, meta = new Map(), bodies, handles, out, header }) {
 	const query = parseRectoLibraryQuery(args.query);
 	for (const problem of args.problems || []) out.push(problem);
 	if (!query.terms.length) {
@@ -20883,7 +21621,16 @@ function runRectoLibrarySearchPassages(args, { scopeIds, bodies, handles, out, h
 		}
 	}
 	scored.sort((a, b) => b.score - a.score || (a.id === b.id ? a.unit - b.unit : 0));
-	const top = scored.slice(0, args.limit);
+	const top = [];
+	const matches = new Map(); // 论文 → 命中段数（按最高分先后）
+	const taken = new Map();
+	for (const item of scored) {
+		matches.set(item.id, (matches.get(item.id) || 0) + 1);
+		const used = taken.get(item.id) || 0;
+		if (top.length >= args.limit || used >= perPaper) continue;
+		taken.set(item.id, used + 1);
+		top.push(item);
+	}
 	const unconvertedNote = rectoLibraryUnconvertedNote(unconverted, scopeIds.length);
 	if (!top.length) {
 		out.push(`No passages match "${truncateRectoChatChars(args.query, 120).text}". Try synonyms, broader terms or English keywords.`);
@@ -20896,7 +21643,8 @@ function runRectoLibrarySearchPassages(args, { scopeIds, bodies, handles, out, h
 		if (!groups.has(item.id)) groups.set(item.id, []);
 		groups.get(item.id).push(item.unit);
 	}
-	out.push(`${top.length} best-matching passages${scored.length > top.length ? ` (of ${scored.length})` : ""}:`);
+	const capped = [...taken].some(([id, used]) => used >= perPaper && matches.get(id) > used);
+	out.push(`${top.length} best-matching passages${scored.length > top.length ? ` (of ${scored.length}${capped ? `; at most ${perPaper} per paper, give "papers" to see more from one` : ""})` : ""}:`);
 	for (const [id, list] of groups) {
 		const body = bodies.get(id);
 		const handle = assignRectoLibraryHandle(handles, id);
@@ -20918,13 +21666,36 @@ function runRectoLibrarySearchPassages(args, { scopeIds, bodies, handles, out, h
 			out.push(line);
 		}
 	}
+	// 没列出段落的论文也点名：模型知道还有谁相关，要细看就带上 papers 再搜。
+	const others = [...matches.keys()].filter(id => !groups.has(id));
+	if (perPaper !== Infinity && others.length && !out.truncated) {
+		const names = others.slice(0, RECTO_LIBRARY_ALSO_MATCHING_MAX).map(id => {
+			const count = matches.get(id);
+			return `[${assignRectoLibraryHandle(handles, id)}] ${shortRectoCiteLabel(meta.get(id)?.label || "")} (${count} ${count === 1 ? "passage" : "passages"})`;
+		});
+		const rest = others.length - names.length;
+		out.push(`Also matching: ${names.join(", ")}${rest ? `, and ${rest} more papers` : ""}`);
+	}
 	if (unconvertedNote) out.push(unconvertedNote);
 	return out.text("lower-ranked passages were left out");
 }
 
-function runRectoLibraryOutline(handle, body, { out, header }) {
+// 目录前面的摘要：题录里的优先，没有就取正文摘要节（到下一个标题为止），再没有用 AI 摘要。
+function readRectoLibraryAbstract(doc, body) {
+	if (doc?.abstract) return `Abstract: ${truncateRectoChatChars(doc.abstract, RECTO_LIBRARY_BLOCK_MAX_CHARS).text}`;
+	const at = body.blocks.findIndex(block => block.headingLevel && /^(?:abstract|\u6458\s*\u8981)(?![a-z])/i.test(rectoChatHeadingKey(block.headingTitle)));
+	const parts = [];
+	for (let i = at + 1; at >= 0 && i < body.blocks.length && !body.blocks[i].headingLevel; i++) parts.push(cleanRectoLibraryBlockText(body.blocks[i].text));
+	const text = parts.filter(Boolean).join("\n");
+	if (text) return `Abstract: ${truncateRectoChatChars(text, RECTO_LIBRARY_BLOCK_MAX_CHARS).text}`;
+	return doc?.summary ? `Summary: ${truncateRectoChatChars(doc.summary, RECTO_LIBRARY_BLOCK_MAX_CHARS).text}` : "";
+}
+
+function runRectoLibraryOutline(handle, body, { out, header, abstract = "" }) {
 	const anchored = body.blocks.filter(block => block.ordinal);
 	out.push(`${header} (${anchored.length} paragraphs${anchored.length ? `, ${anchored[0].anchor} to ${anchored[anchored.length - 1].anchor}` : ""})`);
+	// 摘要最多占一半地方，章节目录才是这个工具的主要内容。
+	if (abstract) out.push(truncateRectoChatBytes(abstract, Math.floor(out.room / 2)));
 	const headings = [];
 	for (let i = 0; i < body.blocks.length; i++) {
 		const block = body.blocks[i];
@@ -20986,7 +21757,8 @@ const RECTO_LIBRARY_DOCUMENT_NOTE_MAX_CHARS = 4000; // 整篇模式每份笔记 
 const RECTO_LIBRARY_CHAT_STEPS_MAX_BYTES = 400 * 1024;
 const RECTO_LIBRARY_CHAT_STEPS_MARGIN_BYTES = 16 * 1024;
 const RECTO_LIBRARY_CHAT_MAX_ROUNDS = 8;
-const RECTO_LIBRARY_CHAT_HISTORY_TOKENS = 16000; // 工具模式的历史上限：给工具往返留地方
+const RECTO_LIBRARY_CHAT_HISTORY_TOKENS = 32000; // 工具模式的历史上限：给工具往返留地方，又装得下几轮长回答
+const RECTO_LIBRARY_CHAT_ANCHOR_PAPERS_MAX = 120; // 整篇模式记下锚点集合的论文数（约四段满员的分类对话）
 const RECTO_LIBRARY_CHAT_TRACE_MAX = 64;
 const RECTO_LIBRARY_CHAT_SCOPE_LABEL_CHARS = 200;
 const RECTO_LIBRARY_CHAT_TOOL_RESULT_MIN_BYTES = 1024;
@@ -21062,16 +21834,31 @@ function normalizeRectoLibraryTrace(raw) {
 	return (Array.isArray(raw) ? raw : []).map(normalizeRectoLibraryTraceItem).filter(Boolean).slice(0, RECTO_LIBRARY_CHAT_TRACE_MAX);
 }
 
-// 折叠行上的摘要：搜了几次、读了哪几篇（读目录 / 读段落 / 读笔记涉及的论文，按先后去重）。
+// 折叠行上的摘要：搜了几次、读了哪几篇（读段落 / 读笔记涉及的论文，按先后去重；只看了目录不算读过）。
 function summarizeRectoLibraryTrace(trace) {
 	const list = normalizeRectoLibraryTrace(trace);
 	const papers = [];
 	let searches = 0;
 	for (const item of list) {
 		if (item.name === "search_papers" || item.name === "search_passages") searches++;
-		else if (item.paper && !papers.includes(item.paper)) papers.push(item.paper);
+		else if (item.name !== "get_outline" && item.paper && !papers.includes(item.paper)) papers.push(item.paper);
 	}
 	return { steps: list.length, searches, papers };
+}
+
+// 等待时「正在做什么」那一行：最近一个说得清的动作 → { key, params }；paper 是代号（P3），人名年份由面板换。
+// 从原始列表的末尾往前找，不受过程记录 64 条上限影响。
+function describeRectoLibraryProgress(trace) {
+	const list = Array.isArray(trace) ? trace : [];
+	const byPaper = { get_outline: "chat.progress.outline", read_passages: "chat.progress.read", read_notes: "chat.progress.notes" };
+	for (let i = list.length - 1; i >= 0; i--) {
+		const item = normalizeRectoLibraryTraceItem(list[i]);
+		if (!item) continue;
+		if (item.name === "search_papers") return item.query ? { key: "chat.progress.search", params: { query: item.query } } : { key: "chat.progress.list", params: {} };
+		if (item.name === "search_passages" && item.query) return { key: "chat.progress.passages", params: { query: item.query } };
+		if (byPaper[item.name] && item.paper) return { key: byPaper[item.name], params: { paper: item.paper } };
+	}
+	return null;
 }
 
 // ── 体积账：工具往返 ─────────────────────────────────────────────
@@ -21103,7 +21890,7 @@ function planRectoLibraryToolBudget(input = {}) {
 
 // ── 请求体 ───────────────────────────────────────────────────────
 // ({ turnId, locale, scope: { kind, label, paperCount }, documents?: [{ handle, title, context, contextLanguage, content: "full" | "abstract" }],
-//    priorMessages, history?（续轮沿用第 0 轮挑好的）, question: { text, kind }, round, steps })
+//    priorMessages, history?（续轮沿用第 0 轮挑好的）, question: { text, kind }, round, steps, style?, preferences?, suggestNext? })
 //   → { body, history, estimatedTokens, overLimit: "" | "question" | "total" }
 // 带 documents = 整篇模式（只能是分类，只有第 0 轮）；不带 = 工具模式（round / steps 照协议，steps.length === round）。
 // 历史从近往远挑：整篇模式按剩余 token，工具模式另封顶 RECTO_LIBRARY_CHAT_HISTORY_TOKENS。跨论文不带选段。
@@ -21133,7 +21920,8 @@ function buildRectoLibraryChatStreamBody(input = {}) {
 		documentBytes += rectoChatUtf8Bytes(doc.context);
 	}
 	const stepCost = measureRectoLibrarySteps(steps);
-	const limit = RECTO_CHAT_TOTAL_TOKEN_LIMIT - RECTO_CHAT_TOTAL_TOKEN_MARGIN;
+	const extraTokens = estimateRectoChatTokens(normalizeRectoChatPreferences(input.preferences));
+	const limit = RECTO_CHAT_TOTAL_TOKEN_LIMIT - RECTO_CHAT_TOTAL_TOKEN_MARGIN - extraTokens;
 	const history = Array.isArray(input.history) ? input.history : selectRectoChatHistory(input.priorMessages, {
 		maxTokens: Math.min(documents ? Infinity : RECTO_LIBRARY_CHAT_HISTORY_TOKENS, limit - documentTokens - questionTokens - stepCost.tokens),
 	});
@@ -21155,9 +21943,11 @@ function buildRectoLibraryChatStreamBody(input = {}) {
 		}));
 	}
 	if (questionKind === "continue") body.question = { kind: "continue" };
-	const estimatedTokens = documentTokens + historyTokens + questionTokens + stepCost.tokens;
+	addRectoChatRequestExtras(body, input);
+	const estimatedTokens = documentTokens + historyTokens + questionTokens + stepCost.tokens + extraTokens;
 	const overLimit = !questionText || rectoChatUtf8Bytes(questionText) > RECTO_CHAT_QUESTION_MAX_BYTES ? "question"
-		: estimatedTokens > limit || documentBytes > RECTO_LIBRARY_CHAT_DOCUMENTS_BYTES || documentTokens > RECTO_LIBRARY_CHAT_DOCUMENTS_TOKENS
+		: questionKind === "continue" && !history.length && input.priorMessages?.length ? "total" // 上文一点都放不下，接着写无从接起
+		: estimatedTokens - extraTokens > limit || documentBytes > RECTO_LIBRARY_CHAT_DOCUMENTS_BYTES || documentTokens > RECTO_LIBRARY_CHAT_DOCUMENTS_TOKENS
 			|| (documents && documents.length > RECTO_LIBRARY_CHAT_DOCUMENTS_MAX) || stepCost.bytes > RECTO_LIBRARY_CHAT_STEPS_MAX_BYTES ? "total" : "";
 	return { body, history, estimatedTokens, overLimit };
 }
@@ -21224,16 +22014,101 @@ function rectoLibraryLabelTail(label) {
 	return new RegExp(`${name}(?:\\s+et\\s+al\\.?|\\s*(?:&|and)\\s+[^\\s,.;，。；()（）]+|\\s*等(?:人)?)?\\s*[,，]?\\s*[(（]?${match[2]}[a-z]?[)）]?\\s*$`, "i");
 }
 
-const RECTO_LIBRARY_CITE_PATTERN = /\[\[[^\]\n]{0,500}\]\]|\]\([^)\n]{0,2000}\)|\[[ \t]*([Pp]\d{1,4})[ \t]+(note|quick[ \t]+note)[ \t]*\]|\[[ \t]*([Pp]\d{1,4})((?:[ \t]*[,;，；、]?[ \t]*\^?rc-\d{6}(?:-d\d{2})?)*)[ \t]*\](?!\()|\[\^rc-\d{6}(?:-d\d{2})?\](?![\w-])|(?:^|(?<=[ \t]))\^rc-\d{6}(?:-d\d{2})?(?![\w-])/g;
+const RECTO_LIBRARY_CITE_PATTERN = /\[\[[^\]\n]{0,500}\]\]|\]\([^)\n]{0,2000}\)|\[[ \t]*([Pp]\d{1,4})[ \t]+(note|quick[ \t]+note)[ \t]*\]|\[[ \t]*([Pp]\d{1,4})((?:[ \t]*(?:[,;，；、][ \t]*)?\^?rc-\d{6}(?:-d\d{2})?)*)[ \t]*\](?!\()|\[\^rc-\d{6}(?:-d\d{2})?\](?![\w-])|(?<![\w#^])\^rc-\d{6}(?:-d\d{2})?(?![\w-])/g;
+
+// 模型常把几处引用写进一个括号，或换成别的括号：[P3 ^rc-1; P5 ^rc-2]、[P3, P5]、[P3 ^rc-1–^rc-2]、【P3 ^rc-1】、（P3 ^rc-1）。
+// 先拆成一个个 [P3 ^rc-…]，后面的改写只认这一种写法。
+// 每段分隔只有一种匹配方式（空白限长、分隔号至多一个），一长串锚点没写完时不会指数级回溯。
+const RECTO_LIBRARY_CITE_GROUP = (() => {
+	const anchor = "\\^?rc-\\d{6}(?:-d\\d{2})?";
+	const range = "[-\u2013\u2014~\uff5e]|to|\u81f3|\u5230";
+	const mark = `(?:${range}|[,;:&\uff0c\uff1b\uff1a\u3001]|and|\u548c|\u4e0e|\u53ca)[ \\t]{0,3}`;
+	const join = `(?:[ \\t]{0,3}${mark}|[ \\t]{1,3})`;
+	const anchors = `(?:[ \\t]{0,3}(?:${mark})?${anchor}|[ \\t]{0,3}(?:${range})[ \\t]{0,3}\\d{6}(?!\\d))*`;
+	const item = `[Pp]\\d{1,4}(?:[ \\t]{1,3}(?:quick[ \\t]{1,3})?note(?![a-z])|${anchors})`;
+	return new RegExp(`\\[\\[[^\\]\\n]{0,500}\\]\\]|\\]\\([^)\\n]{0,2000}\\)|(?<!\\\\)([\\[\u3010\uff3b(\uff08])[ \\t]{0,3}(${item}(?:${join}${item})*)[ \\t]{0,3}[\\]\u3011\uff3d)\uff09](?!\\()`, "g");
+})();
+
+// 只动对话里出现过的代号（papers 同 rewriteRectoLibraryCitations）；带段落号的一定是引用，代号不认识也拆开，交给后面去掉。
+// 圆括号里只有代号时要小心：「问题 (P1)」「f(P1, P2)」是论文自己的编号和变量——单个代号只在紧跟人名年份时才算引用。
+function normalizeRectoLibraryCitationGroups(text, papers) {
+	const known = papers instanceof Map ? papers : new Map();
+	return String(text || "").replace(RECTO_LIBRARY_CITE_GROUP, (whole, open, inner, offset, source) => {
+		if (!open) return whole;
+		const items = [];
+		let last = 0;
+		for (const match of inner.matchAll(/([Pp]\d{1,4})(?:[ \t]+((?:quick[ \t]+)?note))?|(?:rc-)?(\d{6}(?:-d\d{2})?)/g)) {
+			const gap = inner.slice(last, match.index);
+			last = match.index + match[0].length;
+			const previous = items[items.length - 1];
+			if (match[3]) {
+				if (previous && !previous.anchors.includes(match[3])) previous.anchors.push(match[3]);
+				continue;
+			}
+			const handle = parseRectoLibraryHandle(match[1]);
+			if (!handle) return whole;
+			// [P3–P6]：中间的也补上（只补认识的）。
+			if (previous && !previous.note && !previous.anchors.length && !match[2] && /[-\u2013\u2014~\uff5e]|to|\u81f3|\u5230/.test(gap)) {
+				const from = Number(previous.handle.slice(1)), to = Number(handle.slice(1));
+				for (let n = from + 1; n < to && to - from <= 30; n++) if (known.has(`P${n}`)) items.push({ handle: `P${n}`, note: "", anchors: [] });
+			}
+			items.push({ handle, note: match[2] ? (/^quick/.test(match[2]) ? RECTO_LIBRARY_QUICK_LABEL : RECTO_LIBRARY_NOTE_LABEL) : "", anchors: [] });
+		}
+		const anchored = items.some(item => item.anchors.length);
+		if (!anchored && !items.some(item => known.has(item.handle))) return whole;
+		if (/[(\uff08]/.test(open) && !anchored) {
+			if (!items.every(item => known.has(item.handle)) || /p\d/.test(inner)) return whole;
+			const before = source.slice(Math.max(0, offset - 120), offset);
+			const single = () => rectoLibraryLabelTail(known.get(items[0].handle).label)?.test(before)
+				// 全角括号里的单个代号：同一条回答里另有它的段落引用，前面也不是「问题」「式」这类编号的说法，就是在指论文。
+				|| (open === "\uff08" && source.includes(`[${items[0].handle} ^rc-`) && !/(?:[A-Za-z0-9_]|\u95ee\u9898|\u6a21\u578b|\u7ea6\u675f|\u53d8\u91cf|\u529f\u7387|\u5f0f)[ \t]?$/.test(before));
+			if (items.length > 1 ? /[A-Za-z0-9_]$/.test(before) : !items[0].note && !single()) return whole;
+		}
+		return items.map(item => item.note ? `[${item.handle} ${item.note}]`
+			: item.anchors.length ? item.anchors.map(id => `[${item.handle} ^rc-${id}]`).join(" ") : `[${item.handle}]`).join(" ");
+	});
+}
+
+// 去掉的引用先留一个私用区记号，最后据此收拾它留下的空括号和多余分隔号——正文里本来就有的 f()、[] 不动。
+const RECTO_LIBRARY_CITE_DROPPED = "\ue002";
+
+function tidyRectoLibraryDropped(text) {
+	if (!text.includes(RECTO_LIBRARY_CITE_DROPPED)) return text;
+	return text
+		.replace(/[ \t]{0,8}[\[\u3010\uff3b(\uff08][ \t,;\uff0c\uff1b\u3001&]{0,8}\ue002[ \t,;\uff0c\uff1b\u3001&\ue002]*[\]\u3011\uff3d)\uff09]/g, RECTO_LIBRARY_CITE_DROPPED)
+		.replace(/[,;\uff0c\uff1b\u3001]\ue002+[ \t]*(?=[,;\uff0c\uff1b\u3001\]\u3011\uff3d)\uff09])/g, "")
+		.replace(/([\[\u3010\uff3b(\uff08])\ue002+[ \t]*[,;\uff0c\uff1b\u3001][ \t]*/g, "$1")
+		.replace(/\ue002/g, "");
+}
+
+// 推荐追问是纯文字按钮，代号（P5）在那里没有意义：换成人名年份；对不上的代号整条不要。
+function nameRectoLibraryHandles(questions, papers) {
+	const known = papers instanceof Map ? papers : new Map();
+	return questions.map(text => {
+		let lost = false;
+		const named = text.replace(/\[?\b(P\d{1,4})\b(?: ?\^rc-[\d-]+)?\]?/g, (whole, handle) => {
+			const paper = known.get(handle);
+			if (!paper) { if (Number(handle.slice(1)) <= known.size) lost = true; return whole; }
+			return paper.short || paper.label;
+		});
+		return lost ? "" : named;
+	}).filter(Boolean);
+}
+
+// 引用前面要不要补空格：紧跟着字就补，行首、空白或开括号后面不补。
+function rectoLibraryCiteLead(prior) {
+	return /[^\s(\uff08\[\u3010]$/.test(prior) ? " " : "";
+}
 
 // 对一段正文（代码 / 公式已被遮住）里的每个引用调 visit(kind, info) 取替换文字；返回 null 表示原样保留。
 // kind：note / quick / cite（anchors 可能为空 = 整篇）/ bare（没带论文代号的 ^rc-，跨论文里认不出是哪篇）。
 // prior() 给出替换前已经输出的文字，replacePrior(text) 改写它（让「Shen et al. 2023 [P3]」的人名年份变成链接）。
 // 空白只留一个：替换成空串时去掉前面的空格（「2024 [P9];」→「2024;」）；前面已有空格时替换文字不再带头空格。
-function scanRectoLibraryCitations(text, visit) {
+function scanRectoLibraryCitations(input, visit) {
+	const text = input.replaceAll(RECTO_LIBRARY_CITE_DROPPED, "");
 	let out = "";
 	let last = 0;
-	const ctx = { prior: () => out, replacePrior: value => { out = value; } };
+	const ctx = { prior: () => out.replace(/\ue002+$/, ""), replacePrior: value => { out = value; } };
 	for (const match of text.matchAll(RECTO_LIBRARY_CITE_PATTERN)) {
 		const whole = match[0];
 		if (whole.startsWith("[[") || whole.startsWith("](")) continue;
@@ -21246,27 +22121,33 @@ function scanRectoLibraryCitations(text, visit) {
 			replacement = visit("cite", { handle: parseRectoLibraryHandle(match[3]), anchors: [...new Set(anchors)] }, ctx);
 		} else replacement = visit("bare", { anchor: normalizeRectoChatAnchor(whole.replace(/[[\]]/g, "")) }, ctx);
 		if (replacement === null || replacement === undefined) out += whole;
-		else if (replacement === "") out = out.replace(/[ \t]+$/, "");
+		else if (replacement === "") out = out.replace(/[ \t]+$/, "") + RECTO_LIBRARY_CITE_DROPPED;
 		else out += !out || /[ \t]$/.test(out) ? replacement.replace(/^[ \t]+/, "") : replacement;
 	}
-	return out + text.slice(last);
+	return tidyRectoLibraryDropped(out + text.slice(last));
 }
+
+// 流式时末尾没写完的引用（可能是一整组）先不显示，写完那一刻直接出链接；圆括号里只认大写 P 加数字。
+const RECTO_LIBRARY_CITE_PARTIAL = /(?:[\[\u3010\uff3b][ \t]{0,3}[Pp]\d{0,4}|[(\uff08][ \t]{0,3}P\d{1,4})(?:[ \t,;:&~^\u2013\u2014\uff0c\uff1b\uff1a\uff5e\u3001-][Pp\d \t,;:&~^\u2013\u2014\uff0c\uff1b\uff1a\uff5e\u3001\u548c\u4e0e\u53ca\u81f3\u5230acdeiknoqrtu-]{0,400})?$|\[?\^(?:r(?:c(?:-(?:\d{1,6}(?:-(?:d\d{0,2})?)?)?)?)?)?$/;
 
 function transformRectoLibraryMarkdown(markdown, transformText, options = {}) {
 	let source = String(markdown || "").replace(/\r\n?/g, "\n");
-	let held = "";
 	if (options.streaming) {
-		const tail = source.match(/\[[ \t]*[Pp]\d{0,4}(?:[ \t][^\]\n]{0,80})?$|\^(?:r(?:c(?:-(?:\d{1,6}(?:-(?:d\d{0,2})?)?)?)?)?)?$/);
-		if (tail) { held = tail[0]; source = source.slice(0, -held.length); }
+		const tail = source.match(RECTO_LIBRARY_CITE_PARTIAL);
+		if (tail) source = source.slice(0, tail.index);
 	}
 	const { lines } = scanRectoChatLines(source);
 	// options.tables：表格行里生成的双链把别名的 | 转义（见 findRectoChatTableLines）。
 	const tableRows = options.tables ? findRectoChatTableLines(lines) : null;
 	const transformRow = text => escapeRectoChatTableWikiPipes(transformText(text));
-	const text = lines.map((item, index) => item.kind === "text"
-		? `${item.prefix}${transformRectoChatInline(item.rest, tableRows?.has(index) ? transformRow : transformText)}`
-		: item.line).join("\n");
-	return text + held;
+	return lines.map((item, index) => {
+		if (item.kind === "text") return `${item.prefix}${transformRectoChatInline(item.rest, tableRows?.has(index) ? transformRow : transformText)}`;
+		if (item.kind !== "math-close") return item.line;
+		// 公式块的收尾行：$$ 后面常跟着引用。
+		const close = item.rest.indexOf("$$") + 2;
+		const after = item.rest.slice(close);
+		return after.trim() ? `${item.prefix}${item.rest.slice(0, close)}${/^[ \t]/.test(after) ? "" : " "}${transformRectoChatInline(after, transformText)}` : item.line;
+	}).join("\n");
 }
 
 // 清洗之后、渲染之前调（同 rewriteRectoChatCitations 的位置）。
@@ -21281,12 +22162,12 @@ function rewriteRectoLibraryCitations(markdown, options = {}) {
 	const used = new Set();
 	let dropped = 0;
 	const name = paper => rectoLibraryLinkText(paper.short || shortRectoCiteLabel(paper.label) || paper.label || "");
-	const transformText = text => scanRectoLibraryCitations(text, (kind, info, ctx) => {
+	const transformText = text => scanRectoLibraryCitations(normalizeRectoLibraryCitationGroups(text, papers), (kind, info, ctx) => {
 		if (kind === "bare") { dropped++; return ""; }
 		const paper = info.handle ? papers.get(info.handle) : null;
 		if (!paper) { dropped++; return ""; }
 		used.add(info.handle);
-		const lead = /[^\s(（[]$/.test(ctx.prior()) ? " " : "";
+		const lead = rectoLibraryCiteLead(ctx.prior());
 		if (kind === "note") {
 			const text = `${name(paper)} · ${rectoLibraryLinkText(info.quick ? labels.quick || "quick note" : labels.note || "note")}`;
 			if (!info.quick && paper.noteLinktext) return `${lead}[[${paper.noteLinktext}|${text}]]`;
@@ -21316,9 +22197,9 @@ function rewriteRectoLibraryCitations(markdown, options = {}) {
 // 单篇 → 跨论文：裸锚点 ^rc-… 改成 [Pn ^rc-…]（Pn 是原论文在新对话里的代号）。
 function convertRectoChatPaperTextToLibrary(markdown, handle) {
 	if (!handle) return String(markdown || "");
-	return transformRectoLibraryMarkdown(markdown, text => scanRectoLibraryCitations(text, (kind, info) => {
+	return transformRectoLibraryMarkdown(markdown, text => scanRectoLibraryCitations(text, (kind, info, ctx) => {
 		if (kind !== "bare" || !info.anchor) return null;
-		return ` [${handle} ${info.anchor}]`;
+		return `${rectoLibraryCiteLead(ctx.prior())}[${handle} ${info.anchor}]`;
 	}));
 }
 
@@ -21328,7 +22209,7 @@ function convertRectoChatLibraryTextToPaper(markdown, options = {}) {
 	const papers = options.papers instanceof Map ? options.papers : new Map();
 	const own = String(options.handle || "");
 	const labels = options.labels || {};
-	return transformRectoLibraryMarkdown(markdown, text => scanRectoLibraryCitations(text, (kind, info) => {
+	return transformRectoLibraryMarkdown(markdown, text => scanRectoLibraryCitations(normalizeRectoLibraryCitationGroups(text, papers), (kind, info) => {
 		if (kind === "bare") return "";
 		const paper = papers.get(info.handle);
 		const name = paper ? rectoLibraryLinkText(paper.short || shortRectoCiteLabel(paper.label)) : "";
@@ -21342,6 +22223,7 @@ function convertRectoChatLibraryTextToPaper(markdown, options = {}) {
 
 // 挑出能搬的问答：成对的「问 + 非空答」，答的状态是 complete / incomplete / stopped；新 id 由外壳给（newId()）。
 // convert(text, role) 改写文字；选段只留文字（跨论文对话里锚点没有归属），回到单篇时由 keepQuoteAnchor 决定。
+// 讲法（style）留着，重新生成要用；推荐追问和其他版本不搬：追问只对当时那条有意义，旧版本里的引用没有改写。
 function copyRectoChatMessagesForScope(messages, options = {}) {
 	const list = Array.isArray(messages) ? messages : [];
 	const newId = typeof options.newId === "function" ? options.newId : () => "";
@@ -21362,6 +22244,8 @@ function copyRectoChatMessagesForScope(messages, options = {}) {
 		// T229：批注照搬文字；messageId 指向原对话里的回答，换了 id 就不再对得上，去掉。
 		const annotations = normalizeRectoChatAnnotations(user.annotations).map(item => ({ text: item.text, note: item.note }));
 		if (annotations.length) copiedUser.annotations = annotations;
+		const style = normalizeRectoChatStyle(user.style);
+		if (style) copiedUser.style = style;
 		const copiedAssistant = { id: newId(), role: "assistant", content: convert(assistant.content, "assistant"), createdAt: assistant.createdAt || "", status: assistant.status, savedToNote: false };
 		if (assistant.finishReason) copiedAssistant.finishReason = assistant.finishReason;
 		out.push(copiedUser, copiedAssistant);
@@ -21486,7 +22370,8 @@ class RectoPlugin extends obsidian.Plugin {
 			}
 		}));
 		this.checkHostNetworkCapability();
-		this.addSettingTab(new RectoSettingTab(this.app, this));
+		this.rectoSettingTab = new RectoSettingTab(this.app, this);
+		this.addSettingTab(this.rectoSettingTab);
 		if (typeof obsidian.addIcon === "function") obsidian.addIcon(RECTO_ICON_ID, RECTO_ICON_SVG);
 		registerRectoReadingIcons();
 		this.registerView(RECTO_HUB_VIEW_TYPE, (leaf) => new (getRectoHubViewClass())(leaf, this));
@@ -28921,7 +29806,7 @@ class RectoPlugin extends obsidian.Plugin {
 				if (signal.aborted) return { cancelled: true };
 				notify(rowIndex, row, "resolving");
 				return { resolved: row.kind === "pdf" ? await this.identifyPaperIntakeFile(row, signal)
-					: row.localPath ? { status: "ready", metadata: normalizeZoteroItemMetadata(row.metadata), fieldSources: row.fieldSources || null, edition: row.edition || "", sourceUrl: row.sourceUrl || "" }
+					: row.localPath ? await this.resolvePaperIntakeLocalRow(row, signal)
 					: await this.resolvePaperIntakeRow(row, { signal }) };
 			} catch (error) {
 				return { error };
@@ -29273,6 +30158,21 @@ class RectoPlugin extends obsidian.Plugin {
 			if (resolved.reason === "network") reason = "network";
 		}
 		return { status: "waiting", reason, extracted };
+	}
+
+	// PDF 已在手、身份已核对过的一行。T265：Agent 只给了题名与作者（identityMetadata）时去补全书目；查到的题名与作者要和
+	// 这份 PDF 对得上才采用（防 DOI 填错），断网、查不到或对不上就退回 Agent 给的那份。
+	async resolvePaperIntakeLocalRow(row, signal = null) {
+		const ready = { status: "ready", fieldSources: row.fieldSources || null, edition: row.edition || "", sourceUrl: row.sourceUrl || "" };
+		if (row.metadata || !row.identityMetadata) return { ...ready, metadata: normalizeZoteroItemMetadata(row.metadata) };
+		let found = null;
+		try {
+			found = await this.resolvePaperIntakeRow({ doi: row.doi, arxivId: row.arxivId, title: row.title }, { signal, metadataOnly: true, pdfText: row.pdfText || "" });
+		} catch (error) {
+			if (isCancellationError(error, signal)) throw error;
+		}
+		if (found && found.status === "ready" && found.metadata) return { ...ready, metadata: found.metadata, fieldSources: found.fieldSources || null };
+		return { ...ready, metadata: normalizeZoteroItemMetadata(row.identityMetadata) };
 	}
 
 	async identifyPaperIntakeFile(row, signal = null) {
@@ -30106,9 +31006,11 @@ class RectoPlugin extends obsidian.Plugin {
 				const bytes = new Uint8Array(await fs.promises.readFile(row.agentPdfPath));
 				if (!isPaperIntakePdfBytes(bytes)) throw new Error("not_pdf");
 				const extracted = await this.extractPaperIntakePdfText(bytes);
-				const identity = checkPaperIntakePdfIdentity({ text: extracted.head || extracted.text, title: getZoteroMetadataField(row.metadata, "title"), creators: row.metadata.creators });
+				const known = row.metadata || row.identityMetadata;
+				const pdfText = extracted.head || extracted.text;
+				const identity = checkPaperIntakePdfIdentity({ text: pdfText, title: getZoteroMetadataField(known, "title"), creators: known.creators });
 				if (!identity.ok) throw new Error("identity_mismatch");
-				rows.push({ ...row, localPath: row.agentPdfPath, edition: identity.arxivStamp ? "author_preprint" : "agent_download", sourceUrl: "" });
+				rows.push({ ...row, pdfText, localPath: row.agentPdfPath, edition: identity.arxivStamp ? "author_preprint" : "agent_download", sourceUrl: "" });
 			} catch (error) {
 				const reason = PAPER_INTAKE_REASONS.includes(error && error.message) ? error.message : "unreadable";
 				agentFailures.push({ index: row.agentIndex, reason });
@@ -32008,7 +32910,9 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	// 直接打开本插件的设置页。`app.setting` 不是公开 API，拿不到就退回提示，不让 Hub 报错。
-	openRectoSettings() {
+	// section：要停在哪一页（library / reading / …），省略 = 上次那页。
+	openRectoSettings(section = "") {
+		if (section && this.rectoSettingTab) this.rectoSettingTab.activeSection = section;
 		const setting = this.app && this.app.setting;
 		if (!setting || typeof setting.open !== "function") {
 			showRectoNotice(rectoUiText("hub.settingsPath"), { tone: "attention" });
@@ -36571,6 +37475,8 @@ class RectoPlugin extends obsidian.Plugin {
 				quotaFetchedAt: 0,
 				quotaPromise: null,
 				sessionExpired: false,
+				replacing: new Map(), // 正在被替换的问答：对话 id → { at, pair, title }；新回答写完前，文件里一直是旧的
+				places: new Map(), // 对话键 → 上次看到哪 { conversationId, messageId, offset }（切论文、关面板再回来接着看）
 				libraryPapers: new Map(), // T223：conversationId → 跨论文引用要的各篇信息（短缓存）
 			};
 		}
@@ -36732,17 +37638,56 @@ class RectoPlugin extends obsidian.Plugin {
 		const converting = !!(this.hubTaskRequests?.has?.(recordId)
 			|| this.hasPendingBackendTaskForRecord?.(recordId)
 			|| (this.localTaskIntents || []).some(item => item?.task?.recordId === recordId));
+		const title = this.getHubPaperCitationLabel({ recordId }) || paper.stem;
 		return {
 			recordId,
-			title: this.getHubPaperCitationLabel({ recordId }) || paper.stem,
+			title,
+			fullTitle: pickHubTitle(this.folderMap?.[recordId]?.zoteroTitle) || title, // 发给模型的真题名；界面仍用称呼
 			contextPath,
+			contextIsSource: !!contextPath && contextPath === paper.sourcePath,
 			hasMarkdown: !!contextPath,
 			converting,
 			contextLanguage: String(language || "").slice(0, 2).toLowerCase(),
 		};
 	}
 
-	// 论文上下文（§3.3）：按 (path, mtime, size, keepAnchor) LRU 8 篇。allAnchors = 全文出现过的锚点（渲染时过滤编造的引用）。
+	// 正文最前面的题录行：作者、年份、期刊来自 Zotero / 入库时的题录。
+	describeRectoChatPaperRecord(recordId) {
+		const info = this.folderMap?.[recordId];
+		if (!info) return "";
+		const metadata = normalizeZoteroItemMetadata(info.zoteroMetadata);
+		return buildRectoChatPaperRecordLine({ authors: getZoteroMetadataAuthors(metadata), year: getZoteroPublicationDate(metadata, info.year).slice(0, 4), venue: getZoteroMetadataVenue(metadata) || info.venue });
+	}
+
+	// 论文里的表格（截图文件名 → 竖线表），来自定位数据；读不到、对不上都返回空表，上下文照旧显示 [figure]。
+	// 解析一份定位数据要几十毫秒：按文件的 path·mtime·size 缓存，单篇与分类整篇模式共用。
+	async loadRectoChatTables(recordId) {
+		const none = { key: "", tables: null };
+		const stem = this.folderMap?.[recordId]?.stem;
+		if (!stem || typeof this.readPaperSidecarObject !== "function") return none;
+		try {
+			const file = this.app.vault.getAbstractFileByPath(obsidian.normalizePath(`${this.getPaperSubFolder(stem)}/${RECTO_METADATA_DIRECTORY}/${RECTO_SIDECAR_FILE}`));
+			if (!(file instanceof obsidian.TFile)) return none;
+			const key = JSON.stringify([file.path, file.stat?.mtime || 0, file.stat?.size || 0]);
+			const chat = this.getRectoChatState();
+			const cache = chat.tables ||= new Map();
+			let tables = cache.get(key);
+			if (!tables) {
+				const sidecar = await this.readPaperSidecarObject(recordId);
+				if (!sidecar) return none; // 没读出来的不缓存，下次再试
+				tables = buildRectoChatTableMap(sidecar);
+			}
+			cache.delete(key);
+			cache.set(key, tables);
+			while (cache.size > 40) cache.delete(cache.keys().next().value);
+			return { key, tables };
+		} catch (error) {
+			console.warn("Recto: chat tables unavailable", getSanitizedErrorMessage(error));
+			return none;
+		}
+	}
+
+	// 论文上下文（§3.3）：按 (path, mtime, size, keepAnchor, 定位数据, 题录行) LRU 8 篇。allAnchors = 全文出现过的锚点（渲染时过滤编造的引用）。
 	async loadRectoChatPaperContext(recordId, options = {}) {
 		const chat = this.getRectoChatState();
 		const info = this.describeRectoChatPaper(recordId);
@@ -36752,12 +37697,14 @@ class RectoPlugin extends obsidian.Plugin {
 			return null;
 		}
 		const keepAnchor = normalizeRectoChatAnchor(options.keepAnchor || "");
-		const key = JSON.stringify([file.path, file.stat?.mtime || 0, file.stat?.size || 0, keepAnchor]);
+		const { key: tablesKey, tables } = await this.loadRectoChatTables(recordId);
+		const record = this.describeRectoChatPaperRecord(recordId);
+		const key = JSON.stringify([file.path, file.stat?.mtime || 0, file.stat?.size || 0, keepAnchor, tablesKey, record]);
 		let entry = chat.contexts.get(key);
 		if (entry) chat.contexts.delete(key);
 		else {
 			const markdown = await this.app.vault.cachedRead(file);
-			const context = buildRectoChatPaperContext(markdown, { keepAnchor });
+			const context = buildRectoChatPaperContext(markdown, { keepAnchor, tables, record });
 			entry = {
 				recordId,
 				path: file.path,
@@ -36902,7 +37849,10 @@ class RectoPlugin extends obsidian.Plugin {
 		const id = conversation.id;
 		if (chat.deleted.has(id)) return Promise.resolve({ abandoned: "deleted" });
 		const recordId = rectoChatConversationKey(conversation);
-		const text = `${JSON.stringify(conversation, null, "\t")}\n`;
+		// 重新生成 / 改问重发还没写完：落盘的仍是原来的问答，这时退出或崩溃也不丢旧回答和它的各个版本。
+		const hold = chat.replacing?.get(id);
+		const data = hold ? { ...conversation, title: hold.title, messages: [...conversation.messages.slice(0, hold.at), ...hold.pair] } : conversation;
+		const text = `${JSON.stringify(data, null, "\t")}\n`;
 		const previous = chat.writes.get(id) || Promise.resolve();
 		const next = previous.catch(() => {}).then(async () => {
 			if (chat.deleted.has(id)) return { abandoned: "deleted" };
@@ -37043,7 +37993,50 @@ class RectoPlugin extends obsidian.Plugin {
 	}
 
 	// ── 发送一轮（§3.6）──────────────────────────────────────────────
-	// input: { recordId, conversationId, text, quote, kind: "ask"|"quick"|"continue", retryMessageId, onStarted }
+	// 这一轮的提问消息。新问题：新建一条；retryMessageId（重试 / 重新生成）：沿用原来那条、换掉回答；
+	// 再给 edit（改了最后一问再发）：换一条新的提问消息，选段照旧，讲法只在文字没改时保留。返回 null = 不合法。
+	prepareRectoChatUserTurn(conversation, input, kind, now) {
+		const messages = conversation.messages;
+		if (input.retryMessageId) {
+			const index = messages.findIndex(message => message.id === input.retryMessageId);
+			if (index < 1 || index !== messages.length - 1 || messages[index - 1].role !== "user") return null;
+			const original = messages[index - 1];
+			const turn = { userMessage: original, userIndex: index - 1, replaced: messages[index], replacedUser: null, previousTitle: conversation.title };
+			if (!input.edit) return turn;
+			const text = String(input.edit.text || "").trim();
+			if (original.kind === "continue" || (!text && !original.annotations?.length)) return null;
+			const userMessage = { id: crypto.randomUUID(), role: "user", content: text, createdAt: now, kind: text === original.content ? original.kind : "ask" };
+			if (original.quote) userMessage.quote = original.quote;
+			if (original.annotations?.length) userMessage.annotations = original.annotations;
+			if (original.style && text === original.content) userMessage.style = original.style;
+			return { ...turn, userMessage, replacedUser: original };
+		}
+		const userMessage = { id: crypto.randomUUID(), role: "user", content: kind === "continue" ? "" : String(input.text || "").trim(), createdAt: now, kind };
+		if (kind !== "continue") {
+			const quote = normalizeRectoChatStoredQuote(input.quote);
+			if (quote) userMessage.quote = quote;
+			const annotations = normalizeRectoChatAnnotations(input.annotations); // T229
+			if (annotations.length) userMessage.annotations = annotations;
+			const style = normalizeRectoChatStyle(input.style);
+			if (style) userMessage.style = style;
+		}
+		return { userMessage, userIndex: messages.length, replaced: null, replacedUser: null };
+	}
+
+	// 把这一轮放进对话（乐观显示）：替换时提问消息可能也换了新的。
+	placeRectoChatTurn(conversation, turn, assistant) {
+		if (String(turn.replaced?.content || "").trim()) {
+			this.getRectoChatState().replacing.set(conversation.id, { at: turn.userIndex, pair: [turn.replacedUser || turn.userMessage, turn.replaced], title: turn.previousTitle });
+		}
+		if (turn.replaced) conversation.messages.splice(turn.userIndex, 2, turn.userMessage, assistant);
+		else conversation.messages.push(turn.userMessage, assistant);
+	}
+
+	getRectoChatPreferences() {
+		return normalizeRectoChatPreferences(this.settings?.chatPreferences);
+	}
+
+	// input: { recordId, conversationId, text, quote, style, kind: "ask"|"quick"|"continue", retryMessageId, edit, onStarted }
 	// 返回 { status }：started 之外都没动对话（输入框里的字由调用方保留）。started 时 onStarted(conversationId) 先回调，
 	// 调用方据此清空输入框；之后 ready 前失败会把问题与引用条放回 drafts 并通知视图。
 	async sendRectoChatTurn(input = {}) {
@@ -37072,20 +38065,9 @@ class RectoPlugin extends obsidian.Plugin {
 		const isNew = !conversation;
 		if (!conversation) conversation = createRectoChatConversation({ id: crypto.randomUUID(), recordId });
 		const now = new Date().toISOString();
-		let userMessage, userIndex, replaced = null;
-		if (input.retryMessageId) {
-			const index = conversation.messages.findIndex(message => message.id === input.retryMessageId);
-			if (index < 1 || index !== conversation.messages.length - 1 || conversation.messages[index - 1].role !== "user") return { status: "invalid" };
-			userIndex = index - 1;
-			userMessage = conversation.messages[userIndex];
-			replaced = conversation.messages[index];
-		} else {
-			userMessage = { id: crypto.randomUUID(), role: "user", content: text, createdAt: now, kind };
-			const quote = kind === "continue" ? null : normalizeRectoChatStoredQuote(input.quote);
-			if (quote) userMessage.quote = quote;
-			if (annotations.length) userMessage.annotations = annotations;
-			userIndex = conversation.messages.length;
-		}
+		const turn = this.prepareRectoChatUserTurn(conversation, input, kind, now);
+		if (!turn) return { status: "invalid" };
+		const { userMessage, userIndex } = turn;
 		const quote = userMessage.quote || null;
 		let entry = null;
 		try { entry = await this.loadRectoChatPaperContext(recordId, { keepAnchor: quote?.anchor }); }
@@ -37096,21 +38078,24 @@ class RectoPlugin extends obsidian.Plugin {
 		const built = buildRectoChatStreamBody({
 			turnId,
 			locale: this.uiLocale,
-			title: paper.title,
+			title: paper.fullTitle || paper.title,
 			context: entry.context,
 			contextLanguage: paper.contextLanguage,
+			contextIsSource: paper.contextIsSource === true,
+			style: userMessage.style,
+			preferences: this.getRectoChatPreferences(),
+			suggestNext: true,
 			priorMessages: conversation.messages.slice(0, userIndex),
 			question: { text: composeRectoChatQuestionText(userMessage.content, userMessage.annotations), kind: userMessage.kind === "continue" ? "continue" : "ask", quote },
 		});
 		if (built.overLimit) return { status: "error", errorKey: built.overLimit === "question" ? "chat.error.questionTooLong" : "chat.error.tooLarge" };
 		// 乐观显示：user + assistant（streaming）。ready 之前都只在内存里。
 		const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", createdAt: now, turnId, status: "streaming" };
-		if (replaced) conversation.messages.splice(userIndex + 1, 1, assistant);
-		else conversation.messages.push(userMessage, assistant);
-		if (isNew) {
+		this.placeRectoChatTurn(conversation, turn, assistant);
+		if (isNew || (turn.replacedUser && userIndex === 0)) {
 			conversation.title = buildRectoChatConversationTitle({
 				question: userMessage.content,
-				quickLabel: kind === "quick" ? userMessage.content : "",
+				quickLabel: userMessage.kind === "quick" ? userMessage.content : "",
 				section: quote?.section,
 				quoteText: quote?.text,
 			});
@@ -37132,14 +38117,33 @@ class RectoPlugin extends obsidian.Plugin {
 		} catch (error) {
 			stream.error = error;
 		}
-		return this.settleRectoChatTurn({ key: recordId, stream, conversation, assistant, userMessage, userIndex, replaced, isNew, kind });
+		return this.settleRectoChatTurn({ ...turn, key: recordId, stream, conversation, assistant, isNew, kind });
 	}
 
 	// 一轮收尾（单篇与跨论文共用，§3.6 第 8 步）。key = 对话键（单篇是 recordId）。
 	settleRectoChatTurn(turn) {
 		const chat = this.getRectoChatState();
 		const { key: recordId, stream, conversation, assistant, userMessage, userIndex, replaced, isNew, kind } = turn;
+		const replacedUser = turn.replacedUser || null;
+		chat.replacing.delete(conversation.id);
 		const outcome = resolveRectoChatTurnOutcome({ content: assistant.content, ready: stream.ready, done: stream.done, error: stream.error, stopped: stream.stopped });
+		// 重新生成 / 改问重发却一个字都没写出来：当作没发生，把原来的回答放回去（额度该计的后端照计）。
+		if (outcome.persist && !assistant.content.trim() && String(replaced?.content || "").trim()) {
+			outcome.persist = false;
+			outcome.restored = true;
+		} else if (kind === "continue" && outcome.status === "complete" && !assistant.content.trim()) {
+			// 「继续」之后没有更多可写：前一段其实已经写完，不留一条空回答。
+			const answer = conversation.messages[userIndex - 1];
+			outcome.persist = false;
+			outcome.restored = true;
+			if (answer?.role === "assistant") {
+				answer.status = "complete";
+				answer.finishReason = "stop";
+				delete answer.errorKey;
+				const more = normalizeRectoChatNextQuestions(stream.done?.nextQuestions);
+				if (more.length) answer.nextQuestions = more;
+			}
+		}
 		if (outcome.errorKind === "auth") chat.sessionExpired = true;
 		if (outcome.errorKind === "quota") {
 			const limit = Number(outcome.errorParams?.limit) || chat.quota?.limit || 0;
@@ -37148,13 +38152,19 @@ class RectoPlugin extends obsidian.Plugin {
 		}
 		if (!outcome.persist) {
 			// ready 之前失败：撤掉这一轮，问题与引用条放回输入框，错误显示在输入框上方。
-			if (replaced) conversation.messages.splice(userIndex + 1, 1, replaced);
+			if (replaced) {
+				conversation.messages.splice(userIndex, 2, replacedUser || userMessage, replaced);
+				conversation.title = turn.previousTitle;
+			}
 			else conversation.messages.splice(userIndex, 2);
 			if (isNew && !conversation.messages.length) chat.conversations.delete(conversation.id);
-			if (!replaced && kind !== "continue") {
+			if (outcome.restored) void this.persistRectoChatConversation(conversation); // ready 时已把空回答落过盘
+			if ((!replaced || replacedUser) && kind !== "continue") {
 				const draft = chat.drafts.get(recordId);
 				if (!draft || (!String(draft.text || "").trim() && !draft.quote && !draft.annotations?.length)) {
-					chat.drafts.set(recordId, { text: userMessage.content, quote: userMessage.quote || null, annotations: userMessage.annotations || [], conversationId: conversation.id });
+					chat.drafts.set(recordId, replacedUser
+						? { text: userMessage.content, quote: null, annotations: [], conversationId: conversation.id, editAnswerId: replaced.id }
+						: { text: userMessage.content, quote: userMessage.quote || null, annotations: userMessage.annotations || [], conversationId: conversation.id });
 				}
 			}
 			if (outcome.errorKey && outcome.errorKind !== "cancelled") chat.notices.set(recordId, { key: outcome.errorKey, params: outcome.errorParams || {} });
@@ -37163,6 +38173,10 @@ class RectoPlugin extends obsidian.Plugin {
 			if (outcome.finishReason) assistant.finishReason = outcome.finishReason;
 			if (outcome.errorKey && outcome.errorKind !== "cancelled") assistant.errorKey = outcome.errorKey;
 			assistant.savedToNote = false;
+			let next = outcome.status === "complete" ? normalizeRectoChatNextQuestions(stream.done?.nextQuestions) : [];
+			if (next.length && conversation.scope) next = nameRectoLibraryHandles(next, this.getRectoLibraryChatPapers(conversation));
+			if (next.length) assistant.nextQuestions = next;
+			if (!replacedUser) attachRectoChatVariants(assistant, replaced);
 			conversation.updatedAt = new Date().toISOString();
 			void this.persistRectoChatConversation(conversation);
 		}
@@ -37216,7 +38230,17 @@ class RectoPlugin extends obsidian.Plugin {
 		return this.sendRectoChatTurn({ ...options, recordId, conversationId, retryMessageId: messageId });
 	}
 
-	// 继续（最后一条 finishReason=length）：发固定追问，计 1 次。
+	// 在回答的几个版本之间切换：只对最后一条开放（中间的换了，后面的追问就对不上了）。
+	switchRectoChatVariant(conversationId, messageId, index) {
+		const conversation = this.getRectoChatConversation(conversationId);
+		const message = conversation?.messages.at(-1);
+		if (!message || message.id !== messageId || message.status === "streaming" || !selectRectoChatVariant(message, index)) return false;
+		void this.persistRectoChatConversation(conversation);
+		this.notifyRectoChatViews({ type: "conversation", recordId: rectoChatConversationKey(conversation), conversationId });
+		return true;
+	}
+
+	// 继续（最后一条没写完：到长度上限、中断或用户停下）：发固定追问，计 1 次。
 	continueRectoChatTurn(recordId, conversationId, options = {}) {
 		return this.sendRectoChatTurn({ ...options, recordId, conversationId, kind: "continue" });
 	}
@@ -37602,7 +38626,7 @@ class RectoPlugin extends obsidian.Plugin {
 			: markdown => this.prepareRectoChatAnswer(recordId, markdown, { mode: "copy" });
 		const message = messageId ? conversation.messages.find(item => item.id === messageId) : null;
 		const text = message
-			? prepare(message.content).trim()
+			? prepare(joinRectoChatAnswerChain(collectRectoChatAnswerChain(conversation.messages, message.id)) || message.content).trim()
 			: buildRectoChatTranscript(conversation.messages, { prepare, questionLabel: rectoUiText("chat.copy.question") });
 		if (!text) return false;
 		try {
@@ -37621,25 +38645,26 @@ class RectoPlugin extends obsidian.Plugin {
 		const conversation = this.getRectoChatConversation(conversationId);
 		const message = conversation?.messages.find(item => item.id === messageId && item.role === "assistant");
 		if (!message || !message.content.trim()) return false;
-		if (message.savedToNote) {
-			showRectoNotice(rectoUiText("chat.alreadySaved"), { tone: "attention", brief: true });
-			return false;
-		}
 		try {
+			if (message.savedToNote) { // 存过了：再点就打开笔记，不重复写
+				await this.openPaperNote(recordId);
+				return false;
+			}
+			const chain = collectRectoChatAnswerChain(conversation.messages, messageId);
 			const { file } = await this.ensureRectoPaperNoteFile(recordId, this.getPaperNoteStyle(), { lenient: true });
 			const question = this.findRectoChatQuestion(conversation, messageId);
 			const info = this.describeRectoChatPaper(recordId);
 			const source = info?.contextPath ? this.app.vault.getAbstractFileByPath(info.contextPath) : null;
 			const linktext = source instanceof obsidian.TFile ? (this.app.metadataCache?.fileToLinktext?.(source, file.path, true) || source.basename) : "";
 			const block = buildRectoChatNoteBlock({
-				question: question ? question.content : "",
+				question: describeRectoChatQuestionTitle(conversation.messages, question),
 				quote: question?.quote || null,
-				answer: message.content,
+				answer: joinRectoChatAnswerChain(chain) || message.content,
 				linktext,
 				anchors: this.peekRectoChatPaperContext(recordId)?.allAnchors || null,
 			});
 			await this.app.vault.process(file, current => current + planRectoExcerptAppend(current, block).insert);
-			message.savedToNote = true;
+			for (const item of [message, ...chain]) item.savedToNote = true;
 			void this.persistRectoChatConversation(conversation);
 			this.notifyRectoChatViews({ type: "conversation", recordId, conversationId });
 			showRectoNotice(rectoUiText("chat.savedToNote"), { tone: "success", brief: true });
@@ -37856,11 +38881,13 @@ class RectoPlugin extends obsidian.Plugin {
 		if (items.reduce((sum, item) => sum + (item.file?.stat?.size || 0), 0) > RECTO_LIBRARY_CHAT_DOCUMENTS_BYTES * 2) return null;
 		const trial = createRectoLibraryHandles(handles.byHandle);
 		const documents = [];
+		const anchors = new Map(); // recordId → 正文里出现过的锚点
 		for (const item of items) {
 			const docMeta = meta.get(item.recordId);
 			let context = "", estimatedTokens = 0, contextLanguage = "";
 			if (item.file) {
-				const built = buildRectoChatPaperContext(await vault.cachedRead(item.file), { budgetTokens: RECTO_LIBRARY_CHAT_DOCUMENTS_TOKENS, maxBytes: RECTO_LIBRARY_CHAT_DOCUMENTS_BYTES });
+				anchors.set(item.recordId, new Set((await vault.cachedRead(item.file)).match(/\^rc-\d{6}(?:-d\d{2})?(?![\w-])/g) || []));
+				const built = buildRectoChatPaperContext(await vault.cachedRead(item.file), { budgetTokens: RECTO_LIBRARY_CHAT_DOCUMENTS_TOKENS, maxBytes: RECTO_LIBRARY_CHAT_DOCUMENTS_BYTES, dropReferences: true, tables: (await this.loadRectoChatTables(item.recordId)).tables });
 				context = built.text;
 				estimatedTokens = built.estimatedTokens;
 				contextLanguage = item.info?.contextLanguage || "";
@@ -37882,7 +38909,26 @@ class RectoPlugin extends obsidian.Plugin {
 			if (!fitsRectoLibraryDocuments(documents)) return null;
 		}
 		for (const doc of documents) doc.handle = assignRectoLibraryHandle(handles, doc.recordId);
+		for (const [recordId, set] of anchors) this.rememberRectoLibraryAnchors(recordId, set);
 		return documents;
+	}
+
+	// 整篇发出去的论文不经过段落层索引，锚点单独记下：渲染时据此去掉编造的段落号。最近发过的留下，超出上限丢最旧的。
+	rememberRectoLibraryAnchors(recordId, anchors) {
+		const chat = this.getRectoChatState();
+		if (!chat.libraryAnchors) chat.libraryAnchors = new Map();
+		chat.libraryAnchors.delete(recordId);
+		chat.libraryAnchors.set(recordId, anchors);
+		while (chat.libraryAnchors.size > RECTO_LIBRARY_CHAT_ANCHOR_PAPERS_MAX) chat.libraryAnchors.delete(chat.libraryAnchors.keys().next().value);
+	}
+
+	// 这篇论文已知的锚点（段落层索引与整篇发送时记下的合在一起：两边都可能旧，宁可放过也别误删真引用）；都没有返回 null（不过滤）。
+	collectRectoLibraryAnchors(recordId) {
+		const sent = this.getRectoChatState().libraryAnchors?.get(recordId);
+		const body = this.rectoLibraryIndex?.bodies.get(recordId)?.doc;
+		const all = new Set(sent || []);
+		for (const block of body?.blocks || []) if (block.anchor) all.add(block.anchor);
+		return all.size ? all : null;
 	}
 
 	// 这篇论文的笔记 note-*.md 正文（没有 / 读不到就是 ""）。
@@ -37894,7 +38940,7 @@ class RectoPlugin extends obsidian.Plugin {
 		try { return await this.app.vault.cachedRead(file); } catch { return ""; }
 	}
 
-	// 发送一问（分类 / 全库）。入参同 sendRectoChatTurn，多 scope；选段不带（跨论文没有「这一段」）。
+	// 发送一问（分类 / 全库）。入参同 sendRectoChatTurn（含 style、retryMessageId、edit），多 scope；选段不带（跨论文没有「这一段」）。
 	// 分类放得下 → 整篇一次问完；否则（及全库）→ 工具循环：done(tool_calls) 后在本地执行工具，结果带回下一轮，最多 8 次模型调用。
 	async sendRectoLibraryChatTurn(input = {}) {
 		const chat = this.getRectoChatState();
@@ -37930,27 +38976,19 @@ class RectoPlugin extends obsidian.Plugin {
 			});
 		} else if (scope.kind === "collection" && !changed) conversation.scope.recordIds = recordIds;
 		const now = new Date().toISOString();
-		let userMessage, userIndex, replaced = null;
-		if (input.retryMessageId) {
-			const index = conversation.messages.findIndex(message => message.id === input.retryMessageId);
-			if (index < 1 || index !== conversation.messages.length - 1 || conversation.messages[index - 1].role !== "user") return { status: "invalid" };
-			userIndex = index - 1;
-			userMessage = conversation.messages[userIndex];
-			replaced = conversation.messages[index];
-		} else {
-			userMessage = { id: crypto.randomUUID(), role: "user", content: text, createdAt: now, kind };
-			if (annotations.length) userMessage.annotations = annotations;
-			userIndex = conversation.messages.length;
-		}
+		const turn = this.prepareRectoChatUserTurn(conversation, { ...input, quote: null }, kind, now);
+		if (!turn) return { status: "invalid" };
+		const { userMessage, userIndex } = turn;
 		const handles = createRectoLibraryHandles(conversation.handles);
 		let documents = null;
-		if (scope.kind === "collection" && userMessage.kind !== "continue") {
+		if (scope.kind === "collection") { // 「继续」也要重新带上正文，否则接着写时看不到论文
 			try { documents = await this.buildRectoLibraryChatDocuments(recordIds, handles); }
 			catch (error) { console.warn("Recto: chat documents failed", getSanitizedErrorMessage(error)); documents = null; }
 		}
 		if (chat.stream) return { status: "busy" };
 		const turnId = crypto.randomUUID();
 		const label = scope.kind === "collection" ? scope.parts.join(" / ") : "";
+		const preferences = this.getRectoChatPreferences(); // 每一轮都一样：中途改设置不影响这一问
 		const bodyFor = (round, steps, history) => buildRectoLibraryChatStreamBody({
 			turnId,
 			locale: this.uiLocale,
@@ -37961,15 +38999,18 @@ class RectoPlugin extends obsidian.Plugin {
 			question: { text: composeRectoChatQuestionText(userMessage.content, userMessage.annotations), kind: userMessage.kind === "continue" ? "continue" : "ask" },
 			round,
 			steps,
+			style: userMessage.style,
+			preferences,
+			suggestNext: true,
 		});
 		const first = bodyFor(0, [], undefined);
 		if (first.overLimit) return { status: "error", errorKey: first.overLimit === "question" ? "chat.error.questionTooLong" : "chat.error.tooLarge" };
 		conversation.handles = { ...handles.byHandle };
 		const assistant = { id: crypto.randomUUID(), role: "assistant", content: "", createdAt: now, turnId, status: "streaming" };
 		if (documents) assistant.documentCount = documents.length;
-		if (replaced) conversation.messages.splice(userIndex + 1, 1, assistant);
-		else conversation.messages.push(userMessage, assistant);
-		if (isNew) conversation.title = buildRectoChatConversationTitle({ question: userMessage.content });
+		this.placeRectoChatTurn(conversation, turn, assistant);
+		chat.libraryPapers.delete(conversation.id); // 锚点集合可能刚记下，别用旧的短缓存
+		if (isNew || (turn.replacedUser && userIndex === 0)) conversation.title = buildRectoChatConversationTitle({ question: userMessage.content });
 		chat.conversations.set(conversation.id, conversation);
 		chat.notices.delete(key);
 		const stream = {
@@ -38017,7 +39058,7 @@ class RectoPlugin extends obsidian.Plugin {
 		} catch (error) {
 			stream.error = error;
 		}
-		return this.settleRectoChatTurn({ key, stream, conversation, assistant, userMessage, userIndex, replaced, isNew, kind });
+		return this.settleRectoChatTurn({ ...turn, key, stream, conversation, assistant, isNew, kind });
 	}
 
 	// ── 跨论文引用的显示与打开 ───────────────────────────────────────
@@ -38042,7 +39083,6 @@ class RectoPlugin extends obsidian.Plugin {
 			try { notePath = this.getPaperNotePath(recordId); } catch { notePath = ""; }
 			let pdfPath = "";
 			try { pdfPath = this.getRectoReaderPaper(recordId)?.pdfPath || ""; } catch { pdfPath = ""; }
-			const body = this.rectoLibraryIndex?.bodies.get(recordId)?.doc;
 			map.set(handle, {
 				recordId,
 				label: info.title,
@@ -38050,7 +39090,7 @@ class RectoPlugin extends obsidian.Plugin {
 				linktext: info.contextPath || "",
 				paperLinktext: info.contextPath || (isFile(pdfPath) ? pdfPath : ""),
 				noteLinktext: isFile(notePath) ? notePath : "",
-				anchors: body?.hasBody && body.blocks.some(block => block.anchor) ? new Set(body.blocks.filter(block => block.anchor).map(block => block.anchor)) : null,
+				anchors: this.collectRectoLibraryAnchors(recordId),
 			});
 		}
 		chat.libraryPapers.set(conversation.id, { sig, at: Date.now(), map });
@@ -38986,7 +40026,7 @@ function openRectoCollectionPicker(app, options) {
 //   节流（≥ 80 ms 一次，经 win.requestAnimationFrame 合批）后提交：已稳定的块各渲染一次、最后一块重渲，
 //   新块与新尾块都离屏渲染好后同步换上界面（T227 防抖）；最后一块里未闭合的 $$ / 围栏按 pre-wrap 纯文本显示。
 // - 完成 finish(md)：整条渲染进离屏 div，一次原子替换，再卸掉流式期间的全部子组件。
-// - 没有 MarkdownRenderer / Component（测试桩）时退回纯文本。decorate(el) 在每块渲染完后调（表格包横向滚动、引用链接加读屏名）。
+// - 没有 MarkdownRenderer / Component（测试桩）时退回纯文本。decorate(el, markdown) 在每块渲染完后调（表格包横向滚动、引用链接加读屏名、公式记下源码）。
 const RECTO_CHAT_TAIL_RENDER_MS = 80;
 
 // ── 尾块稳定化（T227）────────────────────────────────────────────
@@ -38999,6 +40039,15 @@ const RECTO_CHAT_TAIL_RENDER_MS = 80;
 // - 结尾一段连续以 | 开头的行、还没有完整的分隔行：先不显示（表头不先以正文出现）。
 // - 最后一段里（行内标记跨不过空行）：没闭合的 ** / __ / 反引号在末尾补闭合；闭合符后面还没有字就连开头符一起先不显示；
 //   没闭合的 $ 公式与 [[ 链接（含清洗层插过零宽空格的 [\u200b[）从开头处起先不显示；末尾悬着的 * _ ` $ [ ~ 先不显示。
+// - 没闭合的 \( \[（看着像公式的）从开头处起先不显示；末尾写了一半的 ^rc-…（连同前面的括号）与「[[…]]–0000」先不显示。
+function isRectoChatOpenMath(text, from, mark) {
+	if (text.length - from > (mark === "(" ? 300 : 4000)) return false; // 大段文字：转义括号，不是公式
+	const rest = text.slice(from);
+	if (/[\u200b\u3002\uff0c]/.test(rest)) return false;
+	if (mark === "(") return !rest.includes("\n") && !(/^[^\\_^=]*[A-Za-z]{3,}\s+[A-Za-z]{3,}/.test(rest));
+	return !/^[^\]\[\\]{0,60}\]/.test(rest);
+}
+
 function stabilizeRectoChatStreamTail(tail, open = {}) {
 	let text = String(tail || "");
 	if (open.openMath) return { text, raw: true };
@@ -39026,9 +40075,15 @@ function stabilizeRectoChatStreamTail(tail, open = {}) {
 	const para = text.slice(paraStart);
 	const opens = []; // [{ marker, at }]
 	let cut = -1;
+	const lastRound = para.lastIndexOf("\\)"), lastSquare = para.lastIndexOf("\\]");
 	for (let i = 0; i < para.length; i++) {
 		const ch = para[i];
-		if (ch === "\\") { i++; continue; }
+		if (ch === "\\") {
+			const mark = para[i + 1];
+			if (mark === undefined || ((mark === "(" || mark === "[") && (mark === "(" ? lastRound : lastSquare) < i + 2 && isRectoChatOpenMath(para, i + 2, mark))) { cut = i; break; }
+			i++;
+			continue;
+		}
 		if (ch === "`") {
 			let n = 1;
 			while (para[i + n] === "`") n++;
@@ -39062,6 +40117,7 @@ function stabilizeRectoChatStreamTail(tail, open = {}) {
 		}
 	}
 	let body = cut >= 0 ? para.slice(0, cut) : para;
+	if (!(opens.length && opens[opens.length - 1].code)) body = hideRectoChatPartialCitation(body);
 	// 开头符后面还没有字：连开头符一起先不显示（不补成空的 **** / ``）
 	while (opens.length) {
 		const top = opens[opens.length - 1];
@@ -39073,6 +40129,16 @@ function stabilizeRectoChatStreamTail(tail, open = {}) {
 	if (!(opens.length && opens[opens.length - 1].code)) body = body.replace(/(^|\s)[*_`$[~\u200b]+$/, "$1");
 	const closers = opens.filter(item => item.at < body.length).reverse().map(item => item.marker).join("");
 	return { text: text.slice(0, paraStart) + body + closers, raw: false };
+}
+
+// 尾块末尾还没写完的引用：引用改写把它原样留着，这里先藏起来（只看最后 200 字，长尾块也不慢）。
+function hideRectoChatPartialCitation(text) {
+	const at = Math.max(0, text.length - 200);
+	const end = text.slice(at)
+		.replace(/[ \t]{0,4}\[[ \t]{0,4}[Pp](?:\d{1,4}(?:[ \t][^\]\n]{0,80})?)?$/, "")
+		.replace(/[ \t]{0,4}\\?[[(\uff08\u3010]?[ \t]{0,4}\\?\^(?:r(?:c(?:-(?:\d{1,6}(?:-(?:d\d{0,2})?)?)?)?)?)?$/, "")
+		.replace(/(\]\])[ \t]{0,4}(?:[-\u2013\u2014~\uff5e,\uff0c\u3001;\uff1b/&]|to|and|or|[\u81f3\u5230\u548c\u4e0e\u53ca\u6216])?[ \t]{0,4}(?:(?:\\?\^|rc-)\d{0,6}|0\d{0,5})(?:-(?:d\d{0,2})?)?$/, "$1");
+	return text.slice(0, at) + end;
 }
 
 class RectoChatMessageRenderer {
@@ -39135,7 +40201,7 @@ class RectoChatMessageRenderer {
 			console.warn("Recto: chat markdown render failed", getSanitizedErrorMessage(error));
 			stage.textContent = markdown;
 		}
-		if (this.decorate && !this.disposed) this.decorate(stage);
+		if (this.decorate && !this.disposed) this.decorate(stage, markdown);
 		el.append(...Array.from(stage.childNodes));
 	}
 
@@ -39287,13 +40353,57 @@ class RectoChatMessageRenderer {
 	}
 }
 // ── T229 论文 AI 问答：回答里的引用批注 ─────────────────────────────
-// 在 AI 回答里选一段 → 选区旁出「引用」小按钮 → 浮窗里写一句批注（回车确认）→ 输入框上方多一张卡片，回答里那段保持淡淡高亮。
+// 在 AI 回答里选一段 → 选区旁出小条：「引用」与「讲讲这里」（直接拿这段再问一遍，不经过输入框）。引用 → 浮窗里写一句批注（回车确认）→ 输入框上方多一张卡片，回答里那段保持淡淡高亮。
 // 比 YOLO 多一步：加完还能改——点卡片或点回答里的高亮，浮窗重新弹出，可改字、可删除。批注随下一条问题发出，
 // 由插件拼进问题文字（composeRectoChatQuestionText），后端不用改。
 // 按钮与浮窗挂在 .recto-chat-body（相对定位）里而不是 body 上：随面板走、吃 recto-ui 外形层，弹出窗口里也一样。
 // 高亮用 CSS Custom Highlight（同 T219 的选段标记），不改回答 DOM；回答重渲后 Range 失效，高亮自然消失，批注本身还在。
 const RECTO_CHAT_ANNOT_HIGHLIGHT = "recto-chat-annot";
 const RECTO_CHAT_ANNOT_ACTIVE_HIGHLIGHT = "recto-chat-annot-active";
+
+// ── 选区 → 文字 ─────────────────────────────────────────────────
+// 渲染后的公式选不出文字（MathJax 的字形画在 CSS 里），引用号又会混进来。渲染时把每个公式的源码记在节点上，
+// 引用与复制都从这里取：公式还原成 $…$，引用号去掉，段落、列表、表格保留换行。
+const RECTO_CHAT_TEX_ATTRIBUTE = "data-recto-tex";
+
+function tagRectoChatMath(el, markdown) {
+	const nodes = Array.from(el?.querySelectorAll?.(".math") || []);
+	if (!nodes.length) return;
+	const sources = listRectoChatMathSources(markdown);
+	if (sources.length !== nodes.length) return; // 对不上就不记：宁可少一条公式，也不张冠李戴
+	nodes.forEach((node, index) => node.setAttribute(RECTO_CHAT_TEX_ATTRIBUTE, sources[index]));
+}
+
+function serializeRectoChatSelection(range) {
+	const start = range.commonAncestorContainer;
+	const host = (start?.nodeType === 1 ? start : start?.parentElement)?.closest?.(`[${RECTO_CHAT_TEX_ATTRIBUTE}]`);
+	if (host) return host.getAttribute(RECTO_CHAT_TEX_ATTRIBUTE);
+	let out = "";
+	const breakLine = () => { if (out && !out.endsWith("\n")) out += "\n"; };
+	const walk = node => {
+		if (node.nodeType === 3) { out += node.nodeValue; return; }
+		if (node.nodeType !== 1 && node.nodeType !== 11) return;
+		if (node.nodeType === 1) {
+			const tex = node.getAttribute(RECTO_CHAT_TEX_ATTRIBUTE);
+			if (tex) {
+				const block = tex.startsWith("$$");
+				if (block) breakLine();
+				out += tex;
+				if (block) out += "\n";
+				return;
+			}
+			if (node.classList.contains("recto-chat-cite")) { out = out.replace(/ +$/, ""); return; } // 引用号前面的空格一起去掉
+			if (node.tagName === "BR") { out += "\n"; return; }
+		}
+		const block = node.nodeType === 1 && /^(?:P|DIV|LI|UL|OL|H[1-6]|BLOCKQUOTE|PRE|TABLE|TR|HR)$/.test(node.tagName);
+		if (block) breakLine();
+		for (const child of node.childNodes) walk(child);
+		if (block) breakLine();
+		else if (node.nodeType === 1 && /^T[DH]$/.test(node.tagName) && node.nextElementSibling) out += "\t";
+	};
+	walk(range.cloneContents());
+	return out.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+}
 
 class RectoChatAnnotations {
 	constructor(view) {
@@ -39309,11 +40419,17 @@ class RectoChatAnnotations {
 		const view = this.view;
 		this.bodyEl = bodyEl;
 		this.listEl = listEl;
-		this.trigger = bodyEl.createEl("button", { cls: "recto-chat-annot-trigger is-hidden", attr: { type: "button" } });
-		setChromeIcon(this.trigger.createSpan({ cls: "recto-chat-annot-trigger-icon" }), "quote");
-		this.triggerLabel = this.trigger.createSpan({ text: rectoUiText("chat.annot.add") });
+		this.trigger = bodyEl.createDiv({ cls: "recto-chat-annot-trigger is-hidden" });
 		this.trigger.addEventListener("mousedown", event => event.preventDefault()); // 按下按钮不清掉选区
-		this.trigger.addEventListener("click", () => this.addFromSelection());
+		const action = (icon, label, run) => {
+			const button = this.trigger.createEl("button", { cls: "recto-chat-annot-action", attr: { type: "button" } });
+			setChromeIcon(button.createSpan({ cls: "recto-chat-annot-trigger-icon" }), icon);
+			const text = button.createSpan({ text: rectoUiText(label) });
+			button.addEventListener("click", run);
+			return { button, text, label };
+		};
+		this.quoteAction = action("quote", "chat.annot.add", () => this.addFromSelection());
+		this.explainAction = action("lightbulb", "chat.annot.explain", () => this.explainSelection());
 		const doc = bodyEl.ownerDocument;
 		view.registerDomEvent(view.logEl, "mouseup", () => this.scheduleCheck());
 		view.registerDomEvent(view.logEl, "keyup", event => { if (event.shiftKey || event.key === "Shift") this.scheduleCheck(); });
@@ -39324,7 +40440,7 @@ class RectoChatAnnotations {
 	}
 
 	refreshLanguage() {
-		if (this.triggerLabel) this.triggerLabel.setText(rectoUiText("chat.annot.add"));
+		for (const action of [this.quoteAction, this.explainAction]) if (action) action.text.setText(rectoUiText(action.label));
 	}
 
 	get win() {
@@ -39350,7 +40466,7 @@ class RectoChatAnnotations {
 		if (!md || md !== host(range.endContainer) || !this.view.logEl.contains(md)) return null;
 		const message = md.closest(".recto-chat-msg.is-assistant");
 		if (!message || message.classList.contains("is-streaming")) return null;
-		const text = shapeRectoChatAnnotationText(selection.toString());
+		const text = shapeRectoChatAnnotationText(serializeRectoChatSelection(range));
 		if (!text) return null;
 		return { range: range.cloneRange(), text, messageId: message.dataset.messageId || "" };
 	}
@@ -39360,8 +40476,9 @@ class RectoChatAnnotations {
 		this.pending = this.readSelection();
 		if (!this.pending) { this.hideTrigger(); return; }
 		const full = this.items.length >= RECTO_CHAT_ANNOTATION_MAX;
-		this.trigger.toggleClass("is-full", full);
-		this.trigger.setAttribute("title", full ? rectoUiText("chat.annot.full", { count: RECTO_CHAT_ANNOTATION_MAX }) : "");
+		this.explainAction.button.disabled = !this.view.lastState?.canSend;
+		this.quoteAction.button.toggleClass("is-full", full);
+		this.quoteAction.button.setAttribute("title", full ? rectoUiText("chat.annot.full", { count: RECTO_CHAT_ANNOTATION_MAX }) : "");
 		this.trigger.removeClass("is-hidden");
 		const rect = this.lastRect(this.pending.range);
 		const body = this.bodyEl.getBoundingClientRect();
@@ -39390,6 +40507,31 @@ class RectoChatAnnotations {
 		return rects[rects.length - 1] || range.getBoundingClientRect?.() || null;
 	}
 
+	// 「讲讲这里」：选中的这段直接作为一问发出去，输入框里正在写的不动。
+	explainSelection() {
+		const pending = this.pending || this.readSelection();
+		this.hideTrigger();
+		if (!pending || !this.view.lastState?.canSend) return;
+		this.bodyEl.ownerDocument.getSelection?.()?.removeAllRanges();
+		const annotation = { text: pending.text, note: "" };
+		if (pending.messageId) annotation.messageId = pending.messageId;
+		void this.view.send({ text: rectoUiText("chat.annot.explain"), kind: "quick", style: "explain", annotations: [annotation], keepComposer: true });
+		this.view.focusAfterAction();
+	}
+
+	// 复制回答里的一段：带公式或引用号时自己给文字，纯文字的照系统默认。
+	onCopy(event) {
+		const selection = this.bodyEl?.ownerDocument?.getSelection?.();
+		if (!event.clipboardData || !selection || selection.isCollapsed || !selection.rangeCount) return;
+		const range = selection.getRangeAt(0);
+		const node = range.commonAncestorContainer;
+		const el = node?.nodeType === 1 ? node : node?.parentElement;
+		const inMath = !!el?.closest?.(`[${RECTO_CHAT_TEX_ATTRIBUTE}]`);
+		if (!inMath && !range.cloneContents().querySelector?.(`[${RECTO_CHAT_TEX_ATTRIBUTE}], .recto-chat-cite`)) return;
+		event.clipboardData.setData("text/plain", serializeRectoChatSelection(range));
+		event.preventDefault();
+	}
+
 	addFromSelection() {
 		const pending = this.pending || this.readSelection();
 		if (!pending) { this.hideTrigger(); return; }
@@ -39397,6 +40539,7 @@ class RectoChatAnnotations {
 			showRectoNotice(rectoUiText("chat.annot.full", { count: RECTO_CHAT_ANNOTATION_MAX }), { tone: "attention", brief: true });
 			return;
 		}
+		this.view.cancelEdit({ quiet: true }); // 新的引用属于新问题，不混进正在改的那一问
 		this.bodyEl.ownerDocument.getSelection?.()?.removeAllRanges(); // 收起真选区，换成批注高亮
 		this.openEditor({ text: pending.text, note: "", messageId: pending.messageId, range: pending.range }, { isNew: true, from: "range" });
 	}
@@ -39640,6 +40783,7 @@ function createRectoChatViewClass(api) {
 			this.loadToken = 0;
 			this.unsubscribeLogin = null;
 			this.scrollTarget = "";
+			this.editing = null; // 正在修改最后一问：{ messageId, answerId, conversationId, stash }，stash 是改之前输入区里的草稿
 			this.opened = false;
 		}
 
@@ -39651,7 +40795,7 @@ function createRectoChatViewClass(api) {
 			const container = this.containerEl.children[1] || this.containerEl;
 			container.empty();
 			container.addClass("recto-chat-host");
-			this.rootEl = container.createDiv({ cls: "recto-ui recto-chat" });
+			this.rootEl = container.createDiv({ cls: "recto-ui recto-chat", attr: { tabindex: "-1" } }); // 能接住焦点：点过回答后按 Esc 也能停
 			const header = this.rootEl.createDiv({ cls: "recto-chat-header" });
 			this.paperEl = header.createDiv({ cls: "recto-chat-paper-title" });
 			// T223 Beta：范围下拉（开了 Beta 才显示，替换论文标题的位置）。
@@ -39671,6 +40815,8 @@ function createRectoChatViewClass(api) {
 			const body = this.rootEl.createDiv({ cls: "recto-chat-body" });
 			this.logEl = body.createDiv({ cls: "recto-chat-log", attr: { role: "log", "aria-live": "polite" } });
 			this.logEl.addEventListener("scroll", () => this.updateJumpButton(), { passive: true });
+			// 只有这些算用户自己在滚：回答排版长高也会带动 scrollTop，不能拿它当判断。
+			for (const type of ["wheel", "touchmove", "pointerdown", "keydown"]) this.logEl.addEventListener(type, () => { this.userScrolled = true; }, { passive: true });
 			this.jumpButton = body.createEl("button", { cls: "recto-chat-jump is-hidden", attr: { type: "button" } });
 			setChromeIcon(this.jumpButton.createSpan(), "arrow-down");
 			this.jumpLabel = this.jumpButton.createSpan();
@@ -39679,6 +40825,8 @@ function createRectoChatViewClass(api) {
 			this.scopeNoteEl = this.composerEl.createDiv({ cls: "recto-chat-scope-note is-hidden" });
 			this.noticeEl = this.composerEl.createDiv({ cls: "recto-chat-notice is-hidden", attr: { role: "alert" } });
 			this.bannerEl = this.composerEl.createDiv({ cls: "recto-chat-banner is-hidden" });
+			this.elsewhereEl = this.composerEl.createDiv({ cls: "recto-chat-strip is-hidden" });
+			this.editEl = this.composerEl.createDiv({ cls: "recto-chat-strip is-hidden" });
 			this.quoteEl = this.composerEl.createDiv({ cls: "recto-chat-quote is-hidden" });
 			this.annotsEl = this.composerEl.createDiv({ cls: "recto-chat-annots is-hidden" });
 			this.chipsEl = this.composerEl.createDiv({ cls: "recto-chat-chips is-hidden" });
@@ -39695,6 +40843,13 @@ function createRectoChatViewClass(api) {
 				if (this.plugin.getRectoChatStream()?.conversationId === this.conversationId && this.lastState?.streamHere) this.plugin.stopRectoChatStream();
 				else void this.send();
 			});
+			this.remainingEl = this.composerEl.createDiv({ cls: "recto-chat-remaining is-hidden" });
+			this.registerDomEvent(this.rootEl, "keydown", event => {
+				if (event.isComposing || event.keyCode === 229 || event.key !== "Escape" || event.defaultPrevented || !this.lastState?.streamHere) return;
+				event.preventDefault();
+				this.plugin.stopRectoChatStream();
+			});
+			this.registerDomEvent(this.logEl, "copy", event => this.annotations.onCopy(event));
 			// 引用链接：面板根节点在捕获阶段代理点击、中键与悬停。回答是 MarkdownRenderer 渲染的，
 			// 它自己的链接处理会按 data-href 打开原文（读译文时也跳去原文），所以必须抢在它前面拦下（T219）。
 			this.registerDomEvent(this.rootEl, "click", event => this.onRootClick(event), { capture: true });
@@ -39774,9 +40929,15 @@ function createRectoChatViewClass(api) {
 		setPendingQuote(recordId, quote) {
 			if (this.scope.kind !== "paper") this.setScope({ kind: "paper" }); // 选段只属于一篇论文
 			if (recordId) this.syncPaper(recordId);
+			this.cancelEdit({ quiet: true }); // 新选的段落是新问题，不塞进正在改的那一问
 			this.quote = quote || null;
 			this.render();
 			this.focusComposer();
+		}
+
+		// 点了快捷问题、重试之后把光标还给输入框；手机上不抢（会弹键盘盖住回答）。
+		focusAfterAction() {
+			if (!api.Platform?.isMobile) this.focusComposer();
 		}
 
 		focusComposer() {
@@ -39814,15 +40975,17 @@ function createRectoChatViewClass(api) {
 			this.quote = null;
 			this.annotations.clear();
 			this.inputEl.value = "";
+			this.resizeInput();
 			this.restoreDraft();
 			this.disposeMessages();
 			this.reloadConversations();
 		}
 
-		// 读当前键的对话列表并选中：有流在本键上就选它，否则 prefer，否则最近一段。
+		// 读当前键的对话列表并选中：prefer，否则有流在本键上就选它，否则上次看的那段（含「刚点了新对话」的空白），否则最近一段。
 		reloadConversations(prefer = "") {
 			const key = this.chatKey();
 			const token = ++this.loadToken;
+			this.placeReady = false; // 对话列表还没读到：这时的「没有对话」不是用户的选择，不记
 			this.refreshScopeInfo();
 			this.render();
 			if (!key) return;
@@ -39831,10 +40994,14 @@ function createRectoChatViewClass(api) {
 				const list = await this.plugin.listRectoChatConversations(key).catch(() => []);
 				if (token !== this.loadToken) return;
 				const stream = this.plugin.getRectoChatStream();
-				this.conversationId = prefer || (stream && stream.recordId === key ? stream.conversationId : (list[0] ? list[0].id : ""));
+				const place = this.plugin.getRectoChatState().places?.get(key) || null;
+				this.conversationId = prefer || (stream && stream.recordId === key ? stream.conversationId
+					: place && (!place.conversationId || list.some(item => item.id === place.conversationId)) ? place.conversationId
+						: (list[0] ? list[0].id : ""));
+				this.placeReady = true;
 				this.refreshScopeInfo();
 				this.render();
-				this.scrollLogTo(this.logEl.scrollHeight, false);
+				await this.restorePlace(place?.conversationId === this.conversationId ? place : null);
 			})();
 		}
 
@@ -39849,6 +41016,7 @@ function createRectoChatViewClass(api) {
 			if (this.scope.kind !== "paper") this.quote = null;
 			this.annotations.clear();
 			this.inputEl.value = "";
+			this.resizeInput();
 			this.restoreDraft();
 			this.disposeMessages();
 			let copied = "";
@@ -39886,6 +41054,8 @@ function createRectoChatViewClass(api) {
 		saveDraft() {
 			const key = this.chatKey();
 			if (!key || !this.inputEl) return;
+			this.savePlace();
+			this.cancelEdit({ quiet: true }); // 改到一半换论文：不改了，草稿还原成改之前的
 			const chat = this.plugin.getRectoChatState();
 			const text = this.inputEl.value;
 			const annotations = this.annotations.snapshot();
@@ -39899,6 +41069,11 @@ function createRectoChatViewClass(api) {
 			const draft = key ? chat.drafts.get(key) : null;
 			if (!draft) return;
 			chat.drafts.delete(key);
+			// 改问重发没成功：回到「正在修改」，再按发送还是替换那一问，选段和批注都在。
+			if (draft.editAnswerId && !this.editing && this.editableQuestion()?.answer.id === draft.editAnswerId) {
+				this.startEdit(String(draft.text || ""));
+				return;
+			}
 			// 等待期间用户可能已经在打下一句：退回的问题放在前面，不覆盖也不丢。
 			const typed = this.inputEl.value;
 			const back = String(draft.text || "");
@@ -39909,7 +41084,117 @@ function createRectoChatViewClass(api) {
 			this.resizeInput();
 		}
 
+		// 记住看到哪：视口顶端那条消息 + 它离顶端多远。回答重渲后高度可能变，按消息记比记滚动值稳。
+		savePlace() {
+			const key = this.chatKey();
+			const places = this.plugin.getRectoChatState().places;
+			if (!key || !places || !this.logEl || !this.placeReady) return;
+			// 面板在后台标签里（没有高度）量不出位置：同一段对话就留着上次记的。
+			if (!this.logEl.clientHeight && places.get(key)?.conversationId === this.conversationId) return;
+			const place = { conversationId: this.conversationId, messageId: "", offset: 0 };
+			if (this.logMode === "messages") {
+				const top = this.logEl.getBoundingClientRect().top;
+				for (const [messageId, entry] of this.messageViews) {
+					const rect = entry.el.getBoundingClientRect();
+					if (!rect.height || rect.bottom <= top + 1) continue;
+					place.messageId = messageId;
+					place.offset = Math.round(rect.top - top);
+					break;
+				}
+			}
+			places.delete(key);
+			places.set(key, place);
+			while (places.size > 50) places.delete(places.keys().next().value);
+		}
+
+		// 回到上次看的位置；没有记录就停在最后一个问题的开头（长回答从头读，而不是落在末尾）。
+		// 回答是异步渲染的，先等它们都排好版；等的时候用户自己滚了就不抢。
+		async restorePlace(place) {
+			const conversationId = this.conversationId;
+			const log = this.logEl;
+			if (!conversationId || !log) return;
+			const messages = this.plugin.getRectoChatConversation(conversationId)?.messages || [];
+			if (!log.clientHeight) { this.hiddenPlace = { place }; return; } // 藏在后台：等显示出来（onResize）再定位
+			this.hiddenPlace = null;
+			const last = messages.findLast(message => message.role === "user");
+			const go = () => {
+				const known = place?.messageId ? this.messageViews.get(place.messageId) : null;
+				const entry = known || (last ? this.messageViews.get(last.id) : null);
+				if (!entry?.el?.isConnected) return;
+				const margin = known ? place.offset : 12;
+				log.scrollTop += entry.el.getBoundingClientRect().top - log.getBoundingClientRect().top - margin;
+			};
+			this.userScrolled = false;
+			go();
+			await Promise.all([...this.messageViews.values()].map(entry => entry.ready).filter(Boolean));
+			if (!this.opened || this.conversationId !== conversationId || this.userScrolled || this.scrollTarget) return;
+			go();
+			this.updateJumpButton();
+		}
+
+		onResize() {
+			if (!this.hiddenPlace || !this.logEl?.clientHeight) return;
+			const { place } = this.hiddenPlace;
+			this.hiddenPlace = null;
+			void this.restorePlace(place && place.conversationId === this.conversationId ? place : null);
+		}
+
+		openConversation(conversationId) {
+			this.savePlace();
+			this.cancelEdit({ quiet: true });
+			this.placeReady = true;
+			this.conversationId = conversationId;
+			this.disposeMessages();
+			this.refreshScopeInfo();
+			this.render();
+			void this.restorePlace(null);
+		}
+
+		// ── 修改最后一问再发 ───────────────────────────────────────
+		// 能改的只有最后一问（后面没有别的问答要跟着作废）；「继续」不是问题，不能改。
+		editableQuestion() {
+			const conversation = this.plugin.getRectoChatConversation(this.conversationId);
+			const messages = conversation?.messages || [];
+			const answer = messages.at(-1), question = messages.at(-2);
+			if (answer?.role !== "assistant" || answer.status === "streaming" || question?.role !== "user" || question.kind === "continue") return null;
+			return { question, answer };
+		}
+
+		startEdit(text = null) {
+			const target = this.editableQuestion();
+			if (!target || (text === null && !this.lastState?.canSend)) return;
+			if (this.editing) { this.focusComposer(); return; }
+			this.editing = {
+				messageId: target.question.id, answerId: target.answer.id, conversationId: this.conversationId,
+				stash: { text: this.inputEl.value, quote: this.quote, annotations: this.annotations.snapshot(), owner: this.annotations.owner },
+			};
+			this.quote = null;
+			this.annotations.clear();
+			this.inputEl.value = text ?? target.question.content;
+			this.resizeInput();
+			this.render();
+			this.focusComposer();
+			this.inputEl.setSelectionRange(this.inputEl.value.length, this.inputEl.value.length);
+		}
+
+		// 结束修改（取消或已发出）：输入区还原成改之前的草稿。
+		cancelEdit(options = {}) {
+			const editing = this.editing;
+			if (!editing) return;
+			this.editing = null;
+			this.inputEl.value = editing.stash.text;
+			this.quote = editing.stash.quote;
+			this.annotations.clear();
+			this.annotations.restore(editing.stash.annotations, editing.stash.owner);
+			this.resizeInput();
+			if (options.quiet) return;
+			this.render();
+			this.focusComposer();
+		}
+
 		startNewConversation() {
+			this.cancelEdit({ quiet: true });
+			this.placeReady = true;
 			this.conversationId = "";
 			this.annotations.clear(); // 批注引的是旧对话里的回答
 			this.disposeMessages();
@@ -39960,6 +41245,7 @@ function createRectoChatViewClass(api) {
 			const conversation = this.conversationId ? this.plugin.getRectoChatConversation(this.conversationId) : null;
 			if (this.conversationId && !conversation) this.conversationId = "";
 			this.annotations.syncConversation(this.conversationId);
+			if (this.editing && (this.editing.conversationId !== this.conversationId || conversation?.messages.at(-1)?.id !== this.editing.answerId)) this.cancelEdit({ quiet: true });
 			this.paperEl.setText(info ? info.title : rectoUiText("chat.viewTitle"));
 			this.paperEl.setAttribute("title", info ? info.title : "");
 			this.renderScopeButton(info);
@@ -39968,7 +41254,6 @@ function createRectoChatViewClass(api) {
 			this.newButton.toggleClass("is-hidden", !chatScreen);
 			this.moreButton.toggleClass("is-hidden", !chatScreen);
 			this.newButton.disabled = !conversation; // 已经是空白新对话时没有可新建的
-			this.moreButton.disabled = !conversation;
 			// 流式期间整段日志标 busy：尾块每 80 ms 重渲，不让读屏器反复播报（T227）。
 			if (state.streamHere) this.logEl.setAttribute("aria-busy", "true");
 			else this.logEl.removeAttribute("aria-busy");
@@ -39999,7 +41284,7 @@ function createRectoChatViewClass(api) {
 					entry = this.buildMessage(message);
 					this.messageViews.set(message.id, entry);
 				}
-				this.updateMessage(entry, message, index === lastIndex, state);
+				this.updateMessage(entry, message, index === lastIndex, state, index === lastIndex - 1);
 				if (log.children[index] !== entry.el) log.insertBefore(entry.el, log.children[index] || null);
 				seen.add(message.id);
 			});
@@ -40120,10 +41405,13 @@ function createRectoChatViewClass(api) {
 		renderStarters(list, prompts, state) {
 			for (const prompt of prompts) {
 				const button = list.createEl("button", { cls: "recto-chat-starter", attr: { type: "button" } });
-				setChromeIcon(button.createSpan({ cls: "recto-chat-starter-icon" }), "message-circle-question");
+				setChromeIcon(button.createSpan({ cls: "recto-chat-starter-icon" }), prompt.icon || "message-circle-question");
 				button.createSpan({ cls: "recto-chat-starter-text", text: rectoUiText(prompt.label) });
 				button.disabled = !state.canSend;
-				button.addEventListener("click", () => void this.send({ text: rectoUiText(prompt.label), kind: "ask", keepComposer: true }));
+				button.addEventListener("click", () => {
+					void this.send({ text: rectoUiText(prompt.label), kind: "ask", style: prompt.style, keepComposer: true });
+					this.focusAfterAction();
+				});
 			}
 		}
 
@@ -40148,14 +41436,16 @@ function createRectoChatViewClass(api) {
 				prepare: (markdown, options) => (cross
 					? this.plugin.prepareRectoLibraryChatAnswer(conversationId, markdown, { mode: "panel", streaming: options.streaming })
 					: this.plugin.prepareRectoChatAnswer(recordId, markdown, { mode: "panel", streaming: options.streaming })),
-				decorate: rendered => this.decorateRendered(rendered, cross),
+				decorate: (rendered, markdown) => this.decorateRendered(rendered, cross, markdown),
 			});
 			return entry;
 		}
 
-		updateMessage(entry, message, isLast, state) {
+		updateMessage(entry, message, isLast, state, isLastQuestion = false) {
 			if (message.role === "user") {
-				const key = JSON.stringify([message.content, message.kind, message.quote || null, message.annotations || null]);
+				const canEdit = isLastQuestion && message.kind !== "continue" && !state.streamHere && state.canSend;
+				entry.el.toggleClass("is-editing", this.editing?.messageId === message.id);
+				const key = JSON.stringify([message.content, message.kind, message.quote || null, message.annotations || null, canEdit]);
 				if (entry.contentKey === key) return;
 				entry.contentKey = key;
 				entry.el.empty();
@@ -40167,6 +41457,7 @@ function createRectoChatViewClass(api) {
 				for (const item of message.annotations || []) this.renderAnnotationRef(entry.el, item);
 				if (message.quote) this.renderQuoteRef(entry.el, message.quote);
 				if (message.content.trim() || !message.annotations?.length) entry.el.createDiv({ cls: "recto-chat-user-text", text: message.content });
+				if (canEdit) this.createIconButton(entry.el, "pencil", "chat.edit", () => this.startEdit()).addClass("recto-chat-edit-button");
 				return;
 			}
 			const streaming = message.status === "streaming";
@@ -40181,7 +41472,7 @@ function createRectoChatViewClass(api) {
 				entry.contentKey = key;
 				if (streaming) {
 					if (message.content) entry.renderer.update(message.content);
-				} else if (message.content.trim()) void entry.renderer.finish(message.content);
+				} else if (message.content.trim()) entry.ready = entry.renderer.finish(message.content);
 				else if (wasStreaming || entry.bodyEl.childElementCount) void entry.renderer.finish("");
 			}
 			this.renderMessageExtra(entry, message, isLast, state);
@@ -40257,8 +41548,9 @@ function createRectoChatViewClass(api) {
 
 		renderMessageExtra(entry, message, isLast, state) {
 			const extra = entry.extraEl;
-			const key = JSON.stringify([message.status, !!message.content, message.status === "streaming" ? !!message.trace?.length : message.content.trim().length > 0,
-				message.finishReason || "", message.errorKey || "", isLast, state.canSend, !!message.savedToNote, !!entry.cross]);
+			const key = JSON.stringify([message.status, !!message.content, message.status === "streaming" ? message.trace?.length || 0 : message.content.trim().length > 0,
+				message.finishReason || "", message.errorKey || "", isLast, state.canSend, !!message.savedToNote, !!entry.cross,
+				message.variant ?? -1, message.variants?.length || 0, message.nextQuestions || null]);
 			if (entry.extraKey === key) return;
 			entry.extraKey = key;
 			extra.empty();
@@ -40266,30 +41558,37 @@ function createRectoChatViewClass(api) {
 				if (!message.content) {
 					const thinking = extra.createDiv({ cls: "recto-chat-thinking" });
 					setChromeIcon(thinking.createSpan({ cls: "recto-chat-spin" }), "loader");
-					thinking.createSpan({ text: rectoUiText(message.trace?.length ? "chat.thinkingLibrary" : "chat.thinking") });
+					thinking.createSpan({ cls: "recto-chat-thinking-text", text: this.describeThinking(message) });
 				}
 				return;
 			}
 			const canAct = state.canSend;
+			const written = !!message.content.trim();
 			const problem = message.status === "error" || message.status === "stopped" || (message.status === "incomplete" && message.finishReason !== "length");
 			if (isLast && (problem || message.finishReason === "length")) {
-				const card = extra.createDiv({ cls: `recto-chat-error${message.finishReason === "length" && !message.errorKey ? " is-info" : ""}` });
-				setChromeIcon(card.createSpan({ cls: "recto-chat-error-icon" }), message.finishReason === "length" && !message.errorKey ? "info" : "triangle-alert");
+				const calm = !message.errorKey && (message.finishReason === "length" || message.status === "stopped"); // 到长度上限、自己点了停止都不是出错
+				const card = extra.createDiv({ cls: `recto-chat-error${calm ? " is-info" : ""}` });
+				setChromeIcon(card.createSpan({ cls: "recto-chat-error-icon" }), calm ? "info" : "triangle-alert");
 				const key = message.errorKey || (message.status === "stopped" ? "chat.stopped" : message.finishReason === "length" ? "chat.lengthLimited" : "chat.error.interrupted");
 				const quota = this.plugin.getRectoChatState().quota;
 				card.createSpan({ cls: "recto-chat-error-text", text: rectoUiText(key, { limit: quota?.limit || 0 }) });
 				const actions = card.createDiv({ cls: "recto-chat-error-actions" });
-				if (message.finishReason === "length") {
+				// 写到一半停下的（长度上限、断线、自己点了停止）都能接着写；没写完的再多给一个从头重来。
+				if (written) {
 					const button = actions.createEl("button", { text: rectoUiText("chat.continue"), attr: { type: "button" } });
 					button.disabled = !canAct;
-					button.addEventListener("click", () => void this.runTurn(() => this.plugin.continueRectoChatTurn(this.recordId, this.conversationId, this.turnOptions())));
-				} else {
+					button.addEventListener("click", () => {
+						void this.runTurn(() => this.plugin.continueRectoChatTurn(this.recordId, this.conversationId, this.turnOptions()));
+						this.focusAfterAction();
+					});
+				}
+				if (!written || message.finishReason !== "length") {
 					const button = actions.createEl("button", { text: rectoUiText("chat.retry"), attr: { type: "button" } });
 					button.disabled = !canAct;
-					button.addEventListener("click", () => void this.runTurn(() => this.plugin.retryRectoChatTurn(this.recordId, this.conversationId, message.id, this.turnOptions())));
+					button.addEventListener("click", () => this.retry(message.id));
 				}
 			}
-			if (!message.content.trim()) return;
+			if (!written) return;
 			const bar = extra.createDiv({ cls: `recto-chat-actions${isLast ? " is-pinned" : ""}` });
 			const copy = this.createIconButton(bar, "copy", "chat.copy", () => {
 				if (this.plugin.copyRectoChatMessages(this.recordId, this.conversationId, message.id) === false) return;
@@ -40301,9 +41600,63 @@ function createRectoChatViewClass(api) {
 				save.toggleClass("is-done", !!message.savedToNote);
 			}
 			if (isLast && message.status === "complete") {
-				const regenerate = this.createIconButton(bar, "rotate-ccw", "chat.regenerate",
-					() => void this.runTurn(() => this.plugin.retryRectoChatTurn(this.recordId, this.conversationId, message.id, this.turnOptions())));
+				const regenerate = this.createIconButton(bar, "rotate-ccw", "chat.regenerate", () => this.retry(message.id));
 				regenerate.disabled = !canAct;
+			}
+			if (isLast && message.variants?.length > 1) this.renderVariants(bar, message, state);
+			if (isLast && message.status === "complete") this.renderFollowUps(extra, message, state);
+		}
+
+		retry(messageId) {
+			void this.runTurn(() => this.plugin.retryRectoChatTurn(this.recordId, this.conversationId, messageId, this.turnOptions()));
+			this.focusAfterAction();
+		}
+
+		// 等第一个字时说正在做什么：单篇一句话；跨论文说正在搜什么、读哪篇（trace 的最后一步）。
+		describeThinking(message) {
+			if (!message.trace?.length) return rectoUiText("chat.thinking");
+			const step = describeRectoLibraryProgress(message.trace);
+			if (!step) return rectoUiText("chat.thinkingLibrary");
+			const params = { ...(step.params || {}) };
+			if (params.paper) params.paper = this.plugin.getRectoLibraryChatPapers(this.plugin.getRectoChatConversation(this.conversationId)).get(params.paper)?.short || params.paper;
+			return rectoUiText(step.key, params);
+		}
+
+		// 重新生成过的回答：‹ 2/3 › 在几个版本之间翻，旧的不丢。
+		renderVariants(bar, message, state) {
+			const box = bar.createDiv({ cls: "recto-chat-variants" });
+			const count = message.variants.length;
+			const go = delta => {
+				if (this.plugin.switchRectoChatVariant(this.conversationId, message.id, message.variant + delta)) this.render();
+			};
+			const previous = this.createIconButton(box, "chevron-left", "chat.variant.previous", () => go(-1));
+			previous.disabled = message.variant <= 0 || !!state.streamHere;
+			box.createSpan({ cls: "recto-chat-variant-count", text: `${message.variant + 1}/${count}` });
+			const next = this.createIconButton(box, "chevron-right", "chat.variant.next", () => go(1));
+			next.disabled = message.variant >= count - 1 || !!state.streamHere;
+		}
+
+		// 回答写完后接着问：模型推荐的问题（点了就问）+ 换个讲法。输入区里正在写的东西不动。
+		renderFollowUps(parent, message, state) {
+			const box = parent.createDiv({ cls: "recto-chat-next" });
+			for (const text of message.nextQuestions || []) {
+				const button = box.createEl("button", { cls: "recto-chat-next-question", attr: { type: "button" } });
+				setChromeIcon(button.createSpan({ cls: "recto-chat-starter-icon" }), "corner-down-right");
+				button.createSpan({ cls: "recto-chat-starter-text", text });
+				button.disabled = !state.canSend;
+				button.addEventListener("click", () => {
+					void this.send({ text, kind: "ask", keepComposer: true });
+					this.focusAfterAction();
+				});
+			}
+			const chips = box.createDiv({ cls: "recto-chat-chips" });
+			for (const prompt of RECTO_CHAT_FOLLOW_UPS) {
+				const chip = chips.createEl("button", { cls: "recto-chat-chip", text: rectoUiText(prompt.label), attr: { type: "button" } });
+				chip.disabled = !state.canSend;
+				chip.addEventListener("click", () => {
+					void this.send({ text: rectoUiText(prompt.label), kind: "quick", style: prompt.style, keepComposer: true });
+					this.focusAfterAction();
+				});
 			}
 		}
 
@@ -40322,7 +41675,8 @@ function createRectoChatViewClass(api) {
 		}
 
 		// 引用链接：读屏名「原文 · 节名」；表格包一层横向滚动。
-		decorateRendered(el, cross = false) {
+		decorateRendered(el, cross = false, markdown = "") {
+			tagRectoChatMath(el, markdown);
 			// 第二道防线：清洗漏掉的嵌入 / 媒体 / 非白名单链接在 DOM 上再拆一次（只留文字）。
 			for (const node of el.querySelectorAll(".internal-embed, .markdown-embed, img, iframe, video, audio, object, embed")) {
 				node.replaceWith(el.ownerDocument.createTextNode(node.getAttribute?.("alt") || ""));
@@ -40462,10 +41816,16 @@ function createRectoChatViewClass(api) {
 				});
 			}
 			this.renderBanner(state);
+			this.renderElsewhere(state);
+			this.renderEditStrip();
 			this.renderQuote();
 			this.annotations.renderList();
 			this.renderQuickPrompts(state);
 			this.inputEl.disabled = state.inputDisabled;
+			const left = chat.quota && !state.banner && !chat.quota.stale ? Number(chat.quota.remaining) : NaN;
+			const low = left > 0 && left <= 5;
+			this.remainingEl.toggleClass("is-hidden", !low);
+			this.remainingEl.setText(low ? rectoUiText("chat.remaining", { count: left }) : "");
 			const placeholder = this.annotations.hasItems() ? "chat.placeholderAnnot" : this.quote ? "chat.placeholderQuote"
 				: this.scope.kind === "library" ? "chat.placeholderLibrary" : this.scope.kind === "collection" ? "chat.placeholderCollection" : "chat.placeholder";
 			this.inputEl.setAttribute("placeholder", rectoUiText(placeholder));
@@ -40491,6 +41851,33 @@ function createRectoChatViewClass(api) {
 			this.sendButton.toggleClass("is-stop", stop);
 			this.sendButton.disabled = !stop && !ready;
 			this.sendButton.setAttribute("title", !stop && state.streaming ? rectoUiText("chat.busy") : "");
+		}
+
+		// 别的对话正在生成：这里为什么不能发、去哪看、怎么停，一行说清。
+		renderElsewhere(state) {
+			const el = this.elsewhereEl;
+			const stream = state.streaming && !state.streamHere ? this.plugin.getRectoChatStream() : null;
+			el.empty();
+			el.toggleClass("is-hidden", !stream);
+			if (!stream) return;
+			setChromeIcon(el.createSpan({ cls: "recto-chat-spin" }), "loader");
+			el.createSpan({ cls: "recto-chat-strip-text", text: rectoUiText("chat.elsewhere") });
+			if (stream.recordId === this.chatKey()) {
+				const view = el.createEl("button", { text: rectoUiText("chat.elsewhere.view"), attr: { type: "button" } });
+				view.addEventListener("click", () => this.openConversation(stream.conversationId));
+			}
+			const stop = el.createEl("button", { text: rectoUiText("chat.stop"), attr: { type: "button" } });
+			stop.addEventListener("click", () => this.plugin.stopRectoChatStream());
+		}
+
+		renderEditStrip() {
+			const el = this.editEl;
+			el.empty();
+			el.toggleClass("is-hidden", !this.editing);
+			if (!this.editing) return;
+			setChromeIcon(el.createSpan({ cls: "recto-chat-notice-icon" }), "pencil");
+			el.createSpan({ cls: "recto-chat-strip-text", text: rectoUiText("chat.editing") });
+			this.createIconButton(el, "x", "chat.editCancel", () => this.cancelEdit());
 		}
 
 		renderBanner(state) {
@@ -40542,7 +41929,10 @@ function createRectoChatViewClass(api) {
 			for (const prompt of describeRectoChatQuickPrompts(this.quote.text)) {
 				const chip = el.createEl("button", { cls: "recto-chat-chip", text: rectoUiText(prompt.label), attr: { type: "button" } });
 				chip.disabled = !state.canSend;
-				chip.addEventListener("click", () => void this.send({ text: rectoUiText(prompt.label), kind: "quick" }));
+				chip.addEventListener("click", () => {
+					void this.send({ text: rectoUiText(prompt.label), kind: "quick", style: prompt.style });
+					this.focusAfterAction();
+				});
 			}
 		}
 
@@ -40553,7 +41943,7 @@ function createRectoChatViewClass(api) {
 			input.style.height = `${Math.min(input.scrollHeight, 200)}px`;
 		}
 
-		// Enter / Ctrl+Enter 发送，Shift+Enter 换行；组字中不发；Esc 在流式中停止。
+		// Enter / Ctrl+Enter 发送，Shift+Enter 换行；组字中不发；Esc 在流式中停止、或放弃修改；输入框空着按 ↑ 修改上一问。
 		onInputKey(event) {
 			if (event.isComposing || event.keyCode === 229) return;
 			if (event.key === "Enter" && !event.shiftKey) {
@@ -40562,6 +41952,12 @@ function createRectoChatViewClass(api) {
 			} else if (event.key === "Escape" && this.lastState?.streamHere) {
 				event.preventDefault();
 				this.plugin.stopRectoChatStream();
+			} else if (event.key === "Escape" && this.editing) {
+				event.preventDefault();
+				this.cancelEdit();
+			} else if (event.key === "ArrowUp" && !this.inputEl.value && !this.quote && !this.annotations.hasItems() && this.editableQuestion()) {
+				event.preventDefault();
+				this.startEdit();
 			} else if (event.key === "Escape" && this.quote) {
 				event.preventDefault();
 				this.quote = null;
@@ -40574,6 +41970,7 @@ function createRectoChatViewClass(api) {
 			const options = {
 				onStarted: (conversationId, userMessageId) => {
 					this.conversationId = conversationId;
+					this.placeReady = true;
 					this.scrollTarget = userMessageId;
 				},
 			};
@@ -40587,8 +41984,10 @@ function createRectoChatViewClass(api) {
 			if (!state || state.screen !== "chat") return;
 			if (state.streaming) { showRectoNotice(rectoUiText("chat.busy"), { tone: "attention", brief: true }); return; }
 			if (!state.canSend) return;
+			if (this.editing && !input.text) { await this.sendEdit(); return; }
+			if (this.editing) this.cancelEdit({ quiet: true });
 			const text = input.text || this.inputEl.value.trim();
-			const annotations = input.keepComposer ? [] : this.annotations.snapshot(); // T229：输入框上方的批注随这一问发出
+			const annotations = input.annotations || (input.keepComposer ? [] : this.annotations.snapshot()); // T229：输入框上方的批注随这一问发出
 			if (!text && !annotations.length) return;
 			const quote = input.keepComposer ? null : this.quote;
 			const options = this.turnOptions();
@@ -40600,6 +41999,7 @@ function createRectoChatViewClass(api) {
 				quote,
 				annotations,
 				kind: input.kind || "ask",
+				style: input.style,
 				onStarted: (conversationId, userMessageId) => {
 					options.onStarted(conversationId, userMessageId);
 					if (input.keepComposer) return;
@@ -40607,6 +42007,24 @@ function createRectoChatViewClass(api) {
 					this.quote = null;
 					this.annotations.clear();
 					this.resizeInput();
+				},
+			}));
+		}
+
+		// 改完重发：原来那一问和它的回答被替换。没成立（额度、网络）时原样留着，还能接着改。
+		async sendEdit() {
+			const editing = this.editing;
+			const target = this.editableQuestion();
+			const text = this.inputEl.value.trim();
+			if (!target || target.answer.id !== editing.answerId) { this.cancelEdit(); return; }
+			if (!text && !target.question.annotations?.length) return;
+			const options = this.turnOptions();
+			await this.runTurn(() => this.plugin.retryRectoChatTurn(this.recordId, this.conversationId, editing.answerId, {
+				...options,
+				edit: { text },
+				onStarted: (conversationId, userMessageId) => {
+					options.onStarted(conversationId, userMessageId);
+					if (this.editing === editing) this.cancelEdit({ quiet: true });
 				},
 			}));
 		}
@@ -40643,13 +42061,7 @@ function createRectoChatViewClass(api) {
 				menu.addItem(menuItem => {
 					menuItem.setTitle(title).setIcon(item.streaming ? "loader" : "message-square");
 					if (typeof menuItem.setChecked === "function") menuItem.setChecked(item.id === this.conversationId);
-					menuItem.onClick(() => {
-						this.conversationId = item.id;
-						this.disposeMessages();
-						this.refreshScopeInfo();
-						this.render();
-						this.scrollLogTo(this.logEl.scrollHeight, false);
-					});
+					menuItem.onClick(() => { if (item.id !== this.conversationId) this.openConversation(item.id); });
 				});
 			}
 			if (list.length) menu.addSeparator();
@@ -40658,15 +42070,18 @@ function createRectoChatViewClass(api) {
 		}
 
 		showMoreMenu(event) {
-			if (!this.conversationId) return;
 			const menu = new api.Menu();
-			menu.addItem(item => item.setTitle(rectoUiText("chat.copyConversation")).setIcon("copy")
+			if (this.conversationId) menu.addItem(item => item.setTitle(rectoUiText("chat.copyConversation")).setIcon("copy")
 				.onClick(() => this.plugin.copyRectoChatMessages(this.recordId, this.conversationId)));
+			menu.addItem(item => item.setTitle(rectoUiText("chat.preferences")).setIcon("sliders-horizontal")
+				.onClick(() => this.plugin.openRectoSettings("reading")));
 			// 页脚的口径说明去掉后（T219），隐私页留在这里。
 			menu.addItem(item => item.setTitle(rectoUiText("chat.privacyLink")).setIcon("shield")
 				.onClick(() => this.plugin.openRectoChatPrivacy()));
-			menu.addSeparator();
-			this.addDeleteItem(menu);
+			if (this.conversationId) {
+				menu.addSeparator();
+				this.addDeleteItem(menu);
+			}
 			this.showMenu(menu, event);
 		}
 
@@ -51101,6 +52516,19 @@ class RectoSettingTab extends obsidian.PluginSettingTab {
 				this.plugin.scheduleRectoReaderActions?.();
 				if (!value) this.plugin.hideRectoSelectionToolbar?.();
 			}));
+		const preferences = new obsidian.Setting(container).setName(rectoUiText("settings.chatPreferences"))
+			.setDesc(rectoUiText("settings.chatPreferencesDesc"));
+		preferences.settingEl.addClass("recto-setting-stacked");
+		preferences.addTextArea(area => {
+			area.setPlaceholder(rectoUiText("settings.chatPreferencesPlaceholder")).setValue(String(s.chatPreferences || ""))
+				.onChange(async value => {
+					s.chatPreferences = Array.from(String(value || "")).slice(0, RECTO_CHAT_PREFERENCES_CHARS).join("");
+					await this.plugin.save();
+				});
+			area.inputEl.setAttribute("rows", "3");
+			area.inputEl.setAttribute("maxlength", String(RECTO_CHAT_PREFERENCES_CHARS));
+			this.labelControl(area.inputEl, rectoUiText("settings.chatPreferences"));
+		});
 		new obsidian.Setting(container).setName(rectoUiText("settings.libraryChatBeta"))
 			.setDesc(rectoUiText("settings.libraryChatBetaDesc"))
 			.addToggle(t => t.setValue(s.libraryChatBeta === true).onChange(async value => {
@@ -51607,12 +53035,15 @@ if (process.env.NODE_ENV === "test") {
 		RECTO_CHAT_CONTEXT_TOKEN_BUDGET, RECTO_CHAT_CONTEXT_MAX_BYTES, RECTO_CHAT_TOTAL_TOKEN_LIMIT, RECTO_CHAT_HISTORY_MAX_BYTES, RECTO_CHAT_HISTORY_MAX_MESSAGES,
 		RECTO_CHAT_QUOTE_MAX_CHARS, RECTO_CHAT_QUESTION_MAX_BYTES, RECTO_CHAT_CONTINUE_PROMPT, RECTO_CHAT_ABRIDGED_MARKER, RECTO_CHAT_STARTER_PROMPTS,
 		estimateRectoChatTokens, createRectoChatSseParser, buildRectoChatPaperContext, shapeRectoChatQuote, describeRectoChatQuickPrompts,
+		RECTO_CHAT_STYLES, RECTO_CHAT_FOLLOW_UPS, normalizeRectoChatStyle, normalizeRectoChatPreferences, normalizeRectoChatNextQuestions, attachRectoChatVariants, selectRectoChatVariant,
+		collectRectoChatAnswerChain, joinRectoChatAnswerChain, describeRectoChatQuestionTitle, listRectoChatMathSources,
 		sanitizeRectoChatMarkdown, demoteRectoChatHeadings, rewriteRectoChatCitations, escapeRectoChatTableWikiPipes, splitRectoChatStreamBlocks,
 		normalizeRectoChatConversation, createRectoChatConversation, selectRectoChatHistory, buildRectoChatStreamBody,
 		buildRectoChatNoteBlock, buildRectoChatConversationTitle, describeRectoChatQuotaState, isRectoChatQuotaExhausted, formatRectoChatResetTime,
 		createRectoChatStreamError, resolveRectoChatError, resolveRectoChatTurnOutcome, requestBackendEventStream,
 		describeRectoChatViewState, selectRectoChatCitationTarget, buildRectoChatTranscript, RectoChatMessageRenderer,
 		normalizeBackendPublicError,
+		buildRectoChatTableMap, convertRectoChatTableMarkup, cleanRectoChatContextMarkdown, buildRectoChatPaperRecordLine, normalizeRectoChatMathDelimiters, // 论文表格、题录行、公式定界符
 		stabilizeRectoChatStreamTail, // T227 流式尾块稳定化
 		RECTO_CHAT_ANNOTATION_MAX, RECTO_CHAT_ANNOTATION_TEXT_CHARS, RECTO_CHAT_ANNOTATION_NOTE_CHARS, // T229 回答里的引用批注
 		shapeRectoChatAnnotationText, normalizeRectoChatAnnotations, composeRectoChatQuestionText, RectoChatAnnotations,
@@ -51623,7 +53054,7 @@ if (process.env.NODE_ENV === "test") {
 		// T223 分类 / 全库问答：范围、请求体、体积账、过程记录、跨论文引用、换范围（纯核）。
 		RECTO_LIBRARY_CHAT_MAX_ROUNDS, RECTO_LIBRARY_CHAT_DOCUMENTS_MAX, RECTO_LIBRARY_CHAT_BUDGET_SPENT, RECTO_LIBRARY_CHAT_STARTER_PROMPTS,
 		rectoChatScopeKey, isRectoChatCrossKey, normalizeRectoChatStoredScope, rectoChatConversationKey, describeRectoLibraryToolCall,
-		normalizeRectoLibraryTrace, summarizeRectoLibraryTrace, measureRectoLibrarySteps, planRectoLibraryToolBudget,
+		normalizeRectoLibraryTrace, summarizeRectoLibraryTrace, describeRectoLibraryProgress, normalizeRectoLibraryCitationGroups, nameRectoLibraryHandles, measureRectoLibrarySteps, planRectoLibraryToolBudget,
 		buildRectoLibraryChatStreamBody, fitsRectoLibraryDocuments, buildRectoLibraryDocumentStub, buildRectoLibraryDocumentNotes, shortRectoCiteLabel,
 		rectoLibraryParagraphLabel, rewriteRectoLibraryCitations, convertRectoChatPaperTextToLibrary, convertRectoChatLibraryTextToPaper,
 		copyRectoChatMessagesForScope,

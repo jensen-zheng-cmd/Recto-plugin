@@ -28,18 +28,19 @@ Honest disclosure for Obsidian Community review and for users. 与真实行为�
   服务处理。选择一个文件不会上传 vault 中的其他笔记。
 
 - When you **ask a question in AI Q&A** (signed in, after agreeing to cloud processing), the plugin
-  sends the current paper's full text (abridged when very long; references removed), the passage you
-  selected, your question and the earlier turns of this conversation to the Recto backend, which
+  sends the current paper's full text (abridged when very long, starting with the references), the
+  passage you selected, your question, the earlier turns of this conversation and, if you filled it
+  in, the "Answer preferences" text from Recto settings to the Recto backend, which
   passes them to a third-party model service to write the answer. Recto's servers do not keep the
-  question, the answer or the paper text; they record only usage (number of questions, token counts,
+  question, the answer, your preferences or the paper text; they record only usage (number of questions, token counts,
   context size and timing; kept 180 days) for the free daily allowance and cost control. The
   third-party service handles the content under its own terms and may keep it briefly (for example,
   in a cache); we do not promise zero retention or that it is never used for training. Conversations
   are saved only in your vault, in each paper's `recto/chats/` folder, so they travel with whatever
   sync or backup tool you use for the vault; deleting one follows your Obsidian trash setting.
-  使用 **AI 问答**提问时（需登录并已同意云端处理），插件会把当前论文正文（过长时精简、去掉参考文献）、
-  你选中的段落、你的问题与本段对话此前的内容发送至 Recto 后端，再交由第三方模型服务生成回答。Recto
-  服务器不保存问题、回答与论文正文，只记录用量（提问次数、token 数、上下文大小与耗时，保留 180 天），
+  使用 **AI 问答**提问时（需登录并已同意云端处理），插件会把当前论文正文（过长时精简，先去掉参考文献）、
+  你选中的段落、你的问题、本段对话此前的内容，以及你在 Recto 设置里填写的「回答偏好」（填了才有）发送至
+  Recto 后端，再交由第三方模型服务生成回答。Recto 服务器不保存问题、回答、偏好与论文正文，只记录用量（提问次数、token 数、上下文大小与耗时，保留 180 天），
   用于每日免费额度与成本控制。第三方服务按其条款处理，可能短期保留（例如缓存）；我们不承诺第三方零保留
   或不用于训练。对话只保存在你的库里（每篇论文文件夹下的 `recto/chats/`），会随你给库用的同步 / 备份
   工具同步；删除对话按 Obsidian 的回收站设置处理。
