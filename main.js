@@ -886,6 +886,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"collections.topLevel": "顶层",
 		"collections.newRoot": "新建分类",
 		"collections.newChild": "新建子分类",
+		"collections.countWithSub": "{label}（含子分类 {count}）",
 		"collections.rename": "重命名",
 		"collections.moveTo": "移动到…",
 		"collections.delete": "删除",
@@ -2526,6 +2527,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"collections.topLevel": "Top level",
 		"collections.newRoot": "New collection",
 		"collections.newChild": "New subcollection",
+		"collections.countWithSub": "{label} ({count} incl. subcollections)",
 		"collections.rename": "Rename",
 		"collections.moveTo": "Move to…",
 		"collections.delete": "Delete",
@@ -44522,6 +44524,33 @@ function createRectoHubViewClass(api) {
 			if (menu) menu.hide();
 		}
 
+		addContextSubmenu(menu, title, icon, build, getAnchor) {
+			menu.addItem(item => {
+				item.setTitle(title).setIcon(icon);
+				if (typeof item.setSubmenu === "function") build(item.setSubmenu());
+				else item.onClick(event => { // Older hosts: another native menu, no custom DOM menu.
+					const child = new api.Menu(); build(child); this.contextMenu = child;
+					child.onHide(() => { if (this.contextMenu === child) this.contextMenu = null; });
+					showHubContextMenu(child, event, getAnchor());
+				});
+			});
+		}
+
+		// 「复制论文路径」与「复制文件 ▸ PDF / 原文 / 译文 / 摘要」：论文右键与左栏分类右键（T266）共用。
+		addCopyPathAndFileItems(menu, entries, { add, submenu, countLabel }) {
+			const folders = this.plugin.getHubContextFiles(entries, "folder");
+			add(menu, countLabel("hub.context.copyPaths", entries.length - folders.missing), "clipboard", "copy:folder", !folders.paths.length);
+			submenu(countLabel("hub.context.copyFiles"), "copy", child => {
+				for (const role of ["pdf", "source", "translation", "summary"]) {
+					const files = this.plugin.getHubContextFiles(entries, role);
+					const key = role === "pdf" ? "hub.readChoice.pdf" : `hub.context.${role}`;
+					add(child, countLabel(key, entries.length - files.missing), role === "summary" ? "list-filter" : HUB_READ_ICONS[role], `copy:${role}`,
+						!files.paths.length || !["win32", "darwin"].includes(process.platform));
+				}
+			});
+			return folders;
+		}
+
 		handleListContextMenu(event) {
 			this.closeFlagMenu();
 			const targetId = this.findRecordId(event.target) || (event.type === "keydown" ? this.selectedRecordId : "");
@@ -44548,25 +44577,8 @@ function createRectoHubViewClass(api) {
 				if (checked && typeof item.setChecked === "function") item.setChecked(true);
 				if (action === "delete" && typeof item.setWarning === "function") item.setWarning(true);
 			});
-			const submenu = (title, icon, build) => menu.addItem(item => {
-				item.setTitle(title).setIcon(icon);
-				if (typeof item.setSubmenu === "function") build(item.setSubmenu());
-				else item.onClick(event => { // Older hosts: another native menu, no custom DOM menu.
-					const child = new api.Menu(); build(child); this.contextMenu = child;
-					child.onHide(() => { if (this.contextMenu === child) this.contextMenu = null; });
-					showHubContextMenu(child, event, this.findRowEl(targetId) || this.listEl);
-				});
-			});
-			const folders = this.plugin.getHubContextFiles(entries, "folder");
-			add(menu, countLabel("hub.context.copyPaths", entries.length - folders.missing), "clipboard", "copy:folder", !folders.paths.length);
-			submenu(countLabel("hub.context.copyFiles"), "copy", child => {
-				for (const role of ["pdf", "source", "translation", "summary"]) {
-					const files = this.plugin.getHubContextFiles(entries, role);
-					const key = role === "pdf" ? "hub.readChoice.pdf" : `hub.context.${role}`;
-					add(child, countLabel(key, entries.length - files.missing), role === "summary" ? "list-filter" : HUB_READ_ICONS[role], `copy:${role}`,
-						!files.paths.length || !["win32", "darwin"].includes(process.platform));
-				}
-			});
+			const submenu = (title, icon, build) => this.addContextSubmenu(menu, title, icon, build, () => this.findRowEl(targetId) || this.listEl);
+			const folders = this.addCopyPathAndFileItems(menu, entries, { add, submenu, countLabel });
 			// T124：链接与引用用论文的称呼（Harvard 作者 年份），给 Canvas / 正文直接粘贴。
 			add(menu, countLabel("hub.context.copyLink"), "link", "copy:link", !entries.some(entry => entry.sourcePath || entry.pdfPath));
 			add(menu, countLabel("hub.context.copyCitation"), "quote", "copy:citation");
@@ -44825,7 +44837,22 @@ function createRectoHubViewClass(api) {
 					: rectoUiText(mode === "move" ? "collections.moved" : "collections.added", { count, name: target[target.length - 1] }));
 		}
 
-		// 左栏右键：分类行给新建子分类 / 重命名 / 移动到 / 删除；标题行与空白处给新建分类。
+		// T266：分类右键复制该分类全部论文的路径 / 文件，方便整批交给 Agent。始终含子分类（关掉「显示子分类中的论文」时
+		// 父分类常显示 0），篇数写在菜单上；比左栏显示的数字多时在一级菜单注明「含子分类」。顺序与列表排序一致，不看其他筛选。
+		addCollectionCopyItems(menu, path, shownCount, row) {
+			const entries = sortHubEntries(this.entries.filter(entry => hubEntryInCollection(entry, path, true)), this.filters.sort, this.filters.descending);
+			if (!entries.length) return;
+			const ids = entries.map(entry => entry.recordId);
+			const countLabel = (key, count = entries.length) => rectoUiText(count < entries.length ? "hub.context.available"
+				: entries.length > shownCount && key.startsWith("hub.context.copy") ? "collections.countWithSub" : "hub.context.count", { label: rectoUiText(key), count, total: entries.length });
+			const add = (parent, title, icon, action, disabled) => parent.addItem(item => item.setTitle(title).setIcon(icon)
+				.setDisabled(disabled || this.isContextActionBusy(ids, action)).onClick(() => this.runContextAction(ids, action)));
+			const submenu = (title, icon, build) => this.addContextSubmenu(menu, title, icon, build, () => row);
+			this.addCopyPathAndFileItems(menu, entries, { add, submenu, countLabel });
+			menu.addSeparator();
+		}
+
+		// 左栏右键：分类行给复制路径 / 文件、新建子分类 / 重命名 / 移动到 / 删除；标题行与空白处给新建分类。
 		handleNavContextMenu(event) {
 			if (event.target && event.target.closest && event.target.closest("input")) return;
 			const row = event.target && event.target.closest ? event.target.closest("[data-hub-collection]") : null;
@@ -44848,6 +44875,7 @@ function createRectoHubViewClass(api) {
 			} else {
 				const parts = hubCollectionPathToParts(path);
 				const node = findZoteroCollectionTreeNode(this.tree, path);
+				this.addCollectionCopyItems(menu, path, node ? (this.filters.includeSubcollections !== false ? node.count : node.items.length) : 0, row);
 				menu.addItem(item => item.setTitle(rectoUiText("collections.newChild")).setIcon("folder-plus").onClick(() => this.beginCollectionCreate(parts)));
 				menu.addItem(item => item.setTitle(rectoUiText("collections.rename")).setIcon("pencil").onClick(() => this.beginCollectionRename(row, parts)));
 				menu.addItem(item => item.setTitle(rectoUiText("collections.moveTo")).setIcon("folder-input").onClick(() => this.pickCollectionParent(parts)));
