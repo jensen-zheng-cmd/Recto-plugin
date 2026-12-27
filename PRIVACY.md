@@ -2,7 +2,7 @@
 
 Honest disclosure for Obsidian Community review and for users. 与真实行为一致，不美化。
 
-最后更新 / Last updated: 2026-12-10
+最后更新 / Last updated: 2026-12-27
 
 ## 什么会离开本机 / What leaves your computer
 
@@ -123,6 +123,14 @@ in subsequent reports; expiry cannot establish whether a server received a repor
   explicitly queue for cloud processing are uploaded.
   **Zotero**：Recto 可能读取 vault **之外**的本地 Zotero 数据库与 **storage**（只读导入）。不会整库
   上传；只有你明确加入云端处理队列的 PDF（或 Sidecar）才会上传。
+- **Browser downloads**: to pick up PDFs saved by the Recto browser extension, Recto looks in the `Recto`
+  folder inside your Downloads and Desktop folders, or in the folder you choose. While a download or a test
+  is running it also checks the names, sizes and times of the browser's unfinished temporary files in the
+  download folder, to tell whether the browser is waiting for you to choose where to save. It does not read
+  their contents, and none of this is uploaded.
+  **浏览器取件**：为了收取 Recto 浏览器扩展存下的 PDF，Recto 会查看「下载」「桌面」中的 `Recto` 文件夹，
+  或你指定的文件夹。取件或检查进行时，还会查看下载文件夹里浏览器未完成的临时文件的名称、大小和时间，
+  用来判断浏览器是否在等你选择保存位置；不读取内容，也不上传。
 - Recto does **not** collect in-app behavior analytics (what you open, read, click or write in your
   vault) or ship ads.
   Apart from the operation diagnostics above, the only usage signal is the server-side daily activity

@@ -15,7 +15,7 @@ Recto updates never touch files you own. Files Recto owns may be regenerated, so
 | **Recto** | `papers.jsonl`; `_recto/AGENT-GUIDE.md`; the marked block at the top of the library `AGENTS.md` (from `<!-- recto:begin -->` to `<!-- recto:end -->`); paper artifacts (`src-` / `en-` / `<language>-` / `ch-` / `br-` Markdown, the paper PDF copy, images); the `recto/` folder inside each paper folder (except `recto/chats/`); `^rc-` block anchors; `recto-*` frontmatter keys | Regenerated as needed. Do not edit; read them. |
 | **You** | Each paper's note file `note-<stem>.md`; AI Q&A conversations `recto/chats/*.json` inside each paper folder and `_recto/chats/*.json` for category and library questions (written by Recto while you chat, but user data that is never regenerated); the note template `paper-note-template.md` (section 7); everything in the library `AGENTS.md` outside the marked block; everything else in your vault; your CSS snippets, templates, scripts and plugins | Never modified by Recto. |
 
-The library `AGENTS.md` is read by AI agents. Recto keeps its top block current with each release and never touches the rest of the file. When Recto first finds an `AGENTS.md` without the block, it replaces the file if it is unchanged from one of Recto's earlier default versions, and otherwise adds the block above your text.
+The library `AGENTS.md` is read by AI agents. Recto keeps its top block current with each release and never touches the rest of the file. When Recto first finds an `AGENTS.md` without the block, it replaces the file if it is unchanged from one of Recto's earlier default versions, and otherwise adds the block above your text. The block and `_recto/AGENT-GUIDE.md` are written in the language of Recto's interface (English or Chinese) and switch when it changes.
 
 Put your own notes, tags and properties in `note-<stem>.md` (or anywhere else you like), not in Recto's artifacts.
 
@@ -30,7 +30,7 @@ The library lives in one vault folder (setting: *paper library folder*; new inst
   _recto/AGENT-GUIDE.md        Recto-managed agent guide (auto-updated)
   _recto/chats/<id>.json       your AI Q&A conversations about a category or the whole library (user data, cannot be regenerated)
   paper-note-template.md       your note template (optional, section 7)
-  _recto-intake/               file hand-off for agents that add, convert, translate, organize, delete or restore papers, rewrite quick notes, or send feedback
+  _recto-intake/               file hand-off for agents that add, convert, translate, organize, delete or restore papers, rewrite quick notes, test browser downloads, or send feedback
   <stem>/                      one folder per paper
     <stem>.pdf                 PDF copy
     src-<stem>.md              source full text (older papers: en-<stem>.md)
@@ -256,7 +256,7 @@ module.exports = class MyPaperHelper extends Plugin {
 
 ### What the API does not do
 
-The JS API is read-only: no writes, no conversion or translation, no account, credit or session access. AI agents that work through files use the `_recto-intake/` hand-off folder instead, which works only after the user turns on *Agent* in Recto settings (Library → Connect your agent); with it on, agents may add, convert, translate, organize and delete papers, restore deleted papers within 7 days, write or replace quick notes, and send feedback (text and screenshots) to Recto on the user's behalf. Menu items and detail sections run your code; they do not give it any extra access to Recto. If you need an action that is not here, open an issue on the public repository and describe the use case.
+The JS API is read-only: no writes, no conversion or translation, no account, credit or session access. AI agents that work through files use the `_recto-intake/` hand-off folder instead, which works only after the user turns on *Agent* in Recto settings (Library → Connect your agent); with it on, agents may add, convert, translate, organize and delete papers, restore deleted papers within 7 days, write or replace quick notes, test whether the browser extension can deliver PDFs, and send feedback (text and screenshots) to Recto on the user's behalf. Menu items and detail sections run your code; they do not give it any extra access to Recto. If you need an action that is not here, open an issue on the public repository and describe the use case.
 
 ## 6. Styling with CSS snippets
 

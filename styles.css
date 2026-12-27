@@ -1676,8 +1676,17 @@ details.recto-settings-group > .recto-settings-rows {
 	margin-top: var(--rc-gap-3);
 }
 
-@container (max-width: 400px) {
+/* T268：分页导航放不下时先让出图标；仍放不下就固定排成 2 + 3 两排，不让最后一项孤零零占一整行。
+   这两档只管导航条（英文名称比中文长），设置行的窄栏降级仍只认下面的 400px。 */
+@container (max-width: 540px) {
 	.recto-settings-nav .rc-icon { display: none; }
+}
+
+@container (max-width: 480px) {
+	.recto-settings .recto-settings-nav button:nth-child(-n + 2) { flex: 1 1 40%; }
+}
+
+@container (max-width: 400px) {
 	.recto-settings-rows .recto-reader-presets .setting-item-control { flex: auto; width: 100%; }
 	.recto-settings-rows { padding-inline: var(--rc-gap-3); }
 	.recto-settings .recto-settings-nav button { padding-inline: var(--rc-gap-1); }
@@ -9369,6 +9378,8 @@ body:not(.styled-scrollbars) .recto-ui.recto-chat-hover .markdown-preview-view {
 /* 分段控件（栏宽 / 行高 / 字号，以及侧边栏按钮的多选）：coss Toggle Group outline。
    原来选中段整块填强调色，一屏三四块实底红；改成一组带框按钮、选中段只铺选中淡底，主按钮留给真正的动作。 */
 .recto-ui.recto-settings .recto-reader-presets .setting-item-control {
+	/* 某一段文字折行时整排一起变高，不让那一格单独凸出来（T268） */
+	align-items: stretch;
 	border-radius: var(--rc-radius-m);
 	box-shadow: var(--rc-ui-edge), var(--rc-ui-shadow-xs);
 }
