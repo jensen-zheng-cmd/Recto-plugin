@@ -33540,6 +33540,8 @@ class RectoPlugin extends obsidian.Plugin {
 	// Hub 的打开动作复用既有对照阅读入口：先把文件打到非 Hub 的分栏，再走原有 toggle。
 	async openHubPaper(entry, action) {
 		if (!entry) return false;
+		// T267：列表双击与回车跟主按钮「阅读 ▾」的选择走，缺文件时同样回退；只有摘要的论文落回 auto。
+		if (action === "preferred") action = resolveHubReadActions(entry, this.settings?.hubReadAction).primary || "auto";
 		if (action === "pdf-compare" || action === "dual-pane") {
 			// Comparison owns its split layout. Reuse only this paper's translation, never another file.
 			const translation = this.app.vault.getAbstractFileByPath(entry.translationPath);
@@ -45251,7 +45253,7 @@ function createRectoHubViewClass(api) {
 			if (event.key === "Enter") {
 				event.preventDefault();
 				const entry = this.getSelectedEntry();
-				if (entry) void this.plugin.openHubPaper(entry, "auto");
+				if (entry) void this.plugin.openHubPaper(entry, "preferred");
 				return;
 			}
 			if (event.key === " ") {
@@ -45299,7 +45301,7 @@ function createRectoHubViewClass(api) {
 			const entry = this.visible.find(item => item.recordId === recordId);
 			if (entry) {
 				if (this.activePane === "detail" && !justSlid) this.setActivePane("list");
-				void this.plugin.openHubPaper(entry, "auto");
+				void this.plugin.openHubPaper(entry, "preferred");
 			}
 		}
 
