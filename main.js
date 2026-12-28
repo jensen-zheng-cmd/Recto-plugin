@@ -46877,7 +46877,8 @@ class RectoHubTour {
 		// T242：拖窗口、拖侧边栏跨了档（三栏 ↔ 两栏 ↔ 单栏）：重新同步这一步要露的栏，卡片换成这一档的说法。
 		// 还在演示（intro）就整步重播：分区框、光标都按新的几栏重画（真机：侧边栏收起的动画比开场等的久，第一步按两栏画了框）；
 		// 试手 / 试完阶段不重播（用户正动手），只同步栏、换说法。
-		if ((step.chapter || "hub") === "hub" && this.cardColumns && this.hubColumns() !== this.cardColumns) {
+		// 「换个摆法」搬家途中（moving）不重播：侧边栏撑开会把旧论文库挤到另一档，搬完由 movePlacement 统一重画（T273）。
+		if (!this.moving && (step.chapter || "hub") === "hub" && this.cardColumns && this.hubColumns() !== this.cardColumns) {
 			if (this.phase === "intro") { this.goTo(this.index); return; }
 			this.syncTourPanes(step);
 			this.renderCard();
@@ -47109,7 +47110,7 @@ class RectoHubTour {
 	async movePlacement(choice) {
 		if (this.moving || typeof this.plugin.moveRectoHubLeaf !== "function") return;
 		this.moving = true;
-		const run = ++this.run;
+		this.run++;
 		this.clearStage();
 		this.renderCard();
 		try {
@@ -47121,7 +47122,8 @@ class RectoHubTour {
 		} finally {
 			this.moving = false;
 		}
-		if (run !== this.run || !this.hostEl) return;
+		// 只要导览还开着就必须重画：途中别处动过 run 也一样，否则卡片停在「旧位置选中、两张图都禁用」，再也点不动（T273）。
+		if (!this.hostEl) return;
 		this.suspended = false;
 		this.hostEl.removeClass("is-suspended");
 		this.hole = null;
