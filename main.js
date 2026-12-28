@@ -40973,12 +40973,18 @@ class RectoChatAnnotations {
 		const body = this.bodyEl.getBoundingClientRect();
 		if (!rect) { this.hideTrigger(); return; }
 		const width = this.trigger.offsetWidth, height = this.trigger.offsetHeight;
-		const left = Math.min(Math.max(rect.right - body.left - width / 2, 8), Math.max(8, body.width - width - 12));
+		const left = this.clampToColumn(rect.right - body.left - width / 2, width, body.width);
 		// 放在选区末行下方（多行选区放上方会压住前一行）；贴着底边放不下才挪到选区首行上方。
 		let top = rect.bottom - body.top + 6;
 		if (top + height > body.height - 4) top = (this.pending.range.getBoundingClientRect?.().top ?? rect.top) - body.top - height - 6;
 		this.trigger.style.left = `${Math.round(left)}px`;
 		this.trigger.style.top = `${Math.round(top)}px`;
+	}
+
+	// 小条与浮窗横向都收在正文那一列里：对话区的左右内边距随栏宽变（T274），不能写死成离栏边几像素。
+	clampToColumn(left, width, bodyWidth) {
+		const inset = Number.parseFloat(this.win.getComputedStyle(this.view.logEl).paddingLeft) || 0;
+		return Math.max(inset, Math.min(left, bodyWidth - inset - width));
 	}
 
 	hideTrigger() {
@@ -41079,21 +41085,21 @@ class RectoChatAnnotations {
 		input.style.height = `${Math.min(input.scrollHeight, 120)}px`;
 	}
 
-	// 从回答里打开：贴在选段下方（放不下就上方）；从卡片打开：贴在对话区底边，正好在卡片上面。
+	// 从回答里打开：贴在选段下方（放不下就上方）；从卡片打开：贴在对话区底边，正好在卡片上面、左缘对齐。
 	position() {
 		const editor = this.editor;
 		if (!editor) return;
 		const body = this.bodyEl.getBoundingClientRect();
 		const width = editor.el.offsetWidth, height = editor.el.offsetHeight;
 		const pad = 8;
-		let left = pad, top = body.height - height - pad;
+		let left = 0, top = body.height - height - pad;
 		const rect = editor.from === "range" ? this.lastRect(editor.item.range) : null;
 		if (rect) {
 			left = rect.left - body.left;
 			top = rect.bottom - body.top + 6;
 			if (top + height > body.height - pad) top = rect.top - body.top - height - 6;
 		}
-		left = Math.min(Math.max(left, pad), Math.max(pad, body.width - width - pad - 4));
+		left = this.clampToColumn(left, width, body.width);
 		top = Math.min(Math.max(top, pad), Math.max(pad, body.height - height - pad));
 		editor.el.style.left = `${Math.round(left)}px`;
 		editor.el.style.top = `${Math.round(top)}px`;
@@ -41622,6 +41628,7 @@ function createRectoChatViewClass(api) {
 		}
 
 		onResize() {
+			this.annotations.position(); // 栏宽变了，开着的批注浮窗跟着正文列走
 			if (!this.hiddenPlace || !this.logEl?.clientHeight) return;
 			const { place } = this.hiddenPlace;
 			this.hiddenPlace = null;
@@ -53300,6 +53307,7 @@ if (process.env.NODE_ENV === "test") {
 		partitionRectoBatchTasks,
 		createRectoHubViewClass,
 		createRectoChatViewClass,
+		RectoChatAnnotations,
 		resolveHubTourActions,
 		resolveHubPlacement,
 		RECTO_TOUR_HUB_WIDE,
