@@ -6201,8 +6201,11 @@ details.recto-settings-group > .recto-settings-rows {
 }
 
 .recto-ui.recto-chat {
-	/* T227：页头、对话区、输入区共用一个左右内边距，三处左缘、右缘落在同一条线上；窄栏只改这个变量。 */
-	--rc-chat-pad: var(--rc-gap-3);
+	/* 页头贴着栏边（--rc-chat-edge）；对话区与输入区共用 --rc-chat-pad，左右缘落在同一条线上（T227）。
+	   --rc-chat-pad 随栏宽长（T274）：360px 以内等于栏边距，往上每宽 100px 每侧多 10px，封顶 56px；
+	   栏宽超过约 810px 后正文停在 700px（Obsidian 默认行宽）居中。cqi 在用到它的子元素上才换算，量的是本面板。 */
+	--rc-chat-edge: var(--rc-gap-3);
+	--rc-chat-pad: max(clamp(var(--rc-chat-edge), var(--rc-chat-edge) + (100cqi - 360px) / 10, 56px), (100cqi - 700px) / 2);
 	--rc-chat-bar: 8px;
 	container-type: inline-size;
 	container-name: recto-chat;
@@ -6246,7 +6249,7 @@ details.recto-settings-group > .recto-settings-rows {
 	gap: var(--rc-gap-2);
 	min-height: var(--rc-hub-toolbar-h);
 	box-sizing: border-box;
-	padding: 7px var(--rc-chat-pad);
+	padding: 7px var(--rc-chat-edge);
 	border-bottom: 1px solid var(--rc-ui-border);
 }
 
@@ -6923,7 +6926,7 @@ body:not(.styled-scrollbars) .recto-ui.recto-chat .recto-chat-log {
 	display: flex;
 	flex-direction: column;
 	gap: var(--rc-gap-2);
-	padding: var(--rc-gap-2) var(--rc-chat-pad) var(--rc-chat-pad);
+	padding: var(--rc-gap-2) var(--rc-chat-pad) var(--rc-chat-edge);
 	border-top: 1px solid var(--rc-ui-border);
 }
 
@@ -7344,7 +7347,7 @@ body:not(.styled-scrollbars) .recto-ui.recto-chat .recto-chat-log {
 
 /* 右侧栏底部被 Obsidian 状态栏（绝对定位，约 26px）盖住，给输入区让出位置（T219 去掉页脚后挪到这里）。 */
 body:not(.is-mobile) .mod-right-split .recto-ui.recto-chat .recto-chat-composer {
-	padding-bottom: calc(var(--rc-chat-pad) + 26px);
+	padding-bottom: calc(var(--rc-chat-edge) + 26px);
 }
 
 /* 引用悬停预览（T219）：Obsidian 的页面预览窗挂在 body 上，由面板加 recto-ui + recto-chat-hover。
@@ -7410,10 +7413,6 @@ body:not(.styled-scrollbars) .recto-ui.recto-chat-hover .markdown-preview-view {
 }
 
 @container recto-chat (max-width: 320px) {
-	.recto-ui.recto-chat {
-		--rc-chat-pad: var(--rc-gap-2);
-	}
-
 	.recto-ui.recto-chat .recto-chat-msg.is-user {
 		max-width: calc(100% - var(--rc-gap-4));
 	}

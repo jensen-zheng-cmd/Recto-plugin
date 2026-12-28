@@ -41292,14 +41292,14 @@ function createRectoChatViewClass(api) {
 			this.scopeLabel = this.scopeButton.createSpan({ cls: "recto-chat-scope-title" });
 			this.scopeBeta = this.scopeButton.createSpan({ cls: "recto-chat-beta", text: "Beta" });
 			setChromeIcon(this.scopeButton.createSpan({ cls: "recto-chat-scope-caret" }), "chevron-down");
-			this.scopeButton.addEventListener("click", event => this.showScopeMenu(event));
+			this.scopeButton.addEventListener("click", () => this.showScopeMenu());
 			// T227：页头只留一个可伸缩的文字控件（论文标题 / 范围），其余是 Hub 同款 30px 图标按钮。
 			// 对话下拉收成「对话记录」图标（原先显示「新对话 ⌄」与旁边的 + 重复，还和标题抢宽度）；「更多」常驻，布局不随状态跳。
 			const tools = header.createDiv({ cls: "recto-chat-header-tools" });
-			this.conversationButton = this.createIconButton(tools, "history", "chat.history", event => this.showConversationMenu(event));
+			this.conversationButton = this.createIconButton(tools, "history", "chat.history", () => this.showConversationMenu());
 			this.conversationButton.setAttribute("aria-haspopup", "menu");
 			this.newButton = this.createIconButton(tools, "square-pen", "chat.newConversation", () => this.startNewConversation());
-			this.moreButton = this.createIconButton(tools, "ellipsis", "chat.more", event => this.showMoreMenu(event));
+			this.moreButton = this.createIconButton(tools, "ellipsis", "chat.more", () => this.showMoreMenu());
 			this.moreButton.setAttribute("aria-haspopup", "menu");
 			const body = this.rootEl.createDiv({ cls: "recto-chat-body" });
 			this.logEl = body.createDiv({ cls: "recto-chat-log", attr: { role: "log", "aria-live": "polite" } });
@@ -42539,7 +42539,7 @@ function createRectoChatViewClass(api) {
 		}
 
 		// ── 菜单 ─────────────────────────────────────────────────────
-		async showConversationMenu(event) {
+		async showConversationMenu() {
 			const recordId = this.chatKey();
 			const list = await this.plugin.listRectoChatConversations(recordId).catch(() => []);
 			if (recordId !== this.chatKey()) return;
@@ -42555,10 +42555,10 @@ function createRectoChatViewClass(api) {
 			}
 			if (list.length) menu.addSeparator();
 			menu.addItem(menuItem => menuItem.setTitle(rectoUiText("chat.newConversation")).setIcon("square-pen").onClick(() => this.startNewConversation()));
-			this.showMenu(menu, event);
+			this.showMenu(menu, this.conversationButton, true);
 		}
 
-		showMoreMenu(event) {
+		showMoreMenu() {
 			const menu = new api.Menu();
 			if (this.conversationId) menu.addItem(item => item.setTitle(rectoUiText("chat.copyConversation")).setIcon("copy")
 				.onClick(() => this.plugin.copyRectoChatMessages(this.recordId, this.conversationId)));
@@ -42571,7 +42571,7 @@ function createRectoChatViewClass(api) {
 				menu.addSeparator();
 				this.addDeleteItem(menu);
 			}
-			this.showMenu(menu, event);
+			this.showMenu(menu, this.moreButton, true);
 		}
 
 		addDeleteItem(menu) {
@@ -42588,7 +42588,7 @@ function createRectoChatViewClass(api) {
 		}
 
 		// 范围菜单（T223 Beta）：本论文 / 这篇所在的各个分类 / 选择其他分类… / 全论文库。分类与全库带 Beta 标。
-		showScopeMenu(event) {
+		showScopeMenu() {
 			const menu = new api.Menu();
 			menu.dom?.addClass?.("recto-chat-scope-menu");
 			const add = (title, icon, checked, beta, onClick, disabled = false) => menu.addItem(item => {
@@ -42608,7 +42608,7 @@ function createRectoChatViewClass(api) {
 			add(rectoUiText("chat.scope.pickCollection"), "folder-search", false, false, () => this.pickCollectionScope());
 			menu.addSeparator();
 			add(rectoUiText("chat.scope.library"), "library", this.scope.kind === "library", true, () => this.chooseScope({ kind: "library" }));
-			this.showMenu(menu, event);
+			this.showMenu(menu, this.scopeButton);
 		}
 
 		betaTitle(text) {
@@ -42631,11 +42631,11 @@ function createRectoChatViewClass(api) {
 			});
 		}
 
-		showMenu(menu, event) {
-			const target = event?.currentTarget || event?.target;
-			const rect = target?.getBoundingClientRect?.();
-			if (rect && typeof menu.showAtPosition === "function") menu.showAtPosition({ x: rect.left, y: rect.bottom + 4 });
-			else menu.showAtMouseEvent(event);
+		// 和 Obsidian 自己的按钮菜单同一套参数：带上按钮宽度，菜单才贴着按钮的边展开；只给一个点，右侧放不下时会整个翻到按钮左边。
+		// 按钮由调用方给：对话列表要先异步读取，等读完 event.currentTarget 已经是空的。
+		showMenu(menu, button, alignRight = false) {
+			const rect = button.getBoundingClientRect();
+			menu.showAtPosition({ x: rect.left, y: rect.bottom + 4, width: rect.width, overlap: true, left: alignRight }, button.ownerDocument);
 		}
 
 		// ── 滚动 ─────────────────────────────────────────────────────
@@ -53299,6 +53299,7 @@ if (process.env.NODE_ENV === "test") {
 		buildHubQueueView,
 		partitionRectoBatchTasks,
 		createRectoHubViewClass,
+		createRectoChatViewClass,
 		resolveHubTourActions,
 		resolveHubPlacement,
 		RECTO_TOUR_HUB_WIDE,
