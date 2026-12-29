@@ -1364,7 +1364,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"error.paymentUnavailable": "暂时无法支付，请稍后重试",
 		"error.paymentMethodUnavailable": "此支付方式暂不可用",
 		"error.taskStateConflict": "当前任务状态不支持此操作",
-		"error.pageLimitExceeded": "文档超过 {limit} 页上限",
+		"error.pageLimitExceeded": "文档超过 {limit} 页上限，请拆分后再转换",
 		"error.translationPageLimitExceeded": "文档约合 {pages} 个翻译页，超过 {limit} 页上限",
 		"error.requestInvalid": "操作未完成，请检查输入",
 		"error.resourceUnavailable": "所需内容暂不可用",
@@ -3028,7 +3028,7 @@ const RECTO_UI_MESSAGES = Object.freeze({
 		"error.paymentUnavailable": "Payment is unavailable. Try again later.",
 		"error.paymentMethodUnavailable": "This payment method is unavailable.",
 		"error.taskStateConflict": "This action is unavailable for the current task state.",
-		"error.pageLimitExceeded": "Document exceeds the {limit}-page limit.",
+		"error.pageLimitExceeded": "Document exceeds the {limit}-page limit. Split it, then convert the parts.",
 		"error.translationPageLimitExceeded": "Document is about {pages} translation pages, exceeding the {limit}-page limit.",
 		"error.requestInvalid": "Action incomplete. Check your input.",
 		"error.resourceUnavailable": "The required content is unavailable.",
@@ -3597,6 +3597,7 @@ const RECTO_UI_EN_STATIC_KEYS = new Map(Object.entries(RECTO_UI_MESSAGES.en)
 
 const PDF_CONFIRM_BYTES = 30 * 1024 * 1024;
 const PDF_MAX_BYTES = 50 * 1024 * 1024; // 与后端 nginx client_max_body_size 50m 对齐，避免大文件上传被 413
+const PDF_MAX_PAGES = 200; // 与后端 PDF_MAX_PAGES 对齐，上传前就能告诉用户
 
 // ═══════════════════════════════════════════════════════════════════
 // HTTP helper (binary-safe)
@@ -23184,9 +23185,9 @@ class RectoPlugin extends obsidian.Plugin {
 		entry.lastFailure = clean;
 		entry.failureCount = repeated ? (Number(entry.failureCount) || 0) + 1 : 1;
 		// T234：余额不足等用户充值前每次都一样，自动重试只会白发请求（12-10 一篇 30 秒内重试了 3 次）。
-		// 立即停下，充值后在任务面板手动重试。
+		// 立即停下，充值后在任务面板手动重试。超页数同理：同一个文件再传多少次都会被拒（T276）。
 		entry.blocked = reason?.rectoUiKey === "error.resultTooLarge"
-			|| reason?.backendErrorCode === "INSUFFICIENT_CREDITS" || reason?.rectoUiKey === "error.insufficientCredits"
+			|| ["INSUFFICIENT_CREDITS", "PAGE_LIMIT_EXCEEDED", "TRANSLATION_PAGE_LIMIT_EXCEEDED"].includes(reason?.backendErrorCode) || reason?.rectoUiKey === "error.insufficientCredits"
 			|| classifyRectoDiagnosticError(reason) === "INSUFFICIENT_CREDITS"
 			|| entry.failureCount >= PENDING_BACKEND_DETERMINISTIC_FAILURES;
 		await this.save();
@@ -23205,6 +23206,8 @@ class RectoPlugin extends obsidian.Plugin {
 		// 所以拿不到论文名时只说通用的一句，不拿 id 顶替。
 		const name = (entry.task && entry.task.name) || "";
 		await this.clearPendingBackendTask(id);
+		// T276：库外续译放弃后，为它留着的 `recto/` 不再有人读。
+		await this.cleanupExternalPaperMetadata(entry.task, entry.task?.stem);
 		this.safeRefreshHubViews();
 		// 「额度不退」这句不能省（见 codemap/task-queue.md）：原先只挂在按钮的 title 上，
 		// 点完就没了。措辞与那条 title 保持一致。
@@ -31501,7 +31504,8 @@ class RectoPlugin extends obsidian.Plugin {
 				if (newlyQueuedIds.has(id)) {
 					results.push({ index: indexById.get(id), record_id: id, status: "queued", mode });
 				} else {
-					results.push({ index: indexById.get(id), record_id: id, status: "skipped", reason: "unavailable" });
+					const message = operation?.notificationSkipped?.get(id)?.message;
+					results.push({ index: indexById.get(id), record_id: id, status: "skipped", reason: "unavailable", ...(message ? { reason_text: message } : {}) });
 				}
 			}
 		}
@@ -35989,6 +35993,18 @@ class RectoPlugin extends obsidian.Plugin {
 		return documentContentHash(await this.app.vault.read(file));
 	}
 
+	// 上传前数页数；数不出来（加密、损坏、宿主没有 pdf.js）返回 0，交给后端判断。
+	async countTaskPdfPages(task) {
+		if (task.translateOnly || typeof obsidian.loadPdfJs !== "function") return 0;
+		let doc;
+		try {
+			const pdfjs = await obsidian.loadPdfJs();
+			doc = await pdfjs.getDocument({ data: new Uint8Array(await fs.promises.readFile(task.path)) }).promise;
+			return Number(doc.numPages) || 0;
+		} catch { return 0; }
+		finally { try { await doc?.destroy?.(); } catch { /* 只读页数，释放失败不影响转换 */ } }
+	}
+
 	async updateLocalTaskIntents(change) {
 		await this.save(() => {
 			const previous = this.localTaskIntents || [];
@@ -36032,6 +36048,10 @@ class RectoPlugin extends obsidian.Plugin {
 				this.claimTaskResources(task, operation);
 				const inputHash = await this.localTaskInputHash(task, { operation });
 				this.throwIfUnloaded(operation);
+				const pages = await this.countTaskPdfPages(task);
+				this.throwIfUnloaded(operation);
+				if (pages > PDF_MAX_PAGES) throw Object.assign(new Error("PDF exceeds the page limit"), { code: "PAGE_LIMIT_EXCEEDED",
+					rectoBatchSkipMessage: rectoUiText("error.pageLimitExceeded", { limit: PDF_MAX_PAGES }) });
 				if (task.sourceContentHash && task.sourceContentHash !== inputHash
 					&& !(task.translateOnly && await this.rectoSourceFileMatchesHash(task.sourcePath || task.markdownPath, task.sourceContentHash))) throw new Error("Translation input changed");
 				task.ownerAccountId = accountId;
@@ -36045,7 +36065,8 @@ class RectoPlugin extends obsidian.Plugin {
 			} catch (error) {
 				this.throwIfUnloaded(operation);
 				if (isCancellationError(error, operation.controller.signal) || this.isUnloading) throw error;
-				skipped.push({ task, reason: error.code === "RECTO_RESOURCE_BUSY" ? "pending" : "unavailable" });
+				skipped.push({ task, reason: error.code === "RECTO_RESOURCE_BUSY" ? "pending" : "unavailable",
+					...(error.rectoBatchSkipMessage ? { message: error.rectoBatchSkipMessage } : {}) });
 			}
 		}
 		this.reportSkippedBackendTasks(skipped, items.length, operation);
@@ -36411,7 +36432,10 @@ class RectoPlugin extends obsidian.Plugin {
 						}
 					}
 					// T84：翻译那一段读完 sidecar 之后才能删它，所以清理排在这里而不是写回里。
-					if (await this.cleanupExternalPaperMetadata(task, stem, operation)) modal.log(`${stem}：已清理临时结构信息`);
+					// T276：翻译没成、续译登记还在（如余额不足）时先留着，续译只能从它读；译完或用户放弃时再清。
+					const awaitingTranslation = translationIncomplete && (this.pendingBackendTasks || []).some(entry =>
+						String(entry?.recordId || entry?.task?.recordId || "") === String(task.recordId) && entry.status !== "ack_pending");
+					if (!awaitingTranslation && await this.cleanupExternalPaperMetadata(task, stem, operation)) modal.log(`${stem}：已清理临时结构信息`);
 					results.push({ task, status: translationIncomplete || modal.itemPartial ? "partial" : "success", partialKind: modal.itemPartial || "translation", retryTranslation: translationIncomplete && !modal.itemPartial, stem });
 					modal.setProgress(results.length, tasks.length, "done");
 				} catch (error) {
